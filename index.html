@@ -259,17 +259,44 @@
     <!-- 儀表板主體內容（有任一資料時顯示） -->
     <div id="ovMainContent" class="hidden space-y-6">
 
-      <!-- 今日一句話行動總結（圓形活力儀表 ＋ 簡單白話建議） -->
-      <div id="ovHeroBanner" class="rounded-2xl border p-5 sm:p-6 shadow-sm flex flex-col md:flex-row md:items-center gap-5">
-        <div id="ovHeroRingWrap" class="shrink-0 flex items-center justify-center"></div>
-        <div class="flex-1 space-y-2 min-w-0">
-          <div class="flex items-center gap-2.5 flex-wrap">
-            <span id="ovHeroBadge" class="inline-flex px-3 py-1 rounded-full text-xs font-bold border">--</span>
-            <span id="ovHeroDate" class="text-xs opacity-75 tabular-nums"></span>
+      <!-- 今日一句話行動總結（圓形活力儀表 ＋ 簡單白話建議 ＋ 右下可展開「建議訓練」方塊） -->
+      <div id="ovHeroBanner" class="rounded-2xl border p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center gap-5">
+          <div id="ovHeroRingWrap" class="shrink-0 flex items-center justify-center"></div>
+          <div class="flex-1 space-y-2 min-w-0">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span id="ovHeroBadge" class="inline-flex px-3 py-1 rounded-full text-xs font-bold border">--</span>
+              <span id="ovHeroDate" class="text-xs opacity-75 tabular-nums"></span>
+            </div>
+            <h3 id="ovHeroTitle" class="text-lg sm:text-xl font-bold tracking-tight"></h3>
+            <p id="ovHeroDesc" class="text-xs sm:text-sm leading-relaxed opacity-90"></p>
+            <div class="pt-2 border-t border-current/15 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+              <div id="ovHeroAction" class="text-xs sm:text-sm font-semibold leading-relaxed flex-1"></div>
+              <button
+                id="ovBtnToggleTrainPlan"
+                type="button"
+                aria-expanded="false"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/85 hover:bg-white text-slate-800 border border-current/25 text-xs font-bold shadow-xs transition-colors self-end shrink-0 cursor-pointer"
+              >
+                <span id="ovTrainPlanToggleText">建議訓練</span>
+                <svg id="ovTrainPlanChevron" class="w-3.5 h-3.5 transition-transform duration-150" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                </svg>
+              </button>
+            </div>
           </div>
-          <h3 id="ovHeroTitle" class="text-lg sm:text-xl font-bold tracking-tight"></h3>
-          <p id="ovHeroDesc" class="text-xs sm:text-sm leading-relaxed opacity-90"></p>
-          <div id="ovHeroAction" class="pt-2 border-t border-current/15 text-xs sm:text-sm font-semibold leading-relaxed"></div>
+        </div>
+
+        <!-- 展開區：依據匯入數據綜合評估之 跑步 / 健行 / 騎車 建議訓練課表 -->
+        <div id="ovTrainPlanDrawer" class="hidden pt-4 border-t border-current/15 space-y-3.5">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs sm:text-sm font-bold">個人化建議訓練課表（跑步／健行／騎車）</span>
+              <span id="ovTrainPlanSummaryPill" class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-semibold bg-white/80 text-slate-700 border border-current/20">--</span>
+            </div>
+            <span id="ovTrainPlanBasis" class="text-[11px] opacity-80 tabular-nums"></span>
+          </div>
+          <div id="ovTrainPlanGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-3.5"></div>
         </div>
       </div>
 
@@ -366,11 +393,14 @@
             <div id="ovThreeSportsGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-4"></div>
           </div>
 
-          <!-- 1C. 可折疊：十級百階百分＋傳說級完整能力標準圖鑑 -->
-          <div id="ovAtlasDrawer" class="hidden rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5 space-y-4">
+          <!-- 1C. 可折疊：十級百階百分＋傳說級完整能力標準圖鑑（點擊圖鑑任一處即可收回） -->
+          <div id="ovAtlasDrawer" title="點擊圖鑑任一處即可收回" class="hidden rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5 space-y-4 cursor-pointer">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
               <div>
-                <h4 class="text-sm font-bold text-slate-900">十級百階百分 ＋ 傳說級 完整對標圖鑑</h4>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h4 class="text-sm font-bold text-slate-900">十級百階百分 ＋ 傳說級 完整對標圖鑑</h4>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-white text-slate-500 border border-slate-200">點擊圖鑑收回</span>
+                </div>
                 <p id="ovAtlasSubText" class="text-xs text-slate-500 mt-0.5">一般等級（1–70階）自動依上方性別與年齡調整，頂尖等級（71–100階）與傳說級對齊國際絕對競技標準</p>
               </div>
               <div class="inline-flex rounded-lg border border-slate-300 p-0.5 bg-white text-xs self-start sm:self-center">
@@ -385,6 +415,7 @@
                 <tbody id="ovAtlasBody" class="divide-y divide-slate-100 tabular-nums"></tbody>
               </table>
             </div>
+            <div class="text-center text-[11px] font-semibold text-slate-500 hover:text-brand-700 pt-0.5">點擊圖鑑任一處即可收回</div>
           </div>
 
           <!-- 1D. 平路完賽實力參考 ＋ 身體與基礎健康小檔案 -->
@@ -1407,30 +1438,68 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
       <!-- 心率生理參數設定 -->
       <div class="lg:col-span-5 bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
-        <div class="flex items-center justify-between gap-2">
-          <h3 class="text-sm sm:text-base font-bold text-slate-900">1. 心率區間參數（Z1–Z5）</h3>
-          <button id="rzBtnReDetectHr" type="button" disabled class="text-xs font-medium text-brand-700 hover:text-brand-800 bg-brand-50 hover:bg-brand-100 disabled:opacity-40 disabled:cursor-not-allowed px-2.5 py-1 rounded-md transition-colors">
-            從歷史紀錄重新帶入
-          </button>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h3 class="text-sm sm:text-base font-bold text-slate-900">1. 心率區間參數（Z1–Z5）</h3>
+            <span id="rzHrSourceModeBadge" class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">自動帶入</span>
+          </div>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button id="rzBtnReDetectHr" type="button" disabled class="text-xs font-medium text-brand-700 hover:text-brand-800 bg-brand-50 hover:bg-brand-100 disabled:opacity-40 disabled:cursor-not-allowed px-2.5 py-1 rounded-md transition-colors">
+              Garmin 優先帶入
+            </button>
+            <button id="rzBtnApplyFormulaHr" type="button" disabled class="text-xs font-medium text-emerald-700 hover:text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 disabled:opacity-40 disabled:cursor-not-allowed px-2.5 py-1 rounded-md transition-colors">
+              套用跑步公式推導
+            </button>
+          </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
             <label for="rzHrMax" class="block text-xs font-medium text-slate-600 mb-1">最大心率 HRmax (bpm)</label>
-            <input id="rzHrMax" type="number" min="110" max="230" step="1" placeholder="匯入後自動帶入" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg tabular-nums focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            <input id="rzHrMax" type="number" min="110" max="230" step="1" placeholder="自動帶入或自訂" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg tabular-nums focus:outline-none focus:ring-2 focus:ring-brand-500" />
           </div>
           <div>
             <label for="rzHrRest" class="block text-xs font-medium text-slate-600 mb-1">靜止心率 HRrest (bpm)</label>
-            <input id="rzHrRest" type="number" min="30" max="110" step="1" placeholder="輸入以啟用 HRR" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg tabular-nums focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            <input id="rzHrRest" type="number" min="30" max="110" step="1" placeholder="Garmin 或站立推導" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg tabular-nums focus:outline-none focus:ring-2 focus:ring-brand-500" />
           </div>
           <div>
             <label for="rzLthr" class="block text-xs font-medium text-slate-600 mb-1">乳酸閾值 LTHR (bpm)</label>
-            <input id="rzLthr" type="number" min="100" max="215" step="1" placeholder="匯入後自動推估" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg tabular-nums focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            <input id="rzLthr" type="number" min="100" max="215" step="1" placeholder="自動推估或自訂" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg tabular-nums focus:outline-none focus:ring-2 focus:ring-brand-500" />
+          </div>
+        </div>
+
+        <!-- 過往跑步數據公式推導對照卡（免極限測試，可單項套用或自訂） -->
+        <div id="rzHrFormulaBox" class="rounded-lg bg-slate-50 border border-slate-200 p-3 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] font-bold text-slate-700">跑步數據公式推導參考（未做極限測試適用）</span>
+            <div class="inline-flex items-center gap-1.5 text-[11px] text-slate-600 bg-white border border-slate-200 rounded-md px-2 py-0.5">
+              <label for="rzHrAge" class="font-medium text-slate-500">推導年齡</label>
+              <input id="rzHrAge" type="number" min="15" max="85" step="1" value="39" aria-label="推導最大心率用年齡" class="w-11 text-center font-semibold text-slate-800 bg-slate-50 border border-slate-200 rounded px-1 py-0.5 tabular-nums focus:outline-none focus:ring-1 focus:ring-brand-500" />
+              <span>歲</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <div class="rounded-md bg-white border border-slate-200/90 px-2.5 py-2 space-y-0.5">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-[11px] font-semibold text-slate-500">公式推導最大心率</span>
+                <button id="rzBtnUseFormulaMax" type="button" disabled class="text-[10px] font-bold text-brand-700 hover:underline disabled:opacity-40 disabled:no-underline cursor-pointer">套用</button>
+              </div>
+              <div id="rzFormulaHrMaxVal" class="text-sm font-bold text-slate-900 tabular-nums">--</div>
+              <div id="rzFormulaHrMaxDetail" class="text-[10px] text-slate-500 leading-snug">匯入跑步數據後自動推算</div>
+            </div>
+            <div class="rounded-md bg-white border border-slate-200/90 px-2.5 py-2 space-y-0.5">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-[11px] font-semibold text-slate-500">推導靜止心率（站立）</span>
+                <button id="rzBtnUseFormulaRest" type="button" disabled class="text-[10px] font-bold text-brand-700 hover:underline disabled:opacity-40 disabled:no-underline cursor-pointer">套用</button>
+              </div>
+              <div id="rzFormulaHrRestVal" class="text-sm font-bold text-slate-900 tabular-nums">--</div>
+              <div id="rzFormulaHrRestDetail" class="text-[10px] text-slate-500 leading-snug">依起跑站立段與跑速心率回歸推算</div>
+            </div>
           </div>
         </div>
 
         <p id="rzHrSourceNote" class="text-xs text-slate-500 leading-relaxed">
-          匯入歷史紀錄後將自動帶入實測最高心率與推估 LTHR；若需使用 Karvonen 儲備心率法，請額外輸入個人靜止心率（活動 FIT 檔不含睡眠靜止心率）。
+          有匯入 Garmin 數據時將自動帶入；未曾做過極限測試時可改採「套用跑步公式推導」，或直接於上方欄位輸入自訂數值。
         </p>
 
         <!-- 心率公式模式切換 -->
@@ -6329,6 +6398,8 @@
         hrAggScope: 'all',                  // 累計分布統計範圍 ('all'|'30'|'90')
         zoneViewCompare: false,             // 強度區間對照中心：false=單一檢視，true=同時對照最多2項
         zoneViews: ['spectrum'],            // 目前顯示的檢視清單 ('spectrum'|'hr'|'pace')
+        hrSourceMode: 'auto',               // 心率來源模式 ('auto'=Garmin優先缺項補公式 | 'formula'=跑步公式推導 | 'custom'=自訂)
+        hrAge: null,                        // 推導公式年齡（空值時自動讀取綜合儀表板年齡）
       };
 
       const TERRAIN_LABELS = {
@@ -6377,7 +6448,16 @@
         hrMax: document.getElementById('rzHrMax'),
         hrRest: document.getElementById('rzHrRest'),
         lthr: document.getElementById('rzLthr'),
+        hrAge: document.getElementById('rzHrAge'),
+        hrSourceModeBadge: document.getElementById('rzHrSourceModeBadge'),
         btnReDetectHr: document.getElementById('rzBtnReDetectHr'),
+        btnApplyFormulaHr: document.getElementById('rzBtnApplyFormulaHr'),
+        btnUseFormulaMax: document.getElementById('rzBtnUseFormulaMax'),
+        btnUseFormulaRest: document.getElementById('rzBtnUseFormulaRest'),
+        formulaHrMaxVal: document.getElementById('rzFormulaHrMaxVal'),
+        formulaHrMaxDetail: document.getElementById('rzFormulaHrMaxDetail'),
+        formulaHrRestVal: document.getElementById('rzFormulaHrRestVal'),
+        formulaHrRestDetail: document.getElementById('rzFormulaHrRestDetail'),
         hrSourceNote: document.getElementById('rzHrSourceNote'),
         hrModeBtns: document.querySelectorAll('.rz-hr-mode-btn'),
         hrError: document.getElementById('rzHrError'),
@@ -6678,6 +6758,8 @@
         let walkCount = 0;
         const movingSpeeds = [];
         const hrSeries = [];
+        const startStandHrs = [];
+        const startEarlyHrs = [];
 
         const trimEdge = detailRows.length > 180 ? 25 : 0;
         for (let i = 0; i < detailRows.length; i++) {
@@ -6690,7 +6772,12 @@
           const el = parseFloat(r.elapsed_sec);
 
           if (Number.isFinite(hr) && hr >= 40 && hr <= 230) {
-            hrSeries.push({ el: Number.isFinite(el) ? el : i, hr });
+            const elSec = Number.isFinite(el) ? el : i;
+            hrSeries.push({ el: elSec, hr });
+            if (elSec <= 15 && hr >= 42 && hr <= 118) {
+              if (!Number.isFinite(spd) || spd < 2.5) startStandHrs.push(hr);
+              else if (elSec <= 5 && spd < 5.0) startEarlyHrs.push(hr);
+            }
           }
 
           if (Number.isFinite(lat) && Number.isFinite(lon) && (Math.abs(lat) > 0.001 || Math.abs(lon) > 0.001)) {
@@ -6731,6 +6818,13 @@
           }
         }
 
+        let startStandingHr = null;
+        const standPool = startStandHrs.length > 0 ? startStandHrs : startEarlyHrs;
+        if (standPool.length > 0) {
+          standPool.sort((a, b) => a - b);
+          startStandingHr = Math.round(standPool[Math.floor(standPool.length * 0.2)]);
+        }
+
         return {
           hasGps: gpsCount >= Math.min(20, detailRows.length * 0.2),
           pausePct,
@@ -6738,6 +6832,7 @@
           paceCvPct,
           movingSecEst: movingCount,
           hrSeries,
+          startStandingHr,
         };
       }
 
@@ -7038,9 +7133,39 @@
         return typeof state !== 'undefined' && Array.isArray(state.summaries) ? state.summaries : [];
       }
 
-      function deriveHrFromHistory(allRows, runs) {
+      function getEffectiveHrAge() {
+        const pAge = Number(prefs.hrAge);
+        if (Number.isFinite(pAge) && pAge >= 15 && pAge <= 85) return Math.round(pAge);
+        try {
+          const raw = localStorage.getItem('garmin_overview_rank_profile_v1');
+          if (raw) {
+            const o = JSON.parse(raw);
+            if (Number.isFinite(Number(o.age)) && Number(o.age) >= 15 && Number(o.age) <= 85) {
+              return Math.round(Number(o.age));
+            }
+          }
+        } catch (e) {}
+        return 39;
+      }
+
+      function syncHrAgeToOverview(ageNum) {
+        try {
+          const raw = localStorage.getItem('garmin_overview_rank_profile_v1');
+          const o = raw ? JSON.parse(raw) : { gender: 'male', age: ageNum };
+          o.age = ageNum;
+          localStorage.setItem('garmin_overview_rank_profile_v1', JSON.stringify(o));
+          const ovAgeEl = document.getElementById('ovRankAge');
+          if (ovAgeEl && ovAgeEl.value !== String(ageNum)) ovAgeEl.value = String(ageNum);
+        } catch (e) {}
+      }
+
+      function deriveHrFromHistory(allRows, runs, healthRhr) {
+        const age = getEffectiveHrAge();
+        const tanakaHrMax = Math.round(208 - 0.7 * age);
+
         let peakHr = null;
         let peakDate = '';
+        let peakTe = null;
 
         const scanPeak = (arr) => {
           for (const r of arr) {
@@ -7050,6 +7175,8 @@
               if (peakHr === null || rounded > peakHr) {
                 peakHr = rounded;
                 peakDate = r.date_local || (r.start_time_local ? String(r.start_time_local).slice(0, 10) : '');
+                const te = parseFloat(r.aerobic_te);
+                peakTe = Number.isFinite(te) ? te : null;
               }
             }
           }
@@ -7057,15 +7184,24 @@
         scanPeak(runs.map((x) => x.row));
         if (peakHr === null) scanPeak(allRows);
 
-        let estLthr = null;
-        let lthrSource = '';
         let bestLongAvgHr = null;
         let bestLongDate = '';
         let bestShortAvgHr = null;
         let bestShortDate = '';
 
+        // 蒐集過往跑步次最大強度推算 HRmax 候選，以及 速度-VO2 vs 心率回歸樣本
+        const submaxHrMaxCands = [];
+        const startStandingList = [];
+        const vo2HrPairs = [];
+        const vdotList = [];
+
         for (const r of runs) {
-          if (r.avgHr === null || r.avgHr < 100 || r.avgHr > 215) continue;
+          if (r.vdot !== null) vdotList.push(r.vdot);
+          if (r.detailQ && Number.isFinite(r.detailQ.startStandingHr)) {
+            startStandingList.push(r.detailQ.startStandingHr);
+          }
+          if (r.avgHr === null || r.avgHr < 95 || r.avgHr > 215) continue;
+
           if (r.timerSec !== null && r.timerSec >= 1200) {
             if (bestLongAvgHr === null || r.avgHr > bestLongAvgHr) {
               bestLongAvgHr = r.avgHr;
@@ -7077,23 +7213,164 @@
               bestShortDate = r.date;
             }
           }
-        }
 
-        if (bestLongAvgHr !== null) {
-          estLthr = Math.round(bestLongAvgHr * 0.95);
-          if (peakHr !== null) {
-            estLthr = Math.min(Math.round(peakHr * 0.93), Math.max(Math.round(peakHr * 0.80), estLthr));
+          // A. 過往跑步強度 / 有氧 TE 反推 HRmax（適用於未做極限測試）
+          if (r.timerSec !== null && r.timerSec >= 900) {
+            const te = parseFloat(r.row && r.row.aerobic_te);
+            let estPct = null;
+            if (Number.isFinite(te) && te >= 2.2) {
+              if (te >= 4.5) estPct = 0.91;
+              else if (te >= 4.0) estPct = 0.88;
+              else if (te >= 3.5) estPct = 0.85;
+              else if (te >= 3.0) estPct = 0.81;
+              else if (te >= 2.5) estPct = 0.77;
+              else estPct = 0.73;
+            } else if (r.timerSec >= 1200 && r.distKm !== null && r.distKm >= 3.0) {
+              estPct = 0.82;
+            }
+            if (estPct !== null) {
+              const estMax = r.avgHr / estPct;
+              if (estMax >= 135 && estMax <= 220) {
+                submaxHrMaxCands.push({ estMax, te: Number.isFinite(te) ? te : 0, avgHr: r.avgHr });
+              }
+            }
           }
-          lthrSource = `依 ${bestLongDate || '歷史'} 20 分鐘以上持續跑均心率 (${Math.round(bestLongAvgHr)} bpm) 推估`;
-        } else if (bestShortAvgHr !== null && peakHr !== null) {
-          estLthr = Math.round(Math.min(bestShortAvgHr * 0.94, peakHr * 0.88));
-          lthrSource = `依 ${bestShortDate || '歷史'} 跑步紀錄與實測最高心率推估`;
-        } else if (peakHr !== null) {
-          estLthr = Math.round(peakHr * 0.88);
-          lthrSource = `依歷史實測最高心率 (${peakHr} bpm) 推估`;
+
+          // B. 過往穩定平路跑 VO2(v) 與 心率配對（供線性回歸外推站立靜止心率）
+          const ascPerKm = r.distKm > 0 && r.ascentM !== null ? r.ascentM / r.distKm : 0;
+          if (r.distKm !== null && r.distKm >= 2.0 && r.timerSec !== null && r.timerSec >= 600 && ascPerKm < 22 && r.paceSec !== null && r.paceSec > 160 && r.paceSec < 660) {
+            const vMPerMin = 60000 / r.paceSec; // m/min
+            const vo2 = -4.60 + 0.182258 * vMPerMin + 0.000104 * vMPerMin * vMPerMin;
+            if (Number.isFinite(vo2) && vo2 >= 14 && vo2 <= 75) {
+              vo2HrPairs.push({ vo2, hr: r.avgHr });
+            }
+          }
         }
 
-        return { hrMax: peakHr, hrMaxDate: peakDate, lthr: estLthr, lthrSource };
+        // --- 推導最大心率（公式＋過往跑步數據融合，免極限測試） ---
+        const hasLikelyMaxTest = peakHr !== null && (
+          peakHr >= tanakaHrMax + 2 ||
+          (peakTe !== null && peakTe >= 4.5 && peakHr >= tanakaHrMax - 4)
+        );
+        let submaxEst = null;
+        if (submaxHrMaxCands.length > 0) {
+          submaxHrMaxCands.sort((a, b) => b.te - a.te || b.avgHr - a.avgHr);
+          const topSlice = submaxHrMaxCands.slice(0, Math.min(5, submaxHrMaxCands.length));
+          const vals = topSlice.map((x) => x.estMax).sort((a, b) => a - b);
+          submaxEst = vals[Math.floor(vals.length * 0.5)];
+        }
+
+        let formulaHrMax = tanakaHrMax;
+        let formulaHrMaxDetail = `Tanaka 公式（208 - 0.7 × ${age}歲 = ${tanakaHrMax} bpm）`;
+        if (submaxEst !== null) {
+          const clampedSub = Math.max(tanakaHrMax - 12, Math.min(tanakaHrMax + 18, submaxEst));
+          let blended = Math.round(0.55 * clampedSub + 0.45 * tanakaHrMax);
+          if (peakHr !== null) {
+            const floorVal = hasLikelyMaxTest ? peakHr : Math.min(220, peakHr + 3);
+            blended = Math.max(blended, floorVal);
+          }
+          formulaHrMax = Math.max(130, Math.min(220, blended));
+          formulaHrMaxDetail = `跑步強度反推 (${Math.round(submaxEst)}) ＋ Tanaka (${tanakaHrMax})${peakHr !== null ? ` ｜ 實測峰值 ${peakHr}` : ''}`;
+        } else if (peakHr !== null) {
+          const adjPeak = hasLikelyMaxTest ? peakHr : Math.round(peakHr / 0.96);
+          const blended = Math.max(peakHr, Math.round(0.55 * tanakaHrMax + 0.45 * adjPeak));
+          formulaHrMax = Math.max(130, Math.min(220, blended));
+          formulaHrMaxDetail = `Tanaka (${tanakaHrMax}) ＋ 實測峰值校正 (${adjPeak} bpm)`;
+        }
+
+        // --- 推導靜止心率（站立 Standing HRrest） ---
+        const garminRhr = healthRhr ? (healthRhr.median7d || healthRhr.median28d || healthRhr.latest) : null;
+        let startStandEst = null;
+        if (startStandingList.length > 0) {
+          startStandingList.sort((a, b) => a - b);
+          startStandEst = Math.round(startStandingList[Math.floor(startStandingList.length * 0.2)]);
+        }
+
+        let regStandEst = null;
+        if (vo2HrPairs.length >= 3) {
+          const minVo2 = Math.min(...vo2HrPairs.map((p) => p.vo2));
+          const maxVo2 = Math.max(...vo2HrPairs.map((p) => p.vo2));
+          if (maxVo2 - minVo2 >= 4.0) {
+            const n = vo2HrPairs.length;
+            const meanX = vo2HrPairs.reduce((s, p) => s + p.vo2, 0) / n;
+            const meanY = vo2HrPairs.reduce((s, p) => s + p.hr, 0) / n;
+            let num = 0, den = 0;
+            for (const p of vo2HrPairs) {
+              num += (p.vo2 - meanX) * (p.hr - meanY);
+              den += (p.vo2 - meanX) * (p.vo2 - meanX);
+            }
+            if (den > 0) {
+              const slope = num / den;
+              const intercept = meanY - slope * meanX;
+              if (slope >= 1.1 && slope <= 4.5) {
+                // 站立靜止耗氧約 1.28 MET (4.5 mL/kg/min)
+                const rawStand = Math.round(intercept + slope * 4.5);
+                if (rawStand >= 46 && rawStand <= 98) regStandEst = rawStand;
+              }
+            }
+          }
+        }
+
+        const garminStandEst = garminRhr !== null ? Math.max(45, Math.min(100, Math.round(garminRhr + 7))) : null;
+
+        let formulaHrRestStanding = null;
+        let formulaHrRestDetail = '匯入跑步紀錄後自動推導';
+        if (startStandEst !== null && regStandEst !== null) {
+          formulaHrRestStanding = Math.round(0.65 * startStandEst + 0.35 * regStandEst);
+          formulaHrRestDetail = `起跑站立段 (${startStandEst}) ＋ 跑速心率回歸 (${regStandEst} bpm)`;
+        } else if (startStandEst !== null) {
+          formulaHrRestStanding = startStandEst;
+          formulaHrRestDetail = `依 ${startStandingList.length} 場跑步起跑前站立心率 P20 推導`;
+        } else if (regStandEst !== null) {
+          formulaHrRestStanding = regStandEst;
+          formulaHrRestDetail = `依 ${vo2HrPairs.length} 場跑速–心率回歸外推至站立 (1.28 MET)`;
+        } else if (garminStandEst !== null) {
+          formulaHrRestStanding = garminStandEst;
+          formulaHrRestDetail = `Garmin 睡眠靜止 (${garminRhr}) ＋ 站立姿勢修正 (+7 bpm)`;
+        } else if (vdotList.length > 0) {
+          vdotList.sort((a, b) => a - b);
+          const p75Vdot = vdotList[Math.floor(vdotList.length * 0.75)];
+          formulaHrRestStanding = Math.max(52, Math.min(82, Math.round(76 - (p75Vdot - 35) * 0.6)));
+          formulaHrRestDetail = `依過往跑步有氧能力 (VDOT ${p75Vdot.toFixed(1)}) 推估站立心率`;
+        }
+
+        // --- LTHR 推估（提供 Garmin 實測基底與公式基底兩組） ---
+        const calcLthrForMax = (refMax, labelPrefix) => {
+          if (bestLongAvgHr !== null) {
+            let v = Math.round(bestLongAvgHr * 0.95);
+            if (refMax !== null) v = Math.min(Math.round(refMax * 0.93), Math.max(Math.round(refMax * 0.80), v));
+            return { val: v, src: `依 ${bestLongDate || '歷史'} 20 分鐘以上持續跑均心率 (${Math.round(bestLongAvgHr)} bpm) 推估` };
+          }
+          if (bestShortAvgHr !== null && refMax !== null) {
+            return { val: Math.round(Math.min(bestShortAvgHr * 0.94, refMax * 0.88)), src: `依 ${bestShortDate || '歷史'} 跑步紀錄與${labelPrefix}推估` };
+          }
+          if (refMax !== null) {
+            return { val: Math.round(refMax * 0.88), src: `依${labelPrefix} (${refMax} bpm) 推估` };
+          }
+          return { val: null, src: '' };
+        };
+
+        const autoHrMax = peakHr !== null ? (hasLikelyMaxTest ? peakHr : Math.max(peakHr, formulaHrMax)) : (runs.length > 0 ? formulaHrMax : null);
+        const lthrAutoObj = calcLthrForMax(autoHrMax, peakHr !== null ? '實測峰值' : '公式最大心率');
+        const lthrFormulaObj = calcLthrForMax(formulaHrMax, '公式最大心率');
+
+        return {
+          age,
+          tanakaHrMax,
+          hasLikelyMaxTest,
+          hrMax: peakHr,
+          hrMaxDate: peakDate,
+          autoHrMax,
+          formulaHrMax,
+          formulaHrMaxDetail,
+          garminRhr,
+          formulaHrRestStanding,
+          formulaHrRestDetail,
+          lthr: lthrAutoObj.val,
+          lthrSource: lthrAutoObj.src,
+          formulaLthr: lthrFormulaObj.val,
+          formulaLthrSource: lthrFormulaObj.src,
+        };
       }
 
       async function syncFromSummaries(providedList) {
@@ -7175,26 +7452,37 @@
 
           rawRuns.sort((a, b) => (a.startTime < b.startTime ? 1 : a.startTime > b.startTime ? -1 : 0));
 
-          // 由歷史紀錄自動推算 HRmax / LTHR，並由本機健康數據自動帶入靜止心率 HRrest
-          derivedHrMeta = deriveHrFromHistory(list, rawRuns);
+          // 由歷史紀錄與公式推算 HRmax / 站立 HRrest / LTHR，若有 Garmin 健康數據則自動優先帶入
           const healthRhr = window.GarminHealth && typeof window.GarminHealth.getRestingHrSummary === 'function'
             ? window.GarminHealth.getRestingHrSummary()
             : null;
-          derivedHrMeta.hrRestAuto = healthRhr ? (healthRhr.median7d || healthRhr.median28d || healthRhr.latest) : null;
-          derivedHrMeta.hrRestSource = healthRhr && derivedHrMeta.hrRestAuto
-            ? `由本機健康數據自動帶入（近 ${healthRhr.median7d ? '7 天' : '28 天'}靜止心率中位數 ${derivedHrMeta.hrRestAuto} bpm，共 ${healthRhr.count} 天）`
+          derivedHrMeta = deriveHrFromHistory(list, rawRuns, healthRhr);
+          derivedHrMeta.hrRestAuto = derivedHrMeta.garminRhr;
+          derivedHrMeta.hrRestSource = healthRhr && derivedHrMeta.hrRestAuto !== null
+            ? `由 Garmin 健康數據自動帶入（近 ${healthRhr.median7d ? '7 天' : '28 天'}靜止心率中位數 ${derivedHrMeta.hrRestAuto} bpm，共 ${healthRhr.count} 天）`
             : '';
 
-          if (list.length === 0) {
+          const useFormulaMode = prefs.hrSourceMode === 'formula';
+          if (list.length === 0 && derivedHrMeta.hrRestAuto === null) {
             if (!prefs.hrMaxManual) prefs.hrMax = '';
             if (!prefs.lthrManual) prefs.lthr = '';
+            if (!prefs.hrRestManual) prefs.hrRest = '';
             prefs.pinnedActivityId = '';
           } else {
-            if (!prefs.hrMaxManual) prefs.hrMax = derivedHrMeta.hrMax !== null ? String(derivedHrMeta.hrMax) : '';
-            if (!prefs.lthrManual) prefs.lthr = derivedHrMeta.lthr !== null ? String(derivedHrMeta.lthr) : '';
-          }
-          if (!prefs.hrRestManual && derivedHrMeta.hrRestAuto !== null) {
-            prefs.hrRest = String(derivedHrMeta.hrRestAuto);
+            if (!prefs.hrMaxManual) {
+              const targetMax = useFormulaMode ? derivedHrMeta.formulaHrMax : derivedHrMeta.autoHrMax;
+              prefs.hrMax = targetMax !== null ? String(targetMax) : '';
+            }
+            if (!prefs.lthrManual) {
+              const targetLthr = useFormulaMode ? derivedHrMeta.formulaLthr : derivedHrMeta.lthr;
+              prefs.lthr = targetLthr !== null ? String(targetLthr) : '';
+            }
+            if (!prefs.hrRestManual) {
+              const targetRest = useFormulaMode
+                ? derivedHrMeta.formulaHrRestStanding
+                : (derivedHrMeta.hrRestAuto !== null ? derivedHrMeta.hrRestAuto : derivedHrMeta.formulaHrRestStanding);
+              prefs.hrRest = targetRest !== null ? String(targetRest) : '';
+            }
           }
           savePrefs();
           applyPrefsToInputs();
@@ -7222,7 +7510,9 @@
 
           runningActivities = rawRuns;
           ui.runCountBadge.textContent = `${rawRuns.length} 筆`;
-          ui.btnReDetectHr.disabled = derivedHrMeta.hrMax === null && derivedHrMeta.lthr === null;
+          const hasAnyHrBasis = derivedHrMeta.autoHrMax !== null || derivedHrMeta.hrRestAuto !== null || derivedHrMeta.formulaHrRestStanding !== null;
+          ui.btnReDetectHr.disabled = !hasAnyHrBasis;
+          if (ui.btnApplyFormulaHr) ui.btnApplyFormulaHr.disabled = derivedHrMeta.formulaHrMax === null && derivedHrMeta.formulaHrRestStanding === null;
 
           reEvaluateAndRender();
           rzDirty = false;
@@ -7437,24 +7727,83 @@
           }`;
         });
 
+        // 更新公式推導對照卡與來源標籤
+        const hasFormulaMax = derivedHrMeta.formulaHrMax !== null && derivedHrMeta.formulaHrMax !== undefined;
+        const hasFormulaRest = derivedHrMeta.formulaHrRestStanding !== null && derivedHrMeta.formulaHrRestStanding !== undefined;
+        if (ui.hrAge && document.activeElement !== ui.hrAge) {
+          ui.hrAge.value = String(getEffectiveHrAge());
+        }
+        if (ui.formulaHrMaxVal) {
+          ui.formulaHrMaxVal.textContent = hasFormulaMax ? `${derivedHrMeta.formulaHrMax} bpm` : '--';
+        }
+        if (ui.formulaHrMaxDetail) {
+          ui.formulaHrMaxDetail.textContent = hasFormulaMax
+            ? `${derivedHrMeta.formulaHrMaxDetail}${derivedHrMeta.hrMax !== null && !derivedHrMeta.hasLikelyMaxTest ? '（未偵測到極限測試，已補公式校正）' : ''}`
+            : '匯入跑步數據後自動推算';
+        }
+        if (ui.btnUseFormulaMax) ui.btnUseFormulaMax.disabled = !hasFormulaMax;
+
+        if (ui.formulaHrRestVal) {
+          ui.formulaHrRestVal.textContent = hasFormulaRest ? `${derivedHrMeta.formulaHrRestStanding} bpm` : '--';
+        }
+        if (ui.formulaHrRestDetail) {
+          ui.formulaHrRestDetail.textContent = hasFormulaRest
+            ? derivedHrMeta.formulaHrRestDetail
+            : '匯入跑步紀錄後依起跑站立段與跑速心率回歸推導';
+        }
+        if (ui.btnUseFormulaRest) ui.btnUseFormulaRest.disabled = !hasFormulaRest;
+
+        if (ui.hrSourceModeBadge) {
+          const anyManual = Boolean(prefs.hrMaxManual || prefs.hrRestManual || prefs.lthrManual);
+          let mLabel = 'Garmin 自動帶入';
+          let mCls = 'bg-brand-50 text-brand-700 border-brand-200';
+          if (anyManual) {
+            mLabel = '使用者自訂';
+            mCls = 'bg-amber-50 text-amber-800 border-amber-200';
+          } else if (prefs.hrSourceMode === 'formula') {
+            mLabel = '跑步公式推導';
+            mCls = 'bg-emerald-50 text-emerald-700 border-emerald-200';
+          } else if (derivedHrMeta.hrRestAuto === null && hasFormulaRest) {
+            mLabel = 'Garmin ＋ 公式補位';
+            mCls = 'bg-sky-50 text-sky-700 border-sky-200';
+          }
+          ui.hrSourceModeBadge.textContent = mLabel;
+          ui.hrSourceModeBadge.className = `inline-flex px-2 py-0.5 rounded-full text-[11px] font-semibold border ${mCls}`;
+        }
+
         const hrNotes = [];
-        if (derivedHrMeta.hrMax !== null) {
+        if (prefs.hrMaxManual) {
+          hrNotes.push(`HRmax 目前為自訂${derivedHrMeta.hrMax !== null ? `（歷史實測峰值 ${derivedHrMeta.hrMax} bpm）` : ''}`);
+        } else if (prefs.hrSourceMode === 'formula' && hasFormulaMax) {
+          hrNotes.push(`HRmax 採用跑步公式推導（${derivedHrMeta.formulaHrMax} bpm）`);
+        } else if (derivedHrMeta.hrMax !== null) {
           hrNotes.push(
-            prefs.hrMaxManual
-              ? `HRmax 目前為手動輸入（歷史實測峰值 ${derivedHrMeta.hrMax} bpm）`
-              : `HRmax 依歷史實測峰值自動帶入（${derivedHrMeta.hrMaxDate || '歷史'}：${derivedHrMeta.hrMax} bpm）`
+            derivedHrMeta.hasLikelyMaxTest
+              ? `HRmax 依 Garmin 實測峰值帶入（${derivedHrMeta.hrMaxDate || '歷史'}：${derivedHrMeta.hrMax} bpm）`
+              : `HRmax 因歷史峰值 (${derivedHrMeta.hrMax} bpm) 尚無極限測試訊號，已結合跑步公式推導為 ${derivedHrMeta.autoHrMax} bpm`
           );
+        } else if (hasFormulaMax) {
+          hrNotes.push(`HRmax 依年齡與公式推導（${derivedHrMeta.formulaHrMax} bpm）`);
         }
+
+        if (prefs.hrRestManual) {
+          hrNotes.push(`HRrest 目前為自訂${derivedHrMeta.hrRestAuto !== null ? `（Garmin 健康中位數 ${derivedHrMeta.hrRestAuto} bpm）` : ''}`);
+        } else if (prefs.hrSourceMode === 'formula' && hasFormulaRest) {
+          hrNotes.push(`HRrest 採用跑步公式推導之站立靜止心率（${derivedHrMeta.formulaHrRestStanding} bpm）`);
+        } else if (derivedHrMeta.hrRestAuto !== null) {
+          hrNotes.push(`HRrest ${derivedHrMeta.hrRestSource}`);
+        } else if (hasFormulaRest) {
+          hrNotes.push(`無 Garmin 睡眠 RHR，HRrest 已自動以跑步公式推導站立靜止心率（${derivedHrMeta.formulaHrRestStanding} bpm）`);
+        }
+
         if (derivedHrMeta.lthr !== null) {
-          hrNotes.push(prefs.lthrManual ? 'LTHR 目前為手動輸入' : `LTHR ${derivedHrMeta.lthrSource}`);
+          hrNotes.push(prefs.lthrManual ? 'LTHR 目前為自訂' : `LTHR ${prefs.hrSourceMode === 'formula' ? derivedHrMeta.formulaLthrSource : derivedHrMeta.lthrSource}`);
         }
-        if (derivedHrMeta.hrRestAuto !== null) {
-          hrNotes.push(prefs.hrRestManual ? `HRrest 目前為手動輸入（健康庫近 7/28 天中位數 ${derivedHrMeta.hrRestAuto} bpm）` : `HRrest ${derivedHrMeta.hrRestSource}`);
-        }
+
         ui.hrSourceNote.textContent =
           hrNotes.length > 0
-            ? `${hrNotes.join('；')}。${derivedHrMeta.hrRestAuto === null ? '匯入 Garmin「睡眠 (4週)」CSV 即可自動帶入個人靜止心率 HRrest。' : ''}`
-            : '匯入活動紀錄後將自動帶入實測最高心率與推估 LTHR；匯入「睡眠 (4週)」健康 CSV 後將自動帶入個人靜止心率 HRrest。';
+            ? `${hrNotes.join('；')}。`
+            : '有匯入 Garmin 數據時將自動帶入；未做過極限測試可套用過往跑步數據公式推導，或直接於上方輸入自訂數值。';
 
         let hrNotice = '';
         let karvZones = null;
@@ -9020,6 +9369,7 @@
         ui.hrMax.value = prefs.hrMax;
         ui.hrRest.value = prefs.hrRest;
         ui.lthr.value = prefs.lthr;
+        if (ui.hrAge) ui.hrAge.value = String(getEffectiveHrAge());
         ui.minDistKm.value = String(prefs.minDistKm);
         ui.minDurMin.value = String(prefs.minDurMin);
         ui.effortScope.value = prefs.effortScope;
@@ -9061,12 +9411,66 @@
         });
 
         ui.btnReDetectHr.addEventListener('click', async () => {
+          prefs.hrSourceMode = 'auto';
           prefs.hrMaxManual = false;
           prefs.hrRestManual = false;
           prefs.lthrManual = false;
           await syncFromSummaries();
-          if (typeof showToast === 'function') showToast('已依歷史紀錄與本機健康數據重新帶入 HRmax、HRrest 與 LTHR。', 'success');
+          if (typeof showToast === 'function') showToast('已依 Garmin 數據優先重新帶入 HRmax、HRrest 與 LTHR（缺項自動公式補位）。', 'success');
         });
+
+        if (ui.btnApplyFormulaHr) {
+          ui.btnApplyFormulaHr.addEventListener('click', async () => {
+            prefs.hrSourceMode = 'formula';
+            prefs.hrMaxManual = false;
+            prefs.hrRestManual = false;
+            prefs.lthrManual = false;
+            await syncFromSummaries();
+            if (typeof showToast === 'function') showToast('已套用過往跑步數據公式推導之 HRmax、靜止心率（站立）與 LTHR。', 'success');
+          });
+        }
+
+        if (ui.btnUseFormulaMax) {
+          ui.btnUseFormulaMax.addEventListener('click', () => {
+            if (derivedHrMeta.formulaHrMax === null || derivedHrMeta.formulaHrMax === undefined) return;
+            prefs.hrMax = String(derivedHrMeta.formulaHrMax);
+            prefs.hrMaxManual = true;
+            if (!prefs.lthrManual && derivedHrMeta.formulaLthr !== null) {
+              prefs.lthr = String(derivedHrMeta.formulaLthr);
+            }
+            savePrefs();
+            applyPrefsToInputs();
+            reEvaluateAndRender();
+            if (typeof showToast === 'function') showToast(`已套用公式推導最大心率 ${derivedHrMeta.formulaHrMax} bpm。`, 'success');
+          });
+        }
+
+        if (ui.btnUseFormulaRest) {
+          ui.btnUseFormulaRest.addEventListener('click', () => {
+            if (derivedHrMeta.formulaHrRestStanding === null || derivedHrMeta.formulaHrRestStanding === undefined) return;
+            prefs.hrRest = String(derivedHrMeta.formulaHrRestStanding);
+            prefs.hrRestManual = true;
+            savePrefs();
+            applyPrefsToInputs();
+            reEvaluateAndRender();
+            if (typeof showToast === 'function') showToast(`已套用公式推導靜止心率（站立）${derivedHrMeta.formulaHrRestStanding} bpm。`, 'success');
+          });
+        }
+
+        if (ui.hrAge) {
+          ui.hrAge.addEventListener('change', async () => {
+            const v = Number(ui.hrAge.value);
+            if (!Number.isFinite(v) || v < 15 || v > 85) {
+              ui.hrAge.value = String(getEffectiveHrAge());
+              return;
+            }
+            const rounded = Math.round(v);
+            prefs.hrAge = rounded;
+            syncHrAgeToOverview(rounded);
+            savePrefs();
+            await syncFromSummaries();
+          });
+        }
 
         ui.hrModeBtns.forEach((btn) => {
           btn.addEventListener('click', () => {
@@ -20590,6 +20994,13 @@
         heroTitle: document.getElementById('ovHeroTitle'),
         heroDesc: document.getElementById('ovHeroDesc'),
         heroAction: document.getElementById('ovHeroAction'),
+        btnToggleTrainPlan: document.getElementById('ovBtnToggleTrainPlan'),
+        trainPlanToggleText: document.getElementById('ovTrainPlanToggleText'),
+        trainPlanChevron: document.getElementById('ovTrainPlanChevron'),
+        trainPlanDrawer: document.getElementById('ovTrainPlanDrawer'),
+        trainPlanSummaryPill: document.getElementById('ovTrainPlanSummaryPill'),
+        trainPlanBasis: document.getElementById('ovTrainPlanBasis'),
+        trainPlanGrid: document.getElementById('ovTrainPlanGrid'),
         // 1. 個人化體能報告（十級百階百分制）
         fitLevelBadge: document.getElementById('ovFitLevelBadge'),
         rankGender: document.getElementById('ovRankGender'),
@@ -20830,6 +21241,7 @@
       const rankState = {
         gender: 'male',
         age: 39,
+        trainPlanOpen: false,
         reportOpen: false,
         overallMoreOpen: false,
         sportMoreOpen: { running: false, hiking: false, cycling: false },
@@ -21522,6 +21934,357 @@
       }
 
       // 主渲染流程
+      function ovPaceFromVdotPct(vdot, pct) {
+        if (!Number.isFinite(vdot) || vdot <= 10 || !Number.isFinite(pct) || pct <= 0) return null;
+        const targetVo2 = vdot * pct;
+        const a = 0.000104;
+        const b = 0.182258;
+        const c = -(4.60 + targetVo2);
+        const disc = b * b - 4 * a * c;
+        if (disc <= 0) return null;
+        const v = (-b + Math.sqrt(disc)) / (2 * a);
+        if (!v || v <= 0) return null;
+        return (1000 / v) * 60;
+      }
+
+      function ovFmtPace(sec) {
+        if (!Number.isFinite(sec) || sec <= 0 || sec > 1800) return '--';
+        const r = Math.round(sec);
+        return `${Math.floor(r / 60)}:${String(r % 60).padStart(2, '0')}`;
+      }
+
+      function ovFmtPaceRange(slowSec, fastSec) {
+        if (!Number.isFinite(slowSec) || !Number.isFinite(fastSec)) return '依體感輕鬆配速';
+        return `${ovFmtPace(fastSec)}–${ovFmtPace(slowSec)} /km`;
+      }
+
+      function renderHeroTrainingPlan(ctx) {
+        if (!ovUi.trainPlanGrid) return;
+        const { heroTier, heroScore, latestTolUtil, tlSnap, adSnap, effectiveVdot, runEval, hikeEval, bikeEval, weightKg } = ctx;
+        const highLegLoad = latestTolUtil !== null && latestTolUtil >= 95;
+        const modLegLoad = latestTolUtil !== null && latestTolUtil >= 80 && latestTolUtil < 95;
+        const highDecouple = adSnap && adSnap.ready && Number.isFinite(adSnap.avgDecouple) && adSnap.avgDecouple > 5.5;
+        const vdot = Number.isFinite(effectiveVdot) && effectiveVdot >= 15 ? effectiveVdot : null;
+
+        // 1. 跑步四類課表配速（Jack Daniels VDOT 百分比，與心率區間頁完全一致）
+        const easyRange = vdot ? ovFmtPaceRange(ovPaceFromVdotPct(vdot, 0.59), ovPaceFromVdotPct(vdot, 0.74)) : '可順暢聊天（Z2 有氧）';
+        const longRange = vdot ? ovFmtPaceRange(ovPaceFromVdotPct(vdot, 0.65), ovPaceFromVdotPct(vdot, 0.78)) : '比輕鬆跑略穩（Z2 為主）';
+        const tempoRange = vdot ? ovFmtPaceRange(ovPaceFromVdotPct(vdot, 0.83), ovPaceFromVdotPct(vdot, 0.88)) : '微喘可講短句（Z3–Z4）';
+        const intervalRange = vdot ? ovFmtPaceRange(ovPaceFromVdotPct(vdot, 0.95), ovPaceFromVdotPct(vdot, 1.00)) : '高強度喘氣（Z4–Z5）';
+
+        // 依狀態決定跑步主推標籤
+        let runStatusPill, runStatusCls;
+        if (heroTier === 'rest' || highLegLoad) {
+          runStatusPill = highLegLoad ? '雙腿負荷偏高・建議暫休改騎車' : '今日建議休跑恢復';
+          runStatusCls = 'bg-rose-50 text-rose-700 border-rose-200';
+        } else if (heroTier === 'easy') {
+          runStatusPill = '以輕鬆跑為主・避開高強度';
+          runStatusCls = 'bg-amber-50 text-amber-800 border-amber-200';
+        } else if (heroTier === 'steady') {
+          runStatusPill = highDecouple ? '優先輕鬆跑 / 長距離打底' : '適合輕鬆跑、節奏或長距離';
+          runStatusCls = 'bg-sky-50 text-sky-700 border-sky-200';
+        } else {
+          runStatusPill = highDecouple ? '狀態佳・長距離或節奏跑最有效' : '狀態絕佳・四類課表皆可挑戰';
+          runStatusCls = 'bg-emerald-50 text-emerald-700 border-emerald-200';
+        }
+
+        const runWorkouts = [
+          {
+            name: '輕鬆跑 (Easy)',
+            pace: easyRange,
+            detail: heroTier === 'rest' ? '若堅持活動僅限 20 分鐘超慢跑或改散步' : (heroTier === 'easy' ? '30–40 分鐘穩定慢跑，全程維持輕鬆呼吸' : '40–50 分鐘有氧打底，強化微血管與恢復'),
+            tag: (heroTier === 'easy' || heroTier === 'steady') ? '推薦' : (heroTier === 'rest' ? '降階' : '可選'),
+            tagCls: (heroTier === 'easy' || heroTier === 'steady') ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-slate-100 text-slate-600 border-slate-200',
+          },
+          {
+            name: '長距離 (LSD)',
+            pace: longRange,
+            detail: heroTier === 'peak' || heroTier === 'steady'
+              ? (modLegLoad ? '60–75 分鐘（留意本週跑量已近 85%）' : '70–90 分鐘穩定累積，後半段避免心率飄高')
+              : '今日疲勞或腿部負荷偏高，長距離先改天安排',
+            tag: (heroTier === 'peak' || (heroTier === 'steady' && !modLegLoad)) ? (highDecouple ? '首推' : '推薦') : '暫緩',
+            tagCls: (heroTier === 'peak' || (heroTier === 'steady' && !modLegLoad)) ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-slate-100 text-slate-500 border-slate-200',
+          },
+          {
+            name: '節奏跑 (Tempo)',
+            pace: tempoRange,
+            detail: heroTier === 'peak'
+              ? '熱身 10 分鐘 ＋ 主課表 20–25 分鐘巡航 ＋ 緩和 10 分鐘'
+              : (heroTier === 'steady' ? '熱身 10 分鐘 ＋ 2 × 10 分鐘（間休 2 分鐘慢跑）' : '今日不建議吃閾值課表，待精力回升再執行'),
+            tag: heroTier === 'peak' ? '首推' : (heroTier === 'steady' && !highLegLoad ? '可選' : '暫緩'),
+            tagCls: heroTier === 'peak' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : (heroTier === 'steady' && !highLegLoad ? 'bg-sky-50 text-sky-700 border-sky-200' : 'bg-slate-100 text-slate-500 border-slate-200'),
+          },
+          {
+            name: '間歇跑 (Interval)',
+            pace: intervalRange,
+            detail: heroTier === 'peak' && !highLegLoad && !modLegLoad
+              ? '熱身 15 分鐘 ＋ 5 × 800m（或 6 × 3 分鐘，組間慢跑 2 分鐘）'
+              : '高強度衝擊較大，建議在狀態絕佳且雙腿負荷低於 85% 時執行',
+            tag: heroTier === 'peak' && !highLegLoad && !modLegLoad ? '推薦' : '暫緩',
+            tagCls: heroTier === 'peak' && !highLegLoad && !modLegLoad ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-slate-100 text-slate-500 border-slate-200',
+          },
+        ];
+
+        // 2. 健行建議（依狀態 + 既有爬山能力 VAM 與單趟最大爬升，給予具體爬升區間與台灣山名）
+        const hikeStage = hikeEval && hikeEval.hasData ? hikeEval.stage : 25;
+        const maxAsc = hikeEval && hikeEval.hasData && hikeEval.extra && hikeEval.extra.maxAscent ? hikeEval.extra.maxAscent : 600;
+        let hikeStatusPill, hikeStatusCls, hikePlanItems;
+
+        if (heroTier === 'rest') {
+          hikeStatusPill = '僅限平緩步道散步';
+          hikeStatusCls = 'bg-rose-50 text-rose-700 border-rose-200';
+          hikePlanItems = [
+            {
+              name: '輕鬆散步／緩坡步道（爬升 < 200m）',
+              meta: '約 1–1.5 小時・不背重裝',
+              mountains: '象山親山步道、虎山溪步道、柴山木棧道、石門大圳綠廊',
+              note: '以促進下肢循環為主，避免連續陡上與陡下階梯傷膝蓋。',
+            },
+            {
+              name: '今日先避開中長程山徑',
+              meta: '待狀態回升至 70 分以上',
+              mountains: '留待恢復後再安排 500m 以上郊山或縱走行程',
+              note: '疲勞狀態下山腳步容易遲鈍，扭傷風險會顯著增加。',
+            },
+          ];
+        } else if (heroTier === 'easy') {
+          hikeStatusPill = '輕量郊山・控制下坡衝擊';
+          hikeStatusCls = 'bg-amber-50 text-amber-800 border-amber-200';
+          hikePlanItems = [
+            {
+              name: '輕量親山健行（爬升 250–450m）',
+              meta: '約 2–3 小時・心率維持 Z1–Z2',
+              mountains: '軍艦岩、劍潭山至老地方、占山連走潮音洞、高雄柴山盤榕',
+              note: '維持穩定節奏不趕時間，下坡善用登山杖減輕股四頭肌負荷。',
+            },
+            {
+              name: '緩坡古道有氧（爬升 300–500m）',
+              meta: '約 2.5–3.5 小時・泥土山徑為主',
+              mountains: '金面山剪刀石、乳姑山步道、草嶺古道、高雄觀音山',
+              note: '以長時間低強度有氧取代高衝擊跑步，有助恢復兼維持肌耐力。',
+            },
+          ];
+        } else if (heroTier === 'steady') {
+          const midLo = hikeStage >= 45 ? 500 : 350;
+          const midHi = hikeStage >= 45 ? 850 : 650;
+          hikeStatusPill = `中階郊山爬升（+${midLo}–${midHi}m）`;
+          hikeStatusCls = 'bg-sky-50 text-sky-700 border-sky-200';
+          hikePlanItems = [
+            {
+              name: `穩健有氧郊山（爬升 ${midLo}–${midHi}m）`,
+              meta: '約 3–4.5 小時・穩定推進不爆心跳',
+              mountains: hikeStage >= 45
+                ? '七星山主東峰、觀音山硬漢嶺＋鷹仔尖、臺北大縱走第 3／6 段、孝子山群峰'
+                : '七星山主峰、大崙頭尾山、五寮尖外圍步道、高雄觀音山連走',
+              note: '練習上坡等速呼吸與補水節奏，累積穩定的有氧爬升底子。',
+            },
+            {
+              name: '中距離古道續航（爬升 450–750m）',
+              meta: '約 4–5 小時・距離 8–12 km',
+              mountains: '霞喀羅古道前段、淡蘭古道中路、臺北大縱走第 4／7 段',
+              note: '適合訓練多小時連續行走耐力與背負舒適度。',
+            },
+          ];
+        } else {
+          const hiLo = hikeStage >= 45 ? 800 : 550;
+          const hiHi = hikeStage >= 45 ? Math.max(1200, Math.min(1600, Math.round(maxAsc * 1.15 / 50) * 50)) : 950;
+          hikeStatusPill = `狀態絕佳・可挑戰 +${hiLo}–${hiHi}m`;
+          hikeStatusCls = 'bg-emerald-50 text-emerald-700 border-emerald-200';
+          hikePlanItems = [
+            {
+              name: `進階爬升挑戰（爬升 ${hiLo}–${hiHi}m）`,
+              meta: '約 5–7 小時・強化持續上坡推力',
+              mountains: hikeStage >= 45
+                ? '陽明山東西大縱走（半／全段）、波露山、油羅山、鳶嘴稍來連走、加里山'
+                : '七星山連走大屯山主峰、孝子山＋慈母峰＋普陀山、東眼山連走拉卡山',
+              note: '今天恢復完整，非常適合拉高單日總爬升或練習持續陡上配速。',
+            },
+            {
+              name: '中級山／長程縱走模擬（爬升 700–1100m）',
+              meta: '約 4.5–6 小時・負重 5–7 kg 適應',
+              mountains: '五寮尖縱走、插天山系步道、谷關七雄（屋我尾／東卯山）、霞喀羅古道',
+              note: '可當作多日長距離古道或百岳行程前的專項耐力模擬。',
+            },
+          ];
+        }
+
+        // 3. 騎車建議（依狀態 + FTP 瓦數推算精確區間，無 FTP 時採心率/體感）
+        const ftpW = bikeEval && bikeEval.hasData && bikeEval.extra && bikeEval.extra.ftpW ? bikeEval.extra.ftpW : null;
+        const wRng = (loPct, hiPct, fallback) => ftpW
+          ? `${Math.round(ftpW * loPct)}–${Math.round(ftpW * hiPct)} W（${Math.round(loPct * 100)}–${Math.round(hiPct * 100)}% FTP）`
+          : fallback;
+
+        let bikeStatusPill, bikeStatusCls, bikeWorkouts;
+        if (heroTier === 'rest') {
+          bikeStatusPill = '極低強度排酸或休息';
+          bikeStatusCls = 'bg-rose-50 text-rose-700 border-rose-200';
+          bikeWorkouts = [
+            {
+              name: 'Z1 動態恢復騎 (Active Recovery)',
+              target: wRng(0.45, 0.55, 'Z1 心率・極輕鬆踩踏'),
+              detail: '25–40 分鐘平路高迴轉（85–95 rpm），完全不抽車、不爬坡，幫助下肢排酸。',
+            },
+            {
+              name: '建議優先完全休息',
+              target: '今日不安排任何間歇或長程爬坡',
+              detail: '先把睡眠與 HRV 拉回基準線，明天再進行有品質的有氧騎乘。',
+            },
+          ];
+        } else if (heroTier === 'easy') {
+          bikeStatusPill = highLegLoad ? '推薦以騎車替代跑步' : '輕鬆平路有氧騎乘';
+          bikeStatusCls = 'bg-amber-50 text-amber-800 border-amber-200';
+          bikeWorkouts = [
+            {
+              name: 'Z2 河濱平路輕鬆騎 (Endurance)',
+              target: wRng(0.56, 0.72, 'Z2 心率・輕鬆可聊天'),
+              detail: '45–70 分鐘平路穩定踩踏（85–90 rpm），零落地衝擊，兼顧有氧與雙腿恢復。',
+            },
+            {
+              name: '單腳／高迴轉技巧練習',
+              target: wRng(0.50, 0.65, 'Z1–Z2・專注畫圓'),
+              detail: '40 分鐘內穿插 4 × 3 分鐘 95–100 rpm 高迴轉踩踏，提升踩踏流暢度。',
+            },
+          ];
+        } else if (heroTier === 'steady') {
+          bikeStatusPill = '有氧耐力或甜區打底';
+          bikeStatusCls = 'bg-sky-50 text-sky-700 border-sky-200';
+          bikeWorkouts = [
+            {
+              name: 'Z2 有氧耐力長騎 (Base Ride)',
+              target: wRng(0.60, 0.75, 'Z2 心率・穩定推進'),
+              detail: '75–120 分鐘平路或輕緩丘陵路線（如河濱／水庫周邊），強化脂肪氧化與騎乘續航。',
+            },
+            {
+              name: '節奏／甜區巡航 (Tempo / SST)',
+              target: wRng(0.82, 0.92, 'Z3 心率・穩定微喘'),
+              detail: '熱身 15 分鐘 ＋ 2 × 15 分鐘穩定輸出（組間輕鬆騎 5 分鐘）＋ 緩和 10 分鐘。',
+            },
+            {
+              name: '緩坡肌耐力訓練',
+              target: wRng(0.75, 0.88, 'Z3・坡度 3–5%'),
+              detail: '選擇 2–3 段緩上坡，維持 75–85 rpm 坐姿穩定踩踏，強化股四頭與核心穩定。',
+            },
+          ];
+        } else {
+          bikeStatusPill = '狀態絕佳・可做甜區／閾值／爬坡';
+          bikeStatusCls = 'bg-emerald-50 text-emerald-700 border-emerald-200';
+          bikeWorkouts = [
+            {
+              name: '甜區強化課表 (Sweet Spot)',
+              target: wRng(0.88, 0.94, 'Z3 高段–Z4 低段'),
+              detail: '熱身 15 分鐘 ＋ 3 × 12 分鐘（組間休息 4 分鐘），提升 FTP 效率最高、疲勞可控。',
+            },
+            {
+              name: '閾值爬坡課表 (Threshold / FTP)',
+              target: wRng(0.95, 1.05, 'Z4 心率・持續穩定微喘'),
+              detail: '熱身 15 分鐘 ＋ 2 × 15–20 分鐘丘陵或長坡定功率爬升（組間休息 8 分鐘）。',
+            },
+            {
+              name: '最大攝氧間歇 (VO2max)',
+              target: wRng(1.06, 1.18, 'Z5 心率・高強度衝刺'),
+              detail: '熱身 15 分鐘 ＋ 4–5 × 4 分鐘高強度（組間輕鬆踩 4 分鐘），拉高心肺上限。',
+            },
+          ];
+        }
+
+        // 頂部摘要標籤與依據說明
+        const summaryMap = {
+          peak: '綜合評估：可安排高品質課表或長距離挑戰',
+          steady: '綜合評估：適合穩健累積有氧與中等強度',
+          easy: '綜合評估：降階有氧與低衝擊交叉訓練',
+          rest: '綜合評估：優先恢復，僅限極輕量動態活動',
+        };
+        if (ovUi.trainPlanSummaryPill) ovUi.trainPlanSummaryPill.textContent = summaryMap[heroTier] || '依綜合狀態評估';
+
+        const basisParts = [`狀態 ${heroScore} 分`];
+        if (vdot) basisParts.push(`VDOT ${vdot.toFixed(1)}`);
+        if (hikeEval && hikeEval.hasData) basisParts.push(`爬山 ${hikeEval.displayTitle}`);
+        if (ftpW) basisParts.push(`FTP ${ftpW}W${weightKg ? ` (${(ftpW / weightKg).toFixed(2)} W/kg)` : ''}`);
+        if (latestTolUtil !== null) basisParts.push(`雙腿負荷 ${Math.round(latestTolUtil)}%`);
+        if (ovUi.trainPlanBasis) ovUi.trainPlanBasis.textContent = `評估依據：${basisParts.join(' ｜ ')}`;
+
+        // 渲染三張卡片（跑步 / 健行 / 騎車）
+        const runCardHtml = `
+          <div class="rounded-xl bg-white/95 text-slate-800 border border-slate-200/90 p-4 shadow-xs flex flex-col justify-between space-y-3">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="text-sm font-bold text-slate-900">跑步建議與配速</span>
+                <span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold border ${runStatusCls}">${escapeHtml(runStatusPill)}</span>
+              </div>
+              <div class="space-y-2">
+                ${runWorkouts.map((w) => `
+                  <div class="rounded-lg bg-slate-50/90 border border-slate-100 px-3 py-2 space-y-0.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-xs font-bold text-slate-900">${escapeHtml(w.name)}</span>
+                      <span class="inline-flex px-1.5 py-0.5 rounded text-[10px] font-bold border ${w.tagCls}">${escapeHtml(w.tag)}</span>
+                    </div>
+                    <div class="text-xs font-semibold text-brand-700 tabular-nums">建議配速：${escapeHtml(w.pace)}</div>
+                    <p class="text-[11px] text-slate-600 leading-relaxed">${escapeHtml(w.detail)}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            <div class="text-[10px] text-slate-400 pt-1 border-t border-slate-100">
+              ${vdot ? `依目前可持續 VDOT ${vdot.toFixed(1)} 換算（平路標準）` : '匯入 3km 以上跑步紀錄後將自動換算精準配速'}
+            </div>
+          </div>
+        `;
+
+        const hikeCardHtml = `
+          <div class="rounded-xl bg-white/95 text-slate-800 border border-slate-200/90 p-4 shadow-xs flex flex-col justify-between space-y-3">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="text-sm font-bold text-slate-900">健行建議與參考山岳</span>
+                <span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold border ${hikeStatusCls}">${escapeHtml(hikeStatusPill)}</span>
+              </div>
+              <div class="space-y-2">
+                ${hikePlanItems.map((h) => `
+                  <div class="rounded-lg bg-slate-50/90 border border-slate-100 px-3 py-2.5 space-y-1">
+                    <div class="text-xs font-bold text-slate-900">${escapeHtml(h.name)}</div>
+                    <div class="text-[11px] font-semibold text-emerald-700">${escapeHtml(h.meta)}</div>
+                    <div class="text-[11px] text-slate-800 leading-relaxed"><span class="font-semibold text-slate-600">推薦路線：</span>${escapeHtml(h.mountains)}</div>
+                    <p class="text-[11px] text-slate-500 leading-relaxed">${escapeHtml(h.note)}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            <div class="text-[10px] text-slate-400 pt-1 border-t border-slate-100">
+              ${hikeEval && hikeEval.hasData ? `依歷史上坡速率 ${Math.round(hikeEval.rawVal)} m/h 與單趟最高 +${maxAsc}m 動態匹配` : '依今日身體準備度匹配由淺入深的台灣郊山路線'}
+            </div>
+          </div>
+        `;
+
+        const bikeCardHtml = `
+          <div class="rounded-xl bg-white/95 text-slate-800 border border-slate-200/90 p-4 shadow-xs flex flex-col justify-between space-y-3">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="text-sm font-bold text-slate-900">騎車建議課表</span>
+                <span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold border ${bikeStatusCls}">${escapeHtml(bikeStatusPill)}</span>
+              </div>
+              <div class="space-y-2">
+                ${bikeWorkouts.map((b) => `
+                  <div class="rounded-lg bg-slate-50/90 border border-slate-100 px-3 py-2.5 space-y-0.5">
+                    <div class="text-xs font-bold text-slate-900">${escapeHtml(b.name)}</div>
+                    <div class="text-xs font-semibold text-indigo-700 tabular-nums">目標強度：${escapeHtml(b.target)}</div>
+                    <p class="text-[11px] text-slate-600 leading-relaxed">${escapeHtml(b.detail)}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            <div class="text-[10px] text-slate-400 pt-1 border-t border-slate-100">
+              ${ftpW ? `依騎乘 FTP ${ftpW}W 換算功率區間（若使用電輔車建議搭配心率 Z2–Z4 輔助）` : '匯入騎乘 FTP CSV 後將自動顯示精確瓦數區間'}
+            </div>
+          </div>
+        `;
+
+        ovUi.trainPlanGrid.innerHTML = runCardHtml + hikeCardHtml + bikeCardHtml;
+
+        // 同步展開 / 收合狀態
+        if (ovUi.trainPlanDrawer) ovUi.trainPlanDrawer.classList.toggle('hidden', !rankState.trainPlanOpen);
+        if (ovUi.trainPlanChevron) ovUi.trainPlanChevron.classList.toggle('rotate-180', rankState.trainPlanOpen);
+        if (ovUi.btnToggleTrainPlan) ovUi.btnToggleTrainPlan.setAttribute('aria-expanded', rankState.trainPlanOpen ? 'true' : 'false');
+      }
+
       function refreshOverviewDashboard() {
         if (!ovUi.panel) return;
         const summaries = typeof state !== 'undefined' && Array.isArray(state.summaries) ? state.summaries : [];
@@ -21642,8 +22405,9 @@
         }
         heroScore = clampNum(Math.round(heroScore), 10, 100);
 
-        let hBadge, hTitle, hDesc, hAction, hBoxCls, hBadgeCls, hStroke, hTrack, tabPillCls;
+        let hBadge, hTitle, hDesc, hAction, hBoxCls, hBadgeCls, hStroke, hTrack, tabPillCls, heroTier;
         if (heroReds.length >= 2 || heroScore < 48 || (tlSnap && Number.isFinite(tlSnap.acwr) && tlSnap.acwr > 1.50)) {
+          heroTier = 'rest';
           hBadge = '建議休息一天';
           hTitle = '身體正在喊累，今天先好好休息，別硬練';
           hDesc = `目前最明顯的疲勞訊號是：${[...heroReds, ...heroWarns].join('，加上')}。硬撐著練反而容易受傷或越練越退步。`;
@@ -21653,6 +22417,7 @@
           hStroke = '#e11d48'; hTrack = '#fecdd3';
           tabPillCls = 'bg-rose-50 text-rose-700 border border-rose-200';
         } else if (heroReds.length === 1 || heroScore < 68 || heroWarns.length >= 2) {
+          heroTier = 'easy';
           hBadge = '輕鬆動就好';
           hTitle = '身體帶有一點累，今天把強度降下來，當作恢復日';
           hDesc = `現在需要留意的訊號是：${[...heroReds, ...heroWarns].join('，而且')}。放輕鬆動能幫助血液循環，又不會再加重負擔。`;
@@ -21664,6 +22429,7 @@
           hStroke = '#d97706'; hTrack = '#fde68a';
           tabPillCls = 'bg-amber-50 text-amber-800 border border-amber-200';
         } else if (heroWarns.length === 1 || heroScore < 82) {
+          heroTier = 'steady';
           hBadge = '照常輕鬆練';
           hTitle = '身體狀況穩健，適合按原訂步調輕鬆累積運動量';
           hDesc = heroWarns.length > 0
@@ -21675,6 +22441,7 @@
           hStroke = '#0284c7'; hTrack = '#bae6fd';
           tabPillCls = 'bg-sky-50 text-sky-700 border border-sky-200';
         } else {
+          heroTier = 'peak';
           hBadge = '狀態絕佳';
           hTitle = '精力充沛、恢復到位，今天很適合安排有挑戰性的訓練';
           hDesc = recSnap.hasData
@@ -21689,7 +22456,7 @@
 
         ovUi.statusBadge.textContent = hBadge;
         ovUi.statusBadge.className = `inline-flex items-center px-1.5 py-0.5 rounded-full text-[11px] font-semibold tabular-nums ${tabPillCls}`;
-        ovUi.heroBanner.className = `rounded-2xl border p-5 sm:p-6 shadow-sm flex flex-col md:flex-row md:items-center gap-5 ${hBoxCls}`;
+        ovUi.heroBanner.className = `rounded-2xl border p-5 sm:p-6 shadow-sm space-y-4 ${hBoxCls}`;
         ovUi.heroRingWrap.innerHTML = renderHeroRingSvg(heroScore, hStroke, hTrack);
         ovUi.heroBadge.textContent = hBadge;
         ovUi.heroBadge.className = `inline-flex px-3 py-1 rounded-full text-xs font-bold border ${hBadgeCls}`;
@@ -21843,6 +22610,21 @@
         const overallEval = evaluateOverallCompositeRank(runEval, hikeEval, bikeEval);
         const evalBundle = { running: runEval, hiking: hikeEval, cycling: bikeEval, overall: overallEval, weightKg: latestWtKg };
         rankState.lastEvalBundle = evalBundle;
+
+        // 渲染 Hero 右下展開之個人化「建議訓練」方塊（跑步／健行／騎車）
+        renderHeroTrainingPlan({
+          heroTier,
+          heroScore,
+          latestTolUtil,
+          tlSnap,
+          adSnap,
+          rzSnap,
+          effectiveVdot,
+          runEval,
+          hikeEval,
+          bikeEval,
+          weightKg: latestWtKg,
+        });
 
         // 同步輸入值
         if (ovUi.rankGender) ovUi.rankGender.value = rGender;
@@ -22612,6 +23394,16 @@
           });
         }
 
+        // 展開 / 收合今日「建議訓練」方塊（跑步 / 健行 / 騎車）
+        if (ovUi.btnToggleTrainPlan && ovUi.trainPlanDrawer) {
+          ovUi.btnToggleTrainPlan.addEventListener('click', () => {
+            rankState.trainPlanOpen = !rankState.trainPlanOpen;
+            ovUi.trainPlanDrawer.classList.toggle('hidden', !rankState.trainPlanOpen);
+            if (ovUi.trainPlanChevron) ovUi.trainPlanChevron.classList.toggle('rotate-180', rankState.trainPlanOpen);
+            ovUi.btnToggleTrainPlan.setAttribute('aria-expanded', rankState.trainPlanOpen ? 'true' : 'false');
+          });
+        }
+
         // 展開 / 收合個人化體能報告（綜合運動體能等級＋三項專項能力）
         if (ovUi.btnToggleFitReport && ovUi.fitReportBody) {
           ovUi.btnToggleFitReport.addEventListener('click', () => {
@@ -22634,12 +23426,27 @@
         }
 
         ovUi.atlasTabs.forEach((btn) => {
-          btn.addEventListener('click', () => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
             rankState.atlasSport = btn.dataset.ovAtlas;
             renderRankAtlasTable(rankState.atlasSport, rankState.lastEvalBundle);
             syncSportCardActiveStyles();
           });
         });
+
+        // 點擊十級百階標準圖鑑任一處即可直接收回（排除上方三個項目切換按鈕與文字選取）
+        if (ovUi.atlasDrawer) {
+          ovUi.atlasDrawer.addEventListener('click', (e) => {
+            if (e.target.closest('.ov-atlas-tab')) return;
+            if (window.getSelection && window.getSelection().toString().trim()) return;
+            rankState.atlasOpen = false;
+            ovUi.atlasDrawer.classList.add('hidden');
+            syncSportCardActiveStyles();
+            if (ovUi.threeSportsGrid && ovUi.threeSportsGrid.getBoundingClientRect().top < 50) {
+              ovUi.threeSportsGrid.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+          });
+        }
 
         // 三大專項卡片：點「暸解更多」只展開/收合說明；點卡片本體展開對應圖鑑、再按一次收回
         if (ovUi.threeSportsGrid) {
