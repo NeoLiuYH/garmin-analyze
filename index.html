@@ -6068,8 +6068,7 @@
         stats.failed++;
         appendLog(`[錯誤] 無法辨識 CSV 欄位格式: ${fileName}（已收錄至未分類集中區）`, 'error');
         if (window.GarminUnclassifiedInbox) {
-          const rawLines = String(csvText || '').replace(/^﻿/, '').split(/?
-/).filter((l) => l.trim() !== '');
+          const rawLines = String(csvText || '').replace(/^\uFEFF/, '').split(/\r?\n/).filter((l) => l.trim() !== '');
           window.GarminUnclassifiedInbox.record({
             category: 'unrecognized_csv',
             sig: `unrec_csv:${headers.slice(0, 12).join('|')}`,
@@ -25605,8 +25604,7 @@
             lines.push(`  範例：${pStr.length > 500 ? `${pStr.slice(0, 500)}...` : pStr}`);
           }
         }
-        const text = lines.join('
-');
+        const text = lines.join('\n');
         try {
           await navigator.clipboard.writeText(text);
           if (typeof showToast === 'function') showToast('已複製診斷摘要文字，可直接貼上提供分析。', 'success');
