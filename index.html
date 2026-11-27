@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Garmin運動數據分析 V51</title>
+  <title>Garmin運動數據分析 V52</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -50,6 +50,31 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #94a3b8;
     }
+    .overflow-x-auto {
+      -webkit-overflow-scrolling: touch;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* v52 行動裝置寬版圖表左右滑動提示（僅在手機寬度顯示） */
+    @media (max-width: 639px) {
+      .chart-scroll-wrap::before {
+        content: "左右滑動檢視完整圖表";
+        position: sticky;
+        left: 0;
+        display: block;
+        text-align: right;
+        font-size: 10px;
+        font-weight: 500;
+        color: #94a3b8;
+        margin-bottom: 4px;
+        pointer-events: none;
+      }
+    }
     /* v40 導覽列淨化：隱藏分頁上的數字與狀態膠囊，僅保留乾淨分頁名稱與高風險小圓點 */
     #ovStatusBadge,
     #rzRunCountBadge,
@@ -73,7 +98,7 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
           </svg>
         </div>
-        <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight truncate">Garmin運動數據分析 <span class="text-brand-600">V51</span></h1>
+        <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight truncate">Garmin運動數據分析 <span class="text-brand-600">V52</span></h1>
       </div>
 
       <!-- 主標題右方顯眼「資料匯入」按鈕 -->
@@ -101,9 +126,11 @@
     </div>
   </div>
 
+  <!-- 統一凍結頂部容器（導覽列與非同步進度條同層，避免手機字體放大時重疊） -->
+  <div class="sticky top-0 z-30">
   <!-- 凍結分頁導覽列（綜合儀表板置於最前方，下滑檢視數據時維持固定於視窗頂端） -->
-  <nav id="rzTabBar" aria-label="功能分頁" class="sticky top-0 z-30 bg-white/95 backdrop-blur-xs border-b border-slate-200 shadow-xs">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-4 sm:gap-6 overflow-x-auto">
+  <nav id="rzTabBar" aria-label="功能分頁" class="bg-white/95 backdrop-blur-sm border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-4 sm:gap-6 overflow-x-auto no-scrollbar">
       <button
         id="ovTabDashboard"
         type="button"
@@ -166,7 +193,7 @@
   </nav>
 
   <!-- 分批非同步運算進度條（僅在切換分頁計算或全域同步時顯示，不阻擋操作） -->
-  <div id="globalAsyncBar" class="hidden sticky top-[45px] z-20 bg-brand-50/95 backdrop-blur-xs border-b border-brand-200">
+  <div id="globalAsyncBar" class="hidden bg-brand-50/95 backdrop-blur-sm border-b border-brand-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex items-center gap-3">
       <span class="w-2 h-2 rounded-full bg-brand-600 animate-pulse shrink-0"></span>
       <span id="globalAsyncLabel" class="text-xs font-medium text-brand-800 truncate">正在分批計算...</span>
@@ -175,6 +202,7 @@
       </div>
       <span id="globalAsyncPct" class="text-[11px] font-semibold text-brand-700 tabular-nums shrink-0">0%</span>
     </div>
+  </div>
   </div>
 
   <!-- 綜合儀表板分頁（白話視覺版：個人化體能報告、疲勞趨勢、訓練適應、改善方向） -->
@@ -193,7 +221,7 @@
         <button
           id="ovBtnIcuSync"
           type="button"
-          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-semibold transition-colors shadow-xs"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm"
         >
           <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" />
@@ -203,7 +231,7 @@
         <button
           id="ovBtnGapiSync"
           type="button"
-          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-semibold transition-colors shadow-xs"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm"
         >
           <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
@@ -213,7 +241,7 @@
         <button
           id="ovBtnSyncAll"
           type="button"
-          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-semibold transition-colors shadow-xs"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm"
         >
           <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
@@ -231,7 +259,7 @@
     </div>
 
     <!-- 空狀態歡迎卡（尚未匯入任何資料時顯示） -->
-    <div id="ovNoDataBanner" class="bg-white rounded-2xl border-2 border-dashed border-brand-200 p-8 sm:p-10 text-center space-y-4 shadow-xs">
+    <div id="ovNoDataBanner" class="bg-white rounded-2xl border-2 border-dashed border-brand-200 p-8 sm:p-10 text-center space-y-4 shadow-sm">
       <div class="w-14 h-14 rounded-2xl bg-brand-50 text-brand-600 mx-auto flex items-center justify-center">
         <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
           <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
@@ -261,7 +289,7 @@
         <button
           id="ovBtnGoImportEmpty"
           type="button"
-          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-sm font-semibold shadow-xs transition-colors"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-sm font-semibold shadow-sm transition-colors"
         >
           手動上傳 Garmin 原生檔案
         </button>
@@ -289,7 +317,7 @@
                 id="ovBtnToggleTrainPlan"
                 type="button"
                 aria-expanded="false"
-                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white/90 hover:bg-white text-slate-800 border border-current/25 text-xs font-bold shadow-xs transition-colors self-start sm:self-center shrink-0 cursor-pointer"
+                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white/90 hover:bg-white text-slate-800 border border-current/25 text-xs font-bold shadow-sm transition-colors self-start sm:self-center shrink-0 cursor-pointer"
               >
                 <span id="ovTrainPlanToggleText">查看三項課表建議</span>
                 <svg id="ovTrainPlanChevron" class="w-3.5 h-3.5 transition-transform duration-150" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
@@ -337,11 +365,11 @@
                 <p id="ovFatigueChartSub" class="text-[11px] text-slate-500">灰柱越高代表當天動得越操；折線越高代表身體越有精神，綠色區為安心訓練帶</p>
               </div>
               <div class="flex flex-wrap items-center gap-3 text-[11px] font-medium text-slate-600">
-                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 bg-slate-300 inline-block rounded-xs"></span>當日運動負擔</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 bg-slate-300 inline-block rounded-sm"></span>當日運動負擔</span>
                 <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-brand-600 inline-block"></span>身體活力曲線</span>
               </div>
             </div>
-            <div id="ovFatigueChartWrap" class="w-full overflow-x-auto"></div>
+            <div id="ovFatigueChartWrap" class="chart-scroll-wrap w-full overflow-x-auto"></div>
           </div>
 
           <!-- 白話疲勞判讀 -->
@@ -374,11 +402,11 @@
                   <p class="text-[11px] text-slate-500">看體能底子有沒有隨著穩定練習慢慢墊高</p>
                 </div>
                 <div class="flex items-center gap-3 text-[11px] font-medium text-slate-600">
-                  <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 bg-sky-200 border border-sky-400 inline-block rounded-xs"></span>週總距離 (km)</span>
+                  <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 bg-sky-200 border border-sky-400 inline-block rounded-sm"></span>週總距離 (km)</span>
                   <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-emerald-600 inline-block"></span>體能底子</span>
                 </div>
               </div>
-              <div id="ovAdaptChartWrap" class="w-full overflow-x-auto my-auto"></div>
+              <div id="ovAdaptChartWrap" class="chart-scroll-wrap w-full overflow-x-auto my-auto"></div>
             </div>
 
             <!-- 右：四張「身體變強了嗎？」白話檢核卡 -->
@@ -439,10 +467,10 @@
             </div>
             <p id="ovSportStripHint" class="text-[11px] text-slate-500">點選任一項目卡片展開詳細統計與補強判讀，再點一次收合</p>
           </div>
-          <div id="ovSportRangeTabs" class="inline-flex rounded-lg border border-slate-300 bg-slate-50 p-0.5 text-xs self-start sm:self-center shrink-0">
+          <div id="ovSportRangeTabs" class="inline-flex flex-wrap max-w-full rounded-lg border border-slate-300 bg-slate-50 p-0.5 text-xs self-start sm:self-center shrink-0">
             <button type="button" data-ov-sport-range="30" class="ov-sport-range-btn px-2.5 py-1 rounded-md font-semibold text-slate-600 hover:bg-white transition-colors">近 30 天</button>
             <button type="button" data-ov-sport-range="90" class="ov-sport-range-btn px-2.5 py-1 rounded-md font-semibold text-slate-600 hover:bg-white transition-colors">近 90 天</button>
-            <button type="button" data-ov-sport-range="all" class="ov-sport-range-btn px-2.5 py-1 rounded-md font-semibold bg-brand-600 text-white shadow-xs transition-colors">歷史全部</button>
+            <button type="button" data-ov-sport-range="all" class="ov-sport-range-btn px-2.5 py-1 rounded-md font-semibold bg-brand-600 text-white shadow-sm transition-colors">歷史全部</button>
           </div>
         </div>
         <div id="ovSportIconGrid" class="space-y-4"></div>
@@ -528,7 +556,7 @@
             </div>
 
             <!-- 十級百階全景階梯視覺尺 (SVG) -->
-            <div id="ovOverallLadderSvg" class="w-full overflow-x-auto"></div>
+            <div id="ovOverallLadderSvg" class="chart-scroll-wrap w-full overflow-x-auto"></div>
 
             <!-- 綜合振奮介紹（預設收合詳細說明，點擊文末「暸解更多」展開） -->
             <div class="rounded-xl bg-white/80 border border-current/15 p-4 space-y-2">
@@ -567,7 +595,7 @@
                 </div>
                 <p id="ovAtlasSubText" class="text-xs text-slate-500 mt-0.5">一般等級（1–70階）自動依上方性別與年齡調整，頂尖等級（71–100階）與傳說級對齊國際絕對競技標準</p>
               </div>
-              <div class="inline-flex rounded-lg border border-slate-300 p-0.5 bg-white text-xs self-start sm:self-center">
+              <div class="inline-flex flex-wrap max-w-full rounded-lg border border-slate-300 p-0.5 bg-white text-xs self-start sm:self-center">
                 <button type="button" data-ov-atlas="running" class="ov-atlas-tab px-3 py-1 rounded-md font-semibold">跑步標準</button>
                 <button type="button" data-ov-atlas="hiking" class="ov-atlas-tab px-3 py-1 rounded-md font-semibold">爬山標準</button>
                 <button type="button" data-ov-atlas="cycling" class="ov-atlas-tab px-3 py-1 rounded-md font-semibold">騎車標準</button>
@@ -584,7 +612,7 @@
 
           <!-- 1D. 平路完賽實力參考 ＋ 身體與基礎健康小檔案 -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-            <div class="lg:col-span-7 grid grid-cols-3 gap-3" id="ovFitRaceGrid"></div>
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3" id="ovFitRaceGrid"></div>
             <div id="ovFitBodyStrip" class="lg:col-span-5 hidden rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 space-y-2">
               <div class="text-xs font-bold text-slate-700">身體與基礎健康現況</div>
               <div id="ovFitBodyTags" class="flex flex-wrap gap-1.5 text-xs"></div>
@@ -605,7 +633,7 @@
             </div>
             <p class="text-xs text-slate-500 mt-0.5">整合體重／體脂／骨骼肌 7 日移動平均、每日熱量消耗與攝取平衡，以及血壓分級趨勢</p>
           </div>
-          <div id="epRangeTabs" class="inline-flex rounded-lg border border-slate-300 bg-white p-0.5 text-xs self-start sm:self-center shrink-0">
+          <div id="epRangeTabs" class="inline-flex flex-wrap max-w-full rounded-lg border border-slate-300 bg-white p-0.5 text-xs self-start sm:self-center shrink-0">
             <button type="button" data-ep-days="14" class="ep-range-btn px-2.5 py-1 rounded-md font-semibold text-slate-600 hover:bg-slate-100">14 天</button>
             <button type="button" data-ep-days="30" class="ep-range-btn px-2.5 py-1 rounded-md font-semibold bg-brand-600 text-white">30 天</button>
             <button type="button" data-ep-days="90" class="ep-range-btn px-2.5 py-1 rounded-md font-semibold text-slate-600 hover:bg-slate-100">90 天</button>
@@ -742,7 +770,7 @@
           <!-- 三步驟圖文卡片 -->
           <div id="icuGuideCards" class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <!-- 步驟 1 -->
-            <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-xs flex flex-col">
+            <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm flex flex-col">
               <div class="px-3.5 py-2.5 bg-emerald-50/70 border-b border-emerald-100 flex items-center gap-2">
                 <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-bold shrink-0">1</span>
                 <span class="text-xs sm:text-sm font-bold text-slate-900">展開左側選單，點擊「設置」</span>
@@ -766,7 +794,7 @@
             </div>
 
             <!-- 步驟 2 -->
-            <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-xs flex flex-col">
+            <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm flex flex-col">
               <div class="px-3.5 py-2.5 bg-emerald-50/70 border-b border-emerald-100 flex items-center gap-2">
                 <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-bold shrink-0">2</span>
                 <span class="text-xs sm:text-sm font-bold text-slate-900">滑至「開發者設置」點 API 密鑰</span>
@@ -790,7 +818,7 @@
             </div>
 
             <!-- 步驟 3 -->
-            <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-xs flex flex-col">
+            <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm flex flex-col">
               <div class="px-3.5 py-2.5 bg-emerald-50/70 border-b border-emerald-100 flex items-center gap-2">
                 <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-bold shrink-0">3</span>
                 <span class="text-xs sm:text-sm font-bold text-slate-900">點擊「生成」並複製貼回下方</span>
@@ -1297,7 +1325,7 @@
           <button
             id="btnExportSnapshot"
             type="button"
-            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors"
           >
             <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
@@ -1437,7 +1465,7 @@
         <!-- 折疊式健康明細檢視抽屜（預設收合，不佔版面與渲染效能） -->
         <div id="healthPreviewDrawer" class="hidden pt-3 border-t border-slate-200 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="inline-flex rounded-lg border border-slate-300 p-0.5 bg-slate-50 text-xs">
+            <div class="inline-flex flex-wrap max-w-full rounded-lg border border-slate-300 p-0.5 bg-slate-50 text-xs">
               <button type="button" data-hl-subtab="daily" class="hl-subtab-btn px-3 py-1 rounded-md font-semibold">每日健康</button>
               <button type="button" data-hl-subtab="events" class="hl-subtab-btn px-3 py-1 rounded-md font-semibold">體重與血壓</button>
               <button type="button" data-hl-subtab="weekly" class="hl-subtab-btn px-3 py-1 rounded-md font-semibold">跑步耐受度</button>
@@ -1573,7 +1601,7 @@
             id="uncBtnExportJson"
             type="button"
             disabled
-            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-semibold shadow-xs transition-colors"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-semibold shadow-sm transition-colors"
           >
             匯出診斷檔 (JSON)
           </button>
@@ -1754,7 +1782,7 @@
             <!-- 心率公式模式切換 -->
             <div class="pt-2 border-t border-slate-100">
               <p class="text-xs font-medium text-slate-500 mb-2">心率分區公式</p>
-              <div class="grid grid-cols-3 gap-2">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 <button type="button" data-hr-mode="karvonen" class="rz-hr-mode-btn px-3 py-2 rounded-lg text-xs font-semibold border transition-colors cursor-pointer">Karvonen (HRR)</button>
                 <button type="button" data-hr-mode="friel" class="rz-hr-mode-btn px-3 py-2 rounded-lg text-xs font-semibold border transition-colors cursor-pointer">Joe Friel (LTHR)</button>
                 <button type="button" data-hr-mode="compare" class="rz-hr-mode-btn px-3 py-2 rounded-lg text-xs font-semibold border transition-colors cursor-pointer">雙公式並列對照</button>
@@ -1862,7 +1890,7 @@
           目前本機資料庫共有 0 筆活動。請先至「資料匯入」匯入 Garmin ZIP / FIT 檔案或先前匯出的總覽 CSV，系統即會自動檢核活動品質並建立心率與配速區間。
         </p>
       </div>
-      <button id="rzBtnGoImport" type="button" class="shrink-0 px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold transition-colors shadow-xs">
+      <button id="rzBtnGoImport" type="button" class="shrink-0 px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm">
         前往匯入資料
       </button>
     </div>
@@ -1875,7 +1903,7 @@
           <p id="rzZoneHubHint" class="text-xs text-slate-500 mt-0.5">點選下方按鈕切換檢視，或開啟「雙表對照」同時比對任 2 套公式</p>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <div class="inline-flex rounded-lg border border-slate-300 p-0.5 bg-white text-xs">
+          <div class="inline-flex flex-wrap max-w-full rounded-lg border border-slate-300 p-0.5 bg-white text-xs">
             <button type="button" data-rz-zview="spectrum" class="rz-zview-btn px-3 py-1.5 rounded-md font-semibold transition-colors cursor-pointer">對照光譜</button>
             <button type="button" data-rz-zview="hr" class="rz-zview-btn px-3 py-1.5 rounded-md font-semibold transition-colors cursor-pointer">心率區間 (Z1–Z5)</button>
             <button type="button" data-rz-zview="pace" class="rz-zview-btn px-3 py-1.5 rounded-md font-semibold transition-colors cursor-pointer">配速區間 (E–R)</button>
@@ -2037,11 +2065,11 @@
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <h4 class="text-xs sm:text-sm font-bold text-slate-900">全場 vs 前半段 vs 後半段：心率區間比例</h4>
             <div id="rzHrDistLegend" class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-medium text-slate-600 tabular-nums">
-              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-slate-400 inline-block"></span>Z1 恢復</span>
-              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-emerald-500 inline-block"></span>Z2 有氧</span>
-              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-sky-500 inline-block"></span>Z3 節奏</span>
-              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-amber-500 inline-block"></span>Z4 閾值</span>
-              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-rose-600 inline-block"></span>Z5 極限</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-400 inline-block"></span>Z1 恢復</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span>Z2 有氧</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-sky-500 inline-block"></span>Z3 節奏</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-500 inline-block"></span>Z4 閾值</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-600 inline-block"></span>Z5 極限</span>
             </div>
           </div>
           <div id="rzHrDistStackedBars" class="space-y-2.5"></div>
@@ -2060,7 +2088,7 @@
               <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 border-t-2 border-dashed border-rose-600 inline-block"></span>目標上限</span>
             </div>
           </div>
-          <div id="rzHrZoneTimelineSvgWrap" class="w-full overflow-x-auto"></div>
+          <div id="rzHrZoneTimelineSvgWrap" class="chart-scroll-wrap w-full overflow-x-auto"></div>
         </div>
 
         <!-- 3E. Z1–Z5 逐區間詳細時間表（收合為折疊抽屜，按需展開） -->
@@ -2119,10 +2147,10 @@
           </div>
           <p id="rzHrAggMeta" class="text-xs text-slate-500 tabular-nums">匯入含逐秒心率明細之跑步紀錄後自動累計低／中／高強度時間佔比</p>
         </div>
-        <div id="rzHrAggTabs" class="inline-flex rounded-lg border border-slate-300 bg-slate-50 p-0.5 text-xs self-start sm:self-center shrink-0">
+        <div id="rzHrAggTabs" class="inline-flex flex-wrap max-w-full rounded-lg border border-slate-300 bg-slate-50 p-0.5 text-xs self-start sm:self-center shrink-0">
           <button type="button" data-rz-agg-scope="30" class="rz-agg-tab px-2.5 py-1 rounded-md font-semibold text-slate-600 hover:bg-white transition-colors cursor-pointer">近 30 天</button>
           <button type="button" data-rz-agg-scope="90" class="rz-agg-tab px-2.5 py-1 rounded-md font-semibold text-slate-600 hover:bg-white transition-colors cursor-pointer">近 90 天</button>
-          <button type="button" data-rz-agg-scope="all" class="rz-agg-tab px-2.5 py-1 rounded-md font-semibold bg-brand-600 text-white shadow-xs transition-colors cursor-pointer">全部歷史</button>
+          <button type="button" data-rz-agg-scope="all" class="rz-agg-tab px-2.5 py-1 rounded-md font-semibold bg-brand-600 text-white shadow-sm transition-colors cursor-pointer">全部歷史</button>
         </div>
       </div>
       <div id="rzHrAggStackedBar"></div>
@@ -2248,7 +2276,7 @@
               <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-0.5 border-t-2 border-dashed border-amber-500 inline-block"></span>歷史峰值</span>
             </div>
           </div>
-          <div id="rzVdotTrendSvgWrap" class="w-full overflow-x-auto">
+          <div id="rzVdotTrendSvgWrap" class="chart-scroll-wrap w-full overflow-x-auto">
             <div class="py-8 text-center text-xs text-slate-500">匯入歷史跑步資料後，此處將自動繪製 30 / 60 / 90 天跑力趨勢圖。</div>
           </div>
         </div>
@@ -2430,7 +2458,7 @@
           有氧續航分析需要活動的逐秒明細（含心率、速度、海拔、溫度或跑步功率）才能切分前後半段並排除干擾。請先至「資料匯入」上傳 Garmin ZIP / FIT 檔案或逐秒明細 CSV。
         </p>
       </div>
-      <button id="adBtnGoImport" type="button" class="shrink-0 px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold transition-colors shadow-xs">
+      <button id="adBtnGoImport" type="button" class="shrink-0 px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm">
         前往匯入資料
       </button>
     </div>
@@ -2473,7 +2501,7 @@
           </div>
           <span id="adTrendLegend" class="text-xs text-slate-500 shrink-0"></span>
         </div>
-        <div id="adTrendSvgWrap" class="w-full overflow-x-auto">
+        <div id="adTrendSvgWrap" class="chart-scroll-wrap w-full overflow-x-auto">
           <div class="py-8 text-center text-xs text-slate-500">匯入逐秒跑步資料後自動繪製趨勢圖。</div>
         </div>
       </div>
@@ -2552,12 +2580,12 @@
               <div class="flex flex-wrap items-center gap-3 text-[11px] font-medium text-slate-600">
                 <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-rose-600 inline-block"></span>心率 (bpm)</span>
                 <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-sky-600 inline-block"></span><span id="adChartSecondaryLegend">功率 (W)</span></span>
-                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 bg-amber-100 border border-amber-300 inline-block rounded-xs"></span>暖身排除</span>
-                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 bg-violet-100 border border-violet-300 inline-block rounded-xs"></span>坡度排除</span>
-                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 bg-slate-200 border border-slate-400 inline-block rounded-xs"></span>停等緩衝</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 bg-amber-100 border border-amber-300 inline-block rounded-sm"></span>暖身排除</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 bg-violet-100 border border-violet-300 inline-block rounded-sm"></span>坡度排除</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 bg-slate-200 border border-slate-400 inline-block rounded-sm"></span>停等緩衝</span>
               </div>
             </div>
-            <div id="adTimelineSvgWrap" class="w-full overflow-x-auto"></div>
+            <div id="adTimelineSvgWrap" class="chart-scroll-wrap w-full overflow-x-auto"></div>
           </div>
         </div>
 
@@ -2875,7 +2903,7 @@
           TRIMP / ACWR 訓練負荷模型需要本機歷史活動的日期、計時時間與心率數據。請先至「資料匯入」匯入 Garmin ZIP / FIT 檔案或先前匯出的總覽 CSV。
         </p>
       </div>
-      <button id="tlBtnGoImport" type="button" class="shrink-0 px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold transition-colors shadow-xs">
+      <button id="tlBtnGoImport" type="button" class="shrink-0 px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm">
         前往匯入資料
       </button>
     </div>
@@ -2884,7 +2912,7 @@
     <div id="tlMainContent" class="hidden space-y-6">
 
       <!-- 2. 第一屏核心：今日負荷結論與訓練處方主卡（置頂，進頁 1 秒見結論） -->
-      <div id="tlAlertBox" class="rounded-2xl border p-5 space-y-4 shadow-xs">
+      <div id="tlAlertBox" class="rounded-2xl border p-5 space-y-4 shadow-sm">
         <div class="flex flex-col lg:flex-row lg:items-center gap-4 sm:gap-5">
           <!-- 左側大字 ACWR 焦點框 -->
           <div class="lg:w-56 shrink-0 rounded-xl bg-white/85 border border-current/15 p-4 space-y-1.5 text-center lg:text-left">
@@ -3067,9 +3095,9 @@
             <h3 class="text-sm sm:text-base font-bold text-slate-900">體能、疲勞與負荷比趨勢圖</h3>
             <p class="text-xs text-slate-500 mt-0.5">上方看長期體能底子 (CTL) 與短期疲勞 (ATL) 走勢；下方看短期加量是否衝破觀察安全帶</p>
           </div>
-          <div id="tlChartRangeTabs" class="inline-flex rounded-lg border border-slate-300 bg-white p-0.5 text-xs self-start sm:self-center shrink-0">
+          <div id="tlChartRangeTabs" class="inline-flex flex-wrap max-w-full rounded-lg border border-slate-300 bg-white p-0.5 text-xs self-start sm:self-center shrink-0">
             <button type="button" data-tl-range="42" class="tl-range-tab px-2.5 py-1 rounded-md font-semibold text-slate-600 hover:bg-slate-50 transition-colors cursor-pointer">42 天</button>
-            <button type="button" data-tl-range="90" class="tl-range-tab px-2.5 py-1 rounded-md font-semibold bg-brand-600 text-white shadow-xs transition-colors cursor-pointer">90 天</button>
+            <button type="button" data-tl-range="90" class="tl-range-tab px-2.5 py-1 rounded-md font-semibold bg-brand-600 text-white shadow-sm transition-colors cursor-pointer">90 天</button>
             <button type="button" data-tl-range="180" class="tl-range-tab px-2.5 py-1 rounded-md font-semibold text-slate-600 hover:bg-slate-50 transition-colors cursor-pointer">180 天</button>
             <button type="button" data-tl-range="all" class="tl-range-tab px-2.5 py-1 rounded-md font-semibold text-slate-600 hover:bg-slate-50 transition-colors cursor-pointer">全部</button>
           </div>
@@ -3084,13 +3112,13 @@
                 <p class="text-[11px] text-slate-500">灰柱為單日負荷，藍線為長期體能 (CTL)，紅線為短期疲勞 (ATL)，綠虛線為新鮮度 (TSB)</p>
               </div>
               <div class="flex flex-wrap items-center gap-3 text-[11px] font-medium text-slate-600">
-                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 bg-slate-300 inline-block rounded-xs"></span>單日負荷</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 bg-slate-300 inline-block rounded-sm"></span>單日負荷</span>
                 <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-sky-600 inline-block"></span>CTL 體能</span>
                 <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-rose-600 inline-block"></span>ATL 疲勞</span>
                 <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 border-t-2 border-dashed border-emerald-600 inline-block"></span>TSB 狀態</span>
               </div>
             </div>
-            <div id="tlPmcSvgWrap" class="w-full overflow-x-auto"></div>
+            <div id="tlPmcSvgWrap" class="chart-scroll-wrap w-full overflow-x-auto"></div>
           </div>
 
           <hr class="border-slate-100" />
@@ -3103,12 +3131,12 @@
                 <p class="text-[11px] text-slate-500">綠帶（0.80–1.30）為平穩成長帶；黃帶（1.31–1.50）留意恢復；紅線（&gt; 1.50）為明顯跳升區</p>
               </div>
               <div class="flex flex-wrap items-center gap-3 text-[11px] font-medium text-slate-600">
-                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 bg-emerald-100 border border-emerald-300 inline-block rounded-xs"></span>0.8–1.3 平穩帶</span>
-                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 bg-amber-100 border border-amber-300 inline-block rounded-xs"></span>1.3–1.5 留意帶</span>
-                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 bg-rose-100 border border-rose-300 inline-block rounded-xs"></span>&gt;1.5 跳升帶</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 bg-emerald-100 border border-emerald-300 inline-block rounded-sm"></span>0.8–1.3 平穩帶</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 bg-amber-100 border border-amber-300 inline-block rounded-sm"></span>1.3–1.5 留意帶</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 bg-rose-100 border border-rose-300 inline-block rounded-sm"></span>&gt;1.5 跳升帶</span>
               </div>
             </div>
-            <div id="tlAcwrSvgWrap" class="w-full overflow-x-auto"></div>
+            <div id="tlAcwrSvgWrap" class="chart-scroll-wrap w-full overflow-x-auto"></div>
           </div>
         </div>
       </div>
@@ -3350,7 +3378,7 @@
           跑姿經濟性分析需要 Garmin 跑步紀錄中的步頻、觸地時間、垂直振幅、垂直移動比或步幅欄位。請先至「資料匯入」匯入 Garmin ZIP / FIT 檔案或先前匯出的總覽 CSV。
         </p>
       </div>
-      <button id="rdBtnGoImport" type="button" class="shrink-0 px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold transition-colors shadow-xs">
+      <button id="rdBtnGoImport" type="button" class="shrink-0 px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm">
         前往匯入資料
       </button>
     </div>
@@ -3416,8 +3444,8 @@
               <p class="text-[11px] text-slate-500">外圈 100 分（S 級）；藍面／藍字為歷史均值、紅線／紅字為選定場次，已依配速校正慢跑門檻</p>
             </div>
             <div class="flex flex-col items-end gap-1 text-[11px] text-slate-600 shrink-0">
-              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-sky-500/30 border border-sky-600 inline-block"></span>歷史平均</span>
-              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-rose-500/20 border border-rose-600 inline-block"></span>選定場次</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-sky-500/30 border border-sky-600 inline-block"></span>歷史平均</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500/20 border border-rose-600 inline-block"></span>選定場次</span>
             </div>
           </div>
           <div id="rdRadarSvgWrap" class="flex-1 flex items-center justify-center"></div>
@@ -3504,8 +3532,8 @@
           <!-- 4C. 7 張深度整合圖表改為 3 組主題分頁切換（免超長捲動） -->
           <div class="space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-2 border-b border-slate-100">
-              <div id="rdCrossViewTabs" class="inline-flex rounded-lg border border-slate-300 bg-slate-50 p-0.5 text-xs self-start">
-                <button type="button" data-rd-cross-tab="cost" class="rd-cross-tab px-3 py-1.5 rounded-md font-semibold bg-brand-600 text-white shadow-xs transition-colors cursor-pointer">效率成本對照 (3圖)</button>
+              <div id="rdCrossViewTabs" class="inline-flex flex-wrap max-w-full rounded-lg border border-slate-300 bg-slate-50 p-0.5 text-xs self-start">
+                <button type="button" data-rd-cross-tab="cost" class="rd-cross-tab px-3 py-1.5 rounded-md font-semibold bg-brand-600 text-white shadow-sm transition-colors cursor-pointer">效率成本對照 (3圖)</button>
                 <button type="button" data-rd-cross-tab="mechanics" class="rd-cross-tab px-3 py-1.5 rounded-md font-semibold text-slate-600 hover:bg-white transition-colors cursor-pointer">步態力學與疲勞 (3圖)</button>
                 <button type="button" data-rd-cross-tab="perkm" class="rd-cross-tab px-3 py-1.5 rounded-md font-semibold text-slate-600 hover:bg-white transition-colors cursor-pointer">每公里分段演進</button>
               </div>
@@ -3582,11 +3610,11 @@
                     <p id="rdCrossMonthlyHint" class="text-[11px] text-slate-500">效率係數 EF 越高、每公里心跳越低，代表相同速度的生理代價持續下降</p>
                   </div>
                   <div class="flex items-center gap-2.5 text-[10px] font-medium text-slate-600 shrink-0">
-                    <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-emerald-200 border border-emerald-600 inline-block rounded-xs"></span>EF(Pa)</span>
+                    <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-emerald-200 border border-emerald-600 inline-block rounded-sm"></span>EF(Pa)</span>
                     <span class="inline-flex items-center gap-1"><span class="w-2.5 h-0.5 bg-rose-600 inline-block"></span>下/km</span>
                   </div>
                 </div>
-                <div id="rdCrossMonthlySvg" class="w-full overflow-x-auto"></div>
+                <div id="rdCrossMonthlySvg" class="chart-scroll-wrap w-full overflow-x-auto"></div>
                 <div class="overflow-x-auto rounded-lg border border-slate-100">
                   <table class="min-w-full divide-y divide-slate-200 text-xs">
                     <thead class="bg-slate-50 text-slate-600 font-semibold">
@@ -3679,11 +3707,11 @@
                     <p id="rdCrossPerKmHint" class="text-[11px] text-slate-500">彙整所有跑步紀錄之第 1 km 至後段各公里分段，追蹤隨里程累積的每公里心跳數、EF(Pw) 與能量成本</p>
                   </div>
                   <div class="flex flex-wrap items-center gap-3 text-[11px] font-medium text-slate-600">
-                    <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 bg-sky-200 border border-sky-500 inline-block rounded-xs"></span><span id="rdCrossPerKmBarLegend">效率係數 EF</span></span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 bg-sky-200 border border-sky-500 inline-block rounded-sm"></span><span id="rdCrossPerKmBarLegend">效率係數 EF</span></span>
                     <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-rose-600 inline-block"></span>每公里心跳 (下/km)</span>
                   </div>
                 </div>
-                <div id="rdCrossPerKmSvg" class="w-full overflow-x-auto"></div>
+                <div id="rdCrossPerKmSvg" class="chart-scroll-wrap w-full overflow-x-auto"></div>
                 <div class="overflow-x-auto rounded-lg border border-slate-100">
                   <table class="min-w-full divide-y divide-slate-200 text-xs">
                     <thead class="bg-slate-50 text-slate-600 font-semibold">
@@ -3740,19 +3768,19 @@
                 <p class="text-[11px] text-slate-500">虛線為前後半段切分點；點右側按鈕可即時切換檢視不同力學組合</p>
               </div>
               <div class="flex flex-wrap items-center gap-2.5">
-                <div id="rdChartPairTabs" class="inline-flex rounded-lg border border-slate-300 bg-slate-50 p-0.5 text-[11px]">
-                  <button type="button" data-rd-pair="cad_gct" class="rd-pair-tab px-2.5 py-1 rounded-md font-semibold bg-brand-600 text-white shadow-xs transition-colors cursor-pointer">步頻／觸地</button>
+                <div id="rdChartPairTabs" class="inline-flex flex-wrap max-w-full rounded-lg border border-slate-300 bg-slate-50 p-0.5 text-[11px]">
+                  <button type="button" data-rd-pair="cad_gct" class="rd-pair-tab px-2.5 py-1 rounded-md font-semibold bg-brand-600 text-white shadow-sm transition-colors cursor-pointer">步頻／觸地</button>
                   <button type="button" data-rd-pair="vr_vo" class="rd-pair-tab px-2.5 py-1 rounded-md font-semibold text-slate-600 hover:bg-white transition-colors cursor-pointer">移動比／振幅</button>
                   <button type="button" data-rd-pair="step_spd" class="rd-pair-tab px-2.5 py-1 rounded-md font-semibold text-slate-600 hover:bg-white transition-colors cursor-pointer">步幅／跑速</button>
                 </div>
                 <div class="flex flex-wrap items-center gap-2.5 text-[11px] font-medium text-slate-600">
                   <span class="inline-flex items-center gap-1"><span class="w-3 h-0.5 bg-sky-600 inline-block"></span><span id="rdLegendLeft">步頻 (spm)</span></span>
                   <span class="inline-flex items-center gap-1"><span class="w-3 h-0.5 bg-rose-600 inline-block"></span><span id="rdLegendRight">觸地時間 (ms)</span></span>
-                  <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-amber-100 border border-amber-300 inline-block rounded-xs"></span>暖身段</span>
+                  <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-amber-100 border border-amber-300 inline-block rounded-sm"></span>暖身段</span>
                 </div>
               </div>
             </div>
-            <div id="rdTimelineSvgWrap" class="w-full overflow-x-auto"></div>
+            <div id="rdTimelineSvgWrap" class="chart-scroll-wrap w-full overflow-x-auto"></div>
           </div>
 
           <!-- 前後半段跑姿對比明細表（預設收合，按需展開） -->
@@ -3899,7 +3927,7 @@
     <!-- 2. 快捷篩選列（一鍵分類按鈕 ＋ 單場活動選擇 ＋ 標準/嚴格靈敏度切換） -->
     <div class="bg-white rounded-2xl border border-slate-200 px-4 sm:px-5 py-3.5 shadow-sm flex flex-col lg:flex-row lg:items-center gap-3">
       <div id="dqSportScopeTabs" class="inline-flex flex-wrap rounded-lg border border-slate-300 bg-slate-50 p-0.5 text-xs shrink-0 self-start lg:self-center">
-        <button type="button" data-dq-scope="all" class="dq-scope-tab px-2.5 py-1.5 rounded-md font-semibold bg-brand-600 text-white shadow-xs transition-colors cursor-pointer">全部</button>
+        <button type="button" data-dq-scope="all" class="dq-scope-tab px-2.5 py-1.5 rounded-md font-semibold bg-brand-600 text-white shadow-sm transition-colors cursor-pointer">全部</button>
         <button type="button" data-dq-scope="running" class="dq-scope-tab px-2.5 py-1.5 rounded-md font-semibold text-slate-600 hover:bg-white transition-colors cursor-pointer">跑步</button>
         <button type="button" data-dq-scope="hiking" class="dq-scope-tab px-2.5 py-1.5 rounded-md font-semibold text-slate-600 hover:bg-white transition-colors cursor-pointer">健行</button>
         <button type="button" data-dq-scope="walking" class="dq-scope-tab px-2.5 py-1.5 rounded-md font-semibold text-slate-600 hover:bg-white transition-colors cursor-pointer">走路</button>
@@ -3924,7 +3952,7 @@
       <div class="flex items-center gap-2 shrink-0 self-start lg:self-center">
         <span class="text-xs font-semibold text-slate-500">靈敏度：</span>
         <div id="dqSensTabs" class="inline-flex rounded-lg border border-slate-300 bg-slate-50 p-0.5 text-xs">
-          <button type="button" data-dq-sens="standard" class="dq-sens-tab px-2.5 py-1.5 rounded-md font-semibold bg-brand-600 text-white shadow-xs transition-colors cursor-pointer">標準</button>
+          <button type="button" data-dq-sens="standard" class="dq-sens-tab px-2.5 py-1.5 rounded-md font-semibold bg-brand-600 text-white shadow-sm transition-colors cursor-pointer">標準</button>
           <button type="button" data-dq-sens="strict" class="dq-sens-tab px-2.5 py-1.5 rounded-md font-semibold text-slate-600 hover:bg-white transition-colors cursor-pointer">嚴格</button>
         </div>
         <select id="dqSensitivity" class="hidden" aria-hidden="true">
@@ -3942,7 +3970,7 @@
           逐秒數據品質檢查需要本機 IndexedDB 中的逐秒紀錄明細（GPS、心率、步頻、速度、時間戳）。請先至「資料匯入」匯入 Garmin ZIP / FIT 檔案，或載入先前匯出的逐秒明細 CSV（Detail）。
         </p>
       </div>
-      <button id="dqBtnGoImport" type="button" class="shrink-0 px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold transition-colors shadow-xs">
+      <button id="dqBtnGoImport" type="button" class="shrink-0 px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm">
         前往匯入資料
       </button>
     </div>
@@ -3968,7 +3996,7 @@
           </div>
 
           <!-- 生理變化 vs 測量誤差 統計摘要列 -->
-          <div class="grid grid-cols-3 gap-2.5">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <div class="rounded-xl bg-rose-50/70 border border-rose-200 p-3">
               <div class="text-[11px] font-semibold text-rose-700">測量誤差（獨立事件）</div>
               <div id="dqCountArtifact" class="mt-1 text-xl sm:text-2xl font-bold text-rose-800 tabular-nums">0 件</div>
@@ -4055,7 +4083,7 @@
             <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-indigo-600 inline-block"></span>真實生理變化</span>
           </div>
         </div>
-        <div id="dqTimelineSvgWrap" class="w-full overflow-x-auto"></div>
+        <div id="dqTimelineSvgWrap" class="chart-scroll-wrap w-full overflow-x-auto"></div>
       </div>
 
       <!-- 6. 整併為單卡片雙分頁：「異常與生理事件清單」×「逐欄位缺失與完整度」（消除雙欄高低落差） -->
@@ -4066,7 +4094,7 @@
             <p id="dqDetailTabHint" class="text-xs text-slate-500 mt-0.5">透過心率、速度、步頻、功率與海拔跨欄位驗證，檢視每一件誤差與生理變化的依據</p>
           </div>
           <div id="dqDetailViewTabs" class="inline-flex rounded-lg border border-slate-300 bg-white p-0.5 text-xs self-start lg:self-center shrink-0">
-            <button type="button" data-dq-dtab="events" class="dq-dtab-btn px-3 py-1.5 rounded-md font-semibold bg-brand-600 text-white shadow-xs transition-colors cursor-pointer">
+            <button type="button" data-dq-dtab="events" class="dq-dtab-btn px-3 py-1.5 rounded-md font-semibold bg-brand-600 text-white shadow-sm transition-colors cursor-pointer">
               事件歸因清單 <span id="dqEventsTabCount" class="ml-1 opacity-90 tabular-nums">(0)</span>
             </button>
             <button type="button" data-dq-dtab="missing" class="dq-dtab-btn px-3 py-1.5 rounded-md font-semibold text-slate-600 hover:bg-slate-50 transition-colors cursor-pointer">
@@ -4079,7 +4107,7 @@
         <div id="dqDetailPaneEvents">
           <div class="px-5 py-2.5 bg-slate-50/50 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
             <span class="text-xs text-slate-500">已將 8 秒內連續同類異常合併為單一獨立事件，避免重複扣分與洗版</span>
-            <div class="inline-flex rounded-lg border border-slate-300 p-0.5 bg-white text-xs">
+            <div class="inline-flex flex-wrap max-w-full rounded-lg border border-slate-300 p-0.5 bg-white text-xs">
               <button type="button" data-dq-evfilter="all" class="dq-ev-filter-btn px-2.5 py-1 rounded-md font-semibold cursor-pointer">全部</button>
               <button type="button" data-dq-evfilter="artifact" class="dq-ev-filter-btn px-2.5 py-1 rounded-md font-semibold cursor-pointer">僅測量誤差</button>
               <button type="button" data-dq-evfilter="physio" class="dq-ev-filter-btn px-2.5 py-1 rounded-md font-semibold cursor-pointer">僅生理變化</button>
@@ -4266,7 +4294,7 @@
     <!-- 2. 快捷篩選列（一鍵運動分類按鈕 ＋ 單場活動選擇，無需開設定即可切換） -->
     <div class="bg-white rounded-2xl border border-slate-200 px-4 sm:px-5 py-3.5 shadow-sm flex flex-col lg:flex-row lg:items-center gap-3">
       <div id="elSportScopeTabs" class="inline-flex flex-wrap rounded-lg border border-slate-300 bg-slate-50 p-0.5 text-xs shrink-0 self-start lg:self-center">
-        <button type="button" data-el-scope="all" class="el-scope-tab px-2.5 py-1.5 rounded-md font-semibold bg-brand-600 text-white shadow-xs transition-colors cursor-pointer">全部</button>
+        <button type="button" data-el-scope="all" class="el-scope-tab px-2.5 py-1.5 rounded-md font-semibold bg-brand-600 text-white shadow-sm transition-colors cursor-pointer">全部</button>
         <button type="button" data-el-scope="running" class="el-scope-tab px-2.5 py-1.5 rounded-md font-semibold text-slate-600 hover:bg-white transition-colors cursor-pointer">跑步</button>
         <button type="button" data-el-scope="hiking" class="el-scope-tab px-2.5 py-1.5 rounded-md font-semibold text-slate-600 hover:bg-white transition-colors cursor-pointer">健行</button>
         <button type="button" data-el-scope="walking" class="el-scope-tab px-2.5 py-1.5 rounded-md font-semibold text-slate-600 hover:bg-white transition-colors cursor-pointer">走路</button>
@@ -4296,7 +4324,7 @@
           地形爬升與 GAP（坡度調整配速）分析需要本機 IndexedDB 中的逐秒海拔（altitude_m）與距離（distance_m）明細。請先至「資料匯入」匯入 Garmin ZIP / FIT 檔案，或載入先前匯出的逐秒明細 CSV（Detail）。
         </p>
       </div>
-      <button id="elBtnGoImport" type="button" class="shrink-0 px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold transition-colors shadow-xs">
+      <button id="elBtnGoImport" type="button" class="shrink-0 px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm">
         前往匯入資料
       </button>
     </div>
@@ -4305,7 +4333,7 @@
     <div id="elMainContent" class="scroll-mt-16 hidden space-y-6">
 
       <!-- 3. 第一屏核心：單場地形結論主卡（置頂，左側大字焦點框 ＋ 右側白話還原與耐受度連動） -->
-      <div id="elVerdictBox" class="rounded-2xl border p-5 space-y-3 shadow-xs">
+      <div id="elVerdictBox" class="rounded-2xl border p-5 space-y-3 shadow-sm">
         <div class="flex flex-col lg:flex-row lg:items-center gap-4 sm:gap-5">
           <!-- 左側大字焦點框 -->
           <div class="lg:w-60 shrink-0 rounded-xl bg-white/85 border border-current/15 p-4 space-y-1.5 text-center lg:text-left">
@@ -4380,7 +4408,7 @@
             <p class="text-xs text-slate-500 mt-0.5">底色依即時坡度著色（綠平路、黃緩上、橘中陡、紅極陡／階梯、藍下坡），即時對照海拔與生理輸出</p>
           </div>
           <div id="elOverlayTabs" class="inline-flex flex-wrap rounded-lg border border-slate-300 bg-slate-50 p-0.5 text-xs self-start lg:self-center shrink-0">
-            <button type="button" data-el-overlay="hr" class="el-overlay-tab px-2.5 py-1 rounded-md font-semibold bg-brand-600 text-white shadow-xs transition-colors cursor-pointer">心率</button>
+            <button type="button" data-el-overlay="hr" class="el-overlay-tab px-2.5 py-1 rounded-md font-semibold bg-brand-600 text-white shadow-sm transition-colors cursor-pointer">心率</button>
             <button type="button" data-el-overlay="gap" id="elOverlayGapBtn" class="el-overlay-tab px-2.5 py-1 rounded-md font-semibold text-slate-600 hover:bg-white transition-colors cursor-pointer">GAP／配速</button>
             <button type="button" data-el-overlay="power" class="el-overlay-tab px-2.5 py-1 rounded-md font-semibold text-slate-600 hover:bg-white transition-colors cursor-pointer">功率</button>
             <button type="button" data-el-overlay="none" class="el-overlay-tab px-2.5 py-1 rounded-md font-semibold text-slate-600 hover:bg-white transition-colors cursor-pointer">純地形</button>
@@ -4394,15 +4422,15 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-3 text-[11px] font-medium text-slate-600">
-          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-sky-300 inline-block"></span>下坡 (&lt;-3%)</span>
-          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-emerald-300 inline-block"></span>平路 (-3%~+3%)</span>
-          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-amber-300 inline-block"></span>緩上 (+3%~+6%)</span>
-          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-orange-400 inline-block"></span>中陡 (+6%~+10%)</span>
-          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-rose-500 inline-block"></span>陡坡 / 階梯 (&gt;+10%)</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-sky-300 inline-block"></span>下坡 (&lt;-3%)</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-300 inline-block"></span>平路 (-3%~+3%)</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-300 inline-block"></span>緩上 (+3%~+6%)</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-orange-400 inline-block"></span>中陡 (+6%~+10%)</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500 inline-block"></span>陡坡 / 階梯 (&gt;+10%)</span>
           <span id="elProfileOverlayLegend" class="inline-flex items-center gap-1.5 ml-auto text-rose-700 font-semibold"></span>
         </div>
 
-        <div id="elProfileSvgWrap" class="w-full overflow-x-auto"></div>
+        <div id="elProfileSvgWrap" class="chart-scroll-wrap w-full overflow-x-auto"></div>
       </div>
 
       <!-- 6. 深度地形拆解（整併原 4 大區塊為 3 組主題分頁，免超長捲動） -->
@@ -4413,7 +4441,7 @@
             <p id="elDetailTabHint" class="text-xs text-slate-500 mt-0.5">每公里爬升下降與 GAP 速度對照，分辨慢速是因為陡坡還是體力下滑</p>
           </div>
           <div id="elDetailViewTabs" class="inline-flex flex-wrap rounded-lg border border-slate-300 bg-white p-0.5 text-xs self-start lg:self-center shrink-0">
-            <button type="button" data-el-dtab="perkm" class="el-dtab-btn px-3 py-1.5 rounded-md font-semibold bg-brand-600 text-white shadow-xs transition-colors cursor-pointer">每公里分段</button>
+            <button type="button" data-el-dtab="perkm" class="el-dtab-btn px-3 py-1.5 rounded-md font-semibold bg-brand-600 text-white shadow-sm transition-colors cursor-pointer">每公里分段</button>
             <button type="button" data-el-dtab="grade" class="el-dtab-btn px-3 py-1.5 rounded-md font-semibold text-slate-600 hover:bg-slate-50 transition-colors cursor-pointer">7 級坡度分布</button>
             <button type="button" data-el-dtab="uphill" class="el-dtab-btn px-3 py-1.5 rounded-md font-semibold text-slate-600 hover:bg-slate-50 transition-colors cursor-pointer">上坡心率與功率</button>
           </div>
@@ -4425,13 +4453,13 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span id="elPerKmSubtitle" class="text-xs font-semibold text-slate-700">每公里爬升／下降與速度走勢</span>
               <div id="elPerKmLegend" class="flex flex-wrap items-center gap-3 text-[11px] font-medium text-slate-600">
-                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 bg-amber-400 inline-block rounded-xs"></span>爬升 (+m)</span>
-                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 bg-sky-400 inline-block rounded-xs"></span>下降 (-m)</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 bg-amber-400 inline-block rounded-sm"></span>爬升 (+m)</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 bg-sky-400 inline-block rounded-sm"></span>下降 (-m)</span>
                 <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-brand-700 inline-block"></span>GAP 速度</span>
                 <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 border-t-2 border-dashed border-slate-500 inline-block"></span>實際速度</span>
               </div>
             </div>
-            <div id="elPerKmSvgWrap" class="w-full overflow-x-auto"></div>
+            <div id="elPerKmSvgWrap" class="chart-scroll-wrap w-full overflow-x-auto"></div>
             <div class="rounded-xl border border-slate-200 overflow-hidden">
               <div class="px-4 py-2.5 bg-slate-50/70 flex items-center justify-between gap-2">
                 <span class="text-xs font-bold text-slate-700">每公里數值分段明細表</span>
@@ -4602,7 +4630,7 @@
   </footer>
 
   <!-- 逐秒明細預覽 Modal -->
-  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-3 sm:p-6">
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-3 sm:p-6">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-6xl max-h-[90vh] flex flex-col overflow-hidden">
       <!-- Modal Header -->
       <div class="px-5 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-slate-50">
@@ -4679,7 +4707,7 @@
   </div>
 
   <!-- 自訂二次確認 Modal（不使用 alert / confirm） -->
-  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
     <div class="bg-white rounded-xl shadow-xl border border-slate-200 w-full max-w-md overflow-hidden">
       <div class="p-5">
         <div class="flex items-start gap-3">
@@ -4706,7 +4734,7 @@
   </div>
 
   <!-- 教學截圖點擊放大預覽 Modal -->
-  <div id="icuImgZoomModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/80 backdrop-blur-xs p-3 sm:p-6">
+  <div id="icuImgZoomModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/80 backdrop-blur-sm p-3 sm:p-6">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-2xl w-full max-h-[92vh] flex flex-col overflow-hidden">
       <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between gap-2 bg-slate-50">
         <h3 id="icuImgZoomTitle" class="text-xs sm:text-sm font-bold text-slate-900 truncate">步驟截圖預覽</h3>
@@ -7480,7 +7508,6 @@
         hrDistModeBadge: document.getElementById('rzHrDistModeBadge'),
         hrDistSelect: document.getElementById('rzHrDistSelect'),
         hrTargetZone: document.getElementById('rzHrTargetZone'),
-        hrAggScope: document.getElementById('rzHrAggScope'),
         hrDistEmpty: document.getElementById('rzHrDistEmpty'),
         hrDistBody: document.getElementById('rzHrDistBody'),
         hrDistAvgMismatchBadge: document.getElementById('rzHrDistAvgMismatchBadge'),
@@ -7668,8 +7695,9 @@
         const z3Lo = z2Hi + 1;
         const z3Hi = Math.round(lthr * 0.94);
         const z4Lo = z3Hi + 1;
-        const z4Hi = Math.round(lthr * 0.99);
-        const z5aLo = Math.max(z4Hi + 1, lthr);
+        // 嚴格銜接至 LTHR - 1，消除原本 Math.round(lthr * 0.99) 與 lthr 之間的 1 bpm 斷層（如 165 bpm 空窗）
+        const z4Hi = Math.max(z4Lo, lthr - 1);
+        const z5aLo = z4Hi + 1;
         const z5aHi = Math.round(lthr * 1.02);
         const z5bLo = z5aHi + 1;
         const z5bHi = Math.round(lthr * 1.06);
@@ -8678,7 +8706,7 @@
           const active = btn.dataset.hrMode === prefs.hrMode;
           btn.className = `rz-hr-mode-btn px-3 py-2 rounded-lg text-xs font-semibold border transition-colors ${
             active
-              ? 'bg-brand-600 text-white border-brand-600 shadow-xs'
+              ? 'bg-brand-600 text-white border-brand-600 shadow-sm'
               : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
           }`;
         });
@@ -9215,7 +9243,11 @@
             `;
             return;
           }
-          const friel5Merged = { display: `${frielZones[4].min} - ${Math.round(hrMax)}`, max: Math.round(hrMax) };
+          const f5Max = Math.max(frielZones[4].min, Math.round(hrMax));
+          const friel5Merged = {
+            display: frielZones[4].min >= Math.round(hrMax) ? `>= ${frielZones[4].min}` : `${frielZones[4].min} - ${f5Max}`,
+            max: f5Max,
+          };
           const pairs = [
             [karvZones[0], frielZones[0]],
             [karvZones[1], frielZones[1]],
@@ -9689,7 +9721,7 @@
         // 動態帶入個人即時 bpm 的堆疊條圖例
         if (ui.hrDistLegend && zoneMeta && Array.isArray(zoneMeta.bounds)) {
           ui.hrDistLegend.innerHTML = zoneMeta.bounds
-            .map((zb, idx) => `<span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs ${ZONE_BG_CLS[idx]} inline-block"></span>${ZONE_SHORT_NAMES[idx]} <span class="text-slate-400">(${zb.display})</span></span>`)
+            .map((zb, idx) => `<span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm ${ZONE_BG_CLS[idx]} inline-block"></span>${ZONE_SHORT_NAMES[idx]} <span class="text-slate-400">(${zb.display})</span></span>`)
             .join('');
         }
         if (dist.overSec === 0) {
@@ -9912,7 +9944,7 @@
           ui.hrAggTabs.querySelectorAll('.rz-agg-tab').forEach((b) => {
             const on = b.getAttribute('data-rz-agg-scope') === scope;
             b.className = on
-              ? 'rz-agg-tab px-2.5 py-1 rounded-md font-semibold bg-brand-600 text-white shadow-xs transition-colors cursor-pointer'
+              ? 'rz-agg-tab px-2.5 py-1 rounded-md font-semibold bg-brand-600 text-white shadow-sm transition-colors cursor-pointer'
               : 'rz-agg-tab px-2.5 py-1 rounded-md font-semibold text-slate-600 hover:bg-white transition-colors cursor-pointer';
           });
         }
@@ -10373,7 +10405,6 @@
         ui.allowTrail.checked = Boolean(prefs.allowTrail);
         ui.excludeStops.checked = Boolean(prefs.excludeStops);
         if (ui.hrTargetZone) ui.hrTargetZone.value = String(prefs.hrTargetZone || '2');
-        if (ui.hrAggScope) ui.hrAggScope.value = String(prefs.hrAggScope || 'all');
       }
 
       function bindModuleEvents() {
@@ -10550,7 +10581,7 @@
             const key = btn.dataset.rzZview;
             const active = activeSet.has(key);
             btn.className = `rz-zview-btn px-3 py-1.5 rounded-md font-semibold transition-colors ${
-              active ? 'bg-brand-600 text-white shadow-xs' : 'text-slate-600 hover:bg-slate-100'
+              active ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'
             }`;
           });
 
@@ -10558,7 +10589,7 @@
             const isCmp = !!prefs.zoneViewCompare;
             ui.btnZoneCompare.className = `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors ${
               isCmp
-                ? 'bg-brand-50 text-brand-700 border-brand-300 shadow-xs'
+                ? 'bg-brand-50 text-brand-700 border-brand-300 shadow-sm'
                 : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-50'
             }`;
             if (ui.zoneCompareDot) {
@@ -10684,13 +10715,6 @@
           savePrefs();
           reEvaluateAndRender();
         });
-        if (ui.hrAggScope) {
-          ui.hrAggScope.addEventListener('change', () => {
-            prefs.hrAggScope = ui.hrAggScope.value;
-            savePrefs();
-            reEvaluateAndRender();
-          });
-        }
         if (ui.hrAggTabs) {
           ui.hrAggTabs.addEventListener('click', (e) => {
             const btn = e.target.closest('button[data-rz-agg-scope]');
@@ -10949,13 +10973,14 @@
 
       // Minetti 坡度耗能公式換算等效平路速度倍數 (GAP multiplier)
       function gapSpeedMultiplier(gradeDecimal) {
-        const g = Math.max(-0.20, Math.min(0.20, gradeDecimal));
+        // 與地形爬升頁 Minetti 坡度耗能公式對齊（-30% ~ +35%）
+        const g = Math.max(-0.30, Math.min(0.35, gradeDecimal));
         const g2 = g * g;
         const g3 = g2 * g;
         const g4 = g3 * g;
         const g5 = g4 * g;
         const cost = 155.4 * g5 - 30.4 * g4 - 43.3 * g3 + 46.3 * g2 + 19.5 * g + 3.6;
-        return Math.max(0.70, Math.min(2.20, cost / 3.6));
+        return Math.max(0.55, Math.min(3.50, cost / 3.6));
       }
 
       function gradeDecoupling(val) {
@@ -11073,15 +11098,19 @@
         const gap2Mpm = gap2Kmh !== null ? gap2Kmh * (1000 / 60) : null;
         const gapChangePct = gap1Kmh > 0 && gap2Kmh !== null ? ((gap2Kmh - gap1Kmh) / gap1Kmh) * 100 : null;
 
+        const hrAllAvg = wAvg(arr, (p) => p.hr);
+        const spdAllMpm = wAvg(arr, (p) => p.spdKmh * (1000 / 60));
+        const gapAllMpm = wAvg(arr, (p) => p.gapKmh * (1000 / 60));
+
         const efPa1 = hr1 > 0 && spd1Mpm !== null ? spd1Mpm / hr1 : null;
         const efPa2 = hr2 > 0 && spd2Mpm !== null ? spd2Mpm / hr2 : null;
         const paHrPct = efPa1 > 0 && efPa2 !== null ? ((efPa1 - efPa2) / efPa1) * 100 : null;
-        const efPaOverall = wAvg(arr, (p) => p.spdKmh * (1000 / 60)) / wAvg(arr, (p) => p.hr);
+        const efPaOverall = hrAllAvg > 0 && spdAllMpm !== null ? spdAllMpm / hrAllAvg : null;
 
         const efGap1 = hr1 > 0 && gap1Mpm !== null ? gap1Mpm / hr1 : null;
         const efGap2 = hr2 > 0 && gap2Mpm !== null ? gap2Mpm / hr2 : null;
         const gapHrPct = efGap1 > 0 && efGap2 !== null ? ((efGap1 - efGap2) / efGap1) * 100 : null;
-        const efGapOverall = wAvg(arr, (p) => p.gapKmh * (1000 / 60)) / wAvg(arr, (p) => p.hr);
+        const efGapOverall = hrAllAvg > 0 && gapAllMpm !== null ? gapAllMpm / hrAllAvg : null;
 
         // 功率配對統計
         const h1Pw = h1.filter((p) => p.pwr !== null);
@@ -11104,8 +11133,10 @@
           hrPer100W1 = pwr1 > 0 ? (hr1Pw / pwr1) * 100 : null;
           hrPer100W2 = pwr2 > 0 ? (hr2Pw / pwr2) * 100 : null;
           const allPw = arr.filter((p) => p.pwr !== null);
-          efPwOverall = wAvg(allPw, (p) => p.pwr) / wAvg(allPw, (p) => p.hr);
-          isoExtraHrPw = hr2Pw - hr1Pw * (pwr2 / pwr1);
+          const allPwAvg = wAvg(allPw, (p) => p.pwr);
+          const allPwHr = wAvg(allPw, (p) => p.hr);
+          efPwOverall = allPwHr > 0 && allPwAvg !== null ? allPwAvg / allPwHr : null;
+          isoExtraHrPw = pwr1 > 0 && hr1Pw !== null && hr2Pw !== null && pwr2 !== null ? hr2Pw - hr1Pw * (pwr2 / pwr1) : null;
         }
 
         const isoExtraHrPa = spd1Kmh > 0 ? hr2 - hr1 * (spd2Kmh / spd1Kmh) : null;
@@ -13747,10 +13778,14 @@
           const prevWeekLoad = prev7.reduce((s, p) => s + p.load, 0);
           const weekWowPct = prevWeekLoad >= 10 ? ((weekLoad - prevWeekLoad) / prevWeekLoad) * 100 : null;
 
-          const mean7 = weekLoad / 7;
-          const sd7 = Math.sqrt(last7.reduce((s, p) => s + Math.pow(p.load - mean7, 2), 0) / 7);
-          const monotony = sd7 > 0.5 ? mean7 / sd7 : null;
-          const strain = monotony !== null ? weekLoad * monotony : null;
+          let monotony = null;
+          let strain = null;
+          if (timeline.length >= 7) {
+            const mean7 = weekLoad / 7;
+            const sd7 = Math.sqrt(last7.reduce((s, p) => s + Math.pow(p.load - mean7, 2), 0) / 7);
+            monotony = sd7 > 0.5 ? mean7 / sd7 : null;
+            strain = monotony !== null ? weekLoad * monotony : null;
+          }
 
           // 反推明日安全負荷邊界（讓明日 ACWR 落在 0.80 / 1.30 / 1.50 之每日負荷）
           // Solve: (L * lamA + ewma7*(1-lamA)) / (L * lamC + ewma28*(1-lamC)) = R
@@ -13875,7 +13910,7 @@
         }
 
         // 1. 置頂今日負荷結論主卡與明日負荷處方
-        tlUi.alertBox.className = `rounded-2xl border p-5 space-y-4 shadow-xs ${acwrRating.boxCls}`;
+        tlUi.alertBox.className = `rounded-2xl border p-5 space-y-4 shadow-sm ${acwrRating.boxCls}`;
         tlUi.alertBadge.className = `inline-flex px-2 py-0.5 rounded-full text-[11px] font-bold border ${acwrRating.badgeCls}`;
         tlUi.alertBadge.textContent = acwrRating.grade;
         tlUi.refDateLabel.textContent = `基準日：${latest.date} ｜ ${totalDays} 天（${res.activities.length} 筆）`;
@@ -13992,7 +14027,7 @@
         tlUi.kpiMono.textContent = monotony !== null ? monotony.toFixed(2) : '--';
         tlUi.kpiMonoGrade.textContent = monoRating.grade;
         tlUi.kpiMonoGrade.className = `inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold border ${monoRating.badgeCls}`;
-        tlUi.kpiStrainSub.textContent = strain !== null ? `週壓力 ${Math.round(strain)}` : '節奏資料累積中';
+        tlUi.kpiStrainSub.textContent = strain !== null ? `週壓力 ${Math.round(strain)}` : (res.totalDays < 7 ? '需累積滿 7 天資料' : '節奏資料累積中');
 
         // 3. 同步圖表快捷區間按鈕並繪製兩張原生離線 SVG 圖表
         const rangeVal = String(tlPrefs.chartRange || '90');
@@ -14000,7 +14035,7 @@
           tlUi.chartRangeTabs.querySelectorAll('.tl-range-tab').forEach((b) => {
             const on = b.getAttribute('data-tl-range') === rangeVal;
             b.className = on
-              ? 'tl-range-tab px-2.5 py-1 rounded-md font-semibold bg-brand-600 text-white shadow-xs transition-colors cursor-pointer'
+              ? 'tl-range-tab px-2.5 py-1 rounded-md font-semibold bg-brand-600 text-white shadow-sm transition-colors cursor-pointer'
               : 'tl-range-tab px-2.5 py-1 rounded-md font-semibold text-slate-600 hover:bg-slate-50 transition-colors cursor-pointer';
           });
         }
@@ -14432,7 +14467,7 @@
               <span class="text-xs font-bold text-slate-900">${title}</span>
               <span class="text-[11px] font-semibold text-slate-500 tabular-nums">${sub}</span>
             </div>
-            <div class="grid grid-cols-4 gap-2 text-xs tabular-nums">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs tabular-nums">
               <div><div class="text-[10px] text-slate-500">隔晨 HRV</div><div class="font-bold text-slate-900">${st.hrv !== null ? st.hrv.toFixed(1) + ' ms' : '--'}</div></div>
               <div><div class="text-[10px] text-slate-500">隔晨 RHR</div><div class="font-bold text-slate-900">${st.rhr !== null ? st.rhr.toFixed(1) + ' bpm' : '--'}</div></div>
               <div><div class="text-[10px] text-slate-500">隔晨睡眠</div><div class="font-bold text-slate-900">${st.sleep !== null ? Math.round(st.sleep) + ' 分' : '--'}</div></div>
@@ -14545,7 +14580,7 @@
           tlUi.tolSourceTabs.querySelectorAll('.tl-tol-src-btn').forEach((b) => {
             const on = b.getAttribute('data-tl-tol-source') === activeMode;
             b.className = on
-              ? 'tl-tol-src-btn px-2.5 py-1 rounded-md font-semibold bg-brand-600 text-white shadow-xs transition-colors cursor-pointer'
+              ? 'tl-tol-src-btn px-2.5 py-1 rounded-md font-semibold bg-brand-600 text-white shadow-sm transition-colors cursor-pointer'
               : 'tl-tol-src-btn px-2.5 py-1 rounded-md font-semibold text-slate-600 hover:bg-slate-50 transition-colors cursor-pointer';
           });
         }
@@ -15924,7 +15959,7 @@
                 <div class="mt-2 text-2xl font-bold text-slate-900 tabular-nums">${c.val}</div>
                 <div class="mt-1 flex items-center justify-between gap-1 text-[11px] text-slate-500 tabular-nums">
                   <span>選定：${c.cur}${c.deltaHtml ? ` (${c.deltaHtml})` : ''}</span>
-                  ${c.cr && c.cr.grade !== '--' ? `<span class="inline-flex px-1.5 py-0.2 rounded text-[10px] font-bold border ${gradeBadgeCls(c.cr.grade)}">${c.cr.grade}</span>` : ''}
+                  ${c.cr && c.cr.grade !== '--' ? `<span class="inline-flex px-1.5 py-0.5 rounded text-[10px] font-bold border ${gradeBadgeCls(c.cr.grade)}">${c.cr.grade}</span>` : ''}
                 </div>
               </div>
               <div class="space-y-1.5">
@@ -16111,7 +16146,7 @@
           rdUi.chartPairTabs.querySelectorAll('.rd-pair-tab').forEach((b) => {
             const on = b.getAttribute('data-rd-pair') === activePair;
             b.className = on
-              ? 'rd-pair-tab px-2.5 py-1 rounded-md font-semibold bg-brand-600 text-white shadow-xs transition-colors cursor-pointer'
+              ? 'rd-pair-tab px-2.5 py-1 rounded-md font-semibold bg-brand-600 text-white shadow-sm transition-colors cursor-pointer'
               : 'rd-pair-tab px-2.5 py-1 rounded-md font-semibold text-slate-600 hover:bg-white transition-colors cursor-pointer';
           });
         }
@@ -16424,9 +16459,9 @@
           if (p.el < cutoffEl) continue;
           activePostWarmup.push(p);
 
-          // 15 秒/km 配速分箱（限合理配速 3:00–9:00 /km）
+          // 15 秒/km 配速分箱（涵蓋 3:00–10:30 /km，兼顧輕鬆恢復慢跑與緩坡配速）
           const paceSec = 3600 / p.spd;
-          if (paceSec >= 180 && paceSec <= 540 && p.hr !== null) {
+          if (paceSec >= 180 && paceSec <= 630 && p.hr !== null) {
             const pKey = Math.floor(paceSec / 15) * 15;
             addPaceBin(paceBinsAll, pKey, p);
             if (p.isFlat) addPaceBin(paceBinsFlat, pKey, p);
@@ -16591,7 +16626,7 @@
           } else {
             // 無逐秒明細時退回使用活動總覽均速/均功率
             const w = r.timerSec || 600;
-            if (r.paceSec && r.paceSec >= 180 && r.paceSec <= 540 && r.avgHr) {
+            if (r.paceSec && r.paceSec >= 180 && r.paceSec <= 630 && r.avgHr) {
               const k = Math.floor(r.paceSec / 15) * 15;
               const b = ensurePaceBucket(k);
               b.allHrS += r.avgHr * w; b.allHrW += w;
@@ -17781,7 +17816,7 @@
             rdUi.crossViewTabs.querySelectorAll('.rd-cross-tab').forEach((b) => {
               const on = b.getAttribute('data-rd-cross-tab') === k;
               b.className = on
-                ? 'rd-cross-tab px-3 py-1.5 rounded-md font-semibold bg-brand-600 text-white shadow-xs transition-colors cursor-pointer'
+                ? 'rd-cross-tab px-3 py-1.5 rounded-md font-semibold bg-brand-600 text-white shadow-sm transition-colors cursor-pointer'
                 : 'rd-cross-tab px-3 py-1.5 rounded-md font-semibold text-slate-600 hover:bg-white transition-colors cursor-pointer';
             });
           }
@@ -18162,6 +18197,10 @@
           .sort((a, b) => a - b);
         const medianRunCad = runCads.length >= 20 ? runCads[Math.floor(runCads.length / 2)] : null;
 
+        // 預先識別室內與原地靜態／肌力活動，供心率分析、凍結偵測、核心欄位與下游模組統一沿用
+        const isIndoor = String(summary.sub_sport || '').toLowerCase() === 'treadmill' || counts.gps === 0;
+        const isStationaryEffective = isStationary || (counts.gps === 0 && counts.spd === 0 && !isRun && !isBike && !isWalk);
+
         // 預先識別是否使用外接 ECG 心率胸帶（物理上不受手腕擺臂光學步頻鎖定影響）
         const rawHrSrcStr = String(summary.sensor_hr_source || '');
         const isChestStrap = /胸帶|hrm|chest|ecg|外接|ant\+|ble/i.test(rawHrSrcStr) && !/光學|腕|wrist|ohr/i.test(rawHrSrcStr);
@@ -18466,7 +18505,9 @@
           if (flatSec < flatMinSec) return;
           const spdSpread = Number.isFinite(flatMinSpd) && Number.isFinite(flatMaxSpd) ? flatMaxSpd - flatMinSpd : 0;
           const altSpread = Number.isFinite(flatMinAlt) && Number.isFinite(flatMaxAlt) ? flatMaxAlt - flatMinAlt : 0;
-          const isTrueFreeze = flatSec >= 60 || spdSpread >= 1.8 || altSpread >= 4.0;
+          const isTrueFreeze = isStationaryEffective
+            ? flatSec >= 60
+            : (flatSec >= 60 || spdSpread >= 1.8 || altSpread >= 4.0);
           if (isTrueFreeze) {
             hrFlatlineSec += flatSec;
             addEvent(
@@ -18474,14 +18515,18 @@
               '心率',
               'artifact',
               `心率數值凍結鎖死 (${Math.round(flatSec)} 秒)`,
-              `全程固定在 ${Math.round(endHr)} bpm（同期速差 ${spdSpread.toFixed(1)} km/h）`,
-              '速度或坡度已有變化（或鎖定超過 60 秒）但心率毫無波動，疑似感測器斷線後手錶延用最後讀數。'
+              isStationaryEffective
+                ? `原地訓練中全程鎖死在 ${Math.round(endHr)} bpm 達 ${Math.round(flatSec)} 秒`
+                : `全程固定在 ${Math.round(endHr)} bpm（同期速差 ${spdSpread.toFixed(1)} km/h）`,
+              isStationaryEffective
+                ? '超過 60 秒心率完全無 1 bpm 變異，疑似光學感測器鬆脫或斷線後手錶延用最後讀數。'
+                : '速度或坡度已有變化（或鎖定超過 60 秒）但心率毫無波動，疑似感測器斷線後手錶延用最後讀數。'
             );
           }
         };
         for (let i = 1; i < n; i++) {
           const dt = Math.min(5, Math.max(0, pts[i].el - pts[i - 1].el));
-          const moving = pts[i].spd !== null && pts[i].spd >= 4.0;
+          const moving = isStationaryEffective || (pts[i].spd !== null && pts[i].spd >= 4.0);
           if (moving && pts[i].hr !== null && pts[i - 1].hr !== null && pts[i].hr === pts[i - 1].hr) {
             if (flatStart < 0) {
               flatStart = pts[i - 1].el;
@@ -18624,8 +18669,6 @@
         // =====================================================================
         // 維度 E：逐欄位缺失資料比例與完整度評分
         // =====================================================================
-        const isIndoor = String(summary.sub_sport || '').toLowerCase() === 'treadmill' || counts.gps === 0;
-        const isStationaryEffective = isStationary || (counts.gps === 0 && counts.spd === 0 && !isRun && !isBike && !isWalk);
         const fieldSpecs = [
           { key: 'ts', name: '時間戳 (elapsed)', core: true, expected: true },
           { key: 'gps', name: 'GPS 經緯度', core: !isIndoor && !isStationaryEffective, expected: !isIndoor && !isStationaryEffective },
@@ -18940,7 +18983,7 @@
             dqUi.sportScopeTabs.querySelectorAll('.dq-scope-tab').forEach((b) => {
               const on = b.getAttribute('data-dq-scope') === dqPrefs.sportScope;
               b.className = on
-                ? 'dq-scope-tab px-2.5 py-1.5 rounded-md font-semibold bg-brand-600 text-white shadow-xs transition-colors cursor-pointer'
+                ? 'dq-scope-tab px-2.5 py-1.5 rounded-md font-semibold bg-brand-600 text-white shadow-sm transition-colors cursor-pointer'
                 : 'dq-scope-tab px-2.5 py-1.5 rounded-md font-semibold text-slate-600 hover:bg-white transition-colors cursor-pointer';
             });
           }
@@ -18976,7 +19019,7 @@
           dqUi.sportScopeTabs.querySelectorAll('.dq-scope-tab').forEach((b) => {
             const on = b.getAttribute('data-dq-scope') === dqPrefs.sportScope;
             b.className = on
-              ? 'dq-scope-tab px-2.5 py-1.5 rounded-md font-semibold bg-brand-600 text-white shadow-xs transition-colors cursor-pointer'
+              ? 'dq-scope-tab px-2.5 py-1.5 rounded-md font-semibold bg-brand-600 text-white shadow-sm transition-colors cursor-pointer'
               : 'dq-scope-tab px-2.5 py-1.5 rounded-md font-semibold text-slate-600 hover:bg-white transition-colors cursor-pointer';
           });
         }
@@ -18984,7 +19027,7 @@
           dqUi.sensTabs.querySelectorAll('.dq-sens-tab').forEach((b) => {
             const on = b.getAttribute('data-dq-sens') === dqPrefs.sensitivity;
             b.className = on
-              ? 'dq-sens-tab px-2.5 py-1.5 rounded-md font-semibold bg-brand-600 text-white shadow-xs transition-colors cursor-pointer'
+              ? 'dq-sens-tab px-2.5 py-1.5 rounded-md font-semibold bg-brand-600 text-white shadow-sm transition-colors cursor-pointer'
               : 'dq-sens-tab px-2.5 py-1.5 rounded-md font-semibold text-slate-600 hover:bg-white transition-colors cursor-pointer';
           });
         }
@@ -19175,7 +19218,7 @@
                 ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200">留意</span>'
                 : '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200">異常</span>';
             return `
-              <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-xs">
+              <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm">
                 <div class="flex items-center justify-between gap-1">
                   <span class="text-[11px] font-semibold text-slate-500">${c.title}</span>
                   ${badge}
@@ -19487,7 +19530,7 @@
             dqUi.detailViewTabs.querySelectorAll('.dq-dtab-btn').forEach((b) => {
               const on = b.getAttribute('data-dq-dtab') === k;
               b.className = on
-                ? 'dq-dtab-btn px-3 py-1.5 rounded-md font-semibold bg-brand-600 text-white shadow-xs transition-colors cursor-pointer'
+                ? 'dq-dtab-btn px-3 py-1.5 rounded-md font-semibold bg-brand-600 text-white shadow-sm transition-colors cursor-pointer'
                 : 'dq-dtab-btn px-3 py-1.5 rounded-md font-semibold text-slate-600 hover:bg-slate-50 transition-colors cursor-pointer';
             });
           }
@@ -19874,6 +19917,11 @@
       function analyzeElevationActivity(summary, detailRows, opts) {
         if (!Array.isArray(detailRows) || detailRows.length < 30) return null;
 
+        const isBikeAct = classifySportCategoryEl(summary) === 'cycling';
+        const maxSpdLimit = isBikeAct ? 105 : 45;
+        const minPwrLimit = isBikeAct ? 5 : 40;
+        const maxPwrLimit = isBikeAct ? 2000 : 950;
+
         const pts = [];
         let altValidCount = 0;
         let distValidCount = 0;
@@ -19893,9 +19941,9 @@
             el: Number.isFinite(el) ? el : i,
             distM: Number.isFinite(distM) && distM >= 0 ? distM : null,
             alt: Number.isFinite(alt) && alt > -300 && alt < 6000 ? alt : null,
-            spd: Number.isFinite(spd) && spd >= 0 && spd <= 60 ? spd : null,
+            spd: Number.isFinite(spd) && spd >= 0 && spd <= maxSpdLimit ? spd : null,
             hr: Number.isFinite(hr) && hr >= 45 && hr <= 225 ? hr : null,
-            pwr: Number.isFinite(pwr) && pwr >= 40 && pwr <= 950 ? pwr : null,
+            pwr: Number.isFinite(pwr) && pwr >= minPwrLimit && pwr <= maxPwrLimit ? pwr : null,
             dt: 1,
             smAlt: null,
             gradePct: 0,
@@ -20438,7 +20486,7 @@
           elUi.sportScopeTabs.querySelectorAll('.el-scope-tab').forEach((b) => {
             const on = b.getAttribute('data-el-scope') === elPrefs.sportScope;
             b.className = on
-              ? 'el-scope-tab px-2.5 py-1.5 rounded-md font-semibold bg-brand-600 text-white shadow-xs transition-colors cursor-pointer'
+              ? 'el-scope-tab px-2.5 py-1.5 rounded-md font-semibold bg-brand-600 text-white shadow-sm transition-colors cursor-pointer'
               : 'el-scope-tab px-2.5 py-1.5 rounded-md font-semibold text-slate-600 hover:bg-white transition-colors cursor-pointer';
           });
         }
@@ -20600,7 +20648,7 @@
         if (isBike) boxCls = 'bg-indigo-50/70 border-indigo-200 text-indigo-950';
         else if (cur.ascentPerKm >= 30) boxCls = 'bg-emerald-50/70 border-emerald-200 text-emerald-950';
         else if (cur.ascentPerKm >= 12) boxCls = 'bg-brand-50/70 border-brand-200 text-brand-950';
-        elUi.verdictBox.className = `rounded-2xl border p-5 space-y-3 shadow-xs ${boxCls}`;
+        elUi.verdictBox.className = `rounded-2xl border p-5 space-y-3 shadow-sm ${boxCls}`;
 
         const diagParts = [];
         if (isBike) {
@@ -20670,7 +20718,7 @@
           elUi.overlayTabs.querySelectorAll('.el-overlay-tab').forEach((b) => {
             const on = b.getAttribute('data-el-overlay') === elPrefs.overlayMetric;
             b.className = on
-              ? 'el-overlay-tab px-2.5 py-1 rounded-md font-semibold bg-brand-600 text-white shadow-xs transition-colors cursor-pointer'
+              ? 'el-overlay-tab px-2.5 py-1 rounded-md font-semibold bg-brand-600 text-white shadow-sm transition-colors cursor-pointer'
               : 'el-overlay-tab px-2.5 py-1 rounded-md font-semibold text-slate-600 hover:bg-white transition-colors cursor-pointer';
           });
         }
@@ -20849,8 +20897,8 @@
         }
         if (elUi.perKmLegend) {
           elUi.perKmLegend.innerHTML = isBike
-            ? '<span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 bg-amber-400 inline-block rounded-xs"></span>爬升 (+m)</span><span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 bg-sky-400 inline-block rounded-xs"></span>下降 (-m)</span><span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-brand-700 inline-block"></span>騎乘時速 (km/h)</span>'
-            : '<span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 bg-amber-400 inline-block rounded-xs"></span>爬升 (+m)</span><span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 bg-sky-400 inline-block rounded-xs"></span>下降 (-m)</span><span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-brand-700 inline-block"></span>GAP 速度</span><span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 border-t-2 border-dashed border-slate-500 inline-block"></span>實際速度</span>';
+            ? '<span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 bg-amber-400 inline-block rounded-sm"></span>爬升 (+m)</span><span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 bg-sky-400 inline-block rounded-sm"></span>下降 (-m)</span><span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-brand-700 inline-block"></span>騎乘時速 (km/h)</span>'
+            : '<span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 bg-amber-400 inline-block rounded-sm"></span>爬升 (+m)</span><span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 bg-sky-400 inline-block rounded-sm"></span>下降 (-m)</span><span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-brand-700 inline-block"></span>GAP 速度</span><span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 border-t-2 border-dashed border-slate-500 inline-block"></span>實際速度</span>';
         }
         if (!list || list.length === 0) {
           elUi.perKmSvgWrap.innerHTML = '<div class="py-6 text-center text-xs text-slate-400">距離不足以切分每公里分段。</div>';
@@ -20982,7 +21030,7 @@
             return `
               <tr class="${empty ? 'text-slate-400' : 'hover:bg-slate-50'}">
                 <td class="px-3 py-2 whitespace-nowrap font-medium ${empty ? 'text-slate-400' : 'text-slate-800'}">
-                  <span class="inline-flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-xs ${b.bg} inline-block shrink-0"></span>${b.label}</span>
+                  <span class="inline-flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm ${b.bg} inline-block shrink-0"></span>${b.label}</span>
                 </td>
                 <td class="px-3 py-2 text-right whitespace-nowrap">${fmtDurEl(b.sec)} <span class="text-slate-400">(${b.pct.toFixed(1)}%)</span></td>
                 <td class="px-3 py-2 text-right whitespace-nowrap">${b.distKm.toFixed(2)}</td>
@@ -21233,7 +21281,7 @@
                     const tw = findToleranceWeekForDate(a.date);
                     if (!tw || tw.tolerance_km <= 0) return '';
                     const u = Math.round((tw.impact_load_km / tw.tolerance_km) * 100);
-                    return u > 100 ? ` <span class="inline-flex px-1 py-0.2 rounded text-[9px] font-bold bg-rose-50 text-rose-700 border border-rose-200">週衝擊${u}%</span>` : '';
+                    return u > 100 ? ` <span class="inline-flex px-1 py-0.5 rounded text-[9px] font-bold bg-rose-50 text-rose-700 border border-rose-200">週衝擊${u}%</span>` : '';
                   })()}</div>
                 </td>
                 <td class="px-3.5 py-2.5 text-right whitespace-nowrap">
@@ -21408,7 +21456,7 @@
             elUi.detailViewTabs.querySelectorAll('.el-dtab-btn').forEach((b) => {
               const on = b.getAttribute('data-el-dtab') === k;
               b.className = on
-                ? 'el-dtab-btn px-3 py-1.5 rounded-md font-semibold bg-brand-600 text-white shadow-xs transition-colors cursor-pointer'
+                ? 'el-dtab-btn px-3 py-1.5 rounded-md font-semibold bg-brand-600 text-white shadow-sm transition-colors cursor-pointer'
                 : 'el-dtab-btn px-3 py-1.5 rounded-md font-semibold text-slate-600 hover:bg-slate-50 transition-colors cursor-pointer';
             });
           }
@@ -22626,7 +22674,7 @@
         hlUi.subtabBtns.forEach((btn) => {
           const active = btn.dataset.hlSubtab === tab;
           btn.className = `hl-subtab-btn px-3 py-1 rounded-md font-semibold transition-colors ${
-            active ? 'bg-white text-brand-700 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+            active ? 'bg-white text-brand-700 shadow-sm' : 'text-slate-600 hover:text-slate-900'
           }`;
         });
 
@@ -23530,7 +23578,6 @@
         intensityMixWrap: document.getElementById('ovIntensityMixWrap'),
         intensityMixComment: document.getElementById('ovIntensityMixComment'),
         actionCardsList: document.getElementById('ovActionCardsList'),
-        quickLinksBar: document.getElementById('ovQuickLinksBar'),
       };
 
       let lastPlainReport = '';
@@ -24287,7 +24334,7 @@
         ovUi.atlasTabs.forEach((btn) => {
           const active = btn.dataset.ovAtlas === sportKey;
           btn.className = `ov-atlas-tab px-3 py-1 rounded-md font-semibold transition-colors ${
-            active ? 'bg-brand-600 text-white shadow-xs' : 'text-slate-600 hover:bg-slate-100'
+            active ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'
           }`;
         });
 
@@ -25004,7 +25051,7 @@
           ovUi.sportRangeTabs.querySelectorAll('.ov-sport-range-btn').forEach((btn) => {
             const isAct = btn.getAttribute('data-ov-sport-range') === rangeKey;
             btn.className = isAct
-              ? 'ov-sport-range-btn px-2.5 py-1 rounded-md font-semibold bg-brand-600 text-white shadow-xs transition-colors'
+              ? 'ov-sport-range-btn px-2.5 py-1 rounded-md font-semibold bg-brand-600 text-white shadow-sm transition-colors'
               : 'ov-sport-range-btn px-2.5 py-1 rounded-md font-semibold text-slate-600 hover:bg-white transition-colors';
           });
         }
@@ -25061,7 +25108,7 @@
               type="button"
               data-ov-sport-key="${sp.key}"
               aria-expanded="${isSelected ? 'true' : 'false'}"
-              class="ov-sport-tile rounded-xl border p-3.5 text-left transition-all duration-150 cursor-pointer hover:shadow-xs flex flex-col justify-between gap-2.5 ${isSelected ? aCls.active : aCls.card} ${mutedCls}"
+              class="ov-sport-tile rounded-xl border p-3.5 text-left transition-all duration-150 cursor-pointer hover:shadow-sm flex flex-col justify-between gap-2.5 ${isSelected ? aCls.active : aCls.card} ${mutedCls}"
             >
               <div class="flex items-start justify-between gap-2.5">
                 <div class="flex items-center gap-2.5 min-w-0">
@@ -25097,7 +25144,7 @@
               type="button"
               data-ov-sport-key="${sp.key}"
               aria-expanded="${isSelected ? 'true' : 'false'}"
-              class="ov-sport-tile rounded-xl border px-3 py-2.5 text-left transition-all duration-150 cursor-pointer hover:shadow-xs flex flex-col justify-between gap-2 ${isSelected ? aCls.active : aCls.card} ${mutedCls}"
+              class="ov-sport-tile rounded-xl border px-3 py-2.5 text-left transition-all duration-150 cursor-pointer hover:shadow-sm flex flex-col justify-between gap-2 ${isSelected ? aCls.active : aCls.card} ${mutedCls}"
             >
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2 min-w-0">
@@ -25499,7 +25546,7 @@
 
         // 渲染三張卡片（跑步 / 健行 / 騎車）
         const runCardHtml = `
-          <div class="rounded-xl bg-white/95 text-slate-800 border border-slate-200/90 p-4 shadow-xs flex flex-col justify-between space-y-3">
+          <div class="rounded-xl bg-white/95 text-slate-800 border border-slate-200/90 p-4 shadow-sm flex flex-col justify-between space-y-3">
             <div class="space-y-2.5">
               <div class="flex items-center justify-between gap-2 flex-wrap">
                 <span class="text-sm font-bold text-slate-900">跑步建議與配速</span>
@@ -25525,7 +25572,7 @@
         `;
 
         const hikeCardHtml = `
-          <div class="rounded-xl bg-white/95 text-slate-800 border border-slate-200/90 p-4 shadow-xs flex flex-col justify-between space-y-3">
+          <div class="rounded-xl bg-white/95 text-slate-800 border border-slate-200/90 p-4 shadow-sm flex flex-col justify-between space-y-3">
             <div class="space-y-2.5">
               <div class="flex items-center justify-between gap-2 flex-wrap">
                 <span class="text-sm font-bold text-slate-900">健行建議與參考山岳</span>
@@ -25549,7 +25596,7 @@
         `;
 
         const bikeCardHtml = `
-          <div class="rounded-xl bg-white/95 text-slate-800 border border-slate-200/90 p-4 shadow-xs flex flex-col justify-between space-y-3">
+          <div class="rounded-xl bg-white/95 text-slate-800 border border-slate-200/90 p-4 shadow-sm flex flex-col justify-between space-y-3">
             <div class="space-y-2.5">
               <div class="flex items-center justify-between gap-2 flex-wrap">
                 <span class="text-sm font-bold text-slate-900">騎車建議課表</span>
@@ -26558,7 +26605,7 @@
                 mixLow = (sLo / tot) * 100;
                 mixMid = (sMd / tot) * 100;
                 mixHigh = (sHi / tot) * 100;
-                mixSourceNote = `近 ${usedCnt} 筆${filterLabel}（${useHrr ? 'HRR 區間估算' : '均心率估算'}）`;
+                mixSourceNote = `近 ${usedCnt} 筆${filterLabel}（整場均心率估算${filter === 'all' ? '，點「跑步」可看逐秒精算' : ''}）`;
               }
             }
           }
@@ -26582,9 +26629,9 @@
               renderMixBar('常見耐力參考範圍', 80, 10, 10, '約 75–85% 低強度 · 15–25% 中高強度') +
               renderMixBar(`近期實際分配（${filterLabel}）`, mixLow, mixMid, mixHigh, mixSourceNote) +
               `<div class="flex flex-wrap items-center gap-3 text-[11px] text-slate-600 pt-1">
-                <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-emerald-500 inline-block"></span>低強度輕鬆區</span>
-                <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-amber-400 inline-block"></span>中強度節奏區</span>
-                <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-rose-500 inline-block"></span>高強度閾值以上</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span>低強度輕鬆區</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400 inline-block"></span>中強度節奏區</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500 inline-block"></span>高強度閾值以上</span>
               </div>`;
 
             if (mixLow >= 72) {
@@ -27049,7 +27096,6 @@
           goToTab(target);
         };
         if (ovUi.actionCardsList) ovUi.actionCardsList.addEventListener('click', handleJumpClick);
-        if (ovUi.quickLinksBar) ovUi.quickLinksBar.addEventListener('click', handleJumpClick);
 
         ['garmin:data-updated', 'garmin:health-updated', 'garmin:hr-prefs-updated'].forEach((evtName) => {
           window.addEventListener(evtName, () => {
@@ -29481,14 +29527,16 @@
                 <span class="text-xs font-bold text-slate-700">體重與身體組成（7 日均線）</span>
                 <span class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-bold border ${wtTrendBadge.cls} tabular-nums">${safeEsc(wtTrendBadge.txt)}</span>
               </div>
-              <div class="flex items-baseline gap-2">
-                <span class="text-2xl font-extrabold text-slate-900 tabular-nums">${latestWt ? latestWt.ma7.toFixed(1) : '--'}</span>
-                <span class="text-xs text-slate-500">kg（7日均${latestWt ? `｜最新 ${latestWt.weight.toFixed(1)}` : ''}）</span>
+              <div class="flex items-baseline gap-2 flex-wrap">
+                <span class="text-2xl font-extrabold text-slate-900 tabular-nums">${wtWindow.length > 0 ? wtWindow[wtWindow.length - 1].ma7.toFixed(1) : '--'}</span>
+                <span class="text-xs text-slate-500">${wtWindow.length > 0 ? `kg（近 ${epState.days} 天 7日均｜最新 ${wtWindow[wtWindow.length - 1].weight.toFixed(1)}）` : (latestWt ? `近 ${epState.days} 天無量測（歷史最新 ${latestWt.date}：${latestWt.weight.toFixed(1)} kg）` : 'kg')}</span>
               </div>
               <div class="text-[11px] text-slate-600 leading-relaxed tabular-nums">
-                ${latestWt
-                  ? `體脂 ${Number.isFinite(latestWt.fat) ? `${latestWt.fat.toFixed(1)}%` : '--'}${fatDelta !== null ? `（${fatDelta >= 0 ? '+' : ''}${fatDelta.toFixed(1)}%）` : ''} ｜ 骨骼肌 ${Number.isFinite(latestWt.muscle) ? `${latestWt.muscle.toFixed(1)} kg` : '--'}${musDelta !== null ? `（${musDelta >= 0 ? '+' : ''}${musDelta.toFixed(1)} kg）` : ''}`
-                  : '尚無體重紀錄，可於「資料匯入」快速補登體重與體脂'}
+                ${wtWindow.length > 0
+                  ? `體脂 ${Number.isFinite(wtWindow[wtWindow.length - 1].fat) ? `${wtWindow[wtWindow.length - 1].fat.toFixed(1)}%` : '--'}${fatDelta !== null ? `（${fatDelta >= 0 ? '+' : ''}${fatDelta.toFixed(1)}%）` : ''} ｜ 骨骼肌 ${Number.isFinite(wtWindow[wtWindow.length - 1].muscle) ? `${wtWindow[wtWindow.length - 1].muscle.toFixed(1)} kg` : '--'}${musDelta !== null ? `（${musDelta >= 0 ? '+' : ''}${musDelta.toFixed(1)} kg）` : ''}`
+                  : (latestWt
+                    ? `歷史紀錄（${latestWt.date}）：體脂 ${Number.isFinite(latestWt.fat) ? `${latestWt.fat.toFixed(1)}%` : '--'} ｜ 骨骼肌 ${Number.isFinite(latestWt.muscle) ? `${latestWt.muscle.toFixed(1)} kg` : '--'}`
+                    : '尚無體重紀錄，可於「資料匯入」快速補登體重與體脂')}
               </div>
             </div>
 
@@ -29513,14 +29561,16 @@
                 <span class="text-xs font-bold text-slate-700">血壓分級與脈搏（近 ${epState.days} 天）</span>
                 <span class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-bold border ${bpTone.cls}">${safeEsc(bpTone.txt)}</span>
               </div>
-              <div class="flex items-baseline gap-2">
-                <span class="text-2xl font-extrabold text-slate-900 tabular-nums">${bpAvgSys !== null ? `${Math.round(bpAvgSys)}/${Math.round(bpAvgDia)}` : (latestBp ? `${latestBp.sys}/${latestBp.dia}` : '--')}</span>
-                <span class="text-xs text-slate-500">mmHg${bpWindow.length > 0 ? `（${bpWindow.length} 筆均值）` : ''}</span>
+              <div class="flex items-baseline gap-2 flex-wrap">
+                <span class="text-2xl font-extrabold text-slate-900 tabular-nums">${bpAvgSys !== null ? `${Math.round(bpAvgSys)}/${Math.round(bpAvgDia)}` : '--'}</span>
+                <span class="text-xs text-slate-500">${bpWindow.length > 0 ? `mmHg（${bpWindow.length} 筆均值）` : (latestBp ? `近 ${epState.days} 天無量測（歷史最新 ${latestBp.date}）` : 'mmHg')}</span>
               </div>
               <div class="text-[11px] text-slate-600 leading-relaxed tabular-nums">
-                ${latestBp
-                  ? `最新 ${latestBp.date}：${latestBp.sys}/${latestBp.dia} mmHg（${latestBp.cat}）${bpAvgPulse !== null ? ` ｜ 均脈搏 ${Math.round(bpAvgPulse)} bpm` : ''}`
-                  : '依台灣高血壓學會標準（120/80、130/80）自動分級標色'}
+                ${bpWindow.length > 0
+                  ? `最新 ${bpWindow[bpWindow.length - 1].date}：${bpWindow[bpWindow.length - 1].sys}/${bpWindow[bpWindow.length - 1].dia} mmHg（${bpWindow[bpWindow.length - 1].cat}）${bpAvgPulse !== null ? ` ｜ 均脈搏 ${Math.round(bpAvgPulse)} bpm` : ''}`
+                  : (latestBp
+                    ? `歷史最新 ${latestBp.date}：${latestBp.sys}/${latestBp.dia} mmHg（${latestBp.cat}），可切換較長區間檢視`
+                    : '依台灣高血壓學會標準（120/80、130/80）自動分級標色')}
               </div>
             </div>
           `;
@@ -29722,7 +29772,7 @@
             format: SNAPSHOT_FORMAT,
             version: SNAPSHOT_VERSION,
             app: 'Garmin運動數據分析',
-            appVersion: 'v37',
+            appVersion: 'v52',
             exportedAt: new Date().toISOString(),
             includeDetails,
             includeSecrets,
