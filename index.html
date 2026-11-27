@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Garmin運動數據分析 V50</title>
+  <title>Garmin運動數據分析 V51</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -73,7 +73,7 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
           </svg>
         </div>
-        <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight truncate">Garmin運動數據分析 <span class="text-brand-600">V50</span></h1>
+        <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight truncate">Garmin運動數據分析 <span class="text-brand-600">V51</span></h1>
       </div>
 
       <!-- 主標題右方顯眼「資料匯入」按鈕 -->
@@ -18068,6 +18068,15 @@
         const isRun = isRunningSport(summary);
         const isBike = isCyclingSport(summary);
         const isWalk = isWalkingSport(summary);
+        const spStr = String(summary.sport || '').toLowerCase().trim();
+        const subStr = String(summary.sub_sport || '').toLowerCase().trim();
+        const profStr = String(summary.sport_profile_name || '').toLowerCase().trim();
+        const isStationary =
+          !isRun && !isBike && !isWalk && (
+            spStr === 'training' || spStr === '10' || spStr === 'fitness_equipment' || spStr === '4' || spStr === '67' ||
+            subStr === 'strength_training' || subStr === '20' || subStr === '62' || subStr === 'yoga' || subStr === 'pilates' ||
+            /strength|肌力|重訓|核心|體能|瑜珈|皮拉提斯|冥想|正念|呼吸|伸展|stretch|hiit|cardio_training|fitness_equipment/.test(`${spStr} ${subStr} ${profStr}`)
+          );
 
         // 依運動類型設定物理極限速度與加速度門檻
         const maxPhysSpeedKmh = isBike ? (strict ? 68 : 78) : isWalk ? (strict ? 12 : 15) : (strict ? 25 : 29);
@@ -18385,6 +18394,8 @@
               (pwrPre !== null && pwrNow !== null && pwrPre - pwrNow >= 40);
 
             const isWarmupRise = (p1.el - t0) <= 75 && jumpVal > 0 && !isBounceBack && p1.hr <= 165;
+            const noMoveTelemetry = isStationary || (counts.spd === 0 && counts.pwr === 0 && !isRun && !isBike);
+            const extremeUnphysRate = rate >= (strict ? 11.0 : 13.0);
             if (isWarmupRise) {
               addEvent(
                 p1.el - t0,
@@ -18394,6 +18405,31 @@
                 `${Math.round(p0.hr)} -> ${Math.round(p1.hr)} bpm（起跑前 75 秒）`,
                 '剛起跑由靜止進入運動狀態，心率單調上升且無異常回彈，屬於正常暖身心血管啟動，非感測器誤差。'
               );
+            } else if (noMoveTelemetry) {
+              // 原地肌力／靜態訓練無速度與功率佐證：僅將「短秒回彈尖刺」或「超出生理極限變率」判為感測誤差；組間發力拉升與休息回落屬真實生理反應
+              if (isBounceBack || extremeUnphysRate) {
+                addEvent(
+                  p1.el - t0,
+                  '心率',
+                  'artifact',
+                  jumpVal > 0 ? '心率瞬時尖刺（測量誤差）' : '心率瞬間驟降（接觸不良）',
+                  `${Math.round(p0.hr)} -> ${Math.round(p1.hr)} bpm（變化 ${jumpVal > 0 ? '+' : ''}${Math.round(jumpVal)} bpm）`,
+                  isBounceBack
+                    ? '數秒內即回彈至原本水準，典型手腕彎曲壓迫或感測位移尖刺，非真實心臟反應。'
+                    : '單秒變化幅度超出生理極限，屬感測接觸不良或光學重鎖雜訊。'
+                );
+              } else {
+                addEvent(
+                  p1.el - t0,
+                  '心率',
+                  'physio',
+                  jumpVal > 0 ? '組間發力心率拉升' : '組間休息心率回落',
+                  `${Math.round(p0.hr)} -> ${Math.round(p1.hr)} bpm`,
+                  jumpVal > 0
+                    ? '原地肌力／間歇訓練之單組發力負荷引起之心率單向爬升，屬正常生理反應。'
+                    : '組間休息階段心率自然恢復下降（HRR），非感測器誤差。'
+                );
+              }
             } else if (isBounceBack || (jumpVal > 0 && !loadUp && rate >= hrRateSpikeThresh) || (jumpVal < 0 && !loadDown)) {
               addEvent(
                 p1.el - t0,
@@ -18589,10 +18625,11 @@
         // 維度 E：逐欄位缺失資料比例與完整度評分
         // =====================================================================
         const isIndoor = String(summary.sub_sport || '').toLowerCase() === 'treadmill' || counts.gps === 0;
+        const isStationaryEffective = isStationary || (counts.gps === 0 && counts.spd === 0 && !isRun && !isBike && !isWalk);
         const fieldSpecs = [
           { key: 'ts', name: '時間戳 (elapsed)', core: true, expected: true },
-          { key: 'gps', name: 'GPS 經緯度', core: !isIndoor, expected: !isIndoor },
-          { key: 'spd', name: '速度 / 配速', core: true, expected: true },
+          { key: 'gps', name: 'GPS 經緯度', core: !isIndoor && !isStationaryEffective, expected: !isIndoor && !isStationaryEffective },
+          { key: 'spd', name: '速度 / 配速', core: !isStationaryEffective, expected: !isStationaryEffective },
           { key: 'hr', name: '心率 (bpm)', core: true, expected: counts.hr > 0 },
           { key: 'cad', name: '步頻 / 踏頻', core: isRun, expected: counts.cad > 0 },
           { key: 'alt', name: '海拔高度', core: false, expected: counts.alt > 0 },
@@ -18683,31 +18720,35 @@
         const overallScore = Math.max(10, Math.min(100, Math.round(100 - penGps - penHr - penCad - penTs - penMiss)));
         const overallGrade = scoreToGradeDq(overallScore);
 
-        // 下游四大模組可用性評估
+        // 下游四大模組可用性評估（原地肌力／非跑步項目明確標示「不適用」，避免誤判為室內跑步機）
         const modImpacts = [
           {
             name: 'VDOT 跑力基準',
-            ok: gpsJumpArtifacts <= 2 && coreMissingPct < 5 && !isIndoor,
-            warn: isIndoor || gpsJumpArtifacts <= 5,
-            note: isIndoor ? '室內跑步機需留意校準' : gpsJumpArtifacts > 2 ? `含 ${gpsJumpArtifacts} 處 GPS 跳點` : 'GPS 與配速乾淨可靠',
+            na: !isRun,
+            ok: isRun && gpsJumpArtifacts <= 2 && coreMissingPct < 5 && !isIndoor,
+            warn: isRun && (isIndoor || gpsJumpArtifacts <= 5),
+            note: !isRun ? '非跑步項目（不適用）' : isIndoor ? '室內跑步機需留意校準' : gpsJumpArtifacts > 2 ? `含 ${gpsJumpArtifacts} 處 GPS 跳點` : 'GPS 與配速乾淨可靠',
           },
           {
             name: '心率區間 / TRIMP',
+            na: false,
             ok: counts.hr / n >= 0.95 && hrArtifactCount <= 2 && hrCadenceLockSec === 0,
             warn: counts.hr > 0 && hrCadenceLockSec < 60,
             note: counts.hr === 0 ? '缺少心率資料' : hrCadenceLockSec > 0 ? `疑步頻鎖定 ${fmtMmSs(hrCadenceLockSec)}` : hrArtifactCount > 2 ? `含 ${hrArtifactCount} 處心率誤差` : '心率訊號穩定可靠',
           },
           {
             name: '有氧解耦 (Pw:Hr)',
-            ok: counts.hr / n >= 0.95 && hrCadenceLockSec === 0 && gpsJumpArtifacts <= 2 && tsLongGapTotalSec < 180,
-            warn: counts.hr > 0,
-            note: hrCadenceLockSec > 0 ? '步頻鎖定會扭曲解耦率' : tsLongGapTotalSec >= 180 ? '長暫停較多影響穩態' : '適合計算有氧解耦',
+            na: isStationaryEffective,
+            ok: !isStationaryEffective && counts.hr / n >= 0.95 && hrCadenceLockSec === 0 && gpsJumpArtifacts <= 2 && tsLongGapTotalSec < 180,
+            warn: !isStationaryEffective && counts.hr > 0,
+            note: isStationaryEffective ? '原地肌力／靜態活動（不適用）' : hrCadenceLockSec > 0 ? '步頻鎖定會扭曲解耦率' : tsLongGapTotalSec >= 180 ? '長暫停較多影響穩態' : '適合計算有氧解耦',
           },
           {
             name: '跑姿經濟性分析',
+            na: !isRun,
             ok: isRun && (counts.gct > 0 || counts.vo > 0) && cadArtifactCount <= 3,
             warn: isRun && counts.cad > 0,
-            note: !isRun ? '非跑步活動' : (counts.gct === 0 && counts.vo === 0) ? '無進階跑姿動態欄位' : cadArtifactCount > 3 ? `含 ${cadArtifactCount} 處步頻異常` : '跑姿感測完整可靠',
+            note: !isRun ? '非跑步項目（不適用）' : (counts.gct === 0 && counts.vo === 0) ? '無進階跑姿動態欄位' : cadArtifactCount > 3 ? `含 ${cadArtifactCount} 處步頻異常` : '跑姿感測完整可靠',
           },
         ];
 
@@ -19060,12 +19101,14 @@
 
         dqUi.moduleImpactGrid.innerHTML = a.modImpacts
           .map((m) => {
-            const cls = m.ok
-              ? 'bg-emerald-50/70 border-emerald-200 text-emerald-900'
-              : m.warn
-                ? 'bg-amber-50/70 border-amber-200 text-amber-900'
-                : 'bg-rose-50/70 border-rose-200 text-rose-900';
-            const tag = m.ok ? '可信採用' : m.warn ? '留意誤差' : '不建議採用';
+            const cls = m.na
+              ? 'bg-slate-50 border-slate-200 text-slate-600'
+              : m.ok
+                ? 'bg-emerald-50/70 border-emerald-200 text-emerald-900'
+                : m.warn
+                  ? 'bg-amber-50/70 border-amber-200 text-amber-900'
+                  : 'bg-rose-50/70 border-rose-200 text-rose-900';
+            const tag = m.na ? '不適用' : m.ok ? '可信採用' : m.warn ? '留意誤差' : '不建議採用';
             return `
               <div class="rounded-lg border p-2.5 ${cls}">
                 <div class="flex items-center justify-between gap-1">
