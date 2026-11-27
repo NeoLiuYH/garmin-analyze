@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Garmin運動數據分析 V49</title>
+  <title>Garmin運動數據分析 V50</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -73,7 +73,7 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
           </svg>
         </div>
-        <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight truncate">Garmin運動數據分析 <span class="text-brand-600">V49</span></h1>
+        <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight truncate">Garmin運動數據分析 <span class="text-brand-600">V50</span></h1>
       </div>
 
       <!-- 主標題右方顯眼「資料匯入」按鈕 -->
@@ -3413,7 +3413,7 @@
           <div class="flex items-start justify-between gap-2">
             <div>
               <h3 class="text-sm font-bold text-slate-900">五維跑姿經濟性雷達圖</h3>
-              <p class="text-[11px] text-slate-500">外圈為菁英 S 級，藍面為歷史均值、紅線為選定場次</p>
+              <p class="text-[11px] text-slate-500">外圈 100 分（S 級）；藍面／藍字為歷史均值、紅線／紅字為選定場次，已依配速校正慢跑門檻</p>
             </div>
             <div class="flex flex-col items-end gap-1 text-[11px] text-slate-600 shrink-0">
               <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-sky-500/30 border border-sky-600 inline-block"></span>歷史平均</span>
@@ -15112,14 +15112,19 @@
         return { grade: 'D', score: clamp(score, 12, 37), label: '過低警示', tip: '步頻過低會顯著放大單步衝擊與關節負擔，優先縮短步幅、加快換腳。' };
       }
 
-      function rateGct(gct) {
-        if (!Number.isFinite(gct)) return { grade: '--', score: null, label: '無資料', tip: '缺少觸地時間數據。' };
-        const score = clamp(Math.round(((325 - gct) / (325 - 195)) * 100), 10, 100);
-        if (gct <= 208) return { grade: 'S', score: Math.max(92, score), label: '菁英極短觸地', tip: '足踝剛性與肌腱回彈極佳，能量損耗極低。' };
-        if (gct <= 240) return { grade: 'A', score: clamp(score, 76, 91), label: '優秀輕快離地', tip: '落地即拉起，具備良好下肢彈性儲能效率。' };
-        if (gct <= 272) return { grade: 'B', score: clamp(score, 58, 75), label: '良好有氧觸地', tip: '穩定的市民跑者水準；加入跳繩或短坡跑可再縮短觸地。' };
-        if (gct <= 305) return { grade: 'C', score: clamp(score, 38, 57), label: '觸地偏長', tip: '腳掌停留地面時間較久，建議減少腳跟過度煞車並強化小腿剛性。' };
-        return { grade: 'D', score: clamp(score, 12, 37), label: '貼地沉重', tip: '觸地過長導致推進拖泥帶水，應搭配提高步頻與足踝彈性訓練。' };
+      function rateGct(gct, spdKmh) {
+        if (!Number.isFinite(gct)) return { grade: '--', score: null, label: '無資料', tip: '缺少觸地時間數據。', paceAdjusted: false };
+        // 配速校正：以 11.5 km/h（約 5:13/km）為標準門檻；輕鬆有氧慢跑（5.5–11.5 km/h）觸地自然略長，平滑校正避免誤罰慢跑
+        const hasPaceAdj = Number.isFinite(spdKmh) && spdKmh >= 5.5 && spdKmh < 11.5;
+        const gctOffset = hasPaceAdj ? clamp((11.5 - spdKmh) * 11, 0, 42) : 0;
+        const effGct = gct - gctOffset;
+        const score = clamp(Math.round(((325 - effGct) / (325 - 195)) * 100), 10, 100);
+        const adjNote = gctOffset >= 8 ? `（已依配速 ${spdKmh.toFixed(1)} km/h 校正 -${Math.round(gctOffset)} ms）` : '';
+        if (effGct <= 208) return { grade: 'S', score: Math.max(92, score), label: '菁英極短觸地', tip: `足踝剛性與肌腱回彈極佳，能量損耗極低。${adjNote}`, paceAdjusted: gctOffset >= 8, offset: gctOffset };
+        if (effGct <= 240) return { grade: 'A', score: clamp(score, 76, 91), label: '優秀輕快離地', tip: `落地即拉起，具備良好下肢彈性儲能效率。${adjNote}`, paceAdjusted: gctOffset >= 8, offset: gctOffset };
+        if (effGct <= 272) return { grade: 'B', score: clamp(score, 58, 75), label: '良好有氧觸地', tip: `穩定的市民跑者水準；加入跳繩或短坡跑可再縮短觸地。${adjNote}`, paceAdjusted: gctOffset >= 8, offset: gctOffset };
+        if (effGct <= 305) return { grade: 'C', score: clamp(score, 38, 57), label: '觸地偏長', tip: `腳掌停留地面時間較久，建議減少腳跟過度煞車並強化小腿剛性。${adjNote}`, paceAdjusted: gctOffset >= 8, offset: gctOffset };
+        return { grade: 'D', score: clamp(score, 12, 37), label: '貼地沉重', tip: `觸地過長導致推進拖泥帶水，應搭配提高步頻與足踝彈性訓練。${adjNote}`, paceAdjusted: gctOffset >= 8, offset: gctOffset };
       }
 
       function rateVo(voMm) {
@@ -15133,14 +15138,19 @@
         return { grade: 'D', score: clamp(score, 12, 37), label: '明顯上下彈跳', tip: '過度垂直跳動增加耗氧與膝蓋負荷，需強化核心抗晃動與縮小步幅。' };
       }
 
-      function rateVr(vrPct) {
-        if (!Number.isFinite(vrPct)) return { grade: '--', score: null, label: '無資料', tip: '缺少垂直移動比數據。' };
-        const score = clamp(Math.round(((10.8 - vrPct) / (10.8 - 5.5)) * 100), 10, 100);
-        if (vrPct <= 6.1) return { grade: 'S', score: Math.max(92, score), label: '菁英推進效率', tip: '每單位上下起伏換取極長水平步幅，經濟性頂尖。' };
-        if (vrPct <= 7.4) return { grade: 'A', score: clamp(score, 76, 91), label: '優秀省力比例', tip: '垂直晃動與步幅比例協調，長距離續航省能。' };
-        if (vrPct <= 8.6) return { grade: 'B', score: clamp(score, 58, 75), label: '良好均衡水準', tip: '中上跑姿經濟性，隨著肌力與配速成長將進一步下降。' };
-        if (vrPct <= 9.8) return { grade: 'C', score: clamp(score, 38, 57), label: '經濟性偏弱', tip: '相對步幅而言上下晃動偏高，可透過穩定核心與微幅加速步頻改善。' };
-        return { grade: 'D', score: clamp(score, 12, 37), label: '效率過低警示', tip: '垂直能耗佔比過高，建議優先練習「腳落地在重心正下方」避免原地彈跳。' };
+      function rateVr(vrPct, spdKmh) {
+        if (!Number.isFinite(vrPct)) return { grade: '--', score: null, label: '無資料', tip: '缺少垂直移動比數據。', paceAdjusted: false };
+        // 配速校正：垂直移動比 = 垂直振幅 ÷ 步幅；有氧慢跑步幅天生較短，即使振幅達 A 級也會使比值自然上升
+        const hasPaceAdj = Number.isFinite(spdKmh) && spdKmh >= 5.5 && spdKmh < 11.5;
+        const vrOffset = hasPaceAdj ? clamp((11.5 - spdKmh) * 0.65, 0, 2.4) : 0;
+        const effVr = vrPct - vrOffset;
+        const score = clamp(Math.round(((10.8 - effVr) / (10.8 - 5.5)) * 100), 10, 100);
+        const adjNote = vrOffset >= 0.4 ? `（已依配速 ${spdKmh.toFixed(1)} km/h 校正 -${vrOffset.toFixed(1)}%）` : '';
+        if (effVr <= 6.1) return { grade: 'S', score: Math.max(92, score), label: '菁英推進效率', tip: `每單位上下起伏換取極長水平步幅，經濟性頂尖。${adjNote}`, paceAdjusted: vrOffset >= 0.4, offset: vrOffset };
+        if (effVr <= 7.4) return { grade: 'A', score: clamp(score, 76, 91), label: '優秀省力比例', tip: `垂直晃動與步幅比例協調，長距離續航省能。${adjNote}`, paceAdjusted: vrOffset >= 0.4, offset: vrOffset };
+        if (effVr <= 8.6) return { grade: 'B', score: clamp(score, 58, 75), label: '良好均衡水準', tip: `在目前配速下跑姿經濟性均衡，速度拉開時比值將自然下降。${adjNote}`, paceAdjusted: vrOffset >= 0.4, offset: vrOffset };
+        if (effVr <= 9.8) return { grade: 'C', score: clamp(score, 38, 57), label: '經濟性偏弱', tip: `扣除配速影響後上下晃動仍略高，可透過穩定核心與微幅加快步頻改善。${adjNote}`, paceAdjusted: vrOffset >= 0.4, offset: vrOffset };
+        return { grade: 'D', score: clamp(score, 12, 37), label: '效率過低警示', tip: `垂直能耗佔比明顯偏高，建議優先練習「腳落地在重心正下方」避免原地彈跳。${adjNote}`, paceAdjusted: vrOffset >= 0.4, offset: vrOffset };
       }
 
       function rateStepLength(stepM, cad, gct, vrPct, heightCm) {
@@ -15216,11 +15226,16 @@
         };
       }
 
-      function computeOverallProfile(metrics, heightCm) {
+      function computeOverallProfile(metrics, heightCm, spdKmh) {
+        const mechSpd = Number.isFinite(metrics.cad) && Number.isFinite(metrics.stepM)
+          ? (metrics.cad * metrics.stepM * 60) / 1000
+          : null;
+        const effSpdKmh = Number.isFinite(spdKmh) && spdKmh >= 4 && spdKmh <= 28 ? spdKmh : mechSpd;
+
         const rCad = rateCadence(metrics.cad);
-        const rGct = rateGct(metrics.gct);
+        const rGct = rateGct(metrics.gct, effSpdKmh);
         const rVo = rateVo(metrics.voMm);
-        const rVr = rateVr(metrics.vrPct);
+        const rVr = rateVr(metrics.vrPct, effSpdKmh);
         const rStep = rateStepLength(metrics.stepM, metrics.cad, metrics.gct, metrics.vrPct, heightCm);
 
         const weightedItems = [
@@ -15228,7 +15243,7 @@
           { key: 'gct', name: '觸地時間', w: 0.25, r: rGct },
           { key: 'cad', name: '步頻', w: 0.20, r: rCad },
           { key: 'vo', name: '垂直振幅', w: 0.15, r: rVo },
-          { key: 'step', name: '步幅經濟性', w: 0.10, r: rStep },
+          { key: 'step', name: '步幅協調', w: 0.10, r: rStep },
         ].filter((x) => Number.isFinite(x.r.score));
 
         let totalScore = null;
@@ -15480,13 +15495,13 @@
             // 至少須有一項跑姿指標（多數手錶至少有步頻）
             if (cad === null && gct === null && voMm === null && vrPct === null && stepM === null) continue;
 
-            const metrics = { cad, gct, voMm, vrPct, stepM };
-            const profile = computeOverallProfile(metrics, heightCm);
-
             const distKm = parsePosNum(s.distance_km);
             const timerSec = parsePosNum(s.timer_time_sec);
             const avgSpdKmh = parsePosNum(s.avg_speed_kmh) || (distKm && timerSec ? (distKm / (timerSec / 3600)) : null);
             const paceSec = avgSpdKmh && avgSpdKmh > 0.5 ? 3600 / avgSpdKmh : (distKm && timerSec ? timerSec / distKm : null);
+
+            const metrics = { cad, gct, voMm, vrPct, stepM };
+            const profile = computeOverallProfile(metrics, heightCm, avgSpdKmh);
             const avgHr = parsePosNum(s.avg_hr_bpm);
             const avgPower = parsePosNum(s.avg_power_w);
 
@@ -15539,9 +15554,28 @@
             vrPct: avgField((m) => m.vrPct),
             stepM: avgField((m) => m.stepM),
           };
+          // 計算配對場次之平均跑速與衍生力學（避免不同感測欄位缺漏時分母不一致）
+          const avgProp = (getter) => {
+            let sum = 0, cnt = 0;
+            for (let i = 0; i < items.length; i++) {
+              const v = getter(items[i]);
+              if (v !== null && Number.isFinite(v)) { sum += v; cnt++; }
+            }
+            return cnt > 0 ? sum / cnt : null;
+          };
+          const avgSpdAll = avgProp((it) => it.avgSpdKmh);
+          const avgProfile = computeOverallProfile(avgMetrics, heightCm, avgSpdAll);
+          const pairedFlight = avgProp((it) => it.profile.flightMs);
+          const pairedDuty = avgProp((it) => it.profile.dutyPct);
+          const pairedMechSpd = avgProp((it) => it.profile.mechSpeedKmh);
+          if (pairedFlight !== null) avgProfile.flightMs = pairedFlight;
+          if (pairedDuty !== null) avgProfile.dutyPct = pairedDuty;
+          if (pairedMechSpd !== null) avgProfile.mechSpeedKmh = pairedMechSpd;
+
           avgSummary = {
             metrics: avgMetrics,
-            profile: computeOverallProfile(avgMetrics, heightCm),
+            avgSpdKmh: avgSpdAll,
+            profile: avgProfile,
           };
 
           // 決定目前選定場次
@@ -15722,16 +15756,17 @@
 
       function renderRadarSvg(avgProf, curProf) {
         const axes = [
-          { label: '步頻', avg: avgProf.rCad.score, cur: curProf.rCad.score },
-          { label: '觸地時間', avg: avgProf.rGct.score, cur: curProf.rGct.score },
-          { label: '垂直振幅', avg: avgProf.rVo.score, cur: curProf.rVo.score },
-          { label: '垂直移動比', avg: avgProf.rVr.score, cur: curProf.rVr.score },
-          { label: '步幅經濟性', avg: avgProf.rStep.score, cur: curProf.rStep.score },
+          { label: '步頻', avg: avgProf.rCad.score, cur: curProf.rCad.score, avgG: avgProf.rCad.grade, curG: curProf.rCad.grade },
+          { label: '觸地時間', avg: avgProf.rGct.score, cur: curProf.rGct.score, avgG: avgProf.rGct.grade, curG: curProf.rGct.grade },
+          { label: '垂直振幅', avg: avgProf.rVo.score, cur: curProf.rVo.score, avgG: avgProf.rVo.grade, curG: curProf.rVo.grade },
+          { label: '垂直移動比', avg: avgProf.rVr.score, cur: curProf.rVr.score, avgG: avgProf.rVr.grade, curG: curProf.rVr.grade },
+          { label: '步幅協調', avg: avgProf.rStep.score, cur: curProf.rStep.score, avgG: avgProf.rStep.grade, curG: curProf.rStep.grade },
         ];
 
-        const size = 280;
-        const cx = 140;
-        const cy = 142;
+        const W = 380;
+        const H = 282;
+        const cx = 190;
+        const cy = 148;
         const maxR = 92;
         const n = axes.length;
 
@@ -15741,32 +15776,62 @@
           return [cx + r * Math.cos(ang), cy + r * Math.sin(ang)];
         };
 
-        // 同心五邊形網格 (25, 50, 75, 100)
+        // 同心五邊形網格 (25, 50, 75, 100) 與中軸刻度標示
         const rings = [25, 50, 75, 100]
           .map((lvl) => {
             const ptsStr = axes.map((_, i) => pt(i, lvl).map((v) => v.toFixed(1)).join(',')).join(' ');
-            return `<polygon points="${ptsStr}" fill="none" stroke="#e2e8f0" stroke-width="${lvl === 100 ? 1.3 : 1}" />`;
+            const tick = lvl === 50 || lvl === 100
+              ? `<text x="${(cx + 4).toFixed(1)}" y="${(cy - maxR * (lvl / 100) + 10).toFixed(1)}" font-size="8.5" fill="#94a3b8">${lvl}</text>`
+              : '';
+            return `<polygon points="${ptsStr}" fill="${lvl === 100 ? '#f8fafc' : 'none'}" stroke="#e2e8f0" stroke-width="${lvl === 100 ? 1.3 : 1}" />${tick}`;
           })
           .join('');
 
-        // 輻射軸線與標籤
+        // 輻射軸線與雙行標籤（充足左右留白，徹底避免標籤裁切，並標註均／選分數）
         const spokes = axes
           .map((a, i) => {
             const [x2, y2] = pt(i, 100);
-            const [lx, ly] = pt(i, 124);
-            const anchor = Math.abs(lx - cx) < 10 ? 'middle' : lx > cx ? 'start' : 'end';
+            const [lx0, ly0] = pt(i, 118);
+            let lx = lx0;
+            let ly = ly0;
+            let anchor = 'middle';
+            if (i === 0) {
+              ly = cy - maxR - 22;
+              anchor = 'middle';
+            } else if (i === 1) {
+              lx = cx + maxR * Math.cos(-Math.PI / 2 + (2 * Math.PI) / 5) + 14;
+              ly = cy + maxR * Math.sin(-Math.PI / 2 + (2 * Math.PI) / 5) - 2;
+              anchor = 'start';
+            } else if (i === 4) {
+              lx = cx + maxR * Math.cos(-Math.PI / 2 + (8 * Math.PI) / 5) - 14;
+              ly = cy + maxR * Math.sin(-Math.PI / 2 + (8 * Math.PI) / 5) - 2;
+              anchor = 'end';
+            } else if (i === 2) {
+              lx = cx + maxR * Math.cos(-Math.PI / 2 + (4 * Math.PI) / 5) + 8;
+              ly = cy + maxR * Math.sin(-Math.PI / 2 + (4 * Math.PI) / 5) + 16;
+              anchor = 'start';
+            } else if (i === 3) {
+              lx = cx + maxR * Math.cos(-Math.PI / 2 + (6 * Math.PI) / 5) - 8;
+              ly = cy + maxR * Math.sin(-Math.PI / 2 + (6 * Math.PI) / 5) + 16;
+              anchor = 'end';
+            }
+            const avgTxt = Number.isFinite(a.avg) ? `${a.avg}` : '--';
+            const curTxt = Number.isFinite(a.cur) ? `${a.cur}` : '--';
             return `
               <line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#cbd5e1" stroke-width="1" />
-              <text x="${lx.toFixed(1)}" y="${(ly + 3.5).toFixed(1)}" text-anchor="${anchor}" font-size="11" font-weight="600" fill="#334155">${a.label}</text>
+              <text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" font-size="11.5" font-weight="700" fill="#1e293b">${a.label}</text>
+              <text x="${lx.toFixed(1)}" y="${(ly + 13).toFixed(1)}" text-anchor="${anchor}" font-size="9.5" font-weight="600" fill="#64748b"><tspan fill="#0284c7">${avgTxt}</tspan> / <tspan fill="#e11d48">${curTxt}</tspan></text>
             `;
           })
           .join('');
 
-        const makePoly = (key, fill, stroke, strokeW, dash) => {
+        const makePoly = (key, gradeKey, seriesName, fill, stroke, strokeW, dash) => {
           const coords = axes.map((a, i) => pt(i, Number.isFinite(a[key]) ? a[key] : 0));
           const ptsStr = coords.map((c) => `${c[0].toFixed(1)},${c[1].toFixed(1)}`).join(' ');
           const dots = coords
-            .map((c, i) => Number.isFinite(axes[i][key]) ? `<circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="3" fill="${stroke}" />` : '')
+            .map((c, i) => Number.isFinite(axes[i][key])
+              ? `<circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="3.4" fill="${stroke}" stroke="#ffffff" stroke-width="1"><title>${axes[i].label}（${seriesName}）：${axes[i][key]} 分（${axes[i][gradeKey]} 級）</title></circle>`
+              : '')
             .join('');
           return `
             <polygon points="${ptsStr}" fill="${fill}" stroke="${stroke}" stroke-width="${strokeW}" ${dash ? `stroke-dasharray="${dash}"` : ''} />
@@ -15775,11 +15840,11 @@
         };
 
         rdUi.radarSvgWrap.innerHTML = `
-          <svg viewBox="0 0 ${size} ${size}" class="w-full max-w-[290px] h-auto select-none" role="img" aria-label="五維跑姿經濟性雷達圖">
+          <svg viewBox="0 0 ${W} ${H}" class="w-full max-w-[380px] h-auto select-none" role="img" aria-label="五維跑姿經濟性雷達圖">
             ${rings}
             ${spokes}
-            ${makePoly('avg', 'rgba(2,132,199,0.22)', '#0284c7', 2, '')}
-            ${makePoly('cur', 'rgba(225,29,72,0.12)', '#e11d48', 1.8, '4 3')}
+            ${makePoly('avg', 'avgG', '歷史平均', 'rgba(2,132,199,0.22)', '#0284c7', 2, '')}
+            ${makePoly('cur', 'curG', '選定場次', 'rgba(225,29,72,0.12)', '#e11d48', 1.8, '4 3')}
           </svg>
         `;
       }
@@ -15788,42 +15853,62 @@
         const am = avgData.metrics;
         const ap = avgData.profile;
         const cm = curData.metrics;
+        const cp = curData.profile;
+
+        const fmtDelta = (curV, avgV, dec, unit, lowerBetter) => {
+          if (!Number.isFinite(curV) || !Number.isFinite(avgV)) return '';
+          const d = curV - avgV;
+          if (Math.abs(d) < Math.pow(10, -dec) * 0.5) return '<span class="text-slate-400">持平</span>';
+          const better = lowerBetter ? d < 0 : d > 0;
+          const cls = better ? 'text-emerald-700 font-semibold' : 'text-rose-600 font-semibold';
+          return `<span class="${cls}">${d > 0 ? '+' : ''}${d.toFixed(dec)}${unit}</span>`;
+        };
 
         const cards = [
           {
-            title: '平均步頻',
+            title: '步頻',
             val: am.cad !== null ? `${Math.round(am.cad)} spm` : '--',
             cur: cm.cad !== null ? `${Math.round(cm.cad)} spm` : '--',
+            deltaHtml: fmtDelta(cm.cad, am.cad, 0, '', false),
             r: ap.rCad,
+            cr: cp.rCad,
             ideal: '建議 170–185 spm',
           },
           {
-            title: '觸地時間 (GCT)',
+            title: '觸地時間',
             val: am.gct !== null ? `${am.gct.toFixed(1)} ms` : '--',
             cur: cm.gct !== null ? `${cm.gct.toFixed(1)} ms` : '--',
+            deltaHtml: fmtDelta(cm.gct, am.gct, 1, '', true),
             r: ap.rGct,
-            ideal: '優秀 <= 240 ms',
+            cr: cp.rGct,
+            ideal: ap.rGct.paceAdjusted ? '已依配速校正' : '優秀 <= 240 ms',
           },
           {
             title: '垂直振幅',
             val: am.voMm !== null ? `${(am.voMm / 10).toFixed(2)} cm` : '--',
             cur: cm.voMm !== null ? `${(cm.voMm / 10).toFixed(2)} cm` : '--',
+            deltaHtml: fmtDelta(cm.voMm !== null ? cm.voMm / 10 : null, am.voMm !== null ? am.voMm / 10 : null, 2, '', true),
             r: ap.rVo,
+            cr: cp.rVo,
             ideal: '優秀 <= 8.3 cm',
           },
           {
             title: '垂直移動比',
             val: am.vrPct !== null ? `${am.vrPct.toFixed(2)}%` : '--',
             cur: cm.vrPct !== null ? `${cm.vrPct.toFixed(2)}%` : '--',
+            deltaHtml: fmtDelta(cm.vrPct, am.vrPct, 2, '%', true),
             r: ap.rVr,
-            ideal: '優秀 <= 7.4%',
+            cr: cp.rVr,
+            ideal: ap.rVr.paceAdjusted ? '已依配速校正' : '優秀 <= 7.4%',
           },
           {
-            title: '平均步幅',
+            title: '步幅協調',
             val: am.stepM !== null ? `${am.stepM.toFixed(2)} m` : '--',
             cur: cm.stepM !== null ? `${cm.stepM.toFixed(2)} m` : '--',
+            deltaHtml: fmtDelta(cm.stepM, am.stepM, 2, '', false),
             r: ap.rStep,
-            ideal: '依配速自然延展',
+            cr: cp.rStep,
+            ideal: '依配速自然協調',
           },
         ];
 
@@ -15833,19 +15918,22 @@
             <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between space-y-2.5${idx === 4 ? ' col-span-2 md:col-span-1' : ''}">
               <div>
                 <div class="flex items-center justify-between gap-2">
-                  <span class="text-xs font-semibold text-slate-500">${c.title}</span>
-                  <span class="inline-flex px-2 py-0.5 rounded text-[11px] font-bold border ${gradeBadgeCls(c.r.grade)}">${c.r.grade} 級</span>
+                  <span class="text-xs font-semibold text-slate-600">${c.title}</span>
+                  <span class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-bold border ${gradeBadgeCls(c.r.grade)}">${c.r.grade} 級</span>
                 </div>
                 <div class="mt-2 text-2xl font-bold text-slate-900 tabular-nums">${c.val}</div>
-                <div class="mt-0.5 text-[11px] text-slate-500 tabular-nums">選定場次：${c.cur}</div>
+                <div class="mt-1 flex items-center justify-between gap-1 text-[11px] text-slate-500 tabular-nums">
+                  <span>選定：${c.cur}${c.deltaHtml ? ` (${c.deltaHtml})` : ''}</span>
+                  ${c.cr && c.cr.grade !== '--' ? `<span class="inline-flex px-1.5 py-0.2 rounded text-[10px] font-bold border ${gradeBadgeCls(c.cr.grade)}">${c.cr.grade}</span>` : ''}
+                </div>
               </div>
               <div class="space-y-1.5">
                 <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
                   <div class="${gradeBarColor(c.r.grade)} h-1.5 rounded-full" style="width: ${c.r.score ?? 0}%"></div>
                 </div>
-                <div class="flex items-center justify-between text-[11px]">
-                  <span class="font-semibold text-slate-700">${c.r.label}</span>
-                  <span class="text-slate-400">${c.ideal}</span>
+                <div class="flex items-center justify-between gap-1 text-[11px]">
+                  <span class="font-semibold text-slate-700 truncate">${c.r.label}</span>
+                  <span class="text-slate-400 shrink-0">${c.ideal}</span>
                 </div>
               </div>
             </div>
