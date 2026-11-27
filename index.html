@@ -621,19 +621,6 @@
         </div>
       </section>
 
-      <!-- 進階數據分頁快捷通道（想看原始專業數據時一鍵跳轉） -->
-      <div class="bg-white rounded-xl border border-slate-200 px-5 py-3.5 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <span class="text-xs font-semibold text-slate-500">想進一步查看專業細項與原始曲線？</span>
-        <div id="ovQuickLinksBar" class="flex flex-wrap items-center gap-2">
-          <button type="button" data-ov-jump="analysis" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-brand-50 text-slate-700 hover:text-brand-700 transition-colors">心率區間</button>
-          <button type="button" data-ov-jump="decoupling" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-brand-50 text-slate-700 hover:text-brand-700 transition-colors">解耦分析</button>
-          <button type="button" data-ov-jump="load" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-brand-50 text-slate-700 hover:text-brand-700 transition-colors">訓練負荷</button>
-          <button type="button" data-ov-jump="dynamics" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-brand-50 text-slate-700 hover:text-brand-700 transition-colors">跑姿分析</button>
-          <button type="button" data-ov-jump="elevation" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-brand-50 text-slate-700 hover:text-brand-700 transition-colors">地形爬升</button>
-          <button type="button" data-ov-jump="quality" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-brand-50 text-slate-700 hover:text-brand-700 transition-colors">數據品質</button>
-        </div>
-      </div>
-
     </div>
   </section>
 
@@ -2175,15 +2162,6 @@
       </div>
     </div>
 
-    <!-- 等效完賽成績推估（精簡橫向六格卡片） -->
-    <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-3">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-        <h3 class="text-sm sm:text-base font-bold text-slate-900">同等跑力完賽預測</h3>
-        <span class="text-xs text-slate-500">依目前採用基準 VDOT 推估（假設平路與對應專項耐力）</span>
-      </div>
-      <div id="rzPredictTableBody" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 tabular-nums"></div>
-    </div>
-
     <!-- 已匯入跑步紀錄之品質標記、基準指定與心率 × 配速檢核（預設收合，點擊展開） -->
     <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
       <div class="px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
@@ -2932,7 +2910,6 @@
     </div>
   </section>
 
-
   <!-- FIT 跑姿經濟性動態分析分頁 -->
   <section id="rdPanelDynamics" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
@@ -3437,7 +3414,6 @@
 
     </div>
   </section>
-
 
   <!-- 逐秒數據品質檢查分頁 (v9) -->
   <section id="dqPanelQuality" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
@@ -6917,7 +6893,6 @@
         hrTableBody: document.getElementById('rzHrTableBody'),
         paceTableSub: document.getElementById('rzPaceTableSub'),
         paceTableBody: document.getElementById('rzPaceTableBody'),
-        predictTableBody: document.getElementById('rzPredictTableBody'),
         runMatchSummary: document.getElementById('rzRunMatchSummary'),
         btnToggleAudit: document.getElementById('rzBtnToggleAudit'),
         auditToggleText: document.getElementById('rzAuditToggleText'),
@@ -8703,7 +8678,6 @@
           .join('');
       }
 
-
       // =========================================================================
       // 心率區間實際時間分布計算與視覺化引擎 (v8)
       // =========================================================================
@@ -9373,7 +9347,6 @@
         if (!paceZones || !selectedRun) {
           ui.paceTableSub.textContent = '依目前採用之可持續訓練基準 VDOT 反推各訓練課表精確配速邊界';
           ui.paceTableBody.innerHTML = '<tr><td colspan="5" class="px-4 py-8 text-center text-xs text-slate-500">尚無配速區間資料。請先匯入符合品質門檻的跑步紀錄，或於下方手動指定基準活動。</td></tr>';
-          ui.predictTableBody.innerHTML = '<div class="col-span-full py-6 text-center text-xs text-slate-500">建立有效 VDOT 基準後自動推估完賽成績</div>';
           return;
         }
 
@@ -9396,28 +9369,6 @@
             </tr>
           `
           )
-          .join('');
-
-        const distances = [
-          { name: '1.5K 測驗', m: 1500 },
-          { name: '3K 測驗', m: 3000 },
-          { name: '5K 路跑', m: 5000 },
-          { name: '10K 路跑', m: 10000 },
-          { name: '半程馬拉松 (21.1K)', m: 21097.5 },
-          { name: '全程馬拉松 (42.2K)', m: 42195 },
-        ];
-        ui.predictTableBody.innerHTML = distances
-          .map((d) => {
-            const predSec = predictTimeSecForDistance(selectedRun.vdot, d.m);
-            const paceSec = predSec / (d.m / 1000);
-            return `
-              <div class="rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2.5 flex flex-col justify-between">
-                <div class="text-[11px] font-semibold text-slate-500 truncate">${d.name}</div>
-                <div class="mt-1 text-base font-bold text-slate-900">${formatHms(predSec)}</div>
-                <div class="mt-0.5 text-[11px] font-medium text-brand-700">${formatPaceSec(paceSec)} /km</div>
-              </div>
-            `;
-          })
           .join('');
       }
 
@@ -9799,8 +9750,6 @@
         ui.tabAnalysis.addEventListener('click', () => switchTab('analysis'));
         ui.btnGoImport.addEventListener('click', () => switchTab('import'));
 
-
-
         ui.hrMax.addEventListener('input', () => {
           prefs.hrMax = ui.hrMax.value;
           prefs.hrMaxManual = ui.hrMax.value.trim() !== '';
@@ -10109,8 +10058,6 @@
           savePrefs();
           reEvaluateAndRender();
         });
-
-
 
         window.addEventListener('garmin:data-updated', (evt) => {
           detailQualityCache.clear();
@@ -11111,7 +11058,6 @@
         const hasAny = filteredRuns.length > 0;
         adUi.noDataBanner.classList.toggle('hidden', hasAny);
 
-
         if (!hasAny) {
           if (computedRuns.length > 0) {
             adUi.noDataText.textContent = `目前本機共有 ${computedRuns.length} 筆可分析跑步，但皆不符合目前的篩選條件（指標模式、時間門檻或低干擾過濾）。請調整上方下拉選單以檢視。`;
@@ -11864,8 +11810,6 @@
           }
         });
 
-
-
         adUi.metricMode.value = adPrefs.metricMode;
         adUi.warmupMin.value = String(adPrefs.warmupMin);
         adUi.gradeThresh.value = String(adPrefs.gradeThresh);
@@ -11939,8 +11883,6 @@
           renderSingleRun(picked);
           renderHistoryTable();
         });
-
-
 
         window.addEventListener('garmin:data-updated', (evt) => {
           adDirty = true;
@@ -12721,7 +12663,6 @@
         tlUi.noDataBanner.classList.add('hidden');
         tlUi.mainContent.classList.remove('hidden');
 
-
         const { latest, totalDays, activeModel, weekLoad, prevWeekLoad, weekWowPct, monotony, strain } = res;
         const acwrRating = rateAcwr(latest.acwr, totalDays, latest.ewma28);
         const tsbRating = rateTsb(latest.tsb);
@@ -13115,7 +13056,6 @@
           .join('');
       }
 
-
       // 渲染總診斷橫幅內的「最新生理恢復快照條」
       function renderRecoveryStrip(snap) {
         if (!tlUi.recStrip) return;
@@ -13481,8 +13421,6 @@
           }
         });
 
-
-
         tlUi.sportScope.value = tlPrefs.sportScope;
         tlUi.loadModel.value = tlPrefs.loadModel;
         tlUi.genderFactor.value = tlPrefs.gender;
@@ -13542,8 +13480,6 @@
             syncTrainingLoad();
           }
         });
-
-
 
         window.addEventListener('garmin:data-updated', (evt) => {
           tlDirty = true;
@@ -14290,7 +14226,6 @@
         rdUi.noDataBanner.classList.add('hidden');
         rdUi.mainContent.classList.remove('hidden');
 
-
         // 填充場次下拉選單
         rdUi.activitySelect.innerHTML = dynamicsRuns
           .map((item) => {
@@ -14826,7 +14761,6 @@
           })
           .join('');
       }
-
 
       // =========================================================================
       // 跨活動跑姿與效率整合分析引擎 (v13)
@@ -16287,8 +16221,6 @@
           }
         });
 
-
-
         rdUi.heightCm.value = rdPrefs.heightCm;
         rdUi.warmupMin.value = String(rdPrefs.warmupMin);
         rdUi.chartPair.value = rdPrefs.chartPair;
@@ -16350,8 +16282,6 @@
           renderDashboardRd();
           document.getElementById('rdFatigueCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
-
-
 
         window.addEventListener('garmin:data-updated', (evt) => {
           rdDirty = true;
@@ -17366,7 +17296,6 @@
         dqUi.noDataBanner.classList.add('hidden');
         dqUi.mainContent.classList.remove('hidden');
 
-
         // 更新分頁狀態徽章
         const avgScore = Math.round(scopedActivities.reduce((s, a) => s + a.overallScore, 0) / scopedActivities.length);
         const avgG = scoreToGradeDq(avgScore);
@@ -17797,8 +17726,6 @@
           }
         });
 
-
-
         if (!DQ_SCOPE_LABELS[dqPrefs.sportScope]) {
           dqPrefs.sportScope = 'all';
           saveDqPrefs();
@@ -17850,8 +17777,6 @@
             dqUi.mainContent.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }
         });
-
-
 
         window.addEventListener('garmin:data-updated', (evt) => {
           dqDirty = true;
@@ -20630,6 +20555,7 @@
         const bbCnt = countBy((r) => Number.isFinite(r.bb_high));
         const bbLatest = firstBy((r) => Number.isFinite(r.bb_high));
         const calCnt = countBy((r) => Number.isFinite(r.cal_total_kcal));
+        const calLatest = firstBy((r) => Number.isFinite(r.cal_total_kcal));
         const nutCnt = countBy((r) => Number.isFinite(r.nut_kcal));
         const nutLatest = firstBy((r) => Number.isFinite(r.nut_kcal) && r.nut_kcal >= 500) || firstBy((r) => Number.isFinite(r.nut_kcal));
         const tolCnt = healthState.weekly.length;
@@ -20638,18 +20564,23 @@
         const bpEvents = healthState.events.filter((e) => e.type === 'bp');
         const ftpCnt = healthState.ftp.length;
         const ftpLatest = ftpCnt > 0 ? healthState.ftp[0] : null;
+        const shortDate = (dt) => {
+          const s = String(dt || '').trim();
+          const m = s.match(/(\d{4}-\d{2}-\d{2})/);
+          return m ? m[1].slice(5) : s;
+        };
 
         const cards = [
-          { name: '1. 睡眠', cnt: `${sleepCnt} 天`, sub: sleepLatest ? `最新 ${sleepLatest.sleep_score} 分｜RHR ${sleepLatest.rhr_bpm ?? '-'}` : '建議匯入 4 週檔', ok: sleepCnt > 0 },
-          { name: '2. HRV 狀態', cnt: `${hrvCnt} 天`, sub: hrvLatest ? `單夜 ${hrvLatest.hrv_night_ms} ms (基線 ${hrvLatest.hrv_baseline_low ?? '-'}-${hrvLatest.hrv_baseline_high ?? '-'})` : '建議匯入 4 週檔', ok: hrvCnt > 0 },
-          { name: '3. 全日壓力', cnt: `${stressCnt} 天`, sub: stressLatest ? `最新均壓 ${stressLatest.stress_avg}` : '建議匯入 4 週檔', ok: stressCnt > 0 },
-          { name: '4. 身體能量', cnt: `${bbCnt} 天`, sub: bbLatest ? `最新 高${bbLatest.bb_high} / 低${bbLatest.bb_low}` : '建議匯入 4 週檔', ok: bbCnt > 0 },
-          { name: '5. 全日卡路里', cnt: `${calCnt} 天`, sub: healthState.staticCalMedian ? `靜態 BMR 中位 ${Math.round(healthState.staticCalMedian)}` : '選配（熱量平衡）', ok: calCnt > 0 },
-          { name: '6. 營養攝取', cnt: `${nutCnt} 天`, sub: nutLatest ? `最新 ${Math.round(nutLatest.nut_kcal)} kcal` : '選配（飲食記錄）', ok: nutCnt > 0 },
-          { name: '7. 跑步耐受度', cnt: `${tolCnt} 週`, sub: tolLatest ? `上限 ${tolLatest.tolerance_km} / 衝擊 ${tolLatest.impact_load_km} km` : '選配（12 週衝擊）', ok: tolCnt > 0 },
-          { name: '8. 體重 / 體脂', cnt: `${wtEvents.length} 筆`, sub: wtEvents[0] ? `最新 ${wtEvents[0].weight_kg} kg${wtEvents[0].body_fat_pct ? ` / ${wtEvents[0].body_fat_pct}%` : ''}` : 'CSV 或下方補登', ok: wtEvents.length > 0 },
-          { name: '9. 血壓', cnt: `${bpEvents.length} 筆`, sub: bpEvents[0] ? `最新 ${bpEvents[0].systolic}/${bpEvents[0].diastolic} (${bpEvents[0].category})` : 'CSV 或下方補登', ok: bpEvents.length > 0 },
-          { name: '10. 騎乘 FTP', cnt: `${ftpCnt} 筆`, sub: ftpLatest && ftpLatest.cycling_ftp_w ? `最新 ${ftpLatest.cycling_ftp_w} W (${ftpLatest.date.slice(5)})` : '低頻更新', ok: ftpCnt > 0 },
+          { name: '1. 睡眠', cnt: `${sleepCnt} 天`, sub: sleepLatest ? `最新 ${sleepLatest.sleep_score} 分｜RHR ${sleepLatest.rhr_bpm ?? '-'} (${shortDate(sleepLatest.date)})` : '建議匯入 4 週檔', ok: sleepCnt > 0 },
+          { name: '2. HRV 狀態', cnt: `${hrvCnt} 天`, sub: hrvLatest ? `單夜 ${hrvLatest.hrv_night_ms} ms (${shortDate(hrvLatest.date)})` : '建議匯入 4 週檔', ok: hrvCnt > 0 },
+          { name: '3. 全日壓力', cnt: `${stressCnt} 天`, sub: stressLatest ? `最新均壓 ${stressLatest.stress_avg} (${shortDate(stressLatest.date)})` : '建議匯入 4 週檔', ok: stressCnt > 0 },
+          { name: '4. 身體能量', cnt: `${bbCnt} 天`, sub: bbLatest ? `高${bbLatest.bb_high}/低${bbLatest.bb_low} (${shortDate(bbLatest.date)})` : '建議匯入 4 週檔', ok: bbCnt > 0 },
+          { name: '5. 全日卡路里', cnt: `${calCnt} 天`, sub: calLatest ? `最新 ${Math.round(calLatest.cal_total_kcal)} kcal (${shortDate(calLatest.date)})` : (healthState.staticCalMedian ? `靜態 BMR 中位 ${Math.round(healthState.staticCalMedian)}` : '選配（熱量平衡）'), ok: calCnt > 0 },
+          { name: '6. 營養攝取', cnt: `${nutCnt} 天`, sub: nutLatest ? `最新 ${Math.round(nutLatest.nut_kcal)} kcal (${shortDate(nutLatest.date)})` : '選配（飲食記錄）', ok: nutCnt > 0 },
+          { name: '7. 跑步耐受度', cnt: `${tolCnt} 週`, sub: tolLatest ? `上限 ${tolLatest.tolerance_km} / 衝擊 ${tolLatest.impact_load_km} km (${shortDate(tolLatest.week_start || tolLatest.date)})` : '選配（12 週衝擊）', ok: tolCnt > 0 },
+          { name: '8. 體重 / 體脂', cnt: `${wtEvents.length} 筆`, sub: wtEvents[0] ? `最新 ${wtEvents[0].weight_kg} kg (${shortDate(wtEvents[0].date)})` : 'CSV 或下方補登', ok: wtEvents.length > 0 },
+          { name: '9. 血壓', cnt: `${bpEvents.length} 筆`, sub: bpEvents[0] ? `最新 ${bpEvents[0].systolic}/${bpEvents[0].diastolic} (${shortDate(bpEvents[0].date)})` : 'CSV 或下方補登', ok: bpEvents.length > 0 },
+          { name: '10. 騎乘 FTP', cnt: `${ftpCnt} 筆`, sub: ftpLatest && ftpLatest.cycling_ftp_w ? `最新 ${ftpLatest.cycling_ftp_w} W (${shortDate(ftpLatest.date)})` : '低頻更新', ok: ftpCnt > 0 },
         ];
 
         hlUi.statusGrid.innerHTML = cards
@@ -22990,9 +22921,9 @@
             pace: intervalRange,
             detail: !gateLocked && heroTier === 'peak' && !highLegLoad && !modLegLoad
               ? '熱身 15 分鐘 ＋ 5 × 800m（或 6 × 3 分鐘，組間慢跑 2 分鐘）'
-              : `決策閘門已鎖定高強度：${gateReasons.slice(0, 2).join('、') || '請確認恢復與下肢無疼痛後再安排'}`,
-            tag: !gateLocked && heroTier === 'peak' && !highLegLoad && !modLegLoad ? '推薦' : '閘門鎖定',
-            tagCls: !gateLocked && heroTier === 'peak' && !highLegLoad && !modLegLoad ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-800 border-amber-200',
+              : `目前不建議安排高強度衝刺：${gateReasons.slice(0, 2).join('、') || '請先確認恢復到位且下肢無疼痛'}`,
+            tag: !gateLocked && heroTier === 'peak' && !highLegLoad && !modLegLoad ? '推薦' : '不推',
+            tagCls: !gateLocked && heroTier === 'peak' && !highLegLoad && !modLegLoad ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-orange-100 text-red-700 border-orange-300',
           },
         ];
 
@@ -23276,6 +23207,8 @@
         if (ovUi.btnCopyPlain) ovUi.btnCopyPlain.disabled = !hasActivities && !hasHealth;
 
         if (!hasActivities && !hasHealth) {
+          if (ovUi.btnIcuSync) ovUi.btnIcuSync.classList.remove('hidden');
+          if (ovUi.btnGapiSync) ovUi.btnGapiSync.classList.remove('hidden');
           ovUi.noDataBanner.classList.remove('hidden');
           ovUi.mainContent.classList.add('hidden');
           ovUi.statusBadge.textContent = '待匯入';
@@ -23286,6 +23219,8 @@
           return;
         }
 
+        if (ovUi.btnIcuSync) ovUi.btnIcuSync.classList.add('hidden');
+        if (ovUi.btnGapiSync) ovUi.btnGapiSync.classList.add('hidden');
         ovUi.noDataBanner.classList.add('hidden');
         ovUi.mainContent.classList.remove('hidden');
 
