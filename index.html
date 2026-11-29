@@ -122,28 +122,30 @@
     .g-badge-alert { background-color: #fff1f2; color: #be123c; border-color: #fecdd3; }
     .g-badge-neutral { background-color: #f1f5f9; color: #475569; border-color: #e2e8f0; }
 
-    /* V57：新手模式（隱藏進階高門檻分頁與次要公式細節，保留核心體驗） */
-    body.g-beginner-mode #adTabDecoupling,
-    body.g-beginner-mode #rdTabDynamics,
-    body.g-beginner-mode #elTabElevation,
-    body.g-beginner-mode #dqTabQuality,
-    body.g-beginner-mode .g-adv-only {
+    /* V57：預設為「精簡模式」，開啟「專業模式 (body.g-pro-mode)」後才顯示四個進階技術分頁 */
+    body:not(.g-pro-mode) #adTabDecoupling,
+    body:not(.g-pro-mode) #rdTabDynamics,
+    body:not(.g-pro-mode) #elTabElevation,
+    body:not(.g-pro-mode) #dqTabQuality,
+    body:not(.g-pro-mode) .g-pro-only {
       display: none !important;
     }
-    body:not(.g-beginner-mode) .g-beginner-only {
-      display: none !important;
+    .g-pro-btn-active {
+      background-color: #1e293b !important;
+      color: #ffffff !important;
+      border-color: #0f172a !important;
     }
 
-    /* V57：名詞小卡 ⓘ 觸發按鈕 */
+    /* V57：名詞小卡 ⓘ 觸發按鈕（全模式一致普及） */
     .g-info-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 1.15rem;
-      height: 1.15rem;
+      width: 1.12rem;
+      height: 1.12rem;
       margin-left: 0.25rem;
       border-radius: 9999px;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       line-height: 1;
       color: #0284c7;
@@ -162,9 +164,6 @@
       border-color: #0369a1;
       transform: scale(1.08);
       outline: none;
-    }
-    body.g-beginner-mode .g-info-btn {
-      box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.15);
     }
 
     /* V57：社群分享 9:16 透明去背棋盤格與深色預覽底圖 */
@@ -218,14 +217,16 @@
 
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <button
-          id="btnBeginnerMode"
+          id="btnProMode"
           type="button"
           aria-pressed="false"
-          title="切換新手友善模式（精簡進階分頁並突顯 ⓘ 名詞小卡白話說明）"
-          class="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-[11px] sm:text-xs font-semibold transition-all shrink-0 cursor-pointer"
+          title="目前為精簡模式；點擊開啟專業模式（顯示解耦分析、跑姿分析、地形爬升、數據品質）"
+          class="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-[11px] sm:text-xs font-semibold transition-all shrink-0 cursor-pointer"
         >
-          <span>🎓</span>
-          <span id="beginnerModePill" class="hidden sm:inline">新手模式</span>
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" />
+          </svg>
+          <span id="proModePill">專業模式</span>
         </button>
 
         <button
@@ -262,7 +263,7 @@
               <span class="font-bold text-brand-700">V57（目前版本）</span>
               <span class="px-1.5 py-0.5 rounded bg-brand-50 text-brand-700 text-[10px] font-bold">最新</span>
             </div>
-            <p class="text-slate-600 leading-relaxed">新增「新手友善模式」與全站 35+ 項指標 ⓘ 名詞小卡（一句話白話解釋＋好壞範圍）；升級手機版底部固定導覽列與抽屜體驗；新增「作息一致性分數（跨午夜入睡標準差、週末補眠偵測與隔天 HRV／身體電量對照）」、「壓力和工作日關聯（平假日壓力／HRV／靜止心率對比＋高壓週自動標記）」、「獨立日常活動分數（步數、每小時起身次數、主動通勤微活動）」；並打造 1080×1920（9:16）極簡高對比「社群分享」透明背景去背 PNG 疊圖設計頁。</p>
+            <p class="text-slate-600 leading-relaxed">預設介面改為清爽「精簡模式」並支援一鍵切換「專業模式」展開四個進階分頁，將「訓練負荷」前移緊鄰「心率區間」；全面普及全站 85+ 項運動生理、力學、地形、感測器與健康指標 ⓘ 白話名詞小卡（一句話解釋＋好壞範圍）；升級手機版底部固定導覽列；新增「作息一致性分數」、「壓力和工作日關聯＋高壓週偵測」、「獨立日常活動分數」及 1080×1920（9:16）透明去背 PNG 社群分享疊圖工作室。</p>
           </div>
           <div class="rounded-xl bg-white border border-slate-200 p-3 space-y-1">
             <div class="font-bold text-slate-800">V56</div>
@@ -348,14 +349,6 @@
         <span id="rzRunCountBadge" class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 tabular-nums">0 筆</span>
       </button>
       <button
-        id="adTabDecoupling"
-        type="button"
-        class="py-3 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap transition-colors flex items-center gap-1.5"
-      >
-        <span>解耦分析</span>
-        <span id="adCountBadge" class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 tabular-nums">0 筆</span>
-      </button>
-      <button
         id="tlTabLoad"
         type="button"
         class="py-3 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap transition-colors flex items-center gap-1.5"
@@ -363,6 +356,14 @@
         <span>訓練負荷</span>
         <span id="tlAlertDot" class="hidden w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" title="訓練負荷處於高風險區間"></span>
         <span id="tlStatusBadge" class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 tabular-nums">待匯入</span>
+      </button>
+      <button
+        id="adTabDecoupling"
+        type="button"
+        class="py-3 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap transition-colors flex items-center gap-1.5"
+      >
+        <span>解耦分析</span>
+        <span id="adCountBadge" class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 tabular-nums">0 筆</span>
       </button>
       <button
         id="rdTabDynamics"
@@ -502,28 +503,13 @@
 
     <div id="ovMainContent" class="hidden space-y-6">
 
-      <div class="g-beginner-only rounded-2xl bg-emerald-50 border border-emerald-200 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-emerald-950">
-        <div class="leading-relaxed">
-          <span class="font-extrabold">🎓 新手友善模式已啟用：</span>已為您隱藏高門檻技術分頁。先看下方「今日狀態分數」決定練不練，遇到不懂的指標直接點擊旁邊的 <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-brand-100 text-brand-700 font-bold text-[10px]">ⓘ</span> 即可查看白話解釋與「多少算好」範圍！
-        </div>
-        <button id="btnBeginnerBannerToPro" type="button" class="self-start sm:self-center shrink-0 px-2.5 py-1 rounded-lg bg-white hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold cursor-pointer">切換完整專業版</button>
-      </div>
-
-      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 text-xs">
-        <span class="text-[11px] font-semibold text-slate-400 shrink-0 mr-0.5">快速定位：</span>
-        <button type="button" data-section-scroll="ovHeroBanner" class="px-2.5 py-1 rounded-full bg-white hover:bg-brand-50 text-slate-700 border border-slate-200 font-medium whitespace-nowrap shrink-0 cursor-pointer">今日準備度</button>
-        <button type="button" data-section-scroll="ovLifestyleSection" class="px-2.5 py-1 rounded-full bg-brand-50 hover:bg-brand-100 text-brand-800 border border-brand-200 font-semibold whitespace-nowrap shrink-0 cursor-pointer">✨ 作息・高壓週・日常活動</button>
-        <button type="button" data-section-scroll="ovEnergyProfileAnchor" class="px-2.5 py-1 rounded-full bg-white hover:bg-brand-50 text-slate-700 border border-slate-200 font-medium whitespace-nowrap shrink-0 cursor-pointer">體重與熱量收支</button>
-        <button type="button" data-section-scroll="ovSportStripSection" class="px-2.5 py-1 rounded-full bg-white hover:bg-brand-50 text-slate-700 border border-slate-200 font-medium whitespace-nowrap shrink-0 cursor-pointer">各運動統計</button>
-        <button type="button" data-section-scroll="__tab_share__" class="px-2.5 py-1 rounded-full bg-orange-50 hover:bg-orange-100 text-orange-700 border border-orange-200 font-semibold whitespace-nowrap shrink-0 cursor-pointer">📸 9:16 疊圖分享</button>
-      </div>
-
       <div id="ovHeroBanner" class="rounded-2xl border p-5 sm:p-6 shadow-sm space-y-4">
         <div class="flex flex-col md:flex-row md:items-center gap-5">
           <div id="ovHeroRingWrap" class="shrink-0 flex items-center justify-center"></div>
           <div class="flex-1 space-y-2.5 min-w-0">
             <div class="flex items-center gap-2 flex-wrap">
               <span id="ovHeroBadge" class="inline-flex px-3 py-1 rounded-full text-xs font-bold border">--</span>
+              <span data-glossary="hero_readiness" class="inline-flex items-center"></span>
               <span id="ovHeroDoneBadge" class="hidden inline-flex px-2.5 py-1 rounded-full text-xs font-bold border bg-emerald-100/90 text-emerald-900 border-emerald-300"></span>
               <span id="ovHeroDate" class="text-xs opacity-75 tabular-nums"></span>
             </div>
@@ -5072,19 +5058,19 @@
     <div class="bg-white w-full rounded-t-2xl border-t border-slate-200 p-4 space-y-3.5 shadow-2xl mobile-safe-bottom">
       <div class="w-10 h-1 bg-slate-300 rounded-full mx-auto"></div>
       <div class="flex items-center justify-between">
-        <h3 class="text-sm font-bold text-slate-900">所有分析分頁與模式</h3>
+        <h3 class="text-sm font-bold text-slate-900">分頁選單與顯示模式</h3>
         <button type="button" data-mob-sheet-close="1" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-500 hover:bg-slate-100">關閉</button>
       </div>
-      <button id="mobBtnBeginnerToggle" type="button" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 text-slate-800 border border-slate-200 text-xs font-semibold text-center cursor-pointer">
-        開啟新手友善模式
+      <button id="mobBtnProToggle" type="button" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 text-slate-800 border border-slate-200 text-xs font-semibold text-center cursor-pointer">
+        目前：精簡模式（點此開啟專業模式）
       </button>
       <div class="grid grid-cols-2 gap-2">
         <button type="button" data-mob-goto="analysis" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-semibold"><span>❤️ 心率區間</span><span>&rarr;</span></button>
         <button type="button" data-mob-goto="load" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-semibold"><span>📈 訓練負荷</span><span>&rarr;</span></button>
-        <button type="button" data-mob-goto="decoupling" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-semibold"><span>🫀 解耦分析</span><span class="text-[10px] text-slate-400">進階</span></button>
-        <button type="button" data-mob-goto="dynamics" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-semibold"><span>👟 跑姿分析</span><span class="text-[10px] text-slate-400">進階</span></button>
-        <button type="button" data-mob-goto="elevation" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-semibold"><span>⛰️ 地形爬升</span><span class="text-[10px] text-slate-400">進階</span></button>
-        <button type="button" data-mob-goto="quality" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-semibold"><span>🛡️ 數據品質</span><span class="text-[10px] text-slate-400">進階</span></button>
+        <button type="button" data-mob-goto="decoupling" class="g-pro-only flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-semibold"><span>🫀 解耦分析</span><span class="text-[10px] text-indigo-600">專業</span></button>
+        <button type="button" data-mob-goto="dynamics" class="g-pro-only flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-semibold"><span>👟 跑姿分析</span><span class="text-[10px] text-indigo-600">專業</span></button>
+        <button type="button" data-mob-goto="elevation" class="g-pro-only flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-semibold"><span>⛰️ 地形爬升</span><span class="text-[10px] text-indigo-600">專業</span></button>
+        <button type="button" data-mob-goto="quality" class="g-pro-only flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-semibold"><span>🛡️ 數據品質</span><span class="text-[10px] text-indigo-600">專業</span></button>
       </div>
     </div>
   </div>
@@ -10964,6 +10950,10 @@ function bindEvents() {
     const isElevation = target === 'elevation';
     const isQuality = target === 'quality';
     const isShare = target === 'share';
+
+    if ((isDecoupling || isDynamics || isElevation || isQuality) && window.GarminGlossaryMode && typeof window.GarminGlossaryMode.isProMode === 'function' && !window.GarminGlossaryMode.isProMode()) {
+      window.GarminGlossaryMode.setProMode(true, false);
+    }
 
     const ovPanel = document.getElementById('ovPanelDashboard');
     const ovTab = document.getElementById('ovTabDashboard');
@@ -31261,346 +31251,890 @@ function bindEvents() {
   </script>
 
   <script>
-(function initGlossaryAndBeginnerMode() {
+(function initGlossaryAndProMode() {
   'use strict';
 
-  const PREF_KEY = 'garmin_v57_beginner_mode';
+  const PREF_KEY = 'garmin_v57_pro_mode';
 
   const GLOSSARY_DICT = {
 hero_readiness: {
-  title: '今日準備度／狀態分數',
-  explain: '綜合睡眠、自律神經 HRV、近期訓練疲勞與肌肉修復進度，算出你今天適不適合用力訓練的總分。',
-  good: '75–100 分：狀態充沛，適合按計畫或跑品質課表',
-  caution: '55–74 分：輕度疲勞，適合輕鬆有氧穩紮穩打',
-  alert: '< 55 分：恢復不足，建議休息、散步或伸展',
-  tip: '起床先看這個分數，綠燈再衝強度、黃紅燈放慢就是最聰明的訓練。',
+  title: '今日狀態／準備度分數',
+  explain: '就像幫今天的身體打一個「出門運動安全總分」，綜合睡眠、自律神經、近期疲勞與雙腿酸軟度算出今天適不適合用力訓練。',
+  good: '75–100 分：綠燈滿電，適合跑品質課表或挑戰長距離',
+  caution: '55–74 分：黃燈微累，適合輕鬆慢跑或騎車維持習慣',
+  alert: '< 55 分：紅燈透支，建議改散步、伸展或直接休息回血',
+  tip: '不用天天拿高分，綠燈再出力、紅燈懂得踩煞車，就是最不容易受傷的聰明練法。',
 },
 cardio_rec: {
   title: '心肺恢復度',
-  explain: '透過晨起靜止心率（或夜間平均心率）是否比平常偏高，判斷心臟與循環系統昨晚有沒有休息夠。',
-  good: '≥ 75%（心率與個人平時基線持平或更低）',
-  caution: '55–74%（心率比平時略高 3–4 bpm）',
-  alert: '< 55%（心率比平時飆高 ≥ 5 bpm，可能熬夜、壓力大或快感冒）',
-  tip: '若心肺恢復偏低，當天應避免間歇衝刺，改以低心率輕鬆活動為主。',
+  explain: '觀察你早上剛醒來或睡覺時的心跳有沒有比平常快；如果心臟還在加速加班，代表昨晚還沒完全休息夠。',
+  good: '≥ 75%（晨起／夜間心率與你平常持平或更低）',
+  caution: '55–74%（心率比平時略高 3–4 下/分）',
+  alert: '< 55%（心率比平時飆高 ≥ 5 下/分，常見於熬夜、壓力大、晚間劇烈運動或快感冒）',
+  tip: '心肺恢復偏低時，千萬別硬衝間歇跑，改成邊走邊聊天的低心率活動最安全。',
 },
 neuro_rec: {
-  title: '神經恢復度 (HRV)',
-  explain: '觀察睡眠期間心跳間隔的細微彈性（HRV），直接反映交感與副交感神經有沒有從壓力中放鬆下來。',
-  good: '≥ 75%（單夜 HRV 落在或高於個人 7 日平衡基線）',
-  caution: '55–74%（略低於個人基線下緣）',
-  alert: '< 55%（明顯跌破基線，代表神經緊繃、熬夜或過度訓練）',
-  tip: 'HRV 不跟別人比高低，只跟「你自己的平時範圍」比最準！',
+  title: '神經恢復度（自律神經）',
+  explain: '身體裡有負責踩油門的「交感神經」跟踩煞車放鬆的「副交感神經」；這個分數看你睡覺時身體有沒有順利切換回放鬆修復模式。',
+  good: '≥ 75%（單夜 HRV 落在或高於你個人的平時平衡區）',
+  caution: '55–74%（略低於平時水準，神經稍微緊繃）',
+  alert: '< 55%（明顯跌破個人常態，代表工作課業高壓、睡太少或訓練過量）',
+  tip: '睡前滑手機、喝酒或太晚吃大餐，都會讓自律神經整晚踩油門無法休息。',
 },
 musc_rec: {
-  title: '肌肉骨骼恢復度',
-  explain: '結合近期下肢衝擊量與重訓、登山下坡、長距離騎車後的指數修復曲線，評估雙腿肌群酸軟程度。',
-  good: '≥ 75%（雙腿輕快，無殘留離心微損傷）',
-  caution: '55–74%（重訓或爬山後修復中，跑動略沉重）',
-  alert: '< 55%（近期衝擊過猛或陡下坡後延遲性痠痛高峰）',
-  tip: '肌肉恢復偏低但心肺精神好時，可改騎室內單車或電輔車做交叉恢復。',
+  title: '肌肉與骨骼恢復度（含離心微損傷）',
+  explain: '評估雙腿肌肉、肌腱與關節還有沒有殘留疲勞；特別是重訓、爬山「陡下坡煞車（離心收縮）」或長跑後，肌肉纖維需要 24–72 小時修補。',
+  good: '≥ 75%（雙腿輕快有彈性，無殘留鐵腿感）',
+  caution: '55–74%（重訓或爬山後修復中，跑起來略沉重）',
+  alert: '< 55%（近期跑量暴衝或長陡下坡後延遲性痠痛高峰，硬跑易傷膝蓋與阿基里斯腱）',
+  tip: '腿酸但精神好時，改騎單車、電輔車或游泳，能促進血液循環又不傷關節！',
 },
 energy_rec: {
   title: '能量與睡眠恢復度',
-  explain: '整合昨晚睡眠分數、睡眠債與晨起身體電量（Body Battery），看身體電池有沒有充飽。',
-  good: '≥ 75%（睡眠 ≥ 75 分、晨起電量 ≥ 75）',
-  caution: '55–74%（睡眠普通或電量僅充到 50–74）',
-  alert: '< 55%（嚴重睡不飽或晨起電量 < 50）',
-  tip: '睡前 2 小時避免高強度運動與宵夜，能大幅提升夜間充電效率。',
+  explain: '結合昨晚睡得好不好、有沒有欠睡眠債，以及早起「身體電量」充到幾趴，看今天的體力電池夠不夠用。',
+  good: '≥ 75%（睡眠 ≥ 75 分且早晨電量充至 75 以上）',
+  caution: '55–74%（睡得普通或電量只充到 50–74）',
+  alert: '< 55%（嚴重睡不飽或早起電量不到 50，下午極易斷電）',
+  tip: '把睡眠當成最重要的訓練課表，睡飽跑 30 分鐘勝過沒睡飽硬撐 1 小時。',
+},
+vitality_curve: {
+  title: '身體活力曲線 vs 當日運動負擔',
+  explain: '把「每天動得有多累（灰色柱子）」跟「隔天身體多有精神（藍色折線）」疊在一起看，幫你找出自己能負荷的運動節奏。',
+  good: '大運動日隔天折線微降，休息 1–2 天後能迅速彈回綠色安心帶',
+  caution: '折線連續一週卡在中間爬不起來：代表休息日不夠輕鬆',
+  alert: '沒怎麼運動但折線卻一路往下掉：通常是熬夜、工作壓力或快生病的訊號',
+  tip: '看到折線掉出綠帶時，安排一天完全休息或早睡，折線就會漂亮回彈。',
+},
+adapt_progress: {
+  title: '訓練適應（練習有沒有轉化成進步）',
+  explain: '運動不是練越累就越強，而是「給刺激 → 休息吸收 → 身體變強」；這裡幫你檢查最近的汗水有沒有真正變成實力。',
+  good: '體能底子穩定墊高，且同配速心率下降或跑力提升',
+  caution: '運動量有維持，但睡眠或恢復不足導致進步停滯',
+  alert: '練很多但表現反而退步、心率變高：小心掉入「過度訓練」陷阱',
+  tip: '覺得越練越累跑不動時，減量休息一週往往會突然迎來體能大突破（超補償效應）！',
+},
+adapt_speed_econ: {
+  title: '同速度省力程度（心肺效率）',
+  explain: '比較以前跟現在「用一模一樣的速度跑步時，心臟每分鐘少跳了幾下」；心臟跳更慢就能跑一樣快，代表引擎升級了！',
+  good: '相同配速下心率下降 ≥ 2–4 bpm，代表有氧心肺明顯變省油',
+  caution: '心率持平（±1 bpm 內）：體能處於穩定維持期',
+  alert: '相同配速心率反而升高 ≥ 4 bpm：留意天氣變熱（熱適應）或近期累積疲勞',
+  tip: '夏天氣溫每升高 5°C 心率就會自然墊高，跨季節比較時記得把溫度考慮進去。',
 },
 intensity_8020: {
-  title: '80/20 訓練強度配比',
-  explain: '把運動時間分成「能邊跑邊聊天的輕鬆有氧」與「會喘的中高強度」，檢視你有沒有每次都跑太猛。',
-  good: '低強度約 75–85% ＋ 中高強度約 15–25%（黃金極化配比）',
-  caution: '低強度 55–74%（中強度灰區偏多，容易累卻進步慢）',
-  alert: '中高強度 > 45%（幾乎場場硬拚，疲勞與受傷風險高）',
-  tip: '輕鬆跑要「慢到覺得有點無聊」才算真正練到有氧底子！',
+  title: '80/20 訓練強度分配（避開中強度灰區）',
+  explain: '耐力運動界最經典的黃金法則：把 8 成時間留給「能邊跑邊完整講話的輕鬆有氧」，只留 2 成給「真正會喘的課表」。',
+  good: '低強度約 75–85% ＋ 中高強度約 15–25%',
+  caution: '低強度 55–74%：落入「中強度灰區（每次都跑得有點喘卻不夠快）」，最容易累又難進步',
+  alert: '中高強度 > 45%：幾乎每次出門都在硬拚，受傷與倦怠風險極高',
+  tip: '業餘跑者最常見的錯誤就是「輕鬆跑跑太快、間歇跑跑太慢」，勇敢慢下來才會變快！',
 },
 fit_tier: {
-  title: '十級百階體能等級',
-  explain: '將你的跑步、爬山、騎車表現對照同齡同性別常模，換算成 1～100 階的直覺實力等級。',
+  title: '十級百階百分制體能等級',
+  explain: '把複雜的運動數據換成遊戲般的 1～100 階等級，自動對照跟你「同性別、同年齡」的一般人，看你的體能排在哪個段位。',
   good: '31–60 階：規律運動進階群（超越多數同齡人）｜61+ 階：市民菁英級',
-  caution: '15–30 階：健康養成穩定起步中',
-  alert: '1–14 階：初學打底期，先求每週規律動起來即可',
-  tip: '每累積 100 分就能升 1 階，專注跟上個月的自己比賽最有成就感。',
+  caution: '15–30 階：健康習慣穩定養成中',
+  alert: '1–14 階：新手起步期，先求每週固定動起來就會飛快升級',
+  tip: '每累積 100 小分就升 1 階，看著自己一階一階往上爬最有成就感！',
+},
+ebike_cross: {
+  title: '電輔單車與交叉恢復訓練',
+  explain: '利用不傷膝蓋的低衝擊運動（如電輔單車、一般單車、游泳、健走）維持心肺循環，同時讓跑步受損的雙腿肌肉休息修復。',
+  good: '在長跑或重訓隔天穿插 30–60 分鐘低強度騎乘，能加速代謝廢物排出',
+  caution: '電輔單車雖然省力，超過 3 小時長途騎乘仍會消耗神經與熱量',
+  alert: '若連靜止心率與 HRV 都紅燈時，應徹底休息而非硬做交叉訓練',
+  tip: '系統已自動區分「電輔單車」與「一般單車」的肌肉負擔，不會誤判你的雙腿疲勞。',
+},
+
+hr_zones_z1_z5: {
+  title: '心率五區間 (Z1–Z5)',
+  explain: '就像汽車引擎的轉速表，把心跳從最輕鬆到極限切成 Z1～Z5 五檔，讓你清楚知道現在是在「散步回血」、「燃脂打底」還是「催油門衝刺」。',
+  good: '平時 80% 練習待在 Z1–Z2 低轉速省油檔，每週 1 次點綴 Z3–Z4',
+  caution: '長時間卡在 Z3–Z4 交界：體感微爽但恢復時間會拉長到 48 小時',
+  alert: 'Z5 極限區每次僅適合維持數十秒至數分鐘，不宜硬撐長距離',
+  tip: '剛開始練跑若一跑就衝上 Z4，請放心改用「跑走交替」把心率壓回 Z2！',
+},
+daniels_emtir: {
+  title: 'Jack Daniels 配速五區間 (E / M / T / I / R)',
+  explain: '國際公認最科學的跑步配速菜單：E＝輕鬆聊天跑、M＝馬拉松比賽配速、T＝微喘抗疲勞節奏跑、I＝大喘練心肺間歇跑、R＝短距離快步速跑姿練習。',
+  good: '日常累積跑量用 E 配速；備賽期穿插 M 與 T 配速；進階突破練 I 與 R',
+  caution: '大熱天或爬坡時不要硬追配速表，應改看「心率區間」為準',
+  alert: '把每天的日常慢跑都跑成 M 或 T 配速，幾週後極易小腿緊繃或足底筋膜炎',
+  tip: '不知道今天跑多快時，直接照表上的「E 輕鬆跑配速」出門就對了！',
 },
 vdot: {
-  title: 'VDOT 跑力值',
-  explain: '由傳奇教練 Jack Daniels 提出的「跑步綜合實力分數」，同時考慮最大攝氧量與跑步省力程度。',
-  good: '新手約 30–38｜規律跑者 40–50｜市民好手 50–60+（數值越高跑越快）',
-  caution: '近 30 天比 90 天下降 > 1.5：可能休跑或天氣太熱影響配速',
-  alert: '信心等級偏低時：代表缺乏平路穩定跑紀錄，配速區間僅供參考',
-  tip: '不必硬測極限，只要有一場 20 分鐘以上平路順暢跑就能準確估算。',
+  title: 'VDOT 跑力值（可持續跑力）',
+  explain: '由奧運級教練研發的「跑步實力綜合分數」，把你的心肺攝氧能力跟跑步省力程度濃縮成一個數字，數字越高代表長跑實力越強。',
+  good: '初學者約 28–36｜規律跑者 38–48｜市民好手 50–60+（每升 1 點約快數秒/公里）',
+  caution: '「近 30 天可持續跑力」比「歷史最佳峰值」更能安全拿來排日常課表',
+  alert: '休息超過一個月沒跑時，請依最新 30 天跑力降速訓練，別拿半年前巔峰硬跑',
+  tip: '不需要跑去實驗室戴氧氣面罩，只要有一場 15–20 分鐘以上順暢平路跑就能自動算出！',
+},
+vdot_conf: {
+  title: 'VDOT 信心等級',
+  explain: '系統幫每場跑步紀錄打的「當作基準可不可靠分數」；平路穩定跑信心最高，常停紅綠燈、跑走交替或陡坡紀錄則會自動扣分防誤判。',
+  good: '75–100 分（高信心）：平路、連續不停頓、距離與時間充足，最適合當配速基準',
+  caution: '50–74 分（中信心）：含部分坡度、跑步機或短程紀錄，可供參考',
+  alert: '< 50 分（低信心）：紅綠燈停太久或慢走偏多，系統會避免拿它高估或低估你',
+  tip: '想測出最準的個人跑力，找操場或河濱無紅綠燈路段順跑 3–5 公里效果最好！',
 },
 hrmax: {
   title: '最大心率 (HRmax)',
-  explain: '你的心臟在全力衝刺極限時每分鐘能跳動的最高次數，用來切分五個心率訓練區間。',
-  good: '依個人實測高強度峰值或年齡公式（如 208 − 0.7×年齡）設定即可',
-  caution: '手錶光學偶爾會出現單秒破 210 的假訊號，系統已自動過濾尖刺',
-  alert: '若設定太高會讓你把高強度誤當輕鬆跑；設太低則動一下就爆表',
-  tip: '青少年最大心率通常較高（可達 195–205），熟齡族較低屬正常生理現象。',
+  explain: '你全力衝刺到極限時，心臟每分鐘能跳到的最高天花板；所有心率區間都是用這個天花板往下算出來的。',
+  good: '若有全力衝刺或比賽實測高值最準；未實測時系統會以改良年齡公式安全推估',
+  caution: '手錶偶爾因晃動出現單秒 215 bpm 假訊號，系統已自動幫你濾除不誤採',
+  alert: '最大心率跟體能強弱無關（隨年齡每年自然微降約 0.7 下），千萬別硬拚破紀錄',
+  tip: '高中大學生最大心率常在 195–205，40 歲族群約 178–185，填對年齡推估就相當準確。',
 },
 hrrest: {
-  title: '靜止心率 (RHR)',
-  explain: '早晨剛醒來還沒下床、完全安靜時每分鐘的心跳數；有氧心肺越強壯，心臟跳一下就夠用，數值越低。',
-  good: '一般成人 55–70 bpm｜耐力運動者常在 42–55 bpm',
-  caution: '比你平常高出 3–5 bpm：昨晚沒睡好、壓力大或身體微發炎',
-  alert: '連續多天比平時高 ≥ 6 bpm：強烈建議減量休息並觀察身體狀況',
-  tip: '長期有氧訓練幾個月後，看到靜止心率慢慢往下降就是心臟變強的鐵證！',
+  title: '靜止心率 (RHR / HRrest)',
+  explain: '早晨醒來安靜躺著或坐著時每分鐘的心跳數；有氧運動練得越久，心臟每跳一下送出的血越多，平時就不用跳那麼多下。',
+  good: '一般成人 55–72 bpm｜規律耐力運動者常落在 42–55 bpm',
+  caution: '「站立推導心率」會比「睡眠／躺姿心率」高約 5–10 bpm，兩者切勿混用',
+  alert: '若今早靜止心率突然比平時高出 5 下以上，身體可能在抗議沒睡飽或快感冒了',
+  tip: '有戴手錶睡覺的話，直接採用自動同步的晨起靜止心率最穩定準確！',
 },
 lthr: {
   title: '乳酸閾值心率 (LTHR)',
-  explain: '身體開始大量堆積疲勞物質的「臨界轉折心率」，大約是你全力維持 45–60 分鐘比賽時的平均心率。',
-  good: '通常落在最大心率的 85%–91% 之間（有氧越強越接近 HRmax）',
-  caution: '跨過這個心率後喘氣會明顯加劇，無法說出完整句子',
-  alert: '日常訓練不宜長時間超過 LTHR，否則恢復時間需拉長至 48 小時以上',
-  tip: '想突破半馬／10K 成績，每週安排 1 次接近 LTHR 的節奏跑最有效。',
+  explain: '從「順順喘」跨入「雙腿開始發酸灌鉛、喘不過氣」的那條臨界心率線，大約是你全力維持 45–60 分鐘不掉速的平均心率。',
+  good: '一般約在最大心率的 85%–91%（底子越好，這條線越靠近最大心率）',
+  caution: '超過這個心率後疲勞會指數級暴增，只適合短時間間歇訓練',
+  alert: '設定過高會讓你練節奏跑時不小心爆掉；不確定時維持系統自動推導值即可',
+  tip: '只要把這條臨界線往上推高幾下，你跑半馬或 10 公里的巡航速度就會大幅進步！',
 },
 karvonen: {
-  title: '儲備心率法 (Karvonen %HRR)',
-  explain: '同時把「最大心率」與「靜止心率」算進來的心率區間切法，比單看最大心率更貼近個人真實體感。',
-  good: 'Z1–Z2 (50–70% HRR) 適合日常有氧打底；Z3–Z4 適合節奏與間歇課表',
-  caution: '當早起靜止心率偏高時，儲備心率區間也會自動微調保護你',
-  alert: '若未匯入靜止心率，請確認填寫平時晨起安靜心率以免區間偏移',
-  tip: 'Garmin 手錶裡設為「%儲備心率 (%HRR)」就能跟本頁區間完全對齊。',
+  title: '心率分區公式（儲備心率 Karvonen vs Joe Friel）',
+  explain: '切分 Z1–Z5 心率區間的兩種主流尺規：「儲備心率法」同時考慮你的最高與最低心跳，適合所有人；「Joe Friel 法」以乳酸閾值為中心，適合進階備賽。',
+  good: '一般健康與耐力養成首推「儲備心率法 (Karvonen)」，體感最自然準確',
+  caution: '切換不同公式時 Z2 上限差個 5–8 bpm 屬正常現象，固定用同一把尺追蹤即可',
+  alert: '若Garmin手錶設「%最大心率」而這裡看「儲備心率」，兩邊數字會不同步喔',
+  tip: '到 Garmin Connect 把手錶心率區間改選「%儲備心率 (%HRR)」，低強度慢跑就不會一直亂叫超標！',
 },
-decoupling_pahr: {
-  title: '有氧解耦率 (Pa:Hr / Pw:Hr)',
-  explain: '比較同一場穩定運動「前半段」與「後半段」在相同配速下心率有沒有越飄越高，用來測你的有氧耐力底子。',
-  good: '< 3.5%：有氧底子極穩｜3.5%–5.0%：耐力合格，身體撐得住這個距離',
-  caution: '5.0%–7.5%：後半程心率開始微飄，可能天氣悶熱、缺水或耐力臨界',
-  alert: '> 7.5%：明顯心率漂移（掉速或爆心率），代表配速太快或有氧底子還不夠',
-  tip: '當你的長距離輕鬆跑解耦率能穩定壓在 5% 以內，就代表可以安心加長距離了！',
+zone_match: {
+  title: '配速落區 vs 心率落區（匹配度）',
+  explain: '檢查你跑出來的「速度」跟當下的「心跳」搭不搭得起來；例如用輕鬆配速跑，心跳卻飆到高強度區，就叫心率偏高不匹配。',
+  good: '匹配（例如 E 配速對應 Z1–Z2 心率）：代表當天狀況好、氣候舒適',
+  caution: '心率高於配速 1 區：常見於夏天悶熱、逆風、爬坡或沒睡飽',
+  alert: '心率高於配速 ≥ 2 區：可能嚴重缺水、疲勞未消，或光學心率錶帶沒戴緊誤判',
+  tip: '遇到大熱天心率偏高時，請「放棄看配速、改看心率慢跑」，才能練到對的能量系統。',
 },
-trimp: {
-  title: 'TRIMP 訓練衝量（單場負荷）',
-  explain: '把運動「時間長度」乘上「心率強度加權」，算出這場運動對身體造成的總壓力分數。',
-  good: '日常輕鬆跑約 40–80｜週末長跑或硬課表約 100–180',
-  caution: '180–250：中高負荷場次，隔天建議安排輕鬆恢復日',
-  alert: '> 250：超大負荷（如全馬、百岳縱走、長途騎乘），需 48–72 小時修復',
-  tip: '慢跑 90 分鐘跟快跑 35 分鐘的 TRIMP 可能差不多，時間跟強度都會算進來。',
+
+pmc_chart: {
+  title: 'PMC 體能與疲勞管理曲線 (Fitness / Fatigue / Form)',
+  explain: '職業教練都在看的體能儀表板：同時畫出你的「長期體能存摺 (CTL)」、「這週有多累 (ATL)」與「雙腿新不新鮮 (TSB)」三條線。',
+  good: '體能線階梯式緩慢爬升，疲勞線有高有低波浪起伏（練幾天、休一天）',
+  caution: '體能線長期躺平：訓練刺激固定，處於維持期',
+  alert: '疲勞線一路衝天、狀態線跌進深谷卻不休息：受傷倒數計時中！',
+  tip: '把訓練想像成存錢，穩定小額定存（規律練＋適度休）永遠贏過一天暴衝休半個月。',
 },
 ctl: {
-  title: 'CTL 慢性訓練負荷（體能底子）',
-  explain: '過去 42 天每日訓練負荷的滾動平均值，代表你長期累積出來的「耐操程度與體能存摺」。',
-  good: '每週穩定微升 +2 ～ +5 點最安全紮實',
-  caution: '單週暴衝 > +7 點：進步太急，肌腱與關節容易跟不上而發炎',
-  alert: '連續兩週大跌：體能底子開始流失，回歸訓練時請先降配速',
-  tip: 'CTL 高代表能承受更多訓練量，比賽前 2 週微降 CTL 換取精神飽滿是正常減量策略。',
+  title: 'CTL 慢性訓練負荷（長期體能底子）',
+  explain: '把過去 42 天每天的運動量做滾動平均，代表你身體長期累積下來的「耐操底子」；底子越厚，偶爾跑一場長距離越不會鐵腿。',
+  good: '增長期每週微升 +2 ～ +5 點最穩健紮實',
+  caution: '單週暴增 > +7 點：心肺進步快但肌腱韌帶跟不上，容易引發運動傷害',
+  alert: '停練超過 2 週會開始緩步下滑，重新開練記得循序漸進別一次補回來',
+  tip: '不必追求無限衝高 CTL，找到符合你生活時間、能長期維持的數字就是好底子。',
 },
 atl: {
-  title: 'ATL 急性訓練負荷（近期疲勞）',
-  explain: '過去 7 天訓練負荷的滾動平均值，直接反映你「這禮拜有多累」。',
-  good: '與 CTL（體能底子）接近或略高 1.0–1.25 倍，代表有刺激又不過勞',
-  caution: '高於 CTL 1.3–1.49 倍：這週練得偏猛，雙腿與神經開始緊繃',
-  alert: '高於 CTL ≥ 1.5 倍：短期暴衝紅燈區，受傷與感冒機率大增',
-  tip: '大課表或比賽週 ATL 衝高後，記得排 2–3 天輕鬆日讓它降回來。',
+  title: 'ATL 急性訓練負荷（近 7 天短期疲勞）',
+  explain: '統計最近 7 天累積的運動壓力，直接反映你「這禮拜身體有多累」。',
+  good: '落在長期體能 (CTL) 的 0.8 ～ 1.25 倍之間，有進步刺激又吃得消',
+  caution: '高於 CTL 1.3 ～ 1.49 倍：本週課表偏硬，請多睡覺補水',
+  alert: '高於 CTL ≥ 1.5 倍：短期疲勞爆表，請安排 1–2 天完全休息日',
+  tip: '週末去爬百岳或跑長距離後 ATL 衝高很正常，週一週二排輕鬆散步就能漂亮消化。',
 },
 tsb: {
-  title: 'TSB 狀態平衡指數 (CTL − ATL)',
-  explain: '用「長期體能底子」減掉「這週疲勞」，正數代表精神飽滿雙腿新鮮，負數代表正在累積訓練疲勞。',
-  good: '日常訓練期：-10 ～ -25（有效進步區）｜比賽日當天：+5 ～ +15（巔峰超補償）',
-  caution: '+15 以上太久：休息太久，比賽銳利度可能會稍微鈍掉',
-  alert: '< -30：過度疲勞警戒區，必須立即安排休息或減量週',
-  tip: '平常訓練 TSB 是微負數很正常，重要比賽前減量讓 TSB 轉正就會跑出個人最佳！',
+  title: 'TSB 狀態平衡／新鮮度指數 (CTL − ATL)',
+  explain: '用「長期體能底子」減掉「這週疲勞」：正數代表休息充足雙腿輕盈，負數代表正在吃課表累積疲勞。',
+  good: '日常訓練期：-10 ～ -25（良性建構區）｜重要比賽當天：+5 ～ +15（巔峰新鮮區）',
+  caution: '長期 > +15：休息非常充足，但若休太久體能底子會慢慢消退',
+  alert: '< -30：深度疲勞紅燈區，再硬操下去極易拉傷、免疫力下降感冒',
+  tip: '為什麼平時訓練 TSB 是負的？因為要先有一點疲勞刺激身體才會變強，賽前減量轉正就會爆發！',
 },
 acwr: {
-  title: 'ACWR 急慢負荷比 (ATL ÷ CTL)',
-  explain: '看「這 1 週的訓練量」是「過去 4 週平均」的幾倍，是國際運動醫學最常用來預防受傷的指標。',
-  good: '0.80 – 1.30：黃金安全甜蜜區（穩定進步且不易受傷）',
-  caution: '1.31 – 1.49（偏高留意）或 < 0.80（訓練量偏少維持期）',
-  alert: '≥ 1.50：高受傷風險紅區（本週加量太猛，請踩煞車！）',
-  tip: '休跑一陣子剛恢復時 CTL 很低，前兩週千萬別一次跑太長，以免 ACWR 瞬間破表。',
+  title: 'ACWR 急慢性負荷比 (7d / 28d EWMA)',
+  explain: '看「這 1 週運動量」除以「過去 4 週平均運動量」是幾倍；這是運動醫學界公認最能提早抓出「突然練太猛受傷」的警報器。',
+  good: '0.80 – 1.30：安全進步甜蜜區（受傷率最低）',
+  caution: '1.31 – 1.49（加量偏快需留意）或 < 0.80（減量休養期）',
+  alert: '≥ 1.50：高受傷風險紅區！代表本週運動量比前陣子暴衝超過 50%',
+  tip: '感冒或出差停練兩週後剛回來跑，分母變小 ACWR 很容易破 1.5，首週先跑平時一半的量最安全！',
+},
+ewma: {
+  title: 'EWMA 指數加權移動平均',
+  explain: '一種更聰明的平均算法：「昨天練的」影響力最大、「三個禮拜前練的」影響力慢慢變淡，比死板的算術平均更貼近人體真實疲勞感受。',
+  good: '自動幫你平滑呈現身體對近期高強度訓練的即時反應',
+  caution: '剛匯入不到 14 天資料時，曲線仍在建立初期記憶基線',
+  alert: '連續兩天高強度背靠背訓練時，EWMA 會比傳統平均更快亮燈提醒你保護身體',
+  tip: '你不需要自己算公式，只要看圖表上的綠黃紅燈區間就能直接判斷安全度！',
+},
+trimp: {
+  title: 'TRIMP 訓練衝量（單場運動壓力分）',
+  explain: '解決「慢跑 1 小時跟快跑 25 分鐘哪個累？」的萬用尺：同時把「運動時間」乘上「心跳強度加權」，算出這場運動對身體的總負擔。',
+  good: '日常輕鬆運動約 35–80｜週末長課表約 100–180',
+  caution: '180–250：大負荷訓練，隔天宜排恢復日',
+  alert: '> 250：超長距離挑戰（如全馬、百岳一日單攻、百K單車），務必預留 2–3 天修復',
+  tip: '有這把尺，跑步、騎車、爬山、重訓的疲勞就能放在同一張圖上公平累加了！',
+},
+banister_edwards_hrtss: {
+  title: '單次負荷計分模型 (Banister / Edwards / hrTSS)',
+  explain: '三種把心跳換算成疲勞分數的經典算法：Banister 對高心率呈指數加權最細膩、Edwards 依五區間給 1–5 倍分最直覺、hrTSS 則以乳酸閾值 1 小時為 100 分對齊三鐵標準。',
+  good: '預設採用「Banister TRIMP」最能精準抓出高強度間歇對神經心肺的深層刺激',
+  caution: '若有搭配 Intervals.icu 或 TrainingPeaks 習慣看 TSS，可切換為 hrTSS 對照',
+  alert: '無心率紀錄之活動（如未戴錶），系統會依運動時間與距離做保守基礎估算',
+  tip: '一般使用者維持預設選項即可，三種模型算出的安全風險趨勢是一致的。',
+},
+monotony_strain: {
+  title: '近 7 天總負荷與訓練單調度',
+  explain: '除了看一週總量，還檢查你有沒有「天天都用一模一樣的強度練」；缺乏高低起伏（沒有輕鬆日也沒有休息日）身體反而最容易慢性疲勞。',
+  good: '單調度 < 1.5：課表有快有慢、有練有休，節奏健康富有彈性',
+  caution: '單調度 1.5 – 2.0：每天運動量太相近，建議把其中兩天改得更輕鬆',
+  alert: '單調度 > 2.0 且週總負荷高：典型「日復一日硬撐無休」，極易引發過度訓練與倦怠',
+  tip: '記住「難的日子夠難、簡單的日子夠簡單」，穿插休息日能大幅降低單調度風險！',
+},
+impact_tolerance: {
+  title: '下肢衝擊負荷與每週跑步耐受度',
+  explain: '心肺撐得住不代表膝蓋腳踝撐得住！這個指標專門計算每一步落地對雙腿骨骼肌腱的「敲擊總量」，並算出你目前雙腿每週能安全承受幾公里上限。',
+  good: '耐受使用率 60%–95%：穩定給予骨骼良性刺激又在保護傘內',
+  caution: '使用率 96%–110%：接近雙腿本週承受臨界點，留意小腿與足底緊繃',
+  alert: '超載（> 110%）：本週跑量或下坡衝擊超過雙腿習慣上限，應改騎車或休跑緩衝',
+  tip: '就算手錶沒有內建 Garmin 新版耐受度功能，系統也會自動幫你用配速與坡度推導出來！',
+},
+impact_factor: {
+  title: '平均衝擊係數（衝擊負荷 ÷ 實際距離）',
+  explain: '衡量你「每跑 1 公里對雙腿相當於平路幾公里的敲擊力」；平路慢跑約 1.0 倍，快跑衝刺或陡下坡煞車時，每 1 公里的衝擊可高達 1.2～1.6 倍！',
+  good: '0.90 – 1.10：平路穩定有氧慢跑的溫和衝擊',
+  caution: '1.11 – 1.25：包含間歇快配速或山坡起伏路段，落地震動較大',
+  alert: '> 1.25：大量陡下坡或高速衝刺，實際跑 10 公里雙腿卻承受了 13+ 公里的耗損',
+  tip: '跑山路下坡時縮小步幅、加快步頻輕巧落地，能有效壓低衝擊係數保護膝蓋。',
+},
+lag_recovery_d1: {
+  title: '隔晚生理恢復滯後對照 (訓練日 D → 次晨 D+1)',
+  explain: '直接翻牌檢查「昨天練完那一場，今天早上起床身體反應怎麼樣？」看隔天睡眠、HRV 與靜止心率有沒有順利消化掉昨天的運動量。',
+  good: '大課表隔天 HRV 維持基線內、心率波動 ≤ +2 bpm：代表身體吸收極佳！',
+  caution: '隔天 HRV 微降或心率 +3～4 bpm：正常訓練反應，當天排輕鬆日即可回升',
+  alert: '隔天睡眠大崩盤、HRV 暴跌且心率飆高 ≥ +5 bpm：昨天那場對目前體能來說太超載了',
+  tip: '透過這張表觀察幾週，你就能摸透自己「吃多少課表隔天不會累垮」的個人極限。',
 },
 epoc: {
   title: 'EPOC 運動後過量氧耗',
-  explain: '運動結束後身體為了降溫、補氧氣與修補組織，還需要持續多耗氧的「生理欠債大小」。',
-  good: '白天完成中高強度 EPOC 適中，能刺激體能升級',
-  caution: '睡前 3 小時內產生高 EPOC：交感神經降不下來，會拉高整晚睡眠心率',
-  alert: '連續多天高 EPOC 未恢復：容易出現淺眠與晨起疲憊',
-  tip: '上班族或學生若只能晚上運動，超過 20:30 建議改跑輕鬆有氧或伸展，保護睡眠品質。',
+  explain: '就像汽車熄火後引擎蓋還是燙的需要散熱！運動結束後，身體為了降溫、補氧氣與修補肌肉，還會持續多消耗氧氣與能量好幾個小時。',
+  good: '白天完成訓練產生適度 EPOC，能促進新陳代謝與體能升級',
+  caution: '晚上 8 點後做高強度運動產生大額 EPOC：睡覺時身體還在散熱加班，心率降不下來',
+  alert: '睡前劇烈運動導致夜間心率偏高、HRV 下降時，屬正常生理延遲而非退步，隔天放鬆即可',
+  tip: '晚間運動盡量在睡前 3 小時結束，最後 10 分鐘做慢走緩和能幫助交感神經提早降溫。',
+},
+training_effect_te: {
+  title: '有氧 / 無氧訓練效果 (TE 0.0–5.0)',
+  explain: 'Garmin 幫這場運動評的「心肺有氧（長距離耐力）」與「無氧爆發（衝刺肌力）」刺激等級，滿分 5.0 分。',
+  good: '2.0–2.9（維持體能）｜3.0–3.9（有效提升實力，最常見目標區）',
+  caution: '4.0–4.9（高度提升，非常操，一週不宜超過 1–2 次）｜1.0–1.9（輕鬆恢復）',
+  alert: '5.0（過度訓練超載）：刺激超過目前身體單次吸收上限，需長天數休息',
+  tip: '不用每場都追求 4.0 以上！日常恢復跑拿 2.2 分、週末主課表拿 3.5 分就是完美搭配。',
+},
+
+decoupling_pahr: {
+  title: '有氧解耦率／心率漂移率 (Pa:Hr)',
+  explain: '測試「跑久了心肺會不會沒力掉速」的照妖鏡：比較同一場跑步「前半段」跟「後半段」，維持一樣速度時心跳有沒有越飆越高。',
+  good: '< 3.5%：有氧底子超穩｜3.5%–5.0%：耐力及格，這距離對你很輕鬆',
+  caution: '5.0%–7.5%：後半段心臟開始微喘加班，可能天氣熱、沒補水或距離接近極限',
+  alert: '> 7.5%：明顯心率漂移（爆心率或掉速），代表起跑衝太快或長距離耐力還不夠',
+  tip: '想挑戰半馬或全馬？當你 90 分鐘慢跑的解耦率能穩定壓在 5% 以內，耐力底子就過關了！',
+},
+pwhr_gaphr: {
+  title: '功率心率比 (Pw:Hr) 與坡度等效比 (GAP:Hr)',
+  explain: '遇到上下坡或逆風時單看速度不公平，改用「跑步功率÷心率 (Pw:Hr)」或「坡度換算平路配速÷心率 (GAP:Hr)」，才能公平算出真實心肺穩定度。',
+  good: '山路或起伏河濱優先參考 GAP:Hr 或 Pw:Hr（< 5% 同樣代表耐力穩固）',
+  caution: '若平路 Pa:Hr 很高但 GAP:Hr 很低，代表只是後半段剛好遇到上坡，不是你沒力！',
+  alert: '三種指標同時 > 7.5%：確認為真實生理疲勞或脫水導致的心率漂移',
+  tip: '系統已自動幫你把這三把尺並列計算，跑橋樑或丘陵也不怕被誤判退步。',
+},
+aerobic_pass_rate: {
+  title: '有氧達標率（漂移 ≤ 5%）',
+  explain: '統計你最近幾十場穩定跑步裡，有幾成場次能穩穩把前後半段心率漂移控制在 5% 及格線以內。',
+  good: '≥ 70%：大多數日常訓練配速控制得宜，有氧耐力非常紮實',
+  caution: '45%–69%：約一半場次後半段會微喘飄高，起跑前 2 公里可再放慢一點',
+  alert: '< 45%：多數場次開頭衝太快導致後半段爆心率，建議嚴格守住 Z2 心率上限',
+  tip: '夏天酷暑流汗多時達標率自然會降一些，記得每 20–30 分鐘補幾口水能明顯減少心率漂移。',
+},
+extra_beats_drift: {
+  title: '同配速／同輸出後半段多跳心率',
+  explain: '用最白話的「每分鐘多跳幾下」呈現心率漂移：假設前後半段都用 6 分速跑，後半段心臟每分鐘得比前半段多跳幾下才撐得住。',
+  good: '≤ +5 下/分 (bpm)：心肺運轉極為從容省力',
+  caution: '+6 ～ +10 下/分：中度疲勞與體溫上升反應',
+  alert: '> +10 下/分：後半段心臟負擔沉重，這趟距離或配速對當天身體偏硬',
+  tip: '把抽象的百分比換成「每分鐘多跳幾下」，一眼就能感受到心臟後半程多付出的辛勞。',
+},
+deconfound_clean: {
+  title: '淨化比與環境／停頓干擾排除',
+  explain: '剛起跑心率還沒熱開、等紅綠燈停下來心率掉下去、陡坡心率暴衝，都會弄髒數據；「淨化」就是自動剪掉這些干擾段後剩下的純淨跑步比例。',
+  good: '淨化保留比 ≥ 70%：路線順暢少停頓，算出來的心率穩定度非常可信',
+  caution: '保留比 45%–69%：途中有幾次紅綠燈或坡段已被系統自動剪除校正',
+  alert: '保留比 < 45%：市區走走停停太多，此場解耦數字僅供參考不必太在意',
+  tip: '系統保留了原始值與淨化值對照，讓你清楚知道市區停紅燈對數據造成了多少影響。',
+},
+
+running_economy_5d: {
+  title: '五維跑姿經濟性（什麼是跑步經濟性？）',
+  explain: '就像兩台排氣量一樣的車，省油的那台能跑更遠！「跑步經濟性」看你的動作順不順、有沒有把力氣浪費在上下亂跳或跨步煞車。',
+  good: '雷達圖五角飽滿均衡（綜合 ≥ 75 分）：落地輕快、重心平穩、推進省力',
+  caution: '60–74 分：多數業餘跑者區間，挑最凹進去的那一角微調最有感',
+  alert: '< 60 分：通常伴隨步頻過慢或上下彈跳過大，長跑後半段容易膝蓋痛或小腿緊',
+  tip: '不用刻意硬改動作姿勢，只要「稍微加快步頻、想像貼地輕快滑行」，五項指標往往會一起變好！',
 },
 cadence: {
-  title: '步頻 (Cadence)',
-  explain: '跑步時雙腳每分鐘落地的總步數（spm）；步頻太低通常代表跨大步煞車，膝蓋承受衝擊較大。',
-  good: '一般輕鬆跑 168–182 spm｜快配速或間歇 178–195 spm（依身高配速微調）',
-  caution: '158–167 spm：步點稍慢，可試著縮小步幅、加快抬腳節奏',
-  alert: '< 155 spm（非健走）：容易產生跨步過大（Overstriding）傷膝蓋與脛骨',
-  tip: '不必強求死板 180，只要比你原本習慣高個 5% 就能明顯減輕落地煞車感。',
-},
-gct: {
-  title: '觸地時間 (GCT)',
-  explain: '每一步腳掌碰到地面停留的毫秒數（ms）；停留越短代表腳踝像彈簧一樣有彈性、不拖泥帶水。',
-  good: '依配速校正後 < 250 ms（快跑常在 190–230 ms，慢跑 240–275 ms 亦屬合理）',
-  caution: '275–300 ms：落地稍偏黏地，可加強跳繩、墊步與臀腿穩定',
-  alert: '> 305 ms：腳步沉重拖地，常見於後半程肌力耗盡時',
-  tip: '系統已自動依你的配速校正評分，慢跑觸地時間本來就會比快跑長，不用焦慮！',
-},
-vo: {
-  title: '垂直振幅 (VO)',
-  explain: '跑步每一步身體重心上下彈跳的高度（公分或毫米）；跳太高代表把力氣浪費在往上跳而不是往前跑。',
-  good: '6.0 – 8.8 cm (60–88 mm)：重心平穩省力',
-  caution: '8.9 – 10.2 cm：上下起伏略大',
-  alert: '> 10.3 cm：彈跳過高，落地衝擊力與耗能都會增加',
-  tip: '想像頭頂有一片低矮天花板、貼著地面輕快滑行，垂直振幅自然會降下來。',
-},
-vr: {
-  title: '垂直移動比 (VR %)',
-  explain: '「上下彈跳高度 ÷ 前進步幅」的百分比，直接衡量你每花一分力氣有多少浪費在上下跳（越低越省力）。',
-  good: '< 8.0%：極佳跑姿經濟性｜8.0%–9.5%：良好穩定範圍',
-  caution: '9.6%–10.8%：慢跑常見範圍，加快步頻可再優化',
-  alert: '> 10.8%：上下做功比例偏高，推進效率較差',
-  tip: '這是 Garmin 最實用的跑姿效率指標，配速變快時步幅拉開，VR 通常也會跟著變漂亮。',
+  title: '步頻 / 踏頻 (Cadence, spm / rpm)',
+  explain: '跑步時左腳加右腳每分鐘落地的總步數（spm），或騎單車每分鐘踩踏圈數（rpm）；小碎步快節奏通常比跨大步更保護膝蓋。',
+  good: '輕鬆跑 168–182 spm｜快跑 178–195 spm｜單車平路 80–95 rpm',
+  caution: '跑步 158–167 spm：步點稍慢，落地時間容易變長',
+  alert: '跑步 < 155 spm（非健走）：極易跨大步用腳跟煞車，膝蓋承受巨大衝擊',
+  tip: '想安全提升步頻，每次只要比你原本習慣多 +5 spm（例如 162→167），聽節拍器音樂超好練！',
 },
 stride: {
-  title: '步幅 (Stride Length)',
-  explain: '左腳落地到右腳落地之間前進的距離（公尺）；好步幅是靠臀腿往後推蹬自然延伸，不是往前硬跨。',
-  good: '輕鬆跑約 0.80–1.10 m｜快跑約 1.15–1.45+ m（與身高及配速成正比）',
-  caution: '跑步機紀錄若與手錶距離不同，V56+ 已自動依校正距離等比還原真實步幅',
-  alert: '刻意往前跨大步讓腳跟落在膝蓋前方，反而會造成煞車效應傷關節',
-  tip: '先把步頻穩住，等心肺與臀腿力量提升，配速變快時步幅自然會打開。',
+  title: '步幅 (Stride Length, m)',
+  explain: '跑一步往前移動幾公尺；好步幅是靠屁股跟大腿往後推自然飛出去的結果，千萬別為了拉大步幅而把腳往前硬伸！',
+  good: '慢跑約 0.78–1.08 m｜快跑約 1.15–1.45+ m（隨速度與身高自然增減）',
+  caution: '室內跑步機若與手錶距離有落差，系統已自動依校正距離等比還原真實步幅',
+  alert: '慢速時步幅卻異常巨大：代表正在「跨步過大煞車」，是跑者膝頭號元兇',
+  tip: '記住口訣：「腳落在身體正下方，步頻管安全、步幅隨速度自然開」。',
 },
+stride_height_ratio: {
+  title: '步幅／身高比與跨步煞車風險',
+  explain: '把你的步幅除以身高，消除高個子天生腿長的差異，公平檢查你在這個配速下有沒有「跨太大步造成落地煞車（Overstriding）」。',
+  good: '輕鬆慢跑約 0.48–0.62 倍身高｜節奏快跑約 0.65–0.82 倍身高',
+  caution: '慢速下比例偏高且步頻 < 162：有輕微跨步過大傾向',
+  alert: '偵測到跨步煞車風險：每一步腳跟都在地板前面踩煞車，脛骨與膝蓋壓力極大',
+  tip: '輸入你的身高校準後，系統就能量身判斷你的步幅跟腿長搭不搭配！',
+},
+gct: {
+  title: '觸地時間 (Ground Contact Time, ms)',
+  explain: '每一步腳掌碰到地板停留幾毫秒（1000 毫秒＝1 秒）；停留越短代表腳踝跟小腿像彈簧一樣輕快彈起，不會黏在地上。',
+  good: '依配速校正後 < 250 ms（快跑常在 190–230 ms，慢跑 240–275 ms 都算健康）',
+  caution: '275–300 ms：腳步略微沉重黏地，可練跳繩或墊步喚醒足弓彈性',
+  alert: '> 305 ms：明顯拖步，常見於長跑後半段肌力耗盡時',
+  tip: '速度越慢觸地本來就會越久，本系統已自動依配速校正標準，慢跑不會被冤枉扣分！',
+},
+flight_time: {
+  title: '平均騰空時間 (Flight Time, ms)',
+  explain: '跑步跟走路最大的差別就是「雙腳同時離開地面飛在空中的時間（毫秒）」；速度越快、推蹬越有力，騰空時間就越長。',
+  good: '輕鬆慢跑約 60–110 ms｜中快配速約 115–160+ ms',
+  caution: '慢跑時騰空 < 45 ms：接近超慢跑或快走微騰空狀態，對關節非常溫和',
+  alert: '若騰空很長但速度卻很慢：代表你都在「往上跳」而不是「往前飛」',
+  tip: '搭配「垂直移動比」一起看，確認騰空換來的是往前推進而不是上下浪費力氣。',
+},
+duty_factor: {
+  title: '工作週期 (Duty Factor %)',
+  explain: '在每一步的時間裡，「腳踩在地上出力」佔了幾 %、「飛在空中休息」佔了幾 %；數值越低代表跑起來越輕盈有彈性。',
+  good: '一般有氧跑約 68%–78%｜快配速約 58%–67%（越低代表騰空推進越俐落）',
+  caution: '79%–85%：貼地時間較長，屬慢速超慢跑常見省力步態',
+  alert: '後半段工作週期突然暴增 > +4%：代表小腿彈簧累了，開始變成拖步跑',
+  tip: '完全不懂物理也沒關係，只要把它想成「腳黏在地板上的時間比例」就秒懂了！',
+},
+vo: {
+  title: '垂直振幅 (Vertical Oscillation, cm / mm)',
+  explain: '跑步時身體每一步「上下彈跳幾公分」；我們跑步是要往前去終點，上下跳越高就越費力、落地撞擊也越大。',
+  good: '6.0 – 8.8 cm (60–88 mm)：重心像滑軌一樣平穩省力',
+  caution: '8.9 – 10.2 cm：上下晃動稍大',
+  alert: '> 10.3 cm：像袋鼠一樣上下跳，白白消耗體力又傷膝蓋',
+  tip: '試著看向前方 15 公尺地面、稍微加快步頻，上下彈跳高度馬上會降下來！',
+},
+vr: {
+  title: '垂直移動比 (Vertical Ratio %)',
+  explain: '「上下跳多高 ÷ 往前跨多遠」的浪費比例；數字越低，代表你花的每一分力氣都精準用在往前推進！',
+  good: '< 8.0%：菁英級高效率跑姿｜8.0%–9.5%：良好省力範圍',
+  caution: '9.6%–10.8%：慢跑步幅較小時很常見，加快速度或步頻就會下降',
+  alert: '> 10.8%：上下做功比例過高，跑步經濟性待優化',
+  tip: '這是比單看垂直振幅更公平的黃金指標，因為高個子或跑快時步幅大，算比例最客觀。',
+},
+fatigue_q1_q4: {
+  title: '疲勞期跑姿崩解檢核 (Q1→Q4 前後半段)',
+  explain: '把一場跑步切成四等份（剛開跑 Q1 到最後衝線 Q4），檢查你累了之後姿勢有沒有走樣（例如步頻掉下來、觸地變拖泥帶水）。',
+  good: '前後半段各項變化在 ±3% 內：核心與肌耐力穩固，跑姿從頭穩到尾',
+  caution: '後半段觸地變長 4%–7% 或振幅變大：肌耐力開始出現輕度疲態',
+  alert: '後半段動作明顯崩解（變化 > 8%）：代表這趟距離超過目前肌力支撐，易在最後幾公里受傷',
+  tip: '平時每週加做 2 次深蹲、棒式與單腳穩定訓練，就能讓長跑最後 5 公里不再姿勢散掉！',
+},
+power_w_np: {
+  title: '運動功率 (W) 與標準化功率 (NP)',
+  explain: '「瓦數 (W)」就像燈泡耗電量，直接量你當下出了多少力（不受風向與心率延遲影響）；「NP 標準化功率」則是把忽快忽慢與爬坡暴衝加權換算後的真實生理耗力瓦數。',
+  good: '穩定平路跑／騎時，NP 與平均功率非常接近（變異係數低，配速最省力）',
+  caution: 'NP 明顯高於平均功率（差 > 8%）：代表路線陡坡多，或你忽快忽慢猛催油門比較耗體力',
+  alert: '逆風或上坡時別死守配速，改守住「平時的功率瓦數」才不會半路爆掉',
+  tip: '心率看到坡要等 30 秒才會升上去，功率卻是「上坡第一秒就立刻反映」，控速超好用！',
+},
+power_to_weight: {
+  title: '推重比 (W/kg，每公斤體重輸出瓦數)',
+  explain: '把你的「輸出功率 (W) 除以體重 (kg)」；爬山跟跑步對抗地心引力時，大馬力配輕車身（推重比越高）爬坡就越飛快！',
+  good: '跑步有氧約 3.0–4.2 W/kg｜單車 FTP 推重比 2.5–3.5 W/kg 屬進階好手、4.0+ 為頂尖級',
+  caution: '若尚未輸入體重，系統會暫以預設或鄰近體重估算，補登真實體重後最準確',
+  alert: '切勿為了拉高推重比過度節食導致掉肌肉，瓦數跟著掉反而得不償失',
+  tip: '功率提升一點、體脂健康降一點，推重比雙向加乘會讓你爬坡判若兩人！',
+},
+ef_factor: {
+  title: '效率係數 EF (Efficiency Factor)',
+  explain: '用「推進速度或功率 ÷ 平均心率」，算出你心臟每跳一下能換來多少前進效率；長期追蹤 EF 往上升，就是有氧體能變強的鐵證！',
+  good: '相同路況與氣溫下，近期 EF 比前兩個月穩定上升 +3% 以上代表進步顯著',
+  caution: 'EF(Pa) 看配速效率（適合平路）、EF(Pw) 看功率效率（上下坡也能比）',
+  alert: '夏天高溫或睡眠不足時 EF 暫時下降屬正常現象，等秋涼就會一次爆發出來',
+  tip: '不必跟別人的 EF 數字比大小，看自己的趨勢線有沒有慢慢往右上爬就對了！',
+},
+beats_per_km: {
+  title: '每公里心跳成本 (下/km) 與每公里耗能 (kJ/km)',
+  explain: '超級直覺的省油指標：「跑完 1 公里，你的心臟總共要跳幾下？身體要燒掉多少千焦耳能量？」數字越低代表跑得越輕鬆省力！',
+  good: '隨體能進步，每跑 1 公里所需心跳數會從例如 950 下慢慢降到 850 下',
+  caution: '超慢跑因為時間拉長，每公里總心跳數略高屬正常現象，可搭配每公里耗能一起看',
+  alert: '單場後半段每公里心跳比前半段暴增 > 80 下：明顯體力透支掉速',
+  tip: '看著「跑 1 公里心臟可以少跳 50 下」，是不是比看專業公式更有成就感呢！',
+},
+iso_speed_curve: {
+  title: '步頻與步幅「等速線」',
+  explain: '跑步速度＝步頻 × 步幅；圖上的虛線就是「速度一樣的不同組合」，幫你看自己變快時是靠「雙腳倒更快」還是「跨更大步」加速的。',
+  good: '隨速度加快，圓點往右上方斜向移動（步頻與步幅同步協調增加）最理想',
+  caution: '只往右移不往上（只拉步幅不加步頻）：加速時關節承受壓力較大',
+  alert: '高速區步頻反而往下掉：代表靠硬跨大步撐速度，極易拉傷大腿後側肌群',
+  tip: '健康加速順序：先讓步頻輕快提上來，再靠臀腿推蹬自然打開步幅。',
+},
+stamina: {
+  title: '即時體力與潛在體力 (Stamina %)',
+  explain: 'Garmin 高階錶款內建的「遊戲血條（0–100%）」：即時體力是你當下衝刺還剩多少氣，潛在體力則是整場油箱還剩多少總電量。',
+  good: '穩定有氧配速時，即時體力與潛在體力兩條線會貼在一起平緩下降',
+  caution: '衝刺爬坡時即時體力快速掉破潛在體力，放慢喘口氣後會回充回潛在體力線',
+  alert: '比賽還沒到終點體力就剩不到 10%：開賽配速過猛，面臨撞牆期風險',
+  tip: '長距離路跑前半程讓體力維持在 60% 以上，最後幾公里才有滿滿底氣加速超車！',
+},
+
 gap: {
-  title: '坡度調整配速 (GAP)',
-  explain: '把上坡多花的力氣與下坡省下的時間換算回「等努力程度的平路配速」，讓你爬坡時不會誤以為自己退步。',
-  good: '上坡時 GAP 比實際配速快屬正常，能真實反映你在山路的輸出功率',
-  caution: '極陡下坡（< -12%）時肌肉忙著煞車，即使配速快雙腿負擔仍很大',
-  alert: '無氣壓高度計或隧道異常海拔時，坡度換算會自動啟動平滑保護',
-  tip: '跑山路或橋樑時改看 GAP 配速與心率，才不會為了維持平路配速而在上坡爆掉。',
+  title: '坡度調整配速 (GAP) 與等效距離',
+  explain: '爬上坡跑 7 分速可能比平路跑 5 分半還累！「GAP」幫你把上下坡多花的力氣公平換算回「如果這是一條平路，你等於跑多快」。',
+  good: '上坡時 GAP 比實際配速快很多，證明你雖然速度變慢但輸出完全沒偷懶！',
+  caution: '等效距離：把爬升高度折算成額外平路公里數，真實反映山路總工作量',
+  alert: '超過 -12% 的極陡下坡肌肉忙著煞車反而更耗能，模型已納入陡下耗能保護',
+  tip: '跑山路或貓空、劍南路時看 GAP 配速，就不會因為配速變慢而挫折了。',
 },
+minetti_model: {
+  title: 'Minetti 坡度耗能模型',
+  explain: '運動生理學家 Minetti 在跑步機上實測不同上下坡角度人體耗氧量得出的黃金公式，是全球運動軟體（如 Strava）換算坡度配速的科學基礎。',
+  good: '緩下坡（約 -5% ～ -8%）最省力，上坡每多 +1% 坡度耗能就會顯著攀升',
+  caution: '越野土徑若有樹根爛泥，實際體感會比柏油路公式再更費力一些',
+  alert: '超過 +20% 極陡山徑時，「快走大步上坡」往往比硬跑更省心率與體力！',
+  tip: '不用背人名與公式，只要知道它是幫你公平折算上下坡辛苦程度的天秤即可。',
+},
+vam: {
+  title: '垂直爬升速率 (VAM, 公尺/小時)',
+  explain: '不管水平走了多遠，單純看你「平均每 1 小時能往上爬升幾公尺高（就像爬幾層樓）」；是登山健行與單車爬坡最硬核的實力指標！',
+  good: '郊山健行約 300–500 m/h｜百岳健腳／越野跑 600–900 m/h｜單車武嶺好手 800–1100+ m/h',
+  caution: '平緩丘陵因為水平距離長，VAM 自然較低，適合在連續長上坡段觀察',
+  alert: '起登前 30 分鐘 VAM 衝太高極易提早爆心率，高山百岳更要注意防高山反應',
+  tip: '下次去爬台北七星山或台中大坑，看看自己的 VAM 落在幾百公尺，超好抓配速！',
+},
+uphill_hr_delta: {
+  title: '上坡 vs 平路心率差 (上坡 ΔHR)',
+  explain: '看你一遇到上坡時，心跳會比平路突然飆高幾下；用來檢查你爬坡時有沒有懂得「降檔減速、穩住呼吸」，還是硬衝把體力燒光。',
+  good: 'ΔHR 控制在 +5 ～ +12 bpm 內：爬坡控心紀律極佳，留得住體力跑完全程',
+  caution: 'ΔHR +13 ～ +20 bpm：遇到坡有點硬頂，長距離後半段容易沒力',
+  alert: 'ΔHR > +20 bpm：一見坡就猛衝爆心率，乳酸大量堆積後到了平路也跑不動了',
+  tip: '長距離遇到上坡的秘訣：「縮小步幅、看著腳前兩步穩住心率，上坡慢幾秒、下坡全賺回來」。',
+},
+uphill_ef_cost: {
+  title: '每爬升 10m 心跳成本與上坡功率效率',
+  explain: '衡量你往上爬高 10 公尺（約三層樓高），心臟平均需要跳幾下；數字越低、上坡效率越高，代表你的臀腿爬坡肌力與心肺越默契。',
+  good: '長期練坡或深蹲補強後，每爬升 10m 所需心跳數會明顯下降',
+  caution: '背重裝爬山時負重增加，心跳成本自然會比輕裝越野跑高',
+  alert: '後半程爬升心跳成本暴增：注意補給碳水膠／鹽糖與水分，預防抽筋撞牆',
+  tip: '上坡多用臀部發力推蹬（身體微前傾不彎腰），能大大減輕小腿緊繃與心跳負擔。',
+},
+grade_pct: {
+  title: '淨坡度 (%) 是怎麼算的？',
+  explain: '「往前走 100 公尺，高度上升或下降幾公尺」就叫幾 % 坡度（不是角度喔！）；例如 +10% 坡度已經是相當費力的陡坡了。',
+  good: '-3% ～ +3%：平路微起伏｜+3% ～ +6%：緩上坡，適合練有氧肌力',
+  caution: '+6% ～ +12%：中陡坡（如山區公路），需縮小步幅或單車換輕齒比',
+  alert: '> +15% 或 < -12%：極陡坡／階梯山徑，以安全步伐與保護膝蓋為第一優先',
+  tip: '一般汽車地下道斜坡大約是 12%–15%，這樣在腦海裡馬上就有陡度畫面了吧！',
+},
+alt_smoothing: {
+  title: '氣壓高度計與海拔抗噪平滑窗口',
+  explain: '手錶靠氣壓變化或 GPS 測高度，偶爾一陣強風、流汗堵住氣壓孔或進隧道會出現「假上下坡鋸齒」；平滑窗口會幫你燙平雜訊還原真實坡度。',
+  good: '內建氣壓高度計錶款搭配預設平滑窗口，爬升統計最精準',
+  caution: '純 GPS 無氣壓計錶款經過高樓或樹林時海拔抖動較大，可調大平滑窗口濾除誤差',
+  alert: '颱風天或氣壓劇烈變化時，起終點海拔可能微幅漂移，不影響坡度趨勢判讀',
+  tip: '運動後用清水沖洗錶背氣壓感測小孔、晾乾防汗鹽堵塞，高度就會一直很準！',
+},
+
+dq_score: {
+  title: '單場逐秒數據可信度評分',
+  explain: '幫這場運動紀錄做「健康檢查」，抓出 GPS 飄移、手錶沒戴緊心率亂跳或按暫停漏錄，告訴你這場數據適不適合拿來算進階指標。',
+  good: '85–100 分（極高／優良）：訊號乾淨完整，所有配速與心率分析皆高度可信',
+  caution: '70–84 分（尚可）：偶有短暫過橋遮蔽或起跑心率微飄，整體仍具參考價值',
+  alert: '< 70 分（雜訊偏多）：可能手錶戴太鬆或室內收不到 GPS，系統會提醒避免誤採',
+  tip: '重訓、瑜珈或室內訓練沒有 GPS 是正常的，系統已內建專屬規則不會誤扣你的分數！',
+},
+cadence_lock: {
+  title: '光學心率「步頻鎖定 (Cadence Lock)」',
+  explain: '手腕光學心率最常見的烏龍：當錶帶沒扣緊跟著擺手晃動時，綠光感測器誤把「你每分鐘跑 175 步的震動」當成「心跳飆到 175 下」！',
+  good: '未檢出步頻鎖定：心率曲線平順，隨坡度與配速合理起伏',
+  caution: '起跑前 3 分鐘天冷血管收縮最容易發生，熱身流汗後通常會恢復正常',
+  alert: '檢出疑似步頻鎖定（心率瞬間跳升並死死黏在步頻數值上）：該段高心率屬假訊號不必驚慌',
+  tip: '破解神招：跑步前把手錶往手腕骨頭「上方兩指寬」移一點並扣緊一格，90% 步頻鎖定立刻消失！',
+},
+sensor_whr_hrm: {
+  title: '心率感測來源（手腕光學 WHR vs 心率胸帶 HRM）',
+  explain: '手腕背面閃綠光測血管流量叫「光學心率 (WHR)」，方便但怕晃動；綁在胸口測微電流叫「心率帶 (HRM)」，反應零延遲且精準度媲美醫療心電圖。',
+  good: '日常有氧慢跑、睡眠與全天健康追蹤：手腕光學 (WHR) 扣緊就非常夠用',
+  caution: '短距離衝刺間歇（如 200m/400m 快跑）：手腕光學會有約 10–15 秒反應延遲',
+  alert: '冬天手腕冰冷或握拳出力（如重訓、握單車把手）時，手腕光學偶爾會偏低或亂飄',
+  tip: '如果你熱愛練短間歇或想測最精準的乳酸閾值，投資一條心率帶或手臂心率帶會超有感！',
+},
+gps_glitch: {
+  title: 'GPS 跳點與速度異常',
+  explain: '跑過高架橋下、摩天大樓巷弄或濃密樹林時，衛星訊號被反射（多路徑效應），讓軌跡瞬間飛到對街、出現「1 公里跑 2 分鐘」的超人假速度。',
+  good: '0–1 次輕微跳點：衛星鎖定極佳（雙頻 Multi-Band GNSS 錶款表現最穩）',
+  caution: '少數橋下或隧道跳點：系統在算跑力與解耦時已自動幫你剔除異常秒數',
+  alert: '起跑還沒抓到衛星綠燈就按開始：前幾百公尺距離與配速會嚴重失真',
+  tip: '出門按開始鍵前，多等 5 秒確認手錶顯示「GPS 已就緒（綠條）」再起跑，軌跡就會超漂亮！',
+},
+smart_vs_1s: {
+  title: '逐秒筆數、時間戳斷層與採樣模式',
+  explain: 'Garmin 預設「智慧記錄（每幾秒跳著存一點省空間）」，改設「每秒記錄 (1s)」則是每一秒鐘都完整存下心率配速，分析精準度最高。',
+  good: '1 秒高頻精準採樣且核心缺失率 < 2%：最適合做跑姿與解耦深度診斷',
+  caution: '含正常紅綠燈手動／自動暫停：時間軸會有停頓缺口，屬正常現象不扣分',
+  alert: '大量時間斷層或核心欄位缺失：可能為第三方摘要匯入而非原始 .FIT 檔',
+  tip: '到 Garmin 手錶「系統 → 資料記錄 → 改選每秒」，檔案很小卻能解鎖最細膩的逐秒圖表！',
+},
+
 hrv: {
-  title: '心率變異度 (HRV)',
-  explain: '每次心跳之間「幾毫秒的微小時間差」；變化越大代表副交感神經越活躍、身體越放鬆有彈性。',
-  good: '落在綠色「平衡（個人 7 日基線範圍）」內最理想',
-  caution: '單晚偏低：可能前晚太晚睡、吃太飽、飲酒或剛練完大課表',
-  alert: '7 日均線跌破個人基線（不平衡／偏低）：身體正承受累積壓力或快生病',
-  tip: '每個人的天生 HRV 範圍不同（35 ms 到 90 ms 都有），看自己的綠帶趨勢才正確！',
+  title: '心率變異度 (HRV 單夜均值 / 5分峰值 / 基線)',
+  explain: '心臟並不是像節拍器每秒死板跳一樣快，健康放鬆時每一下間隔會有幾十毫秒的靈活變化（這就叫 HRV）；變化彈性越大，代表身體恢復力越強！',
+  good: '落在你的「個人 7 日平衡綠帶」內最棒（不在乎絕對數字高低，只跟自己比）',
+  caution: '單晚掉出綠帶下緣：前晚熬夜、喝小酒、吃宵夜或剛比完賽的常見反應',
+  alert: '7 日均線連續跌破個人基線（顯示不平衡／偏低）：身體正處於高壓透支或感冒前兆',
+  tip: '看到 HRV 偏低別焦慮，把它當成身體溫柔提醒你「今晚早點睡、今天輕鬆動」的好朋友。',
 },
 body_battery: {
-  title: '身體電量 (Body Battery)',
-  explain: 'Garmin 把你的心率變異、壓力與睡眠合成 5～100 的「人體手機電量」，睡覺會充電、忙碌運動會耗電。',
-  good: '早晨醒來 ≥ 75（睡眠充電 +45 以上）代表滿電出發',
-  caution: '早晨僅 50–74：昨晚睡眠恢復打折，下午容易沒精神',
-  alert: '早晨 < 50 或傍晚提早見底（5）：長期透支警訊，今晚務必提早就寢',
-  tip: '中午閉眼小睡或做 5 分鐘呼吸冥想，有時也能幫身體電量微充個 +3～+8 點喔！',
+  title: '身體電量 (Body Battery 最高 / 最低 / 睡眠充電)',
+  explain: '把你的精力視覺化成手機電池（5～100）：睡得好就充電、上班開會與運動就耗電，一眼看出今天還有幾格電可以用。',
+  good: '早晨醒來 ≥ 75（整晚充電 +45 以上），傍晚下班還有 25–40 格電',
+  caution: '早晨只充到 50–74：昨晚睡眠壓力偏高，身體沒充飽電',
+  alert: '下午就掉到見底（5）或早起 < 50：長期精力赤字，請優先補眠減壓',
+  tip: '午休趴睡 15 分鐘或閉眼深呼吸，常常能讓下午電量少掉好幾格甚至微幅回充喔！',
 },
 sleep_score: {
-  title: '睡眠分數與睡眠債',
-  explain: '綜合睡眠總時長、深層睡眠、REM 快速動眼期與睡眠期間壓力，給昨晚睡眠打的 0–100 總分。',
-  good: '80–100 分：優質修復睡眠｜睡眠債接近 0 或正值',
-  caution: '65–79 分：普通尚可，注意深眠是否不足或太晚入睡',
-  alert: '< 65 分或睡眠債短缺 > 60 分鐘：專注力與運動表現都會明顯下滑',
-  tip: '固定「入睡與起床時間」往往比偶爾週末狂睡 10 小時更能拉高睡眠品質。',
+  title: '睡眠分數、深淺眠 REM 與睡眠債',
+  explain: '幫昨晚睡眠打總分：其中「深層睡眠」負責修補肌肉體力、「REM 快速動眼期」負責整理記憶與情緒、「睡眠債」則是你最近欠身體幾分鐘沒睡夠。',
+  good: '睡眠 ≥ 80 分｜深眠約佔 15–25%、REM 約佔 20–25%｜睡眠債接近 0',
+  caution: '65–79 分：總時長略短或翻來覆去（清醒次數與睡眠壓力偏高）',
+  alert: '< 65 分或累計睡眠債欠超過 90 分鐘：反應速度、情緒與運動耐力都會明顯打折',
+  tip: '房間保持微涼全暗、睡前 1 小時調暗燈光不看短影音，深眠比例會明顯增加！',
+},
+spo2_resp: {
+  title: '血氧飽和度 (SpO2 %) 與睡眠呼吸速率',
+  explain: '測量血液帶氧氣的比例（SpO2）與睡覺時每分鐘呼吸幾次；可用來觀察高山適應狀況、打呼呼吸順暢度與呼吸道健康。',
+  good: '平地睡眠平均血氧 ≥ 95%、呼吸速率穩定在約 12–17 次/分且呼吸中斷為低/無',
+  caution: '血氧 91%–94%：手錶壓迫手腕姿勢影響，或處於中高海拔山屋屬正常反應',
+  alert: '平地持續偏低伴隨呼吸中斷偏高，或睡眠呼吸速率突然比平時快 2–3 次（發燒感冒前兆）',
+  tip: '爬百岳過夜時觀察血氧與心率，能幫你更安全掌握高山症適應狀況。',
+},
+skin_temp: {
+  title: '夜間皮膚溫度變化 (Δ°C)',
+  explain: '追蹤你睡覺時手腕皮膚溫度比平時基準高或低幾度；體溫異常升高往往比喉嚨痛更早預告「身體正在發炎或快感冒了」。',
+  good: '落在個人基準 ±0.4°C 以內，生理恆定穩定',
+  caution: '+0.5°C ～ +0.8°C：棉被太厚、睡前運動餘熱、女性生理週期變化或輕微發炎',
+  alert: '連續升高 > +0.9°C 且伴隨靜止心率飆升、HRV 暴跌：高度疑似感冒發燒前兆，請立即休息！',
+  tip: '同時看到「皮溫升＋心率升＋HRV 降」三燈齊亮時，停練休息一天往往能把小感冒壓下來。',
 },
 stress: {
-  title: '壓力指數 (Stress)',
-  explain: '利用非運動狀態下的心率變異推算身體緊張程度（0–100），開會焦慮、熬夜、消化大餐或生病都會升高。',
-  good: '0–25：放鬆休息狀態｜全天平均 20–32 屬健康平衡',
-  caution: '全天平均 33–42：中高壓忙碌日，記得穿插深呼吸與走動',
-  alert: '全天平均 > 42 或睡眠壓力 > 25：交感神經過度亢奮，身體連睡覺都在加班',
-  tip: '高強度運動後數小時壓力偏高是正常的（EPOC 恢復），但若沒運動卻整天橘紅條就要留意工作壓力。',
+  title: '壓力指數（全天壓力 / 睡眠壓力 0–100）',
+  explain: '利用不活動時的心跳緊繃度算出你的生理壓力（運動當下不會計入壓力）；趕報告、開會緊張、吃太撐消化不良或熬夜都會讓橘色壓力條飆高。',
+  good: '0–25（休息放鬆藍區）｜全天平均 20–32、睡眠壓力 < 18 最理想',
+  caution: '全天平均 33–42 或睡眠壓力 18–24：身心偏忙碌，睡覺時大腦還沒完全關機',
+  alert: '全天平均 > 42 或睡眠壓力 ≥ 25：交感神經過度緊繃，急需減壓放鬆',
+  tip: '手錶跳出高壓力提醒時，做 3 分鐘「吸氣 4 秒、吐氣 6 秒」慢呼吸，壓力數字真的會馬上降下來！',
+},
+bmi_fat: {
+  title: '體重 7 日均線、BMI、體脂率與骨骼肌',
+  explain: '單天體重會因喝水吃鹹上下差 1–2 公斤，看「7 日平均線」才不會被水分騙了；減重時更要盯緊「體脂率下降、骨骼肌不流失」才是真減脂！',
+  good: '減脂期 7 日均線每週緩降 0.3–0.6 kg｜BMI 成人參考 18.5–24（肌肉量大者可略高）',
+  caution: '體重掉很快但骨骼肌跟著掉：熱量砍太兇或蛋白質吃不夠，基礎代謝會變差',
+  alert: '體重不變但體脂上升、肌肉下降（泡芙人趨勢）：建議每週加入 2 次肌力訓練',
+  tip: '有重訓的人就算 BMI 超過 24，只要體脂率健康、腰圍正常，反而是最棒的易瘦體質！',
+},
+energy_balance: {
+  title: '每日熱量收支平衡（基礎代謝 BMR ＋ 活動消耗 vs 攝取）',
+  explain: '身體每天呼吸心跳基本維持生命燒掉的叫「靜態基礎代謝 (BMR)」，加上走路運動燒掉的「活動熱量」就是總消耗；吃進去的減掉總消耗就是熱量盈虧。',
+  good: '維持期收支約 ±200 kcal｜健康減脂期每日微幅赤字 -300 ～ -500 kcal',
+  caution: '高運動日赤字超過 -650 kcal：身體能量不夠修補肌肉，隔天容易全身無力與暴食',
+  alert: '長期吃不到基礎代謝 (BMR) 熱量：身體會啟動節能模式鎖住脂肪、掉頭髮與亂經',
+  tip: '有長跑或大運動的那天，運動後 30 分鐘內補一份碳水＋蛋白質（如豆漿配地瓜），恢復快又不長胖！',
+},
+blood_pressure: {
+  title: '血壓分級（收縮壓 / 舒張壓 mmHg）',
+  explain: '心臟把血打出去時血管壁承受的最高壓力叫「收縮壓（高壓）」，心臟舒張休息時的壓力叫「舒張壓（低壓）」，是心血管健康最重要的守門員。',
+  good: '正常血壓：收縮壓 < 120 且 舒張壓 < 80 mmHg',
+  caution: '血壓偏高：收縮壓 120–129 且 舒張壓 < 80｜高血壓一期：130–139 或 80–89',
+  alert: '高血壓二期：收縮壓 ≥ 140 或 舒張壓 ≥ 90 mmHg（請諮詢醫師並避免憋氣重訓）',
+  tip: '規律有氧運動（如每週 150 分鐘快走或慢跑）是醫學證實最天然有效的降血壓良方！',
+},
+ftp: {
+  title: '功能閾值功率 (FTP, 瓦特 W)',
+  explain: '單車騎士的實力成績單：代表你全力穩定踩踏 1 小時不爆掉所能維持的最高平均瓦數，用來設定單車訓練區間。',
+  good: '新手約 120–180 W｜規律車友 190–260 W｜進階市民強者 270–320+ W（搭配體重看推重比更準）',
+  caution: '通常用 20 分鐘全力測試平均瓦數 × 0.95 推算，或由手錶配功率計自動偵測',
+  alert: '若無單車功率計，系統會自動改用心率模型計算單車負荷，完全不影響使用',
+  tip: '跟跑步的 VDOT 一樣，FTP 讓你每次踩訓練台都能精準控制課表瓦數。',
+},
+pace_concept: {
+  title: '配速 (min/km，幾分速) vs 時速 (km/h)',
+  explain: '跑者常說的「6 分速 (6:00 /km)」意思是「跑完 1 公里要花 6 分鐘」（相當於時速 10 km/h）；所以配速數字「越小」代表跑得「越快」喔！',
+  good: '7:00–8:30 /km（超慢跑／輕鬆健跑）｜5:30–6:30 /km（大眾健康慢跑）｜4:00–5:00 /km（進階快跑）',
+  caution: '單車速度快，習慣看「時速 (km/h，數字越大越快)」；跑步與健行習慣看「配速 (/km)」',
+  alert: '新手切忌跟別人比配速快慢，能笑著跑完、心率穩在 Z2 的配速就是你的最佳配速',
+  tip: '記住一個錨點：「6:00 /km ＝ 時速 10 公里」、「5:00 /km ＝ 時速 12 公里」，換算超簡單！',
+},
+climb_rate: {
+  title: '總爬升、總下降與爬升率 (m/km)',
+  explain: '「總爬升」是整趟路所有上坡加起來共爬高幾公尺；「爬升率 (m/km)」則是平均每跑 1 公里要爬升幾公尺，用來判斷路線有多硬。',
+  good: '< 10 m/km：平路河濱｜10–30 m/km：緩坡丘陵｜> 40 m/km：山路或越野爬坡路線',
+  caution: '「總下降」越大對大腿前側（股四頭肌）與膝蓋的煞車離心負擔越重',
+  alert: '單場總下降超過 500 公尺後，隔天雙腿容易出現延遲性鐵腿（DOMS），請多伸展放鬆',
+  tip: '台北貓空或劍南路爬升率約 50–70 m/km，百岳山徑常超過 100–180 m/km！',
+},
+hr_cap_entry: {
+  title: '目標心率上限、首次進入點與連續停留',
+  explain: '幫有氧慢跑設一條「心率超速紅線」：看你開跑後第幾分鐘不小心跨過紅線（首次進入點），以及總共超標了多久。',
+  good: '整場超標比例 < 10%，或到最後 10 分鐘微幅爬坡才短暫觸碰上限',
+  caution: '開跑不到 10 分鐘就衝破上限：起跑衝太快了，前 2 公里請刻意壓慢熱身',
+  alert: '全場超過一半時間都在紅線之上：今天的輕鬆跑已經變成高強度消耗戰了',
+  tip: '起跑前 10 分鐘刻意慢 20 秒/公里，能大幅延後心跳衝破上限的時間點！',
+},
+hr_spike_freeze: {
+  title: '心率誤差（突變尖刺／訊號凍結）',
+  explain: '感測器接觸不良時的兩種怪現象：「突變」是一秒內心跳突然暴增暴跌超過 25 下；「凍結」則是心跳卡在同一個數字好幾分鐘完全不動。',
+  good: '0 次異常：心率帶導電良好或光學錶帶服貼穩定',
+  caution: '冬天衣服乾燥摩擦靜電，偶爾會讓心率胸帶前幾分鐘出現假尖刺（沾點水即可解決）',
+  alert: '長段心率凍結或異常飆破 210 bpm：系統已自動標記，避免誤算你的最大心率與負荷',
+  tip: '用心率胸帶出門前，在電極片上沾一點自來水再穿，第一秒起訊號就會穩如泰山！',
+},
+fit_format: {
+  title: 'Garmin .FIT 原始運動檔 vs 摘要 CSV',
+  explain: '「.FIT 檔」是手錶錄下的完整黑盒子（包含每一秒的經緯度、心率、步頻、功率、跑姿）；「摘要 CSV」則只有整場平均數字，沒有路線與逐秒曲線。',
+  good: '匯入 .FIT（或 ZIP 壓縮包／API 原始 FIT）可解鎖全部 8 大分頁與 9:16 路線疊圖！',
+  caution: '僅匯入摘要 CSV 時，仍可看總覽與基礎負荷，但無法繪製 GPS 軌跡與前後半段解耦',
+  alert: '重複匯入同場 CSV 與 FIT 不用擔心，系統會自動去重並永遠優先保留最完整的 FIT 檔',
+  tip: '手機連上 Intervals.icu 或私人 Worker 勾選「下載原始 FIT」，就能一鍵把完整黑盒子抓進來！',
+},
+zone_z1: {
+  title: 'Z1 暖身與動態恢復區',
+  explain: '最溫和的散步、快走或超慢跑熱身區間，呼吸完全不喘，能促進全身血液循環、幫痠痛肌肉排毒回血而不增加新疲勞。',
+  good: '適合安排在大課表隔天的「主動恢復跑／走」，或每次運動前後 5–10 分鐘暖身收操',
+  caution: '單純減壓放鬆時待在 Z1 非常棒；若想明顯提升心肺耐力則可推進至 Z2',
+  alert: '紅燈疲勞日若連 Z2 都覺得累，退回 Z1 散步 30 分鐘就是最棒的選擇',
+  tip: '體感標準：可以一邊動一邊輕鬆唱歌講電話！',
+},
+zone_z2: {
+  title: 'Z2 輕鬆有氧／燃脂打底區',
+  explain: '耐力運動最重要的「黃金打底區」！這個強度主要燃燒脂肪、增加肌肉裡的微血管與粒線體（發電廠），讓你越跑越省力且不易受傷。',
+  good: '建議佔每週總運動時間的 70%–80%，單次持續 30–90 分鐘效果極佳',
+  caution: '很多人嫌 Z2 配速太慢沒面子而越跑越快，結果沒練到有氧底子反而累積疲勞',
+  alert: '跑到大喘只能擠出兩三個字時，代表已經衝出 Z2 了，請立刻放慢腳步',
+  tip: '體感黃金標準：「鼻子能順暢呼吸、可以跟旁邊朋友完整聊天不中斷」的速度！',
+},
+zone_z3: {
+  title: 'Z3 節奏有氧／馬拉松配速區',
+  explain: '開始覺得「有點喘但還撐得住」的中等強度區，接近全馬比賽配速；能練到有氧動力，但消耗肝醣較快、恢復時間也比 Z2 長。',
+  good: '適合馬拉松備賽專項課表，或時間有限時做 20–40 分鐘穩定節奏跑',
+  caution: '切忌把天天出門的日常慢跑都跑成 Z3（俗稱垃圾跑量灰區），容易慢性疲勞',
+  alert: '本週若有安排高強度間歇，其餘天數應避開 Z3 乖乖回到 Z1–Z2',
+  tip: '體感標準：只能說簡短句子，沒辦法長篇大論聊天。',
+},
+zone_z4: {
+  title: 'Z4 乳酸閾值／抗疲勞臨界區',
+  explain: '在「快要爆掉的邊緣」巡航的高強度區！專門訓練身體快速清除疲勞物質的能力，是突破 5K / 10K / 半馬個人最佳成績的王牌區間。',
+  good: '每週安排 1 次即可（例如 10 分鐘閾值巡航 × 2–3 組，組間慢跑休息）',
+  caution: '跑前務必充足睡眠並完成 15 分鐘暖身，跑後需預留 48 小時輕鬆恢復',
+  alert: '狀態分數紅燈或高壓週時，嚴禁硬跑 Z4 課表以免拉傷或免疫力崩盤',
+  tip: '體感標準：呼吸深且急促，只能擠出單字（「好、對、累」），專注力高度集中。',
+},
+zone_z5: {
+  title: 'Z5 無氧與最大攝氧量極限區 (含 5a/5b/5c)',
+  explain: '引擎催到紅線區的最高檔！強力刺激心臟最大輸血極限（VO2max）與神經徵召爆發力；Joe Friel 法會再細分為 5a 超閾值、5b 最大攝氧間歇、5c 短衝刺。',
+  good: '適合進階跑者在賽季前點綴短間歇（如 400m–800m 快跑搭配等長慢走休息）',
+  caution: '心臟與雙腿肌肉骨骼衝擊極大，總高強度累積時間不宜超過週跑量的 5%–10%',
+  alert: '心血管疾病高風險族群或初學者未打好 3 個月有氧底子前，不建議貿然衝入 Z5',
+  tip: '練 Z5 間歇不是越快越好，每一趟配速能從第一趟穩到最後一趟不掉速才算成功！',
+},
+timer_vs_elapsed: {
+  title: '計時時間 (Timer) vs 經過時間 (Elapsed)',
+  explain: '假設你出門跑步 1 小時，中間停紅綠燈跟買水按暫停了 10 分鐘：「計時時間」是實際有在動的 50 分鐘，「經過時間」則是從出門到回家的 60 分鐘。',
+  good: '兩者接近代表一路順暢無停頓，有氧訓練連貫度最高',
+  caution: '登山健行含拍照吃午餐休息時，經過時間比計時時間長很多屬正常現象',
+  alert: '測驗跑力時若停錶休息太多次，會讓平均配速看起來比真實實力快（系統會自動識破提醒）',
+  tip: '想看真實運動量看「計時時間」，想抓爬山總下山天黑時間一定要看「經過時間」！',
 },
 sleep_consistency: {
   title: '作息一致性分數',
-  explain: '評估你每天幾點睡、幾點醒有多規律，以及週末有沒有靠「狂補眠」還平日欠下的睡眠債。',
-  good: '80–100 分：生理時鐘極穩定（入睡標準差 ≤ 40 分鐘）',
-  caution: '60–79 分：偶爾熬夜或週末晚睡晚起（標準差 41–75 分鐘）',
-  alert: '< 60 分：作息大亂／嚴重社會性時差（標準差 > 75 分鐘），易拖垮 HRV',
-  tip: '就算偶爾熬夜，隔天起床時間盡量別晚超過 1 小時，能避免生理時鐘整週亂掉。',
+  explain: '評估你每天幾點睡、幾點醒有多規律，以及週末有沒有靠「狂睡到中午」還平日欠下的睡眠債；大腦最喜歡固定時間開關機！',
+  good: '80–100 分：生理時鐘極穩定（每天入睡時間差在 ±40 分鐘內）',
+  caution: '60–79 分：偶爾加班趕報告熬夜，或週末稍微晚睡晚起',
+  alert: '< 60 分：作息大亂（今天 11 點睡、明天凌晨 3 點睡），會直接拉低隔天 HRV 與精神',
+  tip: '就算前一晚不小心晚睡，隔天早上盡量別比平常晚起超過 1 小時，生理時鐘就不會整週亂掉。',
 },
 bedtime_sd: {
-  title: '入睡時間標準差',
-  explain: '計算你每晚上床睡覺時間偏離平均值的波動幅度（分鐘），數字越小代表每天都在差不多的時間睡覺。',
-  good: '≤ 35 分鐘：規律作息模範生',
-  caution: '36 – 70 分鐘：平假日或趕報告／加班有些微浮動',
-  alert: '> 70 分鐘：今天 23 點睡、明天凌晨 2 點睡，身體褪黑激素分泌容易混亂',
-  tip: '設一個「睡前 30 分鐘準備鬧鐘」比設起床鬧鐘更能穩定入睡時間！',
+  title: '入睡時間標準差 (±分鐘)',
+  explain: '用統計學幫你算「每晚上床時間偏離平均值的晃動幅度」；數字越小代表你每天幾乎都在同一個時間點乖乖上床睡覺。',
+  good: '≤ ±35 分鐘：規律作息模範生，褪黑激素分泌最準時',
+  caution: '±36 – ±70 分鐘：平日與假日有些微作息漂移',
+  alert: '> ±70 分鐘：入睡時間忽早忽晚差超過一小時以上，身體像每週都在飛跨時區調時差',
+  tip: '在手機設一個「睡前 30 分鐘洗漱提醒鬧鐘」，比設早上貪睡鬧鐘更能拯救作息！',
 },
 weekend_catchup: {
   title: '週末補眠與社會性時差',
-  explain: '比較週末跟平日多睡了幾分鐘、晚睡了多久；週末狂睡雖然爽，卻代表平日嚴重睡不飽，週一反而更累。',
-  good: '週末與平日睡眠差 < 30 分鐘、入睡偏移 < 45 分鐘',
-  caution: '週末多睡 30–60 分鐘：輕度平日睡眠赤字',
-  alert: '週末多睡 > 60 分鐘或晚睡 > 90 分鐘：典型「社會性時差」，週一症候群元兇',
-  tip: '如果平日真的睡不夠，週末中午補個 20–30 分鐘午睡，比一路睡到中午不傷生理時鐘。',
+  explain: '比較週末跟平日多睡了多久；如果平日每天睡 5 小時、週末狂睡 10 小時，身體就像每週末飛去歐洲又飛回來，週一早上反而更痛苦（社會性時差）！',
+  good: '週末與平日睡眠時長差在 ±30 分鐘以內，代表平日就有睡飽',
+  caution: '週末多睡 30–55 分鐘：輕度平日睡眠赤字',
+  alert: '週末多睡 ≥ 55 分鐘：代表週一到週五嚴重睡眠不足，靠週末補眠無法完全抵銷健康風險',
+  tip: '週末真的想補眠時，早上照常起床曬太陽吃早餐，下午再補一個 30 分鐘午睡最不傷生理時鐘！',
 },
 workday_stress_gap: {
-  title: '工作日壓力關聯與高壓週',
-  explain: '對比「週一至週五」與「週末」的壓力、HRV 與靜止心率落差，並自動抓出你身心最緊繃的高壓週。',
-  good: '平日與週末壓力差 ≤ 4 點、HRV 穩定不跳水',
-  caution: '平日壓力比週末高 5–9 點：明顯上班／上課緊繃效應',
-  alert: '標示「高壓週」（壓力飆升＋HRV 跌破基線＋心率墊高）：當週不宜再硬塞高強度課表',
-  tip: '被標出高壓週時，把間歇跑改成河濱慢跑、騎電輔車或散步，運動才能變成減壓而不是加壓。',
+  title: '壓力和工作日的關聯（含高壓週偵測）',
+  explain: '幫上班族與學生比對「週一到週五」跟「週末放假」的身體壓力、HRV 與心率差多少，並自動抓出你身心最緊繃的「高壓週」。',
+  good: '平日與週末壓力差 ≤ 4 點、無紅字高壓週：工作生活節奏平衡',
+  caution: '平日壓力比週末高 5 點以上：典型上班／上課交感神經緊繃效應',
+  alert: '標示「🔴 高壓週」：當週壓力飆高且 HRV／心率失衡，千萬別再硬塞高強度間歇折磨身體',
+  tip: '在高壓週把運動改成「輕鬆慢跑、散步或騎電輔車」，運動才會幫你排解壓力而不是火上加油！',
 },
 daily_activity_score: {
-  title: '日常活動分數（非運動久坐防護）',
-  explain: '獨立於專項訓練之外，綜合「每日步數、每小時起身走動、主動通勤微活動」評估你有沒有整天黏在椅子上。',
-  good: '80–100 分：日常活力充沛，成功打破久坐危害',
-  caution: '60–79 分：基本達標，但上班／讀書時段仍可多起身裝水走動',
-  alert: '< 60 分：典型「有運動但整天久坐（Active Couch Potato）」或日常活動偏少',
-  tip: '醫學研究顯示，就算晚上有跑步，白天連續久坐 8 小時仍傷代謝；每小時起來走 2 分鐘就有效！',
+  title: '日常活動分數（打破久坐危害）',
+  explain: '獨立於跑步運動課表之外！專門看你白天上班上課有沒有整天黏在椅子上，綜合「每日步數、每小時起身走動、通勤微活動」打出的日常活力分。',
+  good: '80–100 分：全天血液循環與基礎代謝活躍，遠離久坐文明病',
+  caution: '60–79 分：基本及格，下午專注時段可多起身裝水伸展',
+  alert: '< 60 分：小心成為「晚上有運動、但白天連坐 9 小時的活躍沙發馬鈴薯」',
+  tip: '研究證實白天每小時起身走動 2 分鐘，對血糖、血脂與腰背健康的保護力超乎想像！',
 },
 hourly_stand: {
-  title: '每小時起身次數／活躍時段',
-  explain: '白天清醒約 14–16 小時裡，有幾個小時至少站起來走動 1–2 分鐘，用來打斷長時間久坐。',
-  good: '每日 ≥ 9–12 個活躍小時：血液循環與專注度最佳',
-  caution: '每日 6–8 個活躍小時：下午或專注時段容易久坐超過 2 小時',
-  alert: '每日 < 6 個活躍小時：長時間靜態久坐，下背與髖屈肌容易緊繃',
-  tip: '搭配番茄鐘每 50 分鐘站起來伸展、裝水或走去洗手間，輕鬆累積 10 次起身！',
+  title: '每小時起身活躍時數',
+  explain: '白天清醒的 14–16 個小時裡，有幾個小時你至少有站起來走動幾十步、打斷連續久坐。',
+  good: '每日 ≥ 9–12 個活躍小時：久坐中斷習慣極佳',
+  caution: '每日 6–8 個活躍小時：常一開會或寫作業就連坐 2–3 小時不動',
+  alert: '每日 < 6 個活躍小時：高度久坐警訊，下半身循環與髖關節易僵硬',
+  tip: '用小水杯取代超大水壺，水喝完就自然起身去茶水間裝水，無痛達成每小時起身！',
 },
 commute_mobility: {
-  title: '主動通勤與日常微活動',
-  explain: '統計你利用步行、健走、單車、電輔車上下班／上下學，或穿插呼吸伸展等不流大汗卻超健康的日常活動。',
-  good: '每週 ≥ 4 次主動通勤／健走微活動（無痛累積基礎有氧與熱量消耗）',
-  caution: '每週 2–3 次：已有不錯習慣，可試著提早一站下車多走 10 分鐘',
-  alert: '每週 0–1 次：全靠汽機車點對點移動，日常非運動消耗 (NEAT) 偏低',
-  tip: '騎電輔單車或快走通勤不會讓你滿身大汗影響上班上課，卻能穩定墊高每日活動分數！',
-},
-bmi_fat: {
-  title: '體重 7 日均線與體脂率',
-  explain: '單日體重會因喝水、流汗、吃鹹上下浮動 1–2 公斤，看「7 日平均線」才能看出真正的增肌減脂趨勢。',
-  good: '減脂期每週 7 日均線緩降 0.3–0.6 kg（且骨骼肌不流失）最健康不復胖',
-  caution: '體重降但骨骼肌跟著掉：蛋白質吃不夠或重訓不足',
-  alert: '高運動消耗日熱量赤字過大（> 650 kcal）：小心恢復變慢、免疫力下降',
-  tip: '固定每天早上起床排尿後、空腹穿輕便衣服量體重，數據最乾淨可比。',
+  title: '主動通勤與日常微活動 (NEAT)',
+  explain: '統計你利用走路、騎單車、電輔車上下班上下學，或午休呼吸冥想等「不流大汗卻能天天累積健康」的日常輕活動。',
+  good: '每週 ≥ 4 次主動通勤或健走微活動',
+  caution: '每週 2–3 次：已有不錯基礎，可試著提早一站捷運／公車下車快走 10 分鐘',
+  alert: '每週 0–1 次：全天候點對點坐車移動，非運動日常熱量消耗 (NEAT) 偏低',
+  tip: '沒空去健身房的忙碌週，靠上下班快走或騎車代步就能幫你守住 7 成基本盤！',
 },
   };
 
   const AUTO_MATCH_RULES = [
-{ key: 'hero_readiness', rx: /^(今日狀態|運動前準備|今日已完成運動|狀態總分)/ },
+{ key: 'sleep_consistency', rx: /作息一致性/ },
+{ key: 'bedtime_sd', rx: /入睡時間標準差/ },
+{ key: 'weekend_catchup', rx: /週末補眠|社會性時差/ },
+{ key: 'workday_stress_gap', rx: /壓力和工作日的關聯|工作日壓力|高壓週自動偵測/ },
+{ key: 'daily_activity_score', rx: /久坐與日常活動分數|^日常活動分數/ },
+{ key: 'hourly_stand', rx: /每小時起身/ },
+{ key: 'commute_mobility', rx: /主動通勤與日常微活動/ },
+
+{ key: 'hero_readiness', rx: /^(今日狀態|運動前準備|今日已完成運動|狀態總分|整體恢復準備度)/ },
 { key: 'cardio_rec', rx: /^1\.\s*心肺恢復|^心肺恢復/ },
 { key: 'neuro_rec', rx: /^2\.\s*神經恢復|^神經恢復/ },
 { key: 'musc_rec', rx: /^3\.\s*肌肉(與)?骨骼|^肌肉(與)?骨骼/ },
 { key: 'energy_rec', rx: /^4\.\s*(身體電量|能量與睡眠|能量恢復)|^能量恢復/ },
-{ key: 'intensity_8020', rx: /近期練習強度時間分配|80\/20/ },
-{ key: 'fit_tier', rx: /十級百階|綜合運動體能等級|個人化體能報告/ },
-{ key: 'vdot', rx: /VDOT\s*跑力|可持續跑力|訓練基準\s*VDOT/i },
-{ key: 'hrmax', rx: /^最大心率|HRmax/i },
-{ key: 'hrrest', rx: /^靜止心率|靜止\/夜均HR|HRrest/i },
-{ key: 'lthr', rx: /^乳酸閾值心率|LTHR/i },
-{ key: 'karvonen', rx: /儲備心率法|Karvonen/i },
-{ key: 'decoupling_pahr', rx: /有氧解耦率|解耦率\s*\(Pa:Hr|去混淆有氧解耦/i },
-{ key: 'acwr', rx: /急慢負荷比|ACWR/i },
-{ key: 'ctl', rx: /慢性訓練負荷|體能底子\s*\(CTL\)|^CTL\b/i },
-{ key: 'atl', rx: /急性訓練負荷|近期疲勞\s*\(ATL\)|^ATL\b/i },
-{ key: 'tsb', rx: /狀態平衡指數|^TSB\b|體能狀態平衡/i },
-{ key: 'trimp', rx: /TRIMP|單場訓練衝量/i },
+{ key: 'vitality_curve', rx: /身體活力與運動負擔|身體新鮮度曲線/ },
+{ key: 'adapt_progress', rx: /^二、訓練適應|每週運動量與體能底子/ },
+{ key: 'adapt_speed_econ', rx: /同速度更省力了嗎|相同配速下的平均心率|同配速心率變化/ },
+{ key: 'intensity_8020', rx: /80\/20|練習強度時間分配/ },
+{ key: 'fit_tier', rx: /十級百階|綜合運動體能等級|^五、個人化體能報告/ },
+{ key: 'ebike_cross', rx: /電輔騎乘|輔助補強與主動恢復/ },
+
+{ key: 'daniels_emtir', rx: /Jack Daniels|配速五區間|E\s*\/\s*M\s*\/\s*T|Z1–Z5\s*\/\s*E–R/i },
+{ key: 'hr_zones_z1_z5', rx: /心率五區間邊界表|心率區間參數|^心率區間$|心率區間比例/ },
+{ key: 'hr_cap_entry', rx: /目標心率上限|首次進入點|^首次進入$|段數\s*\/\s*最長連續/ },
+{ key: 'vdot_conf', rx: /VDOT\s*信心|VDOT\s*\/\s*信心|配速基準與活動品質篩選|^品質檢核$/i },
+{ key: 'vdot', rx: /\bVDOT\b|可持續跑力|跑力\s*\(VDOT\)|跑步實力有在進步嗎/i },
+{ key: 'hrmax', rx: /最大心率|\bHRmax\b|均\/最大心率/i },
+{ key: 'hrrest', rx: /靜止心率|靜止\/夜均HR|\bHRrest\b|同週均\s*RHR|隔晨\s*RHR/i },
+{ key: 'lthr', rx: /乳酸閾值|\bLTHR\b/i },
+{ key: 'karvonen', rx: /心率分區公式|心率公式|儲備心率法|Karvonen/i },
+{ key: 'zone_match', rx: /均心率\s*vs\s*主停留區間|^匹配$|均速\s*\/\s*落區|均心率\s*\/\s*落區/ },
+{ key: 'zone_z1', rx: /^Z1\b/ },
+{ key: 'zone_z2', rx: /^Z2\b/ },
+{ key: 'zone_z3', rx: /^Z3\b/ },
+{ key: 'zone_z4', rx: /^Z4\b/ },
+{ key: 'zone_z5', rx: /^Z5\b/ },
+
+{ key: 'pmc_chart', rx: /\bPMC\b|體能與疲勞管理曲線|體能、疲勞與負荷比趨勢圖/i },
+{ key: 'acwr', rx: /\bACWR\b|急慢性負荷比|短期／長期負荷比/i },
+{ key: 'ewma', rx: /\bEWMA\b/i },
+{ key: 'tsb', rx: /\bTSB\b|狀態新鮮度|狀態平衡指數/i },
+{ key: 'ctl', rx: /\bCTL\b|長期體能\s*vs\s*短期疲勞|慢性訓練負荷/i },
+{ key: 'atl', rx: /^\bATL\b|急性訓練負荷/i },
+{ key: 'banister_edwards_hrtss', rx: /單次負荷計分模型|Banister|Edwards|\bhrTSS\b/i },
+{ key: 'trimp', rx: /\bTRIMP\b|^單次負荷$|^單場訓練負荷$/i },
+{ key: 'monotony_strain', rx: /近\s*7\s*天總負荷與節奏|訓練單調度/ },
+{ key: 'impact_factor', rx: /衝擊係數/ },
+{ key: 'impact_tolerance', rx: /下肢衝擊負荷|^衝擊負荷$|^估算衝擊$|耐受度上限|耐受使用率|超載週次|近\s*12\s*週耐受度|雙腿越來越耐跑了嗎/ },
+{ key: 'lag_recovery_d1', rx: /隔晚生理恢復滯後對照|隔晚吸收反應/ },
 { key: 'epoc', rx: /\bEPOC\b|運動後過量氧耗/i },
-{ key: 'cadence', rx: /^平均步頻|^步頻\b/ },
-{ key: 'gct', rx: /^平均觸地時間|^觸地時間\b/ },
-{ key: 'vo', rx: /^平均垂直振幅|^垂直振幅\b/ },
-{ key: 'vr', rx: /^平均垂直移動比|^垂直移動比\b|^移動比\b/ },
-{ key: 'stride', rx: /^平均步幅|^步幅\b/ },
-{ key: 'gap', rx: /坡度調整配速|\bGAP\b/ },
-{ key: 'hrv', rx: /單夜\s*HRV|HRV\s*狀態|^HRV\b/i },
-{ key: 'body_battery', rx: /^身體電量|Body Battery/i },
-{ key: 'sleep_score', rx: /^睡眠分數|睡眠品質與睡眠債/ },
-{ key: 'stress', rx: /^全天壓力|^平均壓力/ },
-{ key: 'bmi_fat', rx: /體重與體脂率雙軸走勢|體重\s*7\s*日均/ },
+{ key: 'training_effect_te', rx: /有氧\/無氧\s*TE|訓練效果/i },
+
+{ key: 'pwhr_gaphr', rx: /Pw:Hr|GAP:Hr|功率心率比|坡度等效配速比/i },
+{ key: 'aerobic_pass_rate', rx: /有氧達標率/ },
+{ key: 'extra_beats_drift', rx: /多跳心率|同輸出多跳/ },
+{ key: 'deconfound_clean', rx: /淨化比|環境與身體干擾檢核|排除上下坡段|排除紅燈停等|^干擾檢出$/ },
+{ key: 'decoupling_pahr', rx: /Pa:Hr|有氧解耦|心率漂移|有氧穩定度|主要漂移率|漂移率差|跑久了心肺撐得住嗎|耐力不足嗎/i },
+
+{ key: 'running_economy_5d', rx: /五維跑姿經濟性|歷史綜合跑姿經濟性評分|跨活動生理成本與效率整合/ },
+{ key: 'stride_height_ratio', rx: /步幅／身高比|身高\s*\(cm\)\s*校準步幅比|跨步煞車/ },
+{ key: 'iso_speed_curve', rx: /步頻與步幅的關係|等速線/ },
+{ key: 'duty_factor', rx: /工作週期|\bDuty\b|騰空\s*\/\s*週期/i },
+{ key: 'flight_time', rx: /平均騰空時間/ },
+{ key: 'fatigue_q1_q4', rx: /單場跑姿崩解檢核|Q1→Q4|Q1–Q4|^疲勞進度段$|^疲勞變化$/ },
+{ key: 'power_to_weight', rx: /推重比|W\/kg/i },
+{ key: 'power_w_np', rx: /均功\/NP|\bNP\s*\(W\)|相同功率下的平均配速|^功率\s*\(W\)$|^均功率$|^功率區間\s*\(W\)$/i },
+{ key: 'ef_factor', rx: /EF\(Pa\)|EF\(Pw\)|EF\(GAP\)|效率係數|功率效率\s*EF|速度效率\s*EF|每公里功率與心率效率/i },
+{ key: 'beats_per_km', rx: /每公里心跳|下\/km|每公里耗能|kJ\/km/i },
+{ key: 'stamina', rx: /\bStamina\b|即時體力/i },
+{ key: 'cadence', rx: /^平均步頻|^步頻\s*(\(spm\))?$|^步頻\/踏頻$/i },
+{ key: 'gct', rx: /觸地時間|^觸地\s*\(ms\)$/ },
+{ key: 'vo', rx: /垂直振幅|^振幅\s*\(cm\)$/ },
+{ key: 'vr', rx: /垂直移動比|^移動比\s*\(%\)$/ },
+{ key: 'stride', rx: /^平均步幅|^步幅\s*\(m\)$/ },
+
+{ key: 'minetti_model', rx: /Minetti|GAP\s*坡度校正模型/i },
+{ key: 'vam', rx: /\bVAM\b|垂直爬升速率/i },
+{ key: 'uphill_hr_delta', rx: /上坡\s*vs\s*平路心率差|上坡與平路的心率差異|上坡ΔHR/ },
+{ key: 'uphill_ef_cost', rx: /每爬升\s*10m\s*心跳成本|上坡功率效率/ },
+{ key: 'alt_smoothing', rx: /海拔抗噪平滑窗口|^海拔\s*\(m\)$/ },
+{ key: 'climb_rate', rx: /^總爬升\s*\(m\)$|^爬升率$|^爬升\s*\/\s*下降$|^爬升\s*\(\+m\)$/ },
+{ key: 'grade_pct', rx: /^淨坡度$|^坡度區間$|7\s*級坡度區間|路線海拔剖面與坡度強度分區/ },
+{ key: 'gap', rx: /\bGAP\b|坡度調整配速|等效距|坡度修正/i },
+
+{ key: 'dq_score', rx: /單場逐秒數據可信度評分|^數據品質與感測可信度$|^品質評級$/ },
+{ key: 'cadence_lock', rx: /步頻鎖定|步頻誤差|步頻異常值/ },
+{ key: 'hr_spike_freeze', rx: /心率誤差|心率突變|凍結/ },
+{ key: 'sensor_whr_hrm', rx: /感測器來源|心率感測來源/ },
+{ key: 'gps_glitch', rx: /GPS\s*跳點|GPS\s*\/\s*速度異常/ },
+{ key: 'smart_vs_1s', rx: /時間戳異常|停頓\s*\/\s*時間斷層|核心缺失率|^逐秒筆數$|完整率|缺失率/ },
+
+{ key: 'hrv', rx: /單夜\s*HRV|隔晨單夜\s*HRV|HRV\s*狀態|\bHRV\b/i },
+{ key: 'body_battery', rx: /身體電量|Body Battery/i },
+{ key: 'sleep_score', rx: /睡眠分數|隔晨睡眠分|睡眠充足度/ },
+{ key: 'spo2_resp', rx: /血氧|\bSpO2\b|呼吸速率/i },
+{ key: 'skin_temp', rx: /皮溫|皮膚溫度/ },
+{ key: 'stress', rx: /^全天壓力$|^平均壓力$/ },
+{ key: 'bmi_fat', rx: /^六、身體組成與能量收支|體重與體脂率雙軸走勢|體重與身體組成|\bBMI\b|^體脂\s*\(%\)|^骨骼肌\s*\(kg\)/i },
+{ key: 'energy_balance', rx: /每日熱量消耗與攝取平衡|每日熱量收支平衡/ },
+{ key: 'blood_pressure', rx: /快速補登血壓|^收縮壓|^舒張壓|^血壓$/ },
+{ key: 'ftp', rx: /\bFTP\b|功能閾值功率/i },
+{ key: 'fit_format', rx: /下載官方原始\s*FIT\s*檔|包含逐秒明細|同週\s*FIT\s*跑量/i },
+{ key: 'pace_concept', rx: /^配速\s*\/\s*均速$|^配速範圍\s*\(min\/km\)$|^實際配速$/i },
+{ key: 'timer_vs_elapsed', rx: /^計時時間$|^經過秒數$|依計時時間/ },
   ];
 
-  let beginnerMode = false;
+  let proMode = false;
   try {
-beginnerMode = localStorage.getItem(PREF_KEY) === '1';
+proMode = localStorage.getItem(PREF_KEY) === '1';
   } catch (e) {}
 
   let popoverEl = null;
@@ -31619,7 +32153,7 @@ return String(s ?? '')
   function createInfoButtonHtml(key, extraCls) {
 if (!GLOSSARY_DICT[key]) return '';
 const title = GLOSSARY_DICT[key].title;
-return `<button type="button" class="g-info-btn ${extraCls || ''}" data-glossary-key="${safeEsc(key)}" aria-label="查看「${safeEsc(title)}」白話說明與好壞範圍" title="點擊查看白話解釋與好壞範圍">ⓘ</button>`;
+return `<button type="button" class="g-info-btn ${extraCls || ''}" data-glossary-key="${safeEsc(key)}" aria-label="查看「${safeEsc(title)}」白話說明與好壞範圍" title="點擊查看白話解釋與「多少算好」範圍">ⓘ</button>`;
   }
 
   function ensurePopoverDom() {
@@ -31633,7 +32167,7 @@ popoverEl = document.createElement('div');
 popoverEl.id = 'gGlossaryPopover';
 popoverEl.setAttribute('role', 'dialog');
 popoverEl.setAttribute('aria-modal', 'false');
-popoverEl.className = 'fixed z-50 hidden bg-white border border-slate-200 shadow-2xl rounded-t-2xl sm:rounded-2xl p-4 sm:p-4 w-full sm:w-[360px] max-w-[100vw] bottom-0 left-0 sm:bottom-auto sm:left-auto transition-opacity duration-150 mobile-safe-bottom';
+popoverEl.className = 'fixed z-50 hidden bg-white border border-slate-200 shadow-2xl rounded-t-2xl sm:rounded-2xl p-4 sm:p-4 w-full sm:w-[376px] max-w-[100vw] bottom-0 left-0 sm:bottom-auto sm:left-auto transition-opacity duration-150 mobile-safe-bottom';
 document.body.appendChild(popoverEl);
 
 backdropEl.addEventListener('click', closeGlossaryCard);
@@ -31714,6 +32248,23 @@ activeKey = null;
 activeAnchor = null;
   }
 
+  function isEligibleLabelElement(el) {
+if (!el || !el.tagName) return false;
+const tag = el.tagName;
+if (el.closest('button, a, select, option, svg, tbody, footer, header, #rzTabBar, #mobileBottomNav, #mobileMoreSheet, #gGlossaryPopover, #confirmModal, #icuGuideBox')) {
+  return false;
+}
+if (tag === 'DIV' || tag === 'P' || tag === 'SPAN') {
+  if (el.children.length > 0) {
+    for (let i = 0; i < el.children.length; i++) {
+      const chTag = el.children[i].tagName;
+      if (chTag !== 'SUB' && chTag !== 'SUP') return false;
+    }
+  }
+}
+return true;
+  }
+
   function decorateGlossaryTargets(root) {
 const scope = root && root.querySelectorAll ? root : document;
 
@@ -31728,49 +32279,84 @@ for (let i = 0; i < explicitNodes.length; i++) {
 }
 
 const candidates = scope.querySelectorAll(
-  '#ovHeroTitle, #ovFatigueMetersGrid span.font-bold, #ovAdaptScorecardGrid span.font-bold, ' +
-  'section h3, section h4, main h3, main h4, label[for], th'
+  'section h2, section h3, section h4, main h2, main h3, main h4, ' +
+  'thead th, label, ' +
+  '#rzZoneTableBody td:first-child, #tlHealthMatrixBody td:first-child, #rdFatigueTableBody td:first-child, ' +
+  'section p, section div, section span, main p, main div, main span'
 );
+
 for (let i = 0; i < candidates.length; i++) {
   const el = candidates[i];
-  if (el.hasAttribute('data-glossary-scanned') || el.querySelector('.g-info-btn')) continue;
-  el.setAttribute('data-glossary-scanned', '1');
-  const txt = (el.textContent || '').trim().replace(/\s+/g, ' ');
-  if (!txt || txt.length > 36) continue;
+  if (el.querySelector('.g-info-btn')) continue;
+
+  const inTbody = Boolean(el.closest('tbody'));
+  if (inTbody && !el.matches('#rzZoneTableBody td:first-child, #tlHealthMatrixBody td:first-child, #rdFatigueTableBody td:first-child')) {
+    continue;
+  }
+  if (!inTbody && !isEligibleLabelElement(el)) continue;
+  if (el.closest('h2, h3, h4, th, label') && el.closest('h2, h3, h4, th, label') !== el) continue;
+
+  const cleanTxt = (el.textContent || '').replace(/ⓘ/g, '').trim().replace(/\s+/g, ' ');
+  if (!cleanTxt || cleanTxt.length < 2 || cleanTxt.length > 38) continue;
+  if (el.getAttribute('data-glossary-miss') === cleanTxt) continue;
+
+  if (/[。！；]/.test(cleanTxt) || (cleanTxt.includes('，') && !cleanTxt.endsWith('？')) || /^[\d\s.,:%+\-/()~]+$/.test(cleanTxt)) {
+    el.setAttribute('data-glossary-miss', cleanTxt);
+    continue;
+  }
+
+  let hit = false;
   for (let r = 0; r < AUTO_MATCH_RULES.length; r++) {
-    if (AUTO_MATCH_RULES[r].rx.test(txt)) {
-      el.insertAdjacentHTML('beforeend', createInfoButtonHtml(AUTO_MATCH_RULES[r].key));
+    if (AUTO_MATCH_RULES[r].rx.test(cleanTxt)) {
+      const matchedKey = AUTO_MATCH_RULES[r].key;
+      const cardBox = el.parentElement;
+      if (cardBox && cardBox.querySelector(`.g-info-btn[data-glossary-key="${matchedKey}"]`)) {
+        hit = true;
+        break;
+      }
+      el.insertAdjacentHTML('beforeend', createInfoButtonHtml(matchedKey));
+      el.removeAttribute('data-glossary-miss');
+      hit = true;
       break;
     }
   }
+  if (!hit) {
+    el.setAttribute('data-glossary-miss', cleanTxt);
+  }
 }
   }
 
-  function applyBeginnerModeUi(notifyToast) {
-document.body.classList.toggle('g-beginner-mode', beginnerMode);
+  function applyProModeUi(notifyToast) {
+document.body.classList.toggle('g-pro-mode', proMode);
 
-const hdrBtn = document.getElementById('btnBeginnerMode');
-const hdrBadge = document.getElementById('beginnerModePill');
-const mobToggle = document.getElementById('mobBtnBeginnerToggle');
+const hdrBtn = document.getElementById('btnProMode');
+const hdrPill = document.getElementById('proModePill');
+const mobToggle = document.getElementById('mobBtnProToggle');
+
 if (hdrBtn) {
-  hdrBtn.setAttribute('aria-pressed', beginnerMode ? 'true' : 'false');
-  hdrBtn.className = beginnerMode
-    ? 'inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition-all shrink-0 cursor-pointer'
-    : 'inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs font-semibold transition-all shrink-0 cursor-pointer';
+  hdrBtn.setAttribute('aria-pressed', proMode ? 'true' : 'false');
+  hdrBtn.title = proMode
+    ? '目前為「專業模式」（已顯示全部 8 個分頁）；點擊切回「精簡模式」'
+    : '目前為預設「精簡模式」；點擊開啟「專業模式」顯示解耦分析、跑姿分析、地形爬升與數據品質';
+  hdrBtn.className = proMode
+    ? 'g-pro-btn-active inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white border border-slate-900 text-[11px] sm:text-xs font-bold shadow-sm transition-all shrink-0 cursor-pointer'
+    : 'inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-[11px] sm:text-xs font-semibold transition-all shrink-0 cursor-pointer';
 }
-if (hdrBadge) {
-  hdrBadge.textContent = beginnerMode ? '新手模式：開' : '新手模式';
+if (hdrPill) {
+  hdrPill.textContent = proMode ? '專業模式：開' : '專業模式';
 }
 if (mobToggle) {
-  mobToggle.textContent = beginnerMode ? '目前：新手友善模式（點擊切換完整專業版）' : '開啟新手友善模式（隱藏進階分頁・突顯白話說明）';
-  mobToggle.className = beginnerMode
-    ? 'w-full px-3.5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold text-center shadow-sm cursor-pointer'
+  mobToggle.textContent = proMode
+    ? '目前：專業模式（點此切回精簡模式）'
+    : '目前：精簡模式（點此開啟專業模式，展開 4 個進階分頁）';
+  mobToggle.className = proMode
+    ? 'g-pro-btn-active w-full px-3.5 py-2.5 rounded-xl bg-slate-800 text-white text-xs font-bold text-center shadow-sm cursor-pointer'
     : 'w-full px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 text-xs font-semibold text-center cursor-pointer';
 }
 
-const advTabs = ['decoupling', 'dynamics', 'elevation', 'quality'];
+const proTabs = ['decoupling', 'dynamics', 'elevation', 'quality'];
 const curTab = window.GarminApp && window.GarminApp.activeTab;
-if (beginnerMode && advTabs.includes(curTab)) {
+if (!proMode && proTabs.includes(curTab)) {
   if (window.RunningZoneModule && typeof window.RunningZoneModule.switchTab === 'function') {
     window.RunningZoneModule.switchTab('dashboard');
   }
@@ -31778,20 +32364,20 @@ if (beginnerMode && advTabs.includes(curTab)) {
 
 if (notifyToast && typeof showToast === 'function') {
   showToast(
-    beginnerMode
-      ? '已開啟「新手友善模式」：精簡進階分頁，點擊任何指標旁 ⓘ 即可查看一句話白話解釋與好壞範圍！'
-      : '已切換為「完整專業模式」：已顯示全部 8 個運動生理與數據品質分頁。',
+    proMode
+      ? '已開啟「專業模式」：已展開解耦分析、跑姿分析、地形爬升與數據品質分頁。'
+      : '已切回「精簡模式」：隱藏進階技術分頁，保留清爽核心畫面（全站 ⓘ 名詞小卡皆可隨時點擊）。',
     'info'
   );
 }
   }
 
-  function setBeginnerMode(val, notifyToast) {
-beginnerMode = Boolean(val);
+  function setProMode(val, notifyToast) {
+proMode = Boolean(val);
 try {
-  localStorage.setItem(PREF_KEY, beginnerMode ? '1' : '0');
+  localStorage.setItem(PREF_KEY, proMode ? '1' : '0');
 } catch (e) {}
-applyBeginnerModeUi(notifyToast);
+applyProModeUi(notifyToast);
   }
 
   function syncMobileNavHighlight(activeTab) {
@@ -31809,10 +32395,12 @@ btns.forEach((b) => {
 const sheetBtns = document.querySelectorAll('#mobileMoreSheet button[data-mob-goto]');
 sheetBtns.forEach((b) => {
   const target = b.getAttribute('data-mob-goto');
+  const isPorOnly = b.classList.contains('g-pro-only');
+  const extraCls = isPorOnly ? 'g-pro-only ' : '';
   const isAct = target === tab;
-  b.className = isAct
+  b.className = extraCls + (isAct
     ? 'flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-brand-50 border border-brand-300 text-brand-800 text-xs font-bold cursor-pointer'
-    : 'flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold cursor-pointer';
+    : 'flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold cursor-pointer');
 });
   }
 
@@ -31837,7 +32425,7 @@ document.addEventListener('click', (e) => {
   if (popoverEl && !popoverEl.classList.contains('hidden') && !popoverEl.contains(e.target)) {
     closeGlossaryCard();
   }
-});
+}, true);
 
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
@@ -31852,14 +32440,9 @@ window.addEventListener('scroll', () => {
   }
 }, { passive: true });
 
-const hdrBtn = document.getElementById('btnBeginnerMode');
+const hdrBtn = document.getElementById('btnProMode');
 if (hdrBtn) {
-  hdrBtn.addEventListener('click', () => setBeginnerMode(!beginnerMode, true));
-}
-
-const bannerCloseSwitch = document.getElementById('btnBeginnerBannerToPro');
-if (bannerCloseSwitch) {
-  bannerCloseSwitch.addEventListener('click', () => setBeginnerMode(false, true));
+  hdrBtn.addEventListener('click', () => setProMode(!proMode, true));
 }
 
 const mobNav = document.getElementById('mobileBottomNav');
@@ -31889,37 +32472,17 @@ if (mobSheet) {
     const gotoBtn = e.target.closest('button[data-mob-goto]');
     if (gotoBtn) {
       const dest = gotoBtn.getAttribute('data-mob-goto');
-      const advTabs = ['decoupling', 'dynamics', 'elevation', 'quality'];
-      if (beginnerMode && advTabs.includes(dest)) {
-        setBeginnerMode(false, false);
-      }
       toggleMobileMoreSheet(false);
       if (window.RunningZoneModule && typeof window.RunningZoneModule.switchTab === 'function') {
         window.RunningZoneModule.switchTab(dest);
       }
       return;
     }
-    if (e.target.closest('#mobBtnBeginnerToggle')) {
-      setBeginnerMode(!beginnerMode, true);
+    if (e.target.closest('#mobBtnProToggle')) {
+      setProMode(!proMode, true);
     }
   });
 }
-
-document.addEventListener('click', (e) => {
-  const jumpBtn = e.target.closest('[data-section-scroll]');
-  if (!jumpBtn) return;
-  const targetId = jumpBtn.getAttribute('data-section-scroll');
-  if (targetId === '__tab_share__') {
-    if (window.RunningZoneModule && typeof window.RunningZoneModule.switchTab === 'function') {
-      window.RunningZoneModule.switchTab('share');
-    }
-    return;
-  }
-  const el = document.getElementById(targetId);
-  if (el) {
-    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-});
 
 let scanTimer = null;
 const scheduleScan = () => {
@@ -31927,7 +32490,7 @@ const scheduleScan = () => {
   scanTimer = setTimeout(() => {
     scanTimer = null;
     decorateGlossaryTargets(document);
-  }, 180);
+  }, 150);
 };
 
 if (typeof MutationObserver !== 'undefined') {
@@ -31948,13 +32511,13 @@ infoBtnHtml: createInfoButtonHtml,
 open: openGlossaryCard,
 close: closeGlossaryCard,
 decorate: decorateGlossaryTargets,
-isBeginnerMode: () => beginnerMode,
-setBeginnerMode,
+isProMode: () => proMode,
+setProMode,
 syncMobileNavHighlight,
   };
 
   bindGlobalUiEvents();
-  applyBeginnerModeUi(false);
+  applyProModeUi(false);
   decorateGlossaryTargets(document);
   syncMobileNavHighlight('dashboard');
 })();
@@ -34398,7 +34961,7 @@ isReady: () => ssState.initialized,
     'garmin_overview_rank_profile_v1',
     'garmin_intervals_icu_sync_prefs_v1',
     'garmin_personal_api_worker_prefs_v1',
-    'garmin_v57_beginner_mode',
+    'garmin_v57_pro_mode',
     'garmin_v57_lifestyle_prefs_v1',
     'garmin_v57_social_overlay_prefs_v1',
   ];
