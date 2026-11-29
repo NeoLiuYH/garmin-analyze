@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Garmin運動數據分析 V56</title>
+  <title>Garmin運動數據分析 V57</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:wght@600;700;800;900&family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Oswald:wght@600;700&family=Roboto:wght@500;700;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -34,6 +34,9 @@
     .tabular-nums {
       font-variant-numeric: tabular-nums;
     }
+    html, body {
+      overflow-x: clip;
+    }
     /* 自訂捲軸樣式 */
     ::-webkit-scrollbar {
       width: 7px;
@@ -60,10 +63,13 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-    /* v52 行動裝置寬版圖表左右滑動提示（僅在手機寬度顯示） */
+    /* 行動裝置寬版圖表左右滑動提示與手機版安全底距 */
     @media (max-width: 639px) {
+      body {
+        padding-bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px));
+      }
       .chart-scroll-wrap::before {
-        content: "左右滑動檢視完整圖表";
+        content: "⇄ 左右滑動檢視完整圖表";
         position: sticky;
         left: 0;
         display: block;
@@ -74,8 +80,26 @@
         margin-bottom: 4px;
         pointer-events: none;
       }
+      /* 手機版緊湊間距與觸控友善優化 */
+      #ovPanelDashboard,
+      main,
+      section[id$="PanelAnalysis"],
+      section[id$="PanelDecoupling"],
+      section[id$="PanelLoad"],
+      section[id$="PanelDynamics"],
+      section[id$="PanelElevation"],
+      section[id$="PanelQuality"],
+      #ssPanelShare {
+        padding-left: 0.75rem !important;
+        padding-right: 0.75rem !important;
+        padding-top: 1rem !important;
+        padding-bottom: 1.25rem !important;
+      }
+      .mobile-safe-bottom {
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
     }
-    /* v40 導覽列淨化：隱藏分頁上的數字與狀態膠囊，僅保留乾淨分頁名稱與高風險小圓點 */
+    /* 導覽列淨化：隱藏分頁上的數字與狀態膠囊，僅保留乾淨分頁名稱與高風險小圓點 */
     #ovStatusBadge,
     #rzRunCountBadge,
     #adCountBadge,
@@ -85,7 +109,7 @@
     #dqStatusBadge {
       display: none !important;
     }
-    /* V56 全站統一語意設計系統（頂層卡片與四階狀態徽章） */
+    /* 全站統一語意設計系統（頂層卡片與四階狀態徽章） */
     .g-section-card {
       background-color: #ffffff;
       border-radius: 1rem;
@@ -97,47 +121,126 @@
     .g-badge-caution { background-color: #fffbeb; color: #92400e; border-color: #fde68a; }
     .g-badge-alert { background-color: #fff1f2; color: #be123c; border-color: #fecdd3; }
     .g-badge-neutral { background-color: #f1f5f9; color: #475569; border-color: #e2e8f0; }
+
+    /* V57：新手模式（隱藏進階高門檻分頁與次要公式細節，保留核心體驗） */
+    body.g-beginner-mode #adTabDecoupling,
+    body.g-beginner-mode #rdTabDynamics,
+    body.g-beginner-mode #elTabElevation,
+    body.g-beginner-mode #dqTabQuality,
+    body.g-beginner-mode .g-adv-only {
+      display: none !important;
+    }
+    body:not(.g-beginner-mode) .g-beginner-only {
+      display: none !important;
+    }
+
+    /* V57：名詞小卡 ⓘ 觸發按鈕 */
+    .g-info-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.15rem;
+      height: 1.15rem;
+      margin-left: 0.25rem;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1;
+      color: #0284c7;
+      background-color: #e0f2fe;
+      border: 1px solid #bae6fd;
+      cursor: pointer;
+      vertical-align: middle;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+      user-select: none;
+    }
+    .g-info-btn:hover,
+    .g-info-btn:focus-visible {
+      color: #ffffff;
+      background-color: #0284c7;
+      border-color: #0369a1;
+      transform: scale(1.08);
+      outline: none;
+    }
+    body.g-beginner-mode .g-info-btn {
+      box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.15);
+    }
+
+    /* V57：社群分享 9:16 透明去背棋盤格與深色預覽底圖 */
+    .ss-checkerboard {
+      background-color: #1e293b;
+      background-image:
+        linear-gradient(45deg, #334155 25%, transparent 25%),
+        linear-gradient(-45deg, #334155 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #334155 75%),
+        linear-gradient(-45deg, transparent 75%, #334155 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+    }
+    .ss-dark-backdrop {
+      background: radial-gradient(circle at 50% 30%, #1e293b 0%, #090d16 100%);
+    }
+    .ss-photo-backdrop {
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
 
   <header class="bg-white border-b border-slate-100">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-brand-700 text-white flex items-center justify-center shrink-0 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-3">
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <div class="hidden sm:flex w-9 h-9 rounded-xl bg-brand-700 text-white items-center justify-center shrink-0 shadow-sm">
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
           </svg>
         </div>
         <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
-          <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight truncate">Garmin運動數據分析</h1>
+          <h1 class="text-sm sm:text-xl font-bold text-slate-900 tracking-tight truncate">Garmin運動數據分析</h1>
           <button
             id="btnVersionChangelog"
             type="button"
             aria-expanded="false"
             aria-controls="versionChangelogDrawer"
             title="點擊查看歷來版本更新說明"
-            class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 text-xs sm:text-sm font-bold tracking-tight transition-colors shrink-0 cursor-pointer"
+            class="inline-flex items-center gap-0.5 sm:gap-1 px-1.5 sm:px-2 py-0.5 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 text-[11px] sm:text-sm font-bold tracking-tight transition-colors shrink-0 cursor-pointer"
           >
-            <span>V56</span>
-            <svg id="versionChangelogChevron" class="w-3.5 h-3.5 transition-transform duration-150" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+            <span>V57</span>
+            <svg id="versionChangelogChevron" class="w-3 h-3 sm:w-3.5 sm:h-3.5 transition-transform duration-150" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
             </svg>
           </button>
         </div>
       </div>
 
-      <button
-        id="rzTabImport"
-        type="button"
-        class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold shadow-sm hover:shadow transition-all shrink-0 cursor-pointer"
-      >
-        <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.1">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
-        </svg>
-        <span>資料匯入</span>
-        <span id="headerImportCountBadge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-white/20 text-white tabular-nums">0 筆</span>
-      </button>
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button
+          id="btnBeginnerMode"
+          type="button"
+          aria-pressed="false"
+          title="切換新手友善模式（精簡進階分頁並突顯 ⓘ 名詞小卡白話說明）"
+          class="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-[11px] sm:text-xs font-semibold transition-all shrink-0 cursor-pointer"
+        >
+          <span>🎓</span>
+          <span id="beginnerModePill" class="hidden sm:inline">新手模式</span>
+        </button>
+
+        <button
+          id="rzTabImport"
+          type="button"
+          class="inline-flex items-center gap-1 sm:gap-2 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold shadow-sm hover:shadow transition-all shrink-0 cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.1">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+          </svg>
+          <span class="hidden sm:inline">資料匯入</span>
+          <span class="sm:hidden">匯入</span>
+          <span id="headerImportCountBadge" class="inline-flex items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold bg-white/20 text-white tabular-nums">0 筆</span>
+        </button>
+      </div>
     </div>
 
     <div id="versionChangelogDrawer" class="hidden border-t border-slate-200 bg-slate-50/90">
@@ -156,9 +259,13 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
           <div class="rounded-xl bg-white border border-brand-200 p-3 space-y-1 shadow-sm">
             <div class="flex items-center justify-between gap-2">
-              <span class="font-bold text-brand-700">V56（目前版本）</span>
+              <span class="font-bold text-brand-700">V57（目前版本）</span>
               <span class="px-1.5 py-0.5 rounded bg-brand-50 text-brand-700 text-[10px] font-bold">最新</span>
             </div>
+            <p class="text-slate-600 leading-relaxed">新增「新手友善模式」與全站 35+ 項指標 ⓘ 名詞小卡（一句話白話解釋＋好壞範圍）；升級手機版底部固定導覽列與抽屜體驗；新增「作息一致性分數（跨午夜入睡標準差、週末補眠偵測與隔天 HRV／身體電量對照）」、「壓力和工作日關聯（平假日壓力／HRV／靜止心率對比＋高壓週自動標記）」、「獨立日常活動分數（步數、每小時起身次數、主動通勤微活動）」；並打造 1080×1920（9:16）極簡高對比「社群分享」透明背景去背 PNG 疊圖設計頁。</p>
+          </div>
+          <div class="rounded-xl bg-white border border-slate-200 p-3 space-y-1">
+            <div class="font-bold text-slate-800">V56</div>
             <p class="text-slate-600 leading-relaxed">導入模組化原始碼（src + build.py）與欄位式 v2 + Gzip 備份引擎（體積縮減逾 95%，支援近 90 天增量備份）；新增室內跑步機校正距離等比縮放、健康表夜間均心率補位、跨分頁 Karvonen 心率對齊、全身／跑步雙軌 CTL、健行下坡離心與電輔單車漸進恢復曲線、晚間運動 EPOC 歸因，並統一全站教練語氣與標準詞彙。</p>
           </div>
           <div class="rounded-xl bg-white border border-slate-200 p-3 space-y-1">
@@ -282,6 +389,14 @@
         <span id="dqAlertDot" class="hidden w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" title="數據品質偏低，建議檢視異常紀錄"></span>
         <span id="dqStatusBadge" class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 tabular-nums">待檢查</span>
       </button>
+      <button
+        id="ssTabShare"
+        type="button"
+        class="py-3 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap transition-colors flex items-center gap-1.5"
+      >
+        <span>社群分享</span>
+        <span class="inline-flex px-1.5 py-0.5 rounded text-[10px] font-bold bg-orange-50 text-orange-600 border border-orange-200">9:16</span>
+      </button>
     </div>
   </nav>
 
@@ -386,6 +501,22 @@
     </div>
 
     <div id="ovMainContent" class="hidden space-y-6">
+
+      <div class="g-beginner-only rounded-2xl bg-emerald-50 border border-emerald-200 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-emerald-950">
+        <div class="leading-relaxed">
+          <span class="font-extrabold">🎓 新手友善模式已啟用：</span>已為您隱藏高門檻技術分頁。先看下方「今日狀態分數」決定練不練，遇到不懂的指標直接點擊旁邊的 <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-brand-100 text-brand-700 font-bold text-[10px]">ⓘ</span> 即可查看白話解釋與「多少算好」範圍！
+        </div>
+        <button id="btnBeginnerBannerToPro" type="button" class="self-start sm:self-center shrink-0 px-2.5 py-1 rounded-lg bg-white hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold cursor-pointer">切換完整專業版</button>
+      </div>
+
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 text-xs">
+        <span class="text-[11px] font-semibold text-slate-400 shrink-0 mr-0.5">快速定位：</span>
+        <button type="button" data-section-scroll="ovHeroBanner" class="px-2.5 py-1 rounded-full bg-white hover:bg-brand-50 text-slate-700 border border-slate-200 font-medium whitespace-nowrap shrink-0 cursor-pointer">今日準備度</button>
+        <button type="button" data-section-scroll="ovLifestyleSection" class="px-2.5 py-1 rounded-full bg-brand-50 hover:bg-brand-100 text-brand-800 border border-brand-200 font-semibold whitespace-nowrap shrink-0 cursor-pointer">✨ 作息・高壓週・日常活動</button>
+        <button type="button" data-section-scroll="ovEnergyProfileAnchor" class="px-2.5 py-1 rounded-full bg-white hover:bg-brand-50 text-slate-700 border border-slate-200 font-medium whitespace-nowrap shrink-0 cursor-pointer">體重與熱量收支</button>
+        <button type="button" data-section-scroll="ovSportStripSection" class="px-2.5 py-1 rounded-full bg-white hover:bg-brand-50 text-slate-700 border border-slate-200 font-medium whitespace-nowrap shrink-0 cursor-pointer">各運動統計</button>
+        <button type="button" data-section-scroll="__tab_share__" class="px-2.5 py-1 rounded-full bg-orange-50 hover:bg-orange-100 text-orange-700 border border-orange-200 font-semibold whitespace-nowrap shrink-0 cursor-pointer">📸 9:16 疊圖分享</button>
+      </div>
 
       <div id="ovHeroBanner" class="rounded-2xl border p-5 sm:p-6 shadow-sm space-y-4">
         <div class="flex flex-col md:flex-row md:items-center gap-5">
@@ -752,6 +883,24 @@
             <p id="epNarrativeText" class="text-xs sm:text-sm text-slate-600 leading-relaxed">匯入或手動補登體重、卡路里、營養攝取或血壓紀錄後，系統將自動計算 7 日移動平均與熱量平衡風險。</p>
           </div>
         </div>
+      </section>
+
+      <section id="ovLifestyleSection" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-100 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+          <div>
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <h3 class="text-base font-bold text-slate-900">七、作息一致性、工作日壓力與日常活動</h3>
+              <span id="lsOverallBadge" class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold border g-badge-neutral">計算中</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">追蹤跨午夜入睡標準差與週末補眠對隔天 HRV／電量的影響、比較平日與週末壓力抓出「高壓週」，並獨立評估久坐與日常活動分數</p>
+          </div>
+          <div id="lsRangeTabs" class="inline-flex flex-wrap max-w-full rounded-lg border border-slate-300 bg-white p-0.5 text-xs self-start sm:self-center shrink-0">
+            <button type="button" data-ls-days="14" class="ls-range-btn px-2.5 py-1 rounded-md font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">14 天</button>
+            <button type="button" data-ls-days="30" class="ls-range-btn px-2.5 py-1 rounded-md font-semibold bg-brand-600 text-white shadow-sm cursor-pointer">30 天</button>
+            <button type="button" data-ls-days="90" class="ls-range-btn px-2.5 py-1 rounded-md font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">90 天</button>
+          </div>
+        </div>
+        <div id="lsSectionBody" class="p-4 sm:p-5"></div>
       </section>
 
     </div>
@@ -4570,6 +4719,211 @@
     </div>
   </section>
 
+  <section id="ssPanelShare" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">社群分享疊圖工作室（Overlay 9:16）</h2>
+          <span class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold bg-orange-50 text-orange-700 border border-orange-200 tabular-nums">1080 × 1920 px · 透明去背 PNG</span>
+        </div>
+        <p class="text-xs text-slate-500 mt-0.5">極簡、高對比、無底圖干擾設計，匯出透明背景 PNG 後可直接疊加於 IG 限時動態、Reels、TikTok 或個人運動照片與影片上</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <button id="ssBtnCopyPng" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
+          複製透明 PNG
+        </button>
+        <button id="ssBtnExportPng" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#FC4C02] hover:bg-[#e04300] text-white text-xs sm:text-sm font-bold shadow-sm transition-colors cursor-pointer">
+          <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+          </svg>
+          <span>匯出透明背景 PNG (1080×1920)</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <div class="lg:col-span-5 lg:sticky lg:top-16 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <span class="text-xs font-bold text-slate-700">即時預覽（9:16 比例・僅供對比參考）</span>
+          <div id="ssBackdropTabs" class="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5">
+            <button type="button" data-ss-bg="checker" class="px-2.5 py-1 rounded-md text-xs font-bold bg-slate-900 text-white cursor-pointer">透明棋盤格</button>
+            <button type="button" data-ss-bg="dark" class="px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:bg-slate-100 cursor-pointer">深色模擬</button>
+            <button type="button" data-ss-bg="photo" class="px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:bg-slate-100 cursor-pointer">自選照片預覽</button>
+          </div>
+          <input id="ssPhotoBgInput" type="file" accept="image/*" class="hidden" />
+        </div>
+
+        <div class="flex justify-center">
+          <div id="ssPreviewStage" class="ss-checkerboard w-full max-w-[330px] aspect-[9/16] rounded-2xl overflow-hidden border border-slate-300 shadow-inner relative">
+            <canvas id="ssOverlayCanvas" width="1080" height="1920" class="w-full h-full block"></canvas>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-2 text-xs">
+          <label class="flex items-center justify-between gap-2 cursor-pointer select-none">
+            <span class="font-bold text-slate-800">匯出為「透明背景去背 PNG」(1080×1920)</span>
+            <input id="ssTransparentChk" type="checkbox" checked class="w-4 h-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500" />
+          </label>
+          <p class="text-[11px] text-slate-500 leading-relaxed">勾選時無論上方選擇哪種預覽底色，下載的 PNG 皆為 100% 純透明無底圖，可直接貼上任何照片與剪輯軟體。</p>
+          <button id="ssBtnExportMergedPng" type="button" class="hidden w-full py-2 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold cursor-pointer">
+            另存「含預覽照片合成底圖」PNG
+          </button>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 space-y-4">
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <h3 class="text-sm font-bold text-slate-900">1. 選擇運動紀錄與疊圖版型</h3>
+            <label class="inline-flex items-center gap-1.5 text-xs text-slate-600 font-medium cursor-pointer select-none">
+              <input id="ssOnlyGpsChk" type="checkbox" class="w-3.5 h-3.5 rounded border-slate-300 text-brand-600 focus:ring-brand-500" />
+              <span>僅顯示含戶外 GPS 活動</span>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+            <div class="sm:col-span-7">
+              <label for="ssActivitySelect" class="block text-xs font-semibold text-slate-600 mb-1">目標活動場次</label>
+              <select id="ssActivitySelect" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-brand-500"></select>
+            </div>
+            <div class="sm:col-span-5">
+              <label for="ssLayoutSelect" class="block text-xs font-semibold text-slate-600 mb-1">排版構圖風格</label>
+              <select id="ssLayoutSelect" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-brand-500">
+                <option value="classic-center">經典置中疊圖（上標誌・中軌跡・下網格）</option>
+                <option value="bottom-minimal">IG 限動下置極簡（大軌跡・底部數據列）</option>
+                <option value="left-editorial">雜誌左對齊高對比（左側數據柱・右軌跡）</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 text-[11px] text-slate-600">
+            <span id="ssTrackStatusNote" class="truncate">準備載入軌跡...</span>
+            <button id="ssBtnToggleDemoTrack" type="button" class="shrink-0 px-2 py-0.5 rounded bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-semibold cursor-pointer">切換範例路線</button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-slate-900">2. 無襯線字體與白色粗體標誌（可自訂開關與位置）</h3>
+            <label class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-700 cursor-pointer select-none">
+              <input id="ssLogoEnableChk" type="checkbox" checked class="w-4 h-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500" />
+              <span>顯示自訂文字標誌</span>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+            <div class="sm:col-span-7">
+              <label for="ssFontSelect" class="block text-xs font-semibold text-slate-600 mb-1">無襯線字體樣式 (Sans-Serif)</label>
+              <select id="ssFontSelect" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-brand-500">
+                <option value="inter-noto">Inter + Noto Sans TC（現代極簡無襯線）</option>
+                <option value="noto-sans">Noto Sans TC（思源黑體・中文高辨識）</option>
+                <option value="montserrat">Montserrat + Noto Sans TC（幾何運動粗體）</option>
+                <option value="oswald">Oswald + Noto Sans TC（競技窄體高張力）</option>
+                <option value="roboto">Roboto + Noto Sans TC（經典俐落無襯線）</option>
+              </select>
+            </div>
+            <div class="sm:col-span-5">
+              <label for="ssLabelLangSelect" class="block text-xs font-semibold text-slate-600 mb-1">數據標題語言</label>
+              <select id="ssLabelLangSelect" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-brand-500">
+                <option value="zh">繁體中文（距離 / 平均配速）</option>
+                <option value="en">英文大寫（DISTANCE / AVG PACE）</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 pt-1 border-t border-slate-100">
+            <div class="sm:col-span-5">
+              <label for="ssLogoTextInput" class="block text-xs font-semibold text-slate-600 mb-1">白色粗體標誌文字</label>
+              <input id="ssLogoTextInput" type="text" maxlength="28" value="GARMIN" placeholder="例：GARMIN / MORNING RUN" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            </div>
+            <div class="sm:col-span-4">
+              <label for="ssLogoPosSelect" class="block text-xs font-semibold text-slate-600 mb-1">標誌指定位置</label>
+              <select id="ssLogoPosSelect" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-brand-500">
+                <option value="top-center">頂部置中</option>
+                <option value="top-left">左上角</option>
+                <option value="top-right">右上角</option>
+                <option value="above-track">軌跡正上方</option>
+                <option value="bottom-center">底部置中</option>
+              </select>
+            </div>
+            <div class="sm:col-span-3">
+              <div class="flex items-center justify-between text-xs font-semibold text-slate-600 mb-1">
+                <label for="ssLogoSizeRange">標誌字級</label>
+                <span id="ssLogoSizeVal" class="tabular-nums text-brand-700">52px</span>
+              </div>
+              <input id="ssLogoSizeRange" type="range" min="28" max="88" step="2" value="52" class="w-full accent-brand-600 cursor-pointer mt-1.5" />
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">3. GPS 軌跡線條與色票（等比例縮放置中・圓角無底圖）</h3>
+              <p class="text-[11px] text-slate-500">預設亮橘色 #FC4C02，支援一鍵色票切換或自行輸入任意 Hex 色碼（如 #FFFFFF）</p>
+            </div>
+            <label class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-700 cursor-pointer select-none">
+              <input id="ssTrackEnableChk" type="checkbox" checked class="w-4 h-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500" />
+              <span>繪製運動軌跡</span>
+            </label>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1.5">
+              <span class="block text-xs font-semibold text-slate-600">快速色票切換</span>
+              <div id="ssColorSwatches" class="flex flex-wrap items-center gap-2.5"></div>
+            </div>
+            <div class="space-y-1.5">
+              <label for="ssTrackColorHex" class="block text-xs font-semibold text-slate-600">自訂色碼輸入 / 調色盤</label>
+              <div class="flex items-center gap-2">
+                <input id="ssTrackColorPicker" type="color" value="#FC4C02" aria-label="選擇軌跡顏色" class="w-9 h-9 p-0.5 rounded-lg border border-slate-300 bg-white cursor-pointer" />
+                <input id="ssTrackColorHex" type="text" maxlength="7" value="#FC4C02" placeholder="#FC4C02" class="w-28 px-3 py-1.5 rounded-xl border border-slate-300 bg-white font-mono text-xs sm:text-sm font-bold text-slate-900 uppercase focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 pt-2 border-t border-slate-100 items-center">
+            <div class="sm:col-span-5">
+              <div class="flex items-center justify-between text-xs font-semibold text-slate-600 mb-1">
+                <label for="ssTrackWidthRange">圓角軌跡粗細</label>
+                <span id="ssTrackWidthVal" class="tabular-nums text-brand-700">11px</span>
+              </div>
+              <input id="ssTrackWidthRange" type="range" min="4" max="24" step="1" value="11" class="w-full accent-brand-600 cursor-pointer" />
+            </div>
+            <div class="sm:col-span-7 flex flex-wrap items-center gap-4 text-xs text-slate-700 pt-2 sm:pt-0 sm:justify-end">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+                <input id="ssTrackEndpointsChk" type="checkbox" class="w-4 h-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500" />
+                <span>標示起終點圓點</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+                <input id="ssTextShadowChk" type="checkbox" class="w-4 h-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500" />
+                <span>微陰影（亮色照片防吃字）</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3.5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">4. 選擇要輸出的數據內容（可自由勾選或全部取消）</h3>
+              <p class="text-[11px] text-slate-500">可勾選任意組合，亦可「全部取消」只輸出純淨 GPS 軌跡或自訂標誌</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 shrink-0 text-xs">
+              <button id="ssBtnPresetMinimal" type="button" class="px-2.5 py-1 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 font-semibold cursor-pointer">極簡三項</button>
+              <button id="ssBtnPresetFull" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-semibold cursor-pointer">完整六項</button>
+              <button id="ssBtnPresetNone" type="button" class="px-2.5 py-1 rounded-lg bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 font-semibold cursor-pointer">全部不選</button>
+            </div>
+          </div>
+
+          <div id="ssMetricsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <footer class="bg-white border-t border-slate-200 mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-slate-500 leading-relaxed">
       <p>免責聲明：本工具之數據分析與訓練建議僅供個人參考，非屬專業醫療或教練診斷，相關執行風險請自行評估並自負後果。</p>
@@ -4691,7 +5045,51 @@
     </div>
   </div>
 
-  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <nav id="mobileBottomNav" aria-label="手機快捷導覽" class="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-2px_10px_rgba(15,23,42,0.06)] flex items-stretch mobile-safe-bottom">
+    <button type="button" data-mob-tab="dashboard" class="flex-1 py-1.5 px-1 flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-brand-700 cursor-pointer">
+      <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" /></svg>
+      <span>總覽</span>
+    </button>
+    <button type="button" data-mob-tab="load" class="flex-1 py-1.5 px-1 flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-slate-500 cursor-pointer">
+      <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" /></svg>
+      <span>負荷</span>
+    </button>
+    <button type="button" data-mob-tab="share" class="flex-1 py-1.5 px-1 flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-slate-500 cursor-pointer">
+      <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 100 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186l9.566-5.314m-9.566 7.5l9.566 5.314m0 0a2.25 2.25 0 103.935 2.186 2.25 2.25 0 00-3.935-2.186zm0-12.814a2.25 2.25 0 103.933-2.185 2.25 2.25 0 00-3.933 2.185z" /></svg>
+      <span>疊圖分享</span>
+    </button>
+    <button type="button" data-mob-tab="import" class="flex-1 py-1.5 px-1 flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-slate-500 cursor-pointer">
+      <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" /></svg>
+      <span>匯入/同步</span>
+    </button>
+    <button type="button" data-mob-tab="more" class="flex-1 py-1.5 px-1 flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-slate-500 cursor-pointer">
+      <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>
+      <span>更多分頁</span>
+    </button>
+  </nav>
+
+  <div id="mobileMoreSheet" class="sm:hidden fixed inset-0 z-50 hidden items-end justify-center bg-slate-900/50 backdrop-blur-[1px]">
+    <div class="bg-white w-full rounded-t-2xl border-t border-slate-200 p-4 space-y-3.5 shadow-2xl mobile-safe-bottom">
+      <div class="w-10 h-1 bg-slate-300 rounded-full mx-auto"></div>
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-bold text-slate-900">所有分析分頁與模式</h3>
+        <button type="button" data-mob-sheet-close="1" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-500 hover:bg-slate-100">關閉</button>
+      </div>
+      <button id="mobBtnBeginnerToggle" type="button" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 text-slate-800 border border-slate-200 text-xs font-semibold text-center cursor-pointer">
+        開啟新手友善模式
+      </button>
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" data-mob-goto="analysis" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-semibold"><span>❤️ 心率區間</span><span>&rarr;</span></button>
+        <button type="button" data-mob-goto="load" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-semibold"><span>📈 訓練負荷</span><span>&rarr;</span></button>
+        <button type="button" data-mob-goto="decoupling" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-semibold"><span>🫀 解耦分析</span><span class="text-[10px] text-slate-400">進階</span></button>
+        <button type="button" data-mob-goto="dynamics" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-semibold"><span>👟 跑姿分析</span><span class="text-[10px] text-slate-400">進階</span></button>
+        <button type="button" data-mob-goto="elevation" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-semibold"><span>⛰️ 地形爬升</span><span class="text-[10px] text-slate-400">進階</span></button>
+        <button type="button" data-mob-goto="quality" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-semibold"><span>🛡️ 數據品質</span><span class="text-[10px] text-slate-400">進階</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="fixed bottom-20 sm:bottom-5 right-4 sm:right-5 left-4 sm:left-auto z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <script>
 /**
@@ -6707,6 +7105,13 @@ function renderTable() {
       <td class="px-4 py-3 whitespace-nowrap text-right text-slate-600 tabular-nums">${storedDetailCount.toLocaleString('zh-TW')}</td>
       <td class="px-4 py-3 whitespace-nowrap text-right">
         <div class="inline-flex items-center gap-1.5">
+          <button
+            type="button"
+            data-open-share-act="${escapeHtml(actId)}"
+            class="px-2.5 py-1.5 rounded-md text-xs font-semibold bg-orange-50 hover:bg-orange-100 text-orange-700 border border-orange-200 transition-colors cursor-pointer"
+          >
+            疊圖分享
+          </button>
           <button
             type="button"
             data-action="view"
@@ -10558,6 +10963,7 @@ function bindEvents() {
     const isDynamics = target === 'dynamics';
     const isElevation = target === 'elevation';
     const isQuality = target === 'quality';
+    const isShare = target === 'share';
 
     const ovPanel = document.getElementById('ovPanelDashboard');
     const ovTab = document.getElementById('ovTabDashboard');
@@ -10571,6 +10977,8 @@ function bindEvents() {
     const elTab = document.getElementById('elTabElevation');
     const dqPanel = document.getElementById('dqPanelQuality');
     const dqTab = document.getElementById('dqTabQuality');
+    const ssPanel = document.getElementById('ssPanelShare');
+    const ssTab = document.getElementById('ssTabShare');
 
     if (ovPanel) ovPanel.classList.toggle('hidden', !isDashboard);
     if (importMain) importMain.classList.toggle('hidden', !isImport);
@@ -10580,13 +10988,14 @@ function bindEvents() {
     if (rdPanel) rdPanel.classList.toggle('hidden', !isDynamics);
     if (elPanel) elPanel.classList.toggle('hidden', !isElevation);
     if (dqPanel) dqPanel.classList.toggle('hidden', !isQuality);
+    if (ssPanel) ssPanel.classList.toggle('hidden', !isShare);
 
     const activeBase = 'py-3 text-sm font-semibold border-b-2 border-brand-600 text-brand-700 whitespace-nowrap transition-colors';
     const idleBase = 'py-3 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap transition-colors';
 
     ui.tabImport.className = isImport
-      ? 'inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-sm ring-2 ring-brand-500 ring-offset-2 transition-all shrink-0 cursor-pointer'
-      : 'inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold shadow-sm hover:shadow transition-all shrink-0 cursor-pointer';
+      ? 'inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-sm ring-2 ring-brand-500 ring-offset-1 transition-all shrink-0 cursor-pointer'
+      : 'inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold shadow-sm hover:shadow transition-all shrink-0 cursor-pointer';
 
     if (ovTab) ovTab.className = (isDashboard ? activeBase : idleBase) + ' flex items-center gap-1.5';
     ui.tabAnalysis.className = (isAnalysis ? activeBase : idleBase) + ' flex items-center gap-1.5';
@@ -10595,7 +11004,9 @@ function bindEvents() {
     if (rdTab) rdTab.className = (isDynamics ? activeBase : idleBase) + ' flex items-center gap-1.5';
     if (elTab) elTab.className = (isElevation ? activeBase : idleBase) + ' flex items-center gap-1.5';
     if (dqTab) dqTab.className = (isQuality ? activeBase : idleBase) + ' flex items-center gap-1.5';
+    if (ssTab) ssTab.className = (isShare ? activeBase : idleBase) + ' flex items-center gap-1.5';
     if (window.GarminApp) window.GarminApp.activeTab = target;
+    window.dispatchEvent(new CustomEvent('garmin:tab-changed', { detail: { tab: target } }));
     if (window.scrollY > 80) window.scrollTo({ top: 0, behavior: 'auto' });
 
     const schedule = (fn) => {
@@ -10633,6 +11044,8 @@ function bindEvents() {
       safeTabExec('地形爬升', () => window.ElevationTerrainModule.syncIfNeeded());
     } else if (isQuality && window.DataQualityModule && typeof window.DataQualityModule.syncIfNeeded === 'function') {
       safeTabExec('數據品質', () => window.DataQualityModule.syncIfNeeded());
+    } else if (isShare && window.SocialShareOverlayModule && typeof window.SocialShareOverlayModule.syncIfNeeded === 'function') {
+      safeTabExec('社群分享', () => window.SocialShareOverlayModule.syncIfNeeded());
     }
   }
 
@@ -10721,6 +11134,8 @@ function bindEvents() {
     ui.tabImport.addEventListener('click', () => switchTab('import'));
     ui.tabAnalysis.addEventListener('click', () => switchTab('analysis'));
     ui.btnGoImport.addEventListener('click', () => switchTab('import'));
+    const ssTab = document.getElementById('ssTabShare');
+    if (ssTab) ssTab.addEventListener('click', () => switchTab('share'));
 
     ui.hrMax.addEventListener('input', () => {
       prefs.hrMax = ui.hrMax.value;
@@ -21865,6 +22280,7 @@ function bindEvents() {
     'hrv_night_ms', 'hrv_5min_high_ms', 'hrv_7d_avg_ms', 'hrv_baseline_low', 'hrv_baseline_high', 'hrv_status_label',
     'spo2_avg_pct', 'spo2_min_pct', 'resp_avg_brpm', 'resp_min_brpm', 'skin_temp_delta_c',
     'stress_avg', 'bb_high', 'bb_low', 'bb_sleep_charge', 'bb_activity_drain',
+    'steps', 'step_goal', 'active_min', 'sedentary_min', 'hourly_stand_cnt', 'floors_climbed',
     'cal_active_kcal', 'cal_static_kcal', 'cal_total_kcal',
     'nut_kcal', 'nut_protein_g', 'nut_fat_g', 'nut_carbs_g', 'nut_fiber_g', 'nut_sugar_g',
     'nut_sodium_mg', 'nut_potassium_mg', 'nut_calcium_mg', 'nut_iron_mg'
@@ -22731,6 +23147,31 @@ function bindEvents() {
       return { handled: true, healthChanged: added + updated > 0, note: `FTP ${added + updated} 筆` };
     }
 
+    if ((r0[1] === '實際' && r0[2] === '目標') || (r0.includes('步數') && (r0.includes('目標') || r0.includes('每日目標')))) {
+      const iStep = r0.indexOf('實際') >= 0 ? r0.indexOf('實際') : r0.indexOf('步數');
+      const iGoal = r0.indexOf('目標') >= 0 ? r0.indexOf('目標') : r0.indexOf('每日目標');
+      const patches = new Map();
+      for (let i = 1; i < rows.length; i++) {
+        const row = rows[i];
+        let dIso = parseFullIsoDate(row[0]);
+        if (!dIso) {
+          const md = String(row[0] || '').match(/(\d{1,2})\s*月\s*(\d{1,2})\s*日/);
+          if (md) dIso = inferYearForMonthDay(Number(md[1]), Number(md[2]), anchor);
+        }
+        const st = iStep >= 0 ? parseIntOrNull(String(row[iStep] || '').replace(/,/g, '')) : null;
+        const gl = iGoal >= 0 ? parseIntOrNull(String(row[iGoal] || '').replace(/,/g, '')) : null;
+        if (!dIso || st === null || st < 0) continue;
+        const p = { steps: st };
+        if (gl !== null && gl > 0) p.step_goal = gl;
+        patches.set(dIso, p);
+      }
+      if (patches.size > 0) {
+        const res = await mergeHealthDailyPatches(patches, overwrite);
+        stats.added += res.added; stats.updated += res.updated; stats.skipped += res.skipped;
+        return { handled: true, healthChanged: res.added + res.updated > 0, note: `步數紀錄 ${patches.size} 天` };
+      }
+    }
+
     if (r0[0] === 'date' && (r0.includes('sleep_score') || r0.includes('rhr_bpm') || r0.includes('hrv_night_ms'))) {
       const patches = new Map();
       const strCols = new Set(['sleep_quality', 'bedtime_str', 'waketime_str', 'sleep_circadian', 'hrv_status_label']);
@@ -23524,7 +23965,8 @@ function bindEvents() {
         window.GarminUnclassifiedInbox.inspectApiArray('garmin-api:dailySummaries', data.dailySummaries, [
           'calendarDate', 'date', 'restingHeartRate', 'averageStressLevel', 'bodyBatteryHighestValue',
           'bodyBatteryLowestValue', 'activeKilocalories', 'bmrKilocalories', 'totalKilocalories',
-          'averageSpo2', 'lowestSpo2', 'avgWakingRespirationValue', 'averageRespirationValue', 'lowestRespirationValue'
+          'averageSpo2', 'lowestSpo2', 'avgWakingRespirationValue', 'averageRespirationValue', 'lowestRespirationValue',
+          'totalSteps', 'dailyStepGoal', 'highlyActiveSeconds', 'activeSeconds', 'sedentarySeconds', 'floorsAscended'
         ]);
         window.GarminUnclassifiedInbox.inspectApiArray('garmin-api:sleepSummaries', data.sleepSummaries, [
           'calendarDate', 'date', 'dailySleepDTO', 'sleepScore', 'sleepQuality', 'sleepScores',
@@ -23576,6 +24018,12 @@ function bindEvents() {
       const respAvg = Number.isFinite(r.avgWakingRespirationValue) ? r.avgWakingRespirationValue : r.averageRespirationValue;
       if (Number.isFinite(respAvg) && respAvg >= 5 && respAvg <= 40) p.resp_avg_brpm = Number(respAvg.toFixed(1));
       if (Number.isFinite(r.lowestRespirationValue) && r.lowestRespirationValue >= 4 && r.lowestRespirationValue <= 35) p.resp_min_brpm = Math.round(r.lowestRespirationValue);
+      if (Number.isFinite(r.totalSteps) && r.totalSteps >= 0) p.steps = Math.round(r.totalSteps);
+      if (Number.isFinite(r.dailyStepGoal) && r.dailyStepGoal > 0) p.step_goal = Math.round(r.dailyStepGoal);
+      const actSec = (Number.isFinite(r.highlyActiveSeconds) ? r.highlyActiveSeconds : 0) + (Number.isFinite(r.activeSeconds) ? r.activeSeconds : 0);
+      if (actSec > 0) p.active_min = Math.round(actSec / 60);
+      if (Number.isFinite(r.sedentarySeconds) && r.sedentarySeconds >= 0) p.sedentary_min = Math.round(r.sedentarySeconds / 60);
+      if (Number.isFinite(r.floorsAscended) && r.floorsAscended >= 0) p.floors_climbed = Number(r.floorsAscended.toFixed(1));
     }
 
     const sleepArr = Array.isArray(data.sleepSummaries) ? data.sleepSummaries : [];
@@ -23749,11 +24197,24 @@ function bindEvents() {
     };
   }
 
+  async function patchDailyFields(dateIso, patchObj) {
+    if (!dateIso || !/^\d{4}-\d{2}-\d{2}$/.test(dateIso) || !patchObj || typeof patchObj !== 'object') return false;
+    const m = new Map();
+    m.set(dateIso, patchObj);
+    const res = await mergeHealthDailyPatches(m, true, { sourceTag: 'manual' });
+    if (res.added + res.updated > 0) {
+      await reloadHealth(true);
+      return true;
+    }
+    return false;
+  }
+
   window.GarminHealth = {
     reload: reloadHealth,
     ingestHealthCsv,
     ingestIntervalsWellness,
     ingestGarminPersonalApiData,
+    patchDailyFields,
     detectBatchAnchorDate,
     getDailyList: () => healthState.daily,
     getDailyMap: () => healthState.dailyMap,
@@ -25004,7 +25465,7 @@ function bindEvents() {
       const stressWarn = !stressRed && stressRef !== null && stressRef >= 42;
 
       const parts = [];
-      if (hrvVal !== null) {
+      if (Number.isFinite(hrvVal)) {
         const hrvNote = hrvRed ? '低於基線' : (hrvWarn ? '略低於基線' : '基線內');
         const peakTxt = rec && Number.isFinite(rec.hrv_5min_high_ms) ? `／5分峰值 ${rec.hrv_5min_high_ms}` : '';
         parts.push(`HRV ${hrvVal} ms（${hrvNote}${peakTxt}）`);
@@ -25016,8 +25477,8 @@ function bindEvents() {
       if (stressRef !== null) parts.push(`${stressIsPrev ? '昨日' : '日間'}壓力 ${stressRef}`);
 
       const tags = [];
-      if (hrvRed) tags.push({ text: `HRV 偏低 (${hrvVal} ms)`, severity: 'low' });
-      else if (hrvWarn) tags.push({ text: hrvVal !== null ? `HRV 略低 (${hrvVal} ms)` : 'HRV 狀態略弱', severity: 'caution' });
+      if (hrvRed && Number.isFinite(hrvVal)) tags.push({ text: `HRV 偏低 (${hrvVal} ms)`, severity: 'low' });
+      else if (hrvWarn) tags.push({ text: Number.isFinite(hrvVal) ? `HRV 略低 (${hrvVal} ms)` : 'HRV 狀態略弱', severity: 'caution' });
       if (slpScoreRed) tags.push({ text: `睡眠品質偏低 (${rec.sleep_score} 分)`, severity: 'low' });
       else if (slpScoreWarn) tags.push({ text: `睡眠品質略弱 (${rec.sleep_score} 分)`, severity: 'caution' });
       if (stressRed) tags.push({ text: `壓力過高 (${stressRef})`, severity: 'low' });
@@ -26489,6 +26950,7 @@ function bindEvents() {
         </div>
         <div class="flex flex-wrap items-center gap-1.5">
           ${jumpBtns.map((b) => `<button type="button" data-ov-jump="${b.target}" data-ov-act-id="${escapeHtml(p.activityId)}" class="inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-50 hover:bg-brand-50 text-slate-700 hover:text-brand-700 border border-slate-200 text-[11px] font-semibold transition-colors cursor-pointer">${escapeHtml(b.label)} &rarr;</button>`).join('')}
+          <button type="button" data-open-share-act="${escapeHtml(p.activityId)}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-orange-50 hover:bg-orange-100 text-orange-700 border border-orange-200 text-[11px] font-bold transition-colors cursor-pointer">📸 製作疊圖分享</button>
         </div>
       </div>
 
@@ -27821,8 +28283,17 @@ function bindEvents() {
           lastPlainReport += '\n\n' + epText;
         }
       }
+      if (window.LifestyleWorkdayModule && typeof window.LifestyleWorkdayModule.refresh === 'function') {
+        window.LifestyleWorkdayModule.refresh();
+        const lsText = typeof window.LifestyleWorkdayModule.getReportText === 'function'
+          ? window.LifestyleWorkdayModule.getReportText()
+          : '';
+        if (lsText) {
+          lastPlainReport += '\n\n' + lsText;
+        }
+      }
     } catch (epErr) {
-      console.error('[OverviewDashboard] 主題五刷新異常:', epErr);
+      console.error('[OverviewDashboard] 延伸生活模組刷新異常:', epErr);
     }
   }
 
@@ -30790,6 +31261,3118 @@ function bindEvents() {
   </script>
 
   <script>
+(function initGlossaryAndBeginnerMode() {
+  'use strict';
+
+  const PREF_KEY = 'garmin_v57_beginner_mode';
+
+  const GLOSSARY_DICT = {
+hero_readiness: {
+  title: '今日準備度／狀態分數',
+  explain: '綜合睡眠、自律神經 HRV、近期訓練疲勞與肌肉修復進度，算出你今天適不適合用力訓練的總分。',
+  good: '75–100 分：狀態充沛，適合按計畫或跑品質課表',
+  caution: '55–74 分：輕度疲勞，適合輕鬆有氧穩紮穩打',
+  alert: '< 55 分：恢復不足，建議休息、散步或伸展',
+  tip: '起床先看這個分數，綠燈再衝強度、黃紅燈放慢就是最聰明的訓練。',
+},
+cardio_rec: {
+  title: '心肺恢復度',
+  explain: '透過晨起靜止心率（或夜間平均心率）是否比平常偏高，判斷心臟與循環系統昨晚有沒有休息夠。',
+  good: '≥ 75%（心率與個人平時基線持平或更低）',
+  caution: '55–74%（心率比平時略高 3–4 bpm）',
+  alert: '< 55%（心率比平時飆高 ≥ 5 bpm，可能熬夜、壓力大或快感冒）',
+  tip: '若心肺恢復偏低，當天應避免間歇衝刺，改以低心率輕鬆活動為主。',
+},
+neuro_rec: {
+  title: '神經恢復度 (HRV)',
+  explain: '觀察睡眠期間心跳間隔的細微彈性（HRV），直接反映交感與副交感神經有沒有從壓力中放鬆下來。',
+  good: '≥ 75%（單夜 HRV 落在或高於個人 7 日平衡基線）',
+  caution: '55–74%（略低於個人基線下緣）',
+  alert: '< 55%（明顯跌破基線，代表神經緊繃、熬夜或過度訓練）',
+  tip: 'HRV 不跟別人比高低，只跟「你自己的平時範圍」比最準！',
+},
+musc_rec: {
+  title: '肌肉骨骼恢復度',
+  explain: '結合近期下肢衝擊量與重訓、登山下坡、長距離騎車後的指數修復曲線，評估雙腿肌群酸軟程度。',
+  good: '≥ 75%（雙腿輕快，無殘留離心微損傷）',
+  caution: '55–74%（重訓或爬山後修復中，跑動略沉重）',
+  alert: '< 55%（近期衝擊過猛或陡下坡後延遲性痠痛高峰）',
+  tip: '肌肉恢復偏低但心肺精神好時，可改騎室內單車或電輔車做交叉恢復。',
+},
+energy_rec: {
+  title: '能量與睡眠恢復度',
+  explain: '整合昨晚睡眠分數、睡眠債與晨起身體電量（Body Battery），看身體電池有沒有充飽。',
+  good: '≥ 75%（睡眠 ≥ 75 分、晨起電量 ≥ 75）',
+  caution: '55–74%（睡眠普通或電量僅充到 50–74）',
+  alert: '< 55%（嚴重睡不飽或晨起電量 < 50）',
+  tip: '睡前 2 小時避免高強度運動與宵夜，能大幅提升夜間充電效率。',
+},
+intensity_8020: {
+  title: '80/20 訓練強度配比',
+  explain: '把運動時間分成「能邊跑邊聊天的輕鬆有氧」與「會喘的中高強度」，檢視你有沒有每次都跑太猛。',
+  good: '低強度約 75–85% ＋ 中高強度約 15–25%（黃金極化配比）',
+  caution: '低強度 55–74%（中強度灰區偏多，容易累卻進步慢）',
+  alert: '中高強度 > 45%（幾乎場場硬拚，疲勞與受傷風險高）',
+  tip: '輕鬆跑要「慢到覺得有點無聊」才算真正練到有氧底子！',
+},
+fit_tier: {
+  title: '十級百階體能等級',
+  explain: '將你的跑步、爬山、騎車表現對照同齡同性別常模，換算成 1～100 階的直覺實力等級。',
+  good: '31–60 階：規律運動進階群（超越多數同齡人）｜61+ 階：市民菁英級',
+  caution: '15–30 階：健康養成穩定起步中',
+  alert: '1–14 階：初學打底期，先求每週規律動起來即可',
+  tip: '每累積 100 分就能升 1 階，專注跟上個月的自己比賽最有成就感。',
+},
+vdot: {
+  title: 'VDOT 跑力值',
+  explain: '由傳奇教練 Jack Daniels 提出的「跑步綜合實力分數」，同時考慮最大攝氧量與跑步省力程度。',
+  good: '新手約 30–38｜規律跑者 40–50｜市民好手 50–60+（數值越高跑越快）',
+  caution: '近 30 天比 90 天下降 > 1.5：可能休跑或天氣太熱影響配速',
+  alert: '信心等級偏低時：代表缺乏平路穩定跑紀錄，配速區間僅供參考',
+  tip: '不必硬測極限，只要有一場 20 分鐘以上平路順暢跑就能準確估算。',
+},
+hrmax: {
+  title: '最大心率 (HRmax)',
+  explain: '你的心臟在全力衝刺極限時每分鐘能跳動的最高次數，用來切分五個心率訓練區間。',
+  good: '依個人實測高強度峰值或年齡公式（如 208 − 0.7×年齡）設定即可',
+  caution: '手錶光學偶爾會出現單秒破 210 的假訊號，系統已自動過濾尖刺',
+  alert: '若設定太高會讓你把高強度誤當輕鬆跑；設太低則動一下就爆表',
+  tip: '青少年最大心率通常較高（可達 195–205），熟齡族較低屬正常生理現象。',
+},
+hrrest: {
+  title: '靜止心率 (RHR)',
+  explain: '早晨剛醒來還沒下床、完全安靜時每分鐘的心跳數；有氧心肺越強壯，心臟跳一下就夠用，數值越低。',
+  good: '一般成人 55–70 bpm｜耐力運動者常在 42–55 bpm',
+  caution: '比你平常高出 3–5 bpm：昨晚沒睡好、壓力大或身體微發炎',
+  alert: '連續多天比平時高 ≥ 6 bpm：強烈建議減量休息並觀察身體狀況',
+  tip: '長期有氧訓練幾個月後，看到靜止心率慢慢往下降就是心臟變強的鐵證！',
+},
+lthr: {
+  title: '乳酸閾值心率 (LTHR)',
+  explain: '身體開始大量堆積疲勞物質的「臨界轉折心率」，大約是你全力維持 45–60 分鐘比賽時的平均心率。',
+  good: '通常落在最大心率的 85%–91% 之間（有氧越強越接近 HRmax）',
+  caution: '跨過這個心率後喘氣會明顯加劇，無法說出完整句子',
+  alert: '日常訓練不宜長時間超過 LTHR，否則恢復時間需拉長至 48 小時以上',
+  tip: '想突破半馬／10K 成績，每週安排 1 次接近 LTHR 的節奏跑最有效。',
+},
+karvonen: {
+  title: '儲備心率法 (Karvonen %HRR)',
+  explain: '同時把「最大心率」與「靜止心率」算進來的心率區間切法，比單看最大心率更貼近個人真實體感。',
+  good: 'Z1–Z2 (50–70% HRR) 適合日常有氧打底；Z3–Z4 適合節奏與間歇課表',
+  caution: '當早起靜止心率偏高時，儲備心率區間也會自動微調保護你',
+  alert: '若未匯入靜止心率，請確認填寫平時晨起安靜心率以免區間偏移',
+  tip: 'Garmin 手錶裡設為「%儲備心率 (%HRR)」就能跟本頁區間完全對齊。',
+},
+decoupling_pahr: {
+  title: '有氧解耦率 (Pa:Hr / Pw:Hr)',
+  explain: '比較同一場穩定運動「前半段」與「後半段」在相同配速下心率有沒有越飄越高，用來測你的有氧耐力底子。',
+  good: '< 3.5%：有氧底子極穩｜3.5%–5.0%：耐力合格，身體撐得住這個距離',
+  caution: '5.0%–7.5%：後半程心率開始微飄，可能天氣悶熱、缺水或耐力臨界',
+  alert: '> 7.5%：明顯心率漂移（掉速或爆心率），代表配速太快或有氧底子還不夠',
+  tip: '當你的長距離輕鬆跑解耦率能穩定壓在 5% 以內，就代表可以安心加長距離了！',
+},
+trimp: {
+  title: 'TRIMP 訓練衝量（單場負荷）',
+  explain: '把運動「時間長度」乘上「心率強度加權」，算出這場運動對身體造成的總壓力分數。',
+  good: '日常輕鬆跑約 40–80｜週末長跑或硬課表約 100–180',
+  caution: '180–250：中高負荷場次，隔天建議安排輕鬆恢復日',
+  alert: '> 250：超大負荷（如全馬、百岳縱走、長途騎乘），需 48–72 小時修復',
+  tip: '慢跑 90 分鐘跟快跑 35 分鐘的 TRIMP 可能差不多，時間跟強度都會算進來。',
+},
+ctl: {
+  title: 'CTL 慢性訓練負荷（體能底子）',
+  explain: '過去 42 天每日訓練負荷的滾動平均值，代表你長期累積出來的「耐操程度與體能存摺」。',
+  good: '每週穩定微升 +2 ～ +5 點最安全紮實',
+  caution: '單週暴衝 > +7 點：進步太急，肌腱與關節容易跟不上而發炎',
+  alert: '連續兩週大跌：體能底子開始流失，回歸訓練時請先降配速',
+  tip: 'CTL 高代表能承受更多訓練量，比賽前 2 週微降 CTL 換取精神飽滿是正常減量策略。',
+},
+atl: {
+  title: 'ATL 急性訓練負荷（近期疲勞）',
+  explain: '過去 7 天訓練負荷的滾動平均值，直接反映你「這禮拜有多累」。',
+  good: '與 CTL（體能底子）接近或略高 1.0–1.25 倍，代表有刺激又不過勞',
+  caution: '高於 CTL 1.3–1.49 倍：這週練得偏猛，雙腿與神經開始緊繃',
+  alert: '高於 CTL ≥ 1.5 倍：短期暴衝紅燈區，受傷與感冒機率大增',
+  tip: '大課表或比賽週 ATL 衝高後，記得排 2–3 天輕鬆日讓它降回來。',
+},
+tsb: {
+  title: 'TSB 狀態平衡指數 (CTL − ATL)',
+  explain: '用「長期體能底子」減掉「這週疲勞」，正數代表精神飽滿雙腿新鮮，負數代表正在累積訓練疲勞。',
+  good: '日常訓練期：-10 ～ -25（有效進步區）｜比賽日當天：+5 ～ +15（巔峰超補償）',
+  caution: '+15 以上太久：休息太久，比賽銳利度可能會稍微鈍掉',
+  alert: '< -30：過度疲勞警戒區，必須立即安排休息或減量週',
+  tip: '平常訓練 TSB 是微負數很正常，重要比賽前減量讓 TSB 轉正就會跑出個人最佳！',
+},
+acwr: {
+  title: 'ACWR 急慢負荷比 (ATL ÷ CTL)',
+  explain: '看「這 1 週的訓練量」是「過去 4 週平均」的幾倍，是國際運動醫學最常用來預防受傷的指標。',
+  good: '0.80 – 1.30：黃金安全甜蜜區（穩定進步且不易受傷）',
+  caution: '1.31 – 1.49（偏高留意）或 < 0.80（訓練量偏少維持期）',
+  alert: '≥ 1.50：高受傷風險紅區（本週加量太猛，請踩煞車！）',
+  tip: '休跑一陣子剛恢復時 CTL 很低，前兩週千萬別一次跑太長，以免 ACWR 瞬間破表。',
+},
+epoc: {
+  title: 'EPOC 運動後過量氧耗',
+  explain: '運動結束後身體為了降溫、補氧氣與修補組織，還需要持續多耗氧的「生理欠債大小」。',
+  good: '白天完成中高強度 EPOC 適中，能刺激體能升級',
+  caution: '睡前 3 小時內產生高 EPOC：交感神經降不下來，會拉高整晚睡眠心率',
+  alert: '連續多天高 EPOC 未恢復：容易出現淺眠與晨起疲憊',
+  tip: '上班族或學生若只能晚上運動，超過 20:30 建議改跑輕鬆有氧或伸展，保護睡眠品質。',
+},
+cadence: {
+  title: '步頻 (Cadence)',
+  explain: '跑步時雙腳每分鐘落地的總步數（spm）；步頻太低通常代表跨大步煞車，膝蓋承受衝擊較大。',
+  good: '一般輕鬆跑 168–182 spm｜快配速或間歇 178–195 spm（依身高配速微調）',
+  caution: '158–167 spm：步點稍慢，可試著縮小步幅、加快抬腳節奏',
+  alert: '< 155 spm（非健走）：容易產生跨步過大（Overstriding）傷膝蓋與脛骨',
+  tip: '不必強求死板 180，只要比你原本習慣高個 5% 就能明顯減輕落地煞車感。',
+},
+gct: {
+  title: '觸地時間 (GCT)',
+  explain: '每一步腳掌碰到地面停留的毫秒數（ms）；停留越短代表腳踝像彈簧一樣有彈性、不拖泥帶水。',
+  good: '依配速校正後 < 250 ms（快跑常在 190–230 ms，慢跑 240–275 ms 亦屬合理）',
+  caution: '275–300 ms：落地稍偏黏地，可加強跳繩、墊步與臀腿穩定',
+  alert: '> 305 ms：腳步沉重拖地，常見於後半程肌力耗盡時',
+  tip: '系統已自動依你的配速校正評分，慢跑觸地時間本來就會比快跑長，不用焦慮！',
+},
+vo: {
+  title: '垂直振幅 (VO)',
+  explain: '跑步每一步身體重心上下彈跳的高度（公分或毫米）；跳太高代表把力氣浪費在往上跳而不是往前跑。',
+  good: '6.0 – 8.8 cm (60–88 mm)：重心平穩省力',
+  caution: '8.9 – 10.2 cm：上下起伏略大',
+  alert: '> 10.3 cm：彈跳過高，落地衝擊力與耗能都會增加',
+  tip: '想像頭頂有一片低矮天花板、貼著地面輕快滑行，垂直振幅自然會降下來。',
+},
+vr: {
+  title: '垂直移動比 (VR %)',
+  explain: '「上下彈跳高度 ÷ 前進步幅」的百分比，直接衡量你每花一分力氣有多少浪費在上下跳（越低越省力）。',
+  good: '< 8.0%：極佳跑姿經濟性｜8.0%–9.5%：良好穩定範圍',
+  caution: '9.6%–10.8%：慢跑常見範圍，加快步頻可再優化',
+  alert: '> 10.8%：上下做功比例偏高，推進效率較差',
+  tip: '這是 Garmin 最實用的跑姿效率指標，配速變快時步幅拉開，VR 通常也會跟著變漂亮。',
+},
+stride: {
+  title: '步幅 (Stride Length)',
+  explain: '左腳落地到右腳落地之間前進的距離（公尺）；好步幅是靠臀腿往後推蹬自然延伸，不是往前硬跨。',
+  good: '輕鬆跑約 0.80–1.10 m｜快跑約 1.15–1.45+ m（與身高及配速成正比）',
+  caution: '跑步機紀錄若與手錶距離不同，V56+ 已自動依校正距離等比還原真實步幅',
+  alert: '刻意往前跨大步讓腳跟落在膝蓋前方，反而會造成煞車效應傷關節',
+  tip: '先把步頻穩住，等心肺與臀腿力量提升，配速變快時步幅自然會打開。',
+},
+gap: {
+  title: '坡度調整配速 (GAP)',
+  explain: '把上坡多花的力氣與下坡省下的時間換算回「等努力程度的平路配速」，讓你爬坡時不會誤以為自己退步。',
+  good: '上坡時 GAP 比實際配速快屬正常，能真實反映你在山路的輸出功率',
+  caution: '極陡下坡（< -12%）時肌肉忙著煞車，即使配速快雙腿負擔仍很大',
+  alert: '無氣壓高度計或隧道異常海拔時，坡度換算會自動啟動平滑保護',
+  tip: '跑山路或橋樑時改看 GAP 配速與心率，才不會為了維持平路配速而在上坡爆掉。',
+},
+hrv: {
+  title: '心率變異度 (HRV)',
+  explain: '每次心跳之間「幾毫秒的微小時間差」；變化越大代表副交感神經越活躍、身體越放鬆有彈性。',
+  good: '落在綠色「平衡（個人 7 日基線範圍）」內最理想',
+  caution: '單晚偏低：可能前晚太晚睡、吃太飽、飲酒或剛練完大課表',
+  alert: '7 日均線跌破個人基線（不平衡／偏低）：身體正承受累積壓力或快生病',
+  tip: '每個人的天生 HRV 範圍不同（35 ms 到 90 ms 都有），看自己的綠帶趨勢才正確！',
+},
+body_battery: {
+  title: '身體電量 (Body Battery)',
+  explain: 'Garmin 把你的心率變異、壓力與睡眠合成 5～100 的「人體手機電量」，睡覺會充電、忙碌運動會耗電。',
+  good: '早晨醒來 ≥ 75（睡眠充電 +45 以上）代表滿電出發',
+  caution: '早晨僅 50–74：昨晚睡眠恢復打折，下午容易沒精神',
+  alert: '早晨 < 50 或傍晚提早見底（5）：長期透支警訊，今晚務必提早就寢',
+  tip: '中午閉眼小睡或做 5 分鐘呼吸冥想，有時也能幫身體電量微充個 +3～+8 點喔！',
+},
+sleep_score: {
+  title: '睡眠分數與睡眠債',
+  explain: '綜合睡眠總時長、深層睡眠、REM 快速動眼期與睡眠期間壓力，給昨晚睡眠打的 0–100 總分。',
+  good: '80–100 分：優質修復睡眠｜睡眠債接近 0 或正值',
+  caution: '65–79 分：普通尚可，注意深眠是否不足或太晚入睡',
+  alert: '< 65 分或睡眠債短缺 > 60 分鐘：專注力與運動表現都會明顯下滑',
+  tip: '固定「入睡與起床時間」往往比偶爾週末狂睡 10 小時更能拉高睡眠品質。',
+},
+stress: {
+  title: '壓力指數 (Stress)',
+  explain: '利用非運動狀態下的心率變異推算身體緊張程度（0–100），開會焦慮、熬夜、消化大餐或生病都會升高。',
+  good: '0–25：放鬆休息狀態｜全天平均 20–32 屬健康平衡',
+  caution: '全天平均 33–42：中高壓忙碌日，記得穿插深呼吸與走動',
+  alert: '全天平均 > 42 或睡眠壓力 > 25：交感神經過度亢奮，身體連睡覺都在加班',
+  tip: '高強度運動後數小時壓力偏高是正常的（EPOC 恢復），但若沒運動卻整天橘紅條就要留意工作壓力。',
+},
+sleep_consistency: {
+  title: '作息一致性分數',
+  explain: '評估你每天幾點睡、幾點醒有多規律，以及週末有沒有靠「狂補眠」還平日欠下的睡眠債。',
+  good: '80–100 分：生理時鐘極穩定（入睡標準差 ≤ 40 分鐘）',
+  caution: '60–79 分：偶爾熬夜或週末晚睡晚起（標準差 41–75 分鐘）',
+  alert: '< 60 分：作息大亂／嚴重社會性時差（標準差 > 75 分鐘），易拖垮 HRV',
+  tip: '就算偶爾熬夜，隔天起床時間盡量別晚超過 1 小時，能避免生理時鐘整週亂掉。',
+},
+bedtime_sd: {
+  title: '入睡時間標準差',
+  explain: '計算你每晚上床睡覺時間偏離平均值的波動幅度（分鐘），數字越小代表每天都在差不多的時間睡覺。',
+  good: '≤ 35 分鐘：規律作息模範生',
+  caution: '36 – 70 分鐘：平假日或趕報告／加班有些微浮動',
+  alert: '> 70 分鐘：今天 23 點睡、明天凌晨 2 點睡，身體褪黑激素分泌容易混亂',
+  tip: '設一個「睡前 30 分鐘準備鬧鐘」比設起床鬧鐘更能穩定入睡時間！',
+},
+weekend_catchup: {
+  title: '週末補眠與社會性時差',
+  explain: '比較週末跟平日多睡了幾分鐘、晚睡了多久；週末狂睡雖然爽，卻代表平日嚴重睡不飽，週一反而更累。',
+  good: '週末與平日睡眠差 < 30 分鐘、入睡偏移 < 45 分鐘',
+  caution: '週末多睡 30–60 分鐘：輕度平日睡眠赤字',
+  alert: '週末多睡 > 60 分鐘或晚睡 > 90 分鐘：典型「社會性時差」，週一症候群元兇',
+  tip: '如果平日真的睡不夠，週末中午補個 20–30 分鐘午睡，比一路睡到中午不傷生理時鐘。',
+},
+workday_stress_gap: {
+  title: '工作日壓力關聯與高壓週',
+  explain: '對比「週一至週五」與「週末」的壓力、HRV 與靜止心率落差，並自動抓出你身心最緊繃的高壓週。',
+  good: '平日與週末壓力差 ≤ 4 點、HRV 穩定不跳水',
+  caution: '平日壓力比週末高 5–9 點：明顯上班／上課緊繃效應',
+  alert: '標示「高壓週」（壓力飆升＋HRV 跌破基線＋心率墊高）：當週不宜再硬塞高強度課表',
+  tip: '被標出高壓週時，把間歇跑改成河濱慢跑、騎電輔車或散步，運動才能變成減壓而不是加壓。',
+},
+daily_activity_score: {
+  title: '日常活動分數（非運動久坐防護）',
+  explain: '獨立於專項訓練之外，綜合「每日步數、每小時起身走動、主動通勤微活動」評估你有沒有整天黏在椅子上。',
+  good: '80–100 分：日常活力充沛，成功打破久坐危害',
+  caution: '60–79 分：基本達標，但上班／讀書時段仍可多起身裝水走動',
+  alert: '< 60 分：典型「有運動但整天久坐（Active Couch Potato）」或日常活動偏少',
+  tip: '醫學研究顯示，就算晚上有跑步，白天連續久坐 8 小時仍傷代謝；每小時起來走 2 分鐘就有效！',
+},
+hourly_stand: {
+  title: '每小時起身次數／活躍時段',
+  explain: '白天清醒約 14–16 小時裡，有幾個小時至少站起來走動 1–2 分鐘，用來打斷長時間久坐。',
+  good: '每日 ≥ 9–12 個活躍小時：血液循環與專注度最佳',
+  caution: '每日 6–8 個活躍小時：下午或專注時段容易久坐超過 2 小時',
+  alert: '每日 < 6 個活躍小時：長時間靜態久坐，下背與髖屈肌容易緊繃',
+  tip: '搭配番茄鐘每 50 分鐘站起來伸展、裝水或走去洗手間，輕鬆累積 10 次起身！',
+},
+commute_mobility: {
+  title: '主動通勤與日常微活動',
+  explain: '統計你利用步行、健走、單車、電輔車上下班／上下學，或穿插呼吸伸展等不流大汗卻超健康的日常活動。',
+  good: '每週 ≥ 4 次主動通勤／健走微活動（無痛累積基礎有氧與熱量消耗）',
+  caution: '每週 2–3 次：已有不錯習慣，可試著提早一站下車多走 10 分鐘',
+  alert: '每週 0–1 次：全靠汽機車點對點移動，日常非運動消耗 (NEAT) 偏低',
+  tip: '騎電輔單車或快走通勤不會讓你滿身大汗影響上班上課，卻能穩定墊高每日活動分數！',
+},
+bmi_fat: {
+  title: '體重 7 日均線與體脂率',
+  explain: '單日體重會因喝水、流汗、吃鹹上下浮動 1–2 公斤，看「7 日平均線」才能看出真正的增肌減脂趨勢。',
+  good: '減脂期每週 7 日均線緩降 0.3–0.6 kg（且骨骼肌不流失）最健康不復胖',
+  caution: '體重降但骨骼肌跟著掉：蛋白質吃不夠或重訓不足',
+  alert: '高運動消耗日熱量赤字過大（> 650 kcal）：小心恢復變慢、免疫力下降',
+  tip: '固定每天早上起床排尿後、空腹穿輕便衣服量體重，數據最乾淨可比。',
+},
+  };
+
+  const AUTO_MATCH_RULES = [
+{ key: 'hero_readiness', rx: /^(今日狀態|運動前準備|今日已完成運動|狀態總分)/ },
+{ key: 'cardio_rec', rx: /^1\.\s*心肺恢復|^心肺恢復/ },
+{ key: 'neuro_rec', rx: /^2\.\s*神經恢復|^神經恢復/ },
+{ key: 'musc_rec', rx: /^3\.\s*肌肉(與)?骨骼|^肌肉(與)?骨骼/ },
+{ key: 'energy_rec', rx: /^4\.\s*(身體電量|能量與睡眠|能量恢復)|^能量恢復/ },
+{ key: 'intensity_8020', rx: /近期練習強度時間分配|80\/20/ },
+{ key: 'fit_tier', rx: /十級百階|綜合運動體能等級|個人化體能報告/ },
+{ key: 'vdot', rx: /VDOT\s*跑力|可持續跑力|訓練基準\s*VDOT/i },
+{ key: 'hrmax', rx: /^最大心率|HRmax/i },
+{ key: 'hrrest', rx: /^靜止心率|靜止\/夜均HR|HRrest/i },
+{ key: 'lthr', rx: /^乳酸閾值心率|LTHR/i },
+{ key: 'karvonen', rx: /儲備心率法|Karvonen/i },
+{ key: 'decoupling_pahr', rx: /有氧解耦率|解耦率\s*\(Pa:Hr|去混淆有氧解耦/i },
+{ key: 'acwr', rx: /急慢負荷比|ACWR/i },
+{ key: 'ctl', rx: /慢性訓練負荷|體能底子\s*\(CTL\)|^CTL\b/i },
+{ key: 'atl', rx: /急性訓練負荷|近期疲勞\s*\(ATL\)|^ATL\b/i },
+{ key: 'tsb', rx: /狀態平衡指數|^TSB\b|體能狀態平衡/i },
+{ key: 'trimp', rx: /TRIMP|單場訓練衝量/i },
+{ key: 'epoc', rx: /\bEPOC\b|運動後過量氧耗/i },
+{ key: 'cadence', rx: /^平均步頻|^步頻\b/ },
+{ key: 'gct', rx: /^平均觸地時間|^觸地時間\b/ },
+{ key: 'vo', rx: /^平均垂直振幅|^垂直振幅\b/ },
+{ key: 'vr', rx: /^平均垂直移動比|^垂直移動比\b|^移動比\b/ },
+{ key: 'stride', rx: /^平均步幅|^步幅\b/ },
+{ key: 'gap', rx: /坡度調整配速|\bGAP\b/ },
+{ key: 'hrv', rx: /單夜\s*HRV|HRV\s*狀態|^HRV\b/i },
+{ key: 'body_battery', rx: /^身體電量|Body Battery/i },
+{ key: 'sleep_score', rx: /^睡眠分數|睡眠品質與睡眠債/ },
+{ key: 'stress', rx: /^全天壓力|^平均壓力/ },
+{ key: 'bmi_fat', rx: /體重與體脂率雙軸走勢|體重\s*7\s*日均/ },
+  ];
+
+  let beginnerMode = false;
+  try {
+beginnerMode = localStorage.getItem(PREF_KEY) === '1';
+  } catch (e) {}
+
+  let popoverEl = null;
+  let backdropEl = null;
+  let activeKey = null;
+  let activeAnchor = null;
+
+  function safeEsc(s) {
+return String(s ?? '')
+  .replace(/&/g, '&amp;')
+  .replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;');
+  }
+
+  function createInfoButtonHtml(key, extraCls) {
+if (!GLOSSARY_DICT[key]) return '';
+const title = GLOSSARY_DICT[key].title;
+return `<button type="button" class="g-info-btn ${extraCls || ''}" data-glossary-key="${safeEsc(key)}" aria-label="查看「${safeEsc(title)}」白話說明與好壞範圍" title="點擊查看白話解釋與好壞範圍">ⓘ</button>`;
+  }
+
+  function ensurePopoverDom() {
+if (popoverEl) return;
+backdropEl = document.createElement('div');
+backdropEl.id = 'gGlossaryBackdrop';
+backdropEl.className = 'fixed inset-0 z-50 hidden bg-slate-900/40 backdrop-blur-[1px] sm:bg-transparent sm:backdrop-blur-none';
+document.body.appendChild(backdropEl);
+
+popoverEl = document.createElement('div');
+popoverEl.id = 'gGlossaryPopover';
+popoverEl.setAttribute('role', 'dialog');
+popoverEl.setAttribute('aria-modal', 'false');
+popoverEl.className = 'fixed z-50 hidden bg-white border border-slate-200 shadow-2xl rounded-t-2xl sm:rounded-2xl p-4 sm:p-4 w-full sm:w-[360px] max-w-[100vw] bottom-0 left-0 sm:bottom-auto sm:left-auto transition-opacity duration-150 mobile-safe-bottom';
+document.body.appendChild(popoverEl);
+
+backdropEl.addEventListener('click', closeGlossaryCard);
+popoverEl.addEventListener('click', (e) => {
+  if (e.target.closest('[data-glossary-close]')) {
+    closeGlossaryCard();
+  }
+});
+  }
+
+  function openGlossaryCard(key, anchorBtn) {
+const item = GLOSSARY_DICT[key];
+if (!item) return;
+ensurePopoverDom();
+
+if (activeKey === key && activeAnchor === anchorBtn && !popoverEl.classList.contains('hidden')) {
+  closeGlossaryCard();
+  return;
+}
+activeKey = key;
+activeAnchor = anchorBtn;
+
+popoverEl.innerHTML = `
+  <div class="sm:hidden w-10 h-1 bg-slate-300 rounded-full mx-auto mb-3"></div>
+  <div class="flex items-start justify-between gap-2 pb-2.5 border-b border-slate-100">
+    <div class="flex items-center gap-2 min-w-0">
+      <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-brand-100 text-brand-700 text-xs font-extrabold shrink-0">ⓘ</span>
+      <h4 class="text-sm font-bold text-slate-900 leading-snug">${safeEsc(item.title)}</h4>
+    </div>
+    <button type="button" data-glossary-close="1" aria-label="關閉名詞小卡" class="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer shrink-0">
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+  <div class="pt-3 space-y-2.5 text-xs">
+    <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-2.5 leading-relaxed text-slate-700">
+      <span class="font-bold text-slate-900">白話解釋：</span>${safeEsc(item.explain)}
+    </div>
+    <div class="space-y-1.5">
+      <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">多少算好？（參考範圍）</div>
+      ${item.good ? `<div class="flex items-start gap-2 rounded-lg bg-emerald-50/90 border border-emerald-200 px-2.5 py-1.5 text-emerald-950 leading-snug"><span class="w-2 h-2 rounded-full bg-emerald-500 mt-1 shrink-0"></span><span>${safeEsc(item.good)}</span></div>` : ''}
+      ${item.caution ? `<div class="flex items-start gap-2 rounded-lg bg-amber-50/90 border border-amber-200 px-2.5 py-1.5 text-amber-950 leading-snug"><span class="w-2 h-2 rounded-full bg-amber-500 mt-1 shrink-0"></span><span>${safeEsc(item.caution)}</span></div>` : ''}
+      ${item.alert ? `<div class="flex items-start gap-2 rounded-lg bg-rose-50/90 border border-rose-200 px-2.5 py-1.5 text-rose-950 leading-snug"><span class="w-2 h-2 rounded-full bg-rose-500 mt-1 shrink-0"></span><span>${safeEsc(item.alert)}</span></div>` : ''}
+    </div>
+    ${item.tip ? `<div class="pt-1 text-[11px] text-brand-800 bg-brand-50/70 border border-brand-100 rounded-lg px-2.5 py-2 leading-relaxed"><span class="font-bold">小提醒：</span>${safeEsc(item.tip)}</div>` : ''}
+  </div>
+`;
+
+backdropEl.classList.remove('hidden');
+popoverEl.classList.remove('hidden');
+
+if (window.innerWidth >= 640 && anchorBtn && typeof anchorBtn.getBoundingClientRect === 'function') {
+  popoverEl.style.left = '0px';
+  popoverEl.style.top = '0px';
+  const rect = anchorBtn.getBoundingClientRect();
+  const cardRect = popoverEl.getBoundingClientRect();
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  let left = rect.left + rect.width / 2 - cardRect.width / 2;
+  left = Math.max(12, Math.min(vw - cardRect.width - 12, left));
+  let top = rect.bottom + 8;
+  if (top + cardRect.height > vh - 12) {
+    top = Math.max(12, rect.top - cardRect.height - 8);
+  }
+  popoverEl.style.left = `${Math.round(left)}px`;
+  popoverEl.style.top = `${Math.round(top)}px`;
+} else {
+  popoverEl.style.left = '';
+  popoverEl.style.top = '';
+}
+  }
+
+  function closeGlossaryCard() {
+if (popoverEl) popoverEl.classList.add('hidden');
+if (backdropEl) backdropEl.classList.add('hidden');
+activeKey = null;
+activeAnchor = null;
+  }
+
+  function decorateGlossaryTargets(root) {
+const scope = root && root.querySelectorAll ? root : document;
+
+const explicitNodes = scope.querySelectorAll('[data-glossary]:not([data-glossary-bound])');
+for (let i = 0; i < explicitNodes.length; i++) {
+  const el = explicitNodes[i];
+  const key = el.getAttribute('data-glossary');
+  el.setAttribute('data-glossary-bound', '1');
+  if (!GLOSSARY_DICT[key]) continue;
+  if (el.querySelector('.g-info-btn')) continue;
+  el.insertAdjacentHTML('beforeend', createInfoButtonHtml(key));
+}
+
+const candidates = scope.querySelectorAll(
+  '#ovHeroTitle, #ovFatigueMetersGrid span.font-bold, #ovAdaptScorecardGrid span.font-bold, ' +
+  'section h3, section h4, main h3, main h4, label[for], th'
+);
+for (let i = 0; i < candidates.length; i++) {
+  const el = candidates[i];
+  if (el.hasAttribute('data-glossary-scanned') || el.querySelector('.g-info-btn')) continue;
+  el.setAttribute('data-glossary-scanned', '1');
+  const txt = (el.textContent || '').trim().replace(/\s+/g, ' ');
+  if (!txt || txt.length > 36) continue;
+  for (let r = 0; r < AUTO_MATCH_RULES.length; r++) {
+    if (AUTO_MATCH_RULES[r].rx.test(txt)) {
+      el.insertAdjacentHTML('beforeend', createInfoButtonHtml(AUTO_MATCH_RULES[r].key));
+      break;
+    }
+  }
+}
+  }
+
+  function applyBeginnerModeUi(notifyToast) {
+document.body.classList.toggle('g-beginner-mode', beginnerMode);
+
+const hdrBtn = document.getElementById('btnBeginnerMode');
+const hdrBadge = document.getElementById('beginnerModePill');
+const mobToggle = document.getElementById('mobBtnBeginnerToggle');
+if (hdrBtn) {
+  hdrBtn.setAttribute('aria-pressed', beginnerMode ? 'true' : 'false');
+  hdrBtn.className = beginnerMode
+    ? 'inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition-all shrink-0 cursor-pointer'
+    : 'inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs font-semibold transition-all shrink-0 cursor-pointer';
+}
+if (hdrBadge) {
+  hdrBadge.textContent = beginnerMode ? '新手模式：開' : '新手模式';
+}
+if (mobToggle) {
+  mobToggle.textContent = beginnerMode ? '目前：新手友善模式（點擊切換完整專業版）' : '開啟新手友善模式（隱藏進階分頁・突顯白話說明）';
+  mobToggle.className = beginnerMode
+    ? 'w-full px-3.5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold text-center shadow-sm cursor-pointer'
+    : 'w-full px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 text-xs font-semibold text-center cursor-pointer';
+}
+
+const advTabs = ['decoupling', 'dynamics', 'elevation', 'quality'];
+const curTab = window.GarminApp && window.GarminApp.activeTab;
+if (beginnerMode && advTabs.includes(curTab)) {
+  if (window.RunningZoneModule && typeof window.RunningZoneModule.switchTab === 'function') {
+    window.RunningZoneModule.switchTab('dashboard');
+  }
+}
+
+if (notifyToast && typeof showToast === 'function') {
+  showToast(
+    beginnerMode
+      ? '已開啟「新手友善模式」：精簡進階分頁，點擊任何指標旁 ⓘ 即可查看一句話白話解釋與好壞範圍！'
+      : '已切換為「完整專業模式」：已顯示全部 8 個運動生理與數據品質分頁。',
+    'info'
+  );
+}
+  }
+
+  function setBeginnerMode(val, notifyToast) {
+beginnerMode = Boolean(val);
+try {
+  localStorage.setItem(PREF_KEY, beginnerMode ? '1' : '0');
+} catch (e) {}
+applyBeginnerModeUi(notifyToast);
+  }
+
+  function syncMobileNavHighlight(activeTab) {
+const tab = activeTab || (window.GarminApp && window.GarminApp.activeTab) || 'dashboard';
+const moreTabs = ['analysis', 'decoupling', 'dynamics', 'elevation', 'quality'];
+const btns = document.querySelectorAll('#mobileBottomNav button[data-mob-tab]');
+btns.forEach((b) => {
+  const target = b.getAttribute('data-mob-tab');
+  const isAct = target === 'more' ? moreTabs.includes(tab) : target === tab;
+  b.className = isAct
+    ? 'flex-1 py-1.5 px-1 flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-brand-700 transition-colors cursor-pointer'
+    : 'flex-1 py-1.5 px-1 flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-slate-500 hover:text-slate-800 transition-colors cursor-pointer';
+});
+
+const sheetBtns = document.querySelectorAll('#mobileMoreSheet button[data-mob-goto]');
+sheetBtns.forEach((b) => {
+  const target = b.getAttribute('data-mob-goto');
+  const isAct = target === tab;
+  b.className = isAct
+    ? 'flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-brand-50 border border-brand-300 text-brand-800 text-xs font-bold cursor-pointer'
+    : 'flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold cursor-pointer';
+});
+  }
+
+  function toggleMobileMoreSheet(forceOpen) {
+const sheet = document.getElementById('mobileMoreSheet');
+if (!sheet) return;
+const willOpen = typeof forceOpen === 'boolean' ? forceOpen : sheet.classList.contains('hidden');
+sheet.classList.toggle('hidden', !willOpen);
+sheet.classList.toggle('flex', willOpen);
+if (willOpen) syncMobileNavHighlight();
+  }
+
+  function bindGlobalUiEvents() {
+document.addEventListener('click', (e) => {
+  const infoBtn = e.target.closest('.g-info-btn[data-glossary-key]');
+  if (infoBtn) {
+    e.preventDefault();
+    e.stopPropagation();
+    openGlossaryCard(infoBtn.getAttribute('data-glossary-key'), infoBtn);
+    return;
+  }
+  if (popoverEl && !popoverEl.classList.contains('hidden') && !popoverEl.contains(e.target)) {
+    closeGlossaryCard();
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeGlossaryCard();
+    toggleMobileMoreSheet(false);
+  }
+});
+
+window.addEventListener('scroll', () => {
+  if (window.innerWidth >= 640 && popoverEl && !popoverEl.classList.contains('hidden')) {
+    closeGlossaryCard();
+  }
+}, { passive: true });
+
+const hdrBtn = document.getElementById('btnBeginnerMode');
+if (hdrBtn) {
+  hdrBtn.addEventListener('click', () => setBeginnerMode(!beginnerMode, true));
+}
+
+const bannerCloseSwitch = document.getElementById('btnBeginnerBannerToPro');
+if (bannerCloseSwitch) {
+  bannerCloseSwitch.addEventListener('click', () => setBeginnerMode(false, true));
+}
+
+const mobNav = document.getElementById('mobileBottomNav');
+if (mobNav) {
+  mobNav.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-mob-tab]');
+    if (!btn) return;
+    const target = btn.getAttribute('data-mob-tab');
+    if (target === 'more') {
+      toggleMobileMoreSheet();
+    } else {
+      toggleMobileMoreSheet(false);
+      if (window.RunningZoneModule && typeof window.RunningZoneModule.switchTab === 'function') {
+        window.RunningZoneModule.switchTab(target);
+      }
+    }
+  });
+}
+
+const mobSheet = document.getElementById('mobileMoreSheet');
+if (mobSheet) {
+  mobSheet.addEventListener('click', (e) => {
+    if (e.target === mobSheet || e.target.closest('[data-mob-sheet-close]')) {
+      toggleMobileMoreSheet(false);
+      return;
+    }
+    const gotoBtn = e.target.closest('button[data-mob-goto]');
+    if (gotoBtn) {
+      const dest = gotoBtn.getAttribute('data-mob-goto');
+      const advTabs = ['decoupling', 'dynamics', 'elevation', 'quality'];
+      if (beginnerMode && advTabs.includes(dest)) {
+        setBeginnerMode(false, false);
+      }
+      toggleMobileMoreSheet(false);
+      if (window.RunningZoneModule && typeof window.RunningZoneModule.switchTab === 'function') {
+        window.RunningZoneModule.switchTab(dest);
+      }
+      return;
+    }
+    if (e.target.closest('#mobBtnBeginnerToggle')) {
+      setBeginnerMode(!beginnerMode, true);
+    }
+  });
+}
+
+document.addEventListener('click', (e) => {
+  const jumpBtn = e.target.closest('[data-section-scroll]');
+  if (!jumpBtn) return;
+  const targetId = jumpBtn.getAttribute('data-section-scroll');
+  if (targetId === '__tab_share__') {
+    if (window.RunningZoneModule && typeof window.RunningZoneModule.switchTab === 'function') {
+      window.RunningZoneModule.switchTab('share');
+    }
+    return;
+  }
+  const el = document.getElementById(targetId);
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+});
+
+let scanTimer = null;
+const scheduleScan = () => {
+  if (scanTimer) return;
+  scanTimer = setTimeout(() => {
+    scanTimer = null;
+    decorateGlossaryTargets(document);
+  }, 180);
+};
+
+if (typeof MutationObserver !== 'undefined') {
+  const obs = new MutationObserver(scheduleScan);
+  obs.observe(document.body, { childList: true, subtree: true });
+}
+['garmin:data-updated', 'garmin:health-updated', 'garmin:tab-changed'].forEach((ev) => {
+  window.addEventListener(ev, () => {
+    scheduleScan();
+    syncMobileNavHighlight();
+  });
+});
+  }
+
+  window.GarminGlossaryMode = {
+dict: GLOSSARY_DICT,
+infoBtnHtml: createInfoButtonHtml,
+open: openGlossaryCard,
+close: closeGlossaryCard,
+decorate: decorateGlossaryTargets,
+isBeginnerMode: () => beginnerMode,
+setBeginnerMode,
+syncMobileNavHighlight,
+  };
+
+  bindGlobalUiEvents();
+  applyBeginnerModeUi(false);
+  decorateGlossaryTargets(document);
+  syncMobileNavHighlight('dashboard');
+})();
+  </script>
+
+  <script>
+(function initLifestyleWorkdayModule() {
+  'use strict';
+
+  const PREFS_KEY = 'garmin_v57_lifestyle_prefs_v1';
+  const lsPrefs = {
+days: 30,
+stepGoal: 8000,
+standGoalHrs: 10,
+habitualStandHrs: null, // 使用者可選填之平日自評起身時數校準
+  };
+
+  try {
+const raw = localStorage.getItem(PREFS_KEY);
+if (raw) Object.assign(lsPrefs, JSON.parse(raw));
+  } catch (e) {}
+
+  function saveLsPrefs() {
+try {
+  localStorage.setItem(PREFS_KEY, JSON.stringify(lsPrefs));
+} catch (e) {}
+  }
+
+  let lastReportText = '';
+
+  function safeEsc(str) {
+if (typeof escapeHtml === 'function') return escapeHtml(str);
+return String(str ?? '')
+  .replace(/&/g, '&amp;')
+  .replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;');
+  }
+
+  function clamp(v, lo, hi) {
+return Math.max(lo, Math.min(hi, v));
+  }
+
+  function isoToMs(iso) {
+const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+return m ? Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : null;
+  }
+
+  function msToIso(ms) {
+const d = new Date(ms);
+return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
+  }
+
+  function getDayOfWeek(iso) {
+const ms = isoToMs(iso);
+if (ms === null) return null;
+return new Date(ms).getUTCDay(); // 0=Sun, 1=Mon ... 6=Sat
+  }
+
+  function getMondayIso(iso) {
+const ms = isoToMs(iso);
+if (ms === null) return '';
+const d = new Date(ms);
+const dow = d.getUTCDay();
+const diff = dow === 0 ? -6 : 1 - dow;
+return msToIso(ms + diff * 86400000);
+  }
+
+  function mean(arr) {
+if (!arr || arr.length === 0) return null;
+let s = 0;
+for (let i = 0; i < arr.length; i++) s += arr[i];
+return s / arr.length;
+  }
+
+  function median(arr) {
+if (!arr || arr.length === 0) return null;
+const sorted = [...arr].sort((a, b) => a - b);
+const mid = Math.floor(sorted.length / 2);
+return sorted.length % 2 === 1 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+  }
+
+  function parseHmToMin(hmStr) {
+if (!hmStr || typeof hmStr !== 'string') return null;
+const m = hmStr.trim().match(/^(\d{1,2}):(\d{2})/);
+if (!m) return null;
+const hh = Number(m[1]);
+const mm = Number(m[2]);
+if (!Number.isFinite(hh) || !Number.isFinite(mm) || hh < 0 || hh > 23 || mm < 0 || mm > 59) return null;
+return hh * 60 + mm;
+  }
+
+  function minToHm(totalMin) {
+if (!Number.isFinite(totalMin)) return '--:--';
+const norm = ((Math.round(totalMin) % 1440) + 1440) % 1440;
+const hh = Math.floor(norm / 60);
+const mm = norm % 60;
+return `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
+  }
+
+  function computeCircularTimeStats(minList) {
+if (!minList || minList.length === 0) return null;
+let sumSin = 0;
+let sumCos = 0;
+for (let i = 0; i < minList.length; i++) {
+  const rad = (minList[i] / 1440) * Math.PI * 2;
+  sumSin += Math.sin(rad);
+  sumCos += Math.cos(rad);
+}
+const meanRad = Math.atan2(sumSin / minList.length, sumCos / minList.length);
+const meanMin = ((meanRad / (Math.PI * 2)) * 1440 + 1440) % 1440;
+
+const deltas = [];
+let sqSum = 0;
+for (let i = 0; i < minList.length; i++) {
+  let diff = minList[i] - meanMin;
+  while (diff > 720) diff -= 1440;
+  while (diff <= -720) diff += 1440;
+  deltas.push(diff); // 正值＝比平均晚睡；負值＝比平均早睡
+  sqSum += diff * diff;
+}
+const sdMin = Math.sqrt(sqSum / minList.length);
+return {
+  meanMin,
+  meanHm: minToHm(meanMin),
+  sdMin,
+  deltas,
+};
+  }
+
+  function circularDiffMin(targetMin, baseMin) {
+if (!Number.isFinite(targetMin) || !Number.isFinite(baseMin)) return null;
+let d = targetMin - baseMin;
+while (d > 720) d -= 1440;
+while (d <= -720) d += 1440;
+return d;
+  }
+
+  function infoIcon(key) {
+if (window.GarminGlossaryMode && typeof window.GarminGlossaryMode.infoBtnHtml === 'function') {
+  return window.GarminGlossaryMode.infoBtnHtml(key);
+}
+return '';
+  }
+
+  function badgeClassForScore(score) {
+if (!Number.isFinite(score)) return 'g-badge-neutral';
+if (score >= 80) return 'g-badge-good';
+if (score >= 65) return 'g-badge-steady';
+if (score >= 50) return 'g-badge-caution';
+return 'g-badge-alert';
+  }
+
+  function analyzeSleepConsistency(dailyWindow) {
+const sleepRows = dailyWindow
+  .filter((r) => parseHmToMin(r.bedtime_str) !== null || Number.isFinite(r.sleep_duration_min))
+  .sort((a, b) => (a.date < b.date ? -1 : 1));
+
+const bedEntries = [];
+const wakeMins = [];
+const wkdayDur = [];
+const wkendDur = [];
+const wkdayBed = [];
+const wkendBed = [];
+
+for (let i = 0; i < sleepRows.length; i++) {
+  const r = sleepRows[i];
+  const bedMin = parseHmToMin(r.bedtime_str);
+  const wakeMin = parseHmToMin(r.waketime_str);
+  const dow = getDayOfWeek(r.date); // Garmin sleep date = 醒來早晨日期 (週六=6, 週日=0 為週末睡眠)
+  const isWeekendWake = dow === 0 || dow === 6;
+
+  if (Number.isFinite(r.sleep_duration_min) && r.sleep_duration_min > 120) {
+    if (isWeekendWake) wkendDur.push(r.sleep_duration_min);
+    else wkdayDur.push(r.sleep_duration_min);
+  }
+  if (bedMin !== null) {
+    bedEntries.push({
+      date: r.date,
+      bedMin,
+      bedHm: r.bedtime_str,
+      wakeHm: r.waketime_str || '--:--',
+      durMin: Number.isFinite(r.sleep_duration_min) ? r.sleep_duration_min : null,
+      hrv: Number.isFinite(r.hrv_night_ms) ? r.hrv_night_ms : null,
+      bbHigh: Number.isFinite(r.bb_high) ? r.bb_high : null,
+      bbCharge: Number.isFinite(r.bb_sleep_charge) ? r.bb_sleep_charge : null,
+      sleepScore: Number.isFinite(r.sleep_score) ? r.sleep_score : null,
+      isWeekendWake,
+    });
+    if (isWeekendWake) wkendBed.push(bedMin);
+    else wkdayBed.push(bedMin);
+  }
+  if (wakeMin !== null) wakeMins.push(wakeMin);
+}
+
+if (bedEntries.length < 3) {
+  return { hasData: false, count: bedEntries.length };
+}
+
+const bedStats = computeCircularTimeStats(bedEntries.map((e) => e.bedMin));
+const wakeStats = wakeMins.length >= 3 ? computeCircularTimeStats(wakeMins) : null;
+
+for (let i = 0; i < bedEntries.length; i++) {
+  bedEntries[i].deltaMin = bedStats.deltas[i];
+}
+
+const avgWkdayDur = mean(wkdayDur);
+const avgWkendDur = mean(wkendDur);
+const catchupMin = avgWkdayDur !== null && avgWkendDur !== null ? Math.round(avgWkendDur - avgWkdayDur) : null;
+
+const wkdayBedStats = wkdayBed.length >= 2 ? computeCircularTimeStats(wkdayBed) : null;
+const wkendBedStats = wkendBed.length >= 1 ? computeCircularTimeStats(wkendBed) : null;
+const socialJetlagMin = wkdayBedStats && wkendBedStats
+  ? Math.round(circularDiffMin(wkendBedStats.meanMin, wkdayBedStats.meanMin))
+  : null;
+
+const sdBed = bedStats.sdMin;
+const bedPart = clamp(60 - Math.max(0, sdBed - 25) * 0.55, 12, 60);
+const sdWake = wakeStats ? wakeStats.sdMin : sdBed;
+const wakePart = clamp(20 - Math.max(0, sdWake - 30) * 0.22, 4, 20);
+const catchupAbs = catchupMin !== null ? Math.max(0, catchupMin) : 20;
+const jetlagAbs = socialJetlagMin !== null ? Math.abs(socialJetlagMin) : 25;
+const jetlagPart = clamp(20 - Math.max(0, catchupAbs - 25) * 0.14 - Math.max(0, jetlagAbs - 35) * 0.1, 2, 20);
+const score = Math.round(clamp(bedPart + wakePart + jetlagPart, 0, 100));
+
+let catchupLabel = '樣本累積中';
+let catchupTone = 'g-badge-neutral';
+if (catchupMin !== null) {
+  if (catchupMin >= 55) {
+    catchupLabel = `明顯週末補眠 (+${catchupMin} 分)`;
+    catchupTone = 'g-badge-alert';
+  } else if (catchupMin >= 25) {
+    catchupLabel = `輕度週末補眠 (+${catchupMin} 分)`;
+    catchupTone = 'g-badge-caution';
+  } else if (catchupMin <= -30) {
+    catchupLabel = `週末反而少睡 (${catchupMin} 分)`;
+    catchupTone = 'g-badge-caution';
+  } else {
+    catchupLabel = `平假日睡眠均衡 (${catchupMin >= 0 ? '+' : ''}${catchupMin} 分)`;
+    catchupTone = 'g-badge-good';
+  }
+}
+
+let regularGroup = bedEntries.filter((e) => e.deltaMin <= 35 && Math.abs(e.deltaMin) <= 50);
+let irregularGroup = bedEntries.filter((e) => e.deltaMin > 35 || Math.abs(e.deltaMin) > 50);
+if (regularGroup.length < 2 || irregularGroup.length < 2) {
+  const sortedByDelta = [...bedEntries].sort((a, b) => a.deltaMin - b.deltaMin);
+  const half = Math.floor(sortedByDelta.length / 2);
+  regularGroup = sortedByDelta.slice(0, half);
+  irregularGroup = sortedByDelta.slice(half);
+}
+
+const regHrv = mean(regularGroup.map((e) => e.hrv).filter(Number.isFinite));
+const irrHrv = mean(irregularGroup.map((e) => e.hrv).filter(Number.isFinite));
+const regBb = mean(regularGroup.map((e) => e.bbHigh).filter(Number.isFinite));
+const irrBb = mean(irregularGroup.map((e) => e.bbHigh).filter(Number.isFinite));
+const regChg = mean(regularGroup.map((e) => e.bbCharge).filter(Number.isFinite));
+const irrChg = mean(irregularGroup.map((e) => e.bbCharge).filter(Number.isFinite));
+
+return {
+  hasData: true,
+  count: bedEntries.length,
+  score,
+  meanBedHm: bedStats.meanHm,
+  meanWakeHm: wakeStats ? wakeStats.meanHm : '--:--',
+  sdBedMin: Math.round(sdBed),
+  sdWakeMin: wakeStats ? Math.round(sdWake) : null,
+  catchupMin,
+  catchupLabel,
+  catchupTone,
+  socialJetlagMin,
+  avgWkdayDurMin: avgWkdayDur !== null ? Math.round(avgWkdayDur) : null,
+  avgWkendDurMin: avgWkendDur !== null ? Math.round(avgWkendDur) : null,
+  regularCount: regularGroup.length,
+  irregularCount: irregularGroup.length,
+  regHrv,
+  irrHrv,
+  hrvDiff: regHrv !== null && irrHrv !== null ? irrHrv - regHrv : null,
+  regBb,
+  irrBb,
+  bbDiff: regBb !== null && irrBb !== null ? irrBb - regBb : null,
+  regChg,
+  irrChg,
+  entries: bedEntries,
+};
+  }
+
+  function analyzeWorkdayStress(dailyWindow, allDailySorted, summaries) {
+const dayStressCnt = dailyWindow.filter((r) => Number.isFinite(r.stress_avg)).length;
+const useAllDayStress = dayStressCnt >= 4;
+const getStress = (r) => (useAllDayStress ? r.stress_avg : (Number.isFinite(r.stress_avg) ? r.stress_avg : r.sleep_stress_avg));
+const getRhr = (r) => (Number.isFinite(r.rhr_bpm) ? r.rhr_bpm : (Number.isFinite(r.sleep_avg_hr_bpm) ? r.sleep_avg_hr_bpm : null));
+
+const wkday = { stress: [], hrv: [], rhr: [] };
+const wkend = { stress: [], hrv: [], rhr: [] };
+
+for (let i = 0; i < dailyWindow.length; i++) {
+  const r = dailyWindow[i];
+  const dow = getDayOfWeek(r.date);
+  if (dow === null) continue;
+  const bucket = (dow >= 1 && dow <= 5) ? wkday : wkend;
+  const st = getStress(r);
+  const hv = Number.isFinite(r.hrv_night_ms) ? r.hrv_night_ms : null;
+  const rh = getRhr(r);
+  if (Number.isFinite(st)) bucket.stress.push(st);
+  if (Number.isFinite(hv)) bucket.hrv.push(hv);
+  if (Number.isFinite(rh)) bucket.rhr.push(rh);
+}
+
+const wkdayStress = mean(wkday.stress);
+const wkendStress = mean(wkend.stress);
+const wkdayHrv = mean(wkday.hrv);
+const wkendHrv = mean(wkend.hrv);
+const wkdayRhr = mean(wkday.rhr);
+const wkendRhr = mean(wkend.rhr);
+
+const anchorIso = allDailySorted.length > 0 ? allDailySorted[allDailySorted.length - 1].date : null;
+const lookbackDays = Math.max(lsPrefs.days, 56);
+const cutoffIso = anchorIso ? msToIso(isoToMs(anchorIso) - (lookbackDays - 1) * 86400000) : '';
+const weeklyPool = allDailySorted.filter((r) => r.date >= cutoffIso);
+
+const actMinByWeek = new Map();
+if (Array.isArray(summaries)) {
+  for (let i = 0; i < summaries.length; i++) {
+    const s = summaries[i];
+    if (!s.date_local || s.date_local < cutoffIso) continue;
+    const wk = getMondayIso(s.date_local);
+    if (!wk) continue;
+    const sec = parseFloat(s.timer_time_sec) || 0;
+    actMinByWeek.set(wk, (actMinByWeek.get(wk) || 0) + sec / 60);
+  }
+}
+
+const weekMap = new Map();
+for (let i = 0; i < weeklyPool.length; i++) {
+  const r = weeklyPool[i];
+  const wk = getMondayIso(r.date);
+  if (!wk) continue;
+  if (!weekMap.has(wk)) {
+    weekMap.set(wk, {
+      weekStart: wk,
+      weekEnd: msToIso(isoToMs(wk) + 6 * 86400000),
+      dayStress: [],
+      sleepStress: [],
+      hrv: [],
+      rhr: [],
+      days: 0,
+    });
+  }
+  const wObj = weekMap.get(wk);
+  wObj.days++;
+  if (Number.isFinite(r.stress_avg)) wObj.dayStress.push(r.stress_avg);
+  if (Number.isFinite(r.sleep_stress_avg)) wObj.sleepStress.push(r.sleep_stress_avg);
+  if (Number.isFinite(r.hrv_night_ms)) wObj.hrv.push(r.hrv_night_ms);
+  const rh = getRhr(r);
+  if (Number.isFinite(rh)) wObj.rhr.push(rh);
+}
+
+const weeks = Array.from(weekMap.values())
+  .filter((w) => w.days >= 2 && (w.dayStress.length > 0 || w.sleepStress.length > 0 || w.hrv.length > 0))
+  .sort((a, b) => (a.weekStart < b.weekStart ? -1 : 1));
+
+const baseDayStress = median(weeks.map((w) => mean(w.dayStress)).filter(Number.isFinite));
+const baseSlpStress = median(weeks.map((w) => mean(w.sleepStress)).filter(Number.isFinite));
+const baseHrv = median(weeks.map((w) => mean(w.hrv)).filter(Number.isFinite));
+const baseRhr = median(weeks.map((w) => mean(w.rhr)).filter(Number.isFinite));
+const medExerciseMin = median(weeks.map((w) => actMinByWeek.get(w.weekStart) || 0));
+
+const evaluatedWeeks = weeks.map((w) => {
+  const avgDaySt = mean(w.dayStress);
+  const avgSlpSt = mean(w.sleepStress);
+  const avgHrv = mean(w.hrv);
+  const avgRhr = mean(w.rhr);
+  const exMin = Math.round(actMinByWeek.get(w.weekStart) || 0);
+
+  let strainPoints = 0;
+  const reasons = [];
+
+  if (avgDaySt !== null && baseDayStress !== null) {
+    if (avgDaySt >= baseDayStress + 4.5 || avgDaySt >= 37) {
+      strainPoints += 2;
+      reasons.push(`全天壓力 ${Math.round(avgDaySt)}`);
+    } else if (avgDaySt >= baseDayStress + 2.5 || avgDaySt >= 33) {
+      strainPoints += 1;
+      reasons.push(`全天壓力略高 (${Math.round(avgDaySt)})`);
+    }
+  } else if (avgSlpSt !== null && baseSlpStress !== null) {
+    if (avgSlpSt >= baseSlpStress + 4 || avgSlpSt >= 25) {
+      strainPoints += 2;
+      reasons.push(`夜間壓力 ${Math.round(avgSlpSt)}`);
+    } else if (avgSlpSt >= baseSlpStress + 2.2 || avgSlpSt >= 22) {
+      strainPoints += 1;
+      reasons.push(`夜間壓力略高 (${Math.round(avgSlpSt)})`);
+    }
+  }
+
+  if (avgHrv !== null && baseHrv !== null) {
+    if (avgHrv <= baseHrv - 3.5) {
+      strainPoints += 2;
+      reasons.push(`HRV 降至 ${Math.round(avgHrv)} ms`);
+    } else if (avgHrv <= baseHrv - 2.0) {
+      strainPoints += 1;
+      reasons.push(`HRV 微降 (${Math.round(avgHrv)} ms)`);
+    }
+  }
+
+  if (avgRhr !== null && baseRhr !== null) {
+    if (avgRhr >= baseRhr + 2.5) {
+      strainPoints += 2;
+      reasons.push(`心率墊高 ${Math.round(avgRhr)} bpm`);
+    } else if (avgRhr >= baseRhr + 1.5) {
+      strainPoints += 1;
+    }
+  }
+
+  const isHighStress = strainPoints >= 3;
+  const isCaution = !isHighStress && strainPoints >= 2;
+  const isHeavyTrain = medExerciseMin !== null && exMin > Math.max(180, medExerciseMin * 1.35);
+  const tagType = isHighStress
+    ? (isHeavyTrain ? '高壓週（工作＋訓練疊加）' : '高壓週（生活／工作負荷）')
+    : (isCaution ? '緊繃留意週' : '平穩週');
+
+  return {
+    weekStart: w.weekStart,
+    weekEnd: w.weekEnd,
+    shortLabel: `${w.weekStart.slice(5)}~${w.weekEnd.slice(8)}`,
+    displayStress: avgDaySt !== null ? avgDaySt : avgSlpSt,
+    isSleepStressFallback: avgDaySt === null && avgSlpSt !== null,
+    avgHrv,
+    avgRhr,
+    exMin,
+    strainPoints,
+    isHighStress,
+    isCaution,
+    tagType,
+    reasonsText: reasons.join('、') || '壓力與神經指標平穩',
+  };
+});
+
+const hasAny = wkday.stress.length + wkend.stress.length + wkday.hrv.length > 0;
+return {
+  hasData: hasAny,
+  stressModeLabel: useAllDayStress ? '全天壓力指數' : '夜間睡眠壓力（全天壓力未滿 4 天自動備援）',
+  rhrUsingFallback: dailyWindow.every((r) => !Number.isFinite(r.rhr_bpm)),
+  wkdayStress,
+  wkendStress,
+  stressGap: wkdayStress !== null && wkendStress !== null ? wkdayStress - wkendStress : null,
+  wkdayHrv,
+  wkendHrv,
+  hrvGap: wkdayHrv !== null && wkendHrv !== null ? wkdayHrv - wkendHrv : null,
+  wkdayRhr,
+  wkendRhr,
+  rhrGap: wkdayRhr !== null && wkendRhr !== null ? wkdayRhr - wkendRhr : null,
+  weeks: evaluatedWeeks.slice(-10),
+  highStressWeeks: evaluatedWeeks.filter((w) => w.isHighStress),
+};
+  }
+
+  function isCommuteOrMicroActivity(act) {
+if (!act) return false;
+const sp = String(act.sport || '').toLowerCase();
+const sub = String(act.sub_sport || '').toLowerCase();
+const prof = String(act.sport_profile_name || '').toLowerCase();
+const txt = `${sp} ${sub} ${prof}`;
+const distKm = parseFloat(act.distance_km) || 0;
+const durMin = (parseFloat(act.timer_time_sec) || 0) / 60;
+
+if (sub === 'commuting' || sub === '48' || /通勤|代步|上下班|買菜/.test(txt)) return true;
+if (sp === '67' || sub === '62' || /冥想|呼吸|伸展|meditat|breath|yoga/.test(txt)) return true;
+if ((sp === 'walking' || sp === '11' || /步行|健走|walk/.test(txt)) && durMin <= 85) return true;
+
+let hour = null;
+const mHr = String(act.start_time_local || '').match(/\s(\d{2}):(\d{2})/);
+if (mHr) hour = Number(mHr[1]) + Number(mHr[2]) / 60;
+const inCommuteSlot = hour !== null && ((hour >= 6 && hour <= 10.2) || (hour >= 11.5 && hour <= 13.8) || (hour >= 16 && hour <= 21.3));
+
+const isEbike = window.GarminShared && window.GarminShared.isEbikeActivity
+  ? window.GarminShared.isEbikeActivity(act)
+  : /e_bike|電動自行車|電輔/.test(txt);
+if (isEbike && (distKm <= 25 || durMin <= 55)) return true;
+
+if ((sp === 'cycling' || sp === '2') && !isEbike && distKm > 0.5 && distKm <= 18 && inCommuteSlot) return true;
+
+return false;
+  }
+
+  function estimateActivityStepsForRow(act) {
+if (!act) return 0;
+const cat = window.GarminShared && window.GarminShared.classifySport
+  ? window.GarminShared.classifySport(act)
+  : String(act.sport || '');
+if (cat !== 'running' && cat !== 'walking' && cat !== 'hiking') return 0;
+const sec = parseFloat(act.timer_time_sec) || 0;
+const cad = parseFloat(act.avg_cadence) || 0;
+const distKm = parseFloat(act.distance_km) || 0;
+if (cad >= 45 && cad <= 220 && sec > 0) {
+  const spm = (cat === 'running' && cad < 115) ? cad * 2 : cad;
+  return Math.round(spm * (sec / 60));
+}
+if (distKm > 0) {
+  const stride = cat === 'running' ? 0.92 : 0.72;
+  return Math.round((distKm * 1000) / stride);
+}
+return 0;
+  }
+
+  function analyzeDailyActivity(dailyWindow, windowStartIso, windowEndIso, summaries) {
+const winActs = Array.isArray(summaries)
+  ? summaries.filter((s) => s.date_local && s.date_local >= windowStartIso && s.date_local <= windowEndIso)
+  : [];
+
+const actsByDate = new Map();
+const commuteActs = [];
+for (let i = 0; i < winActs.length; i++) {
+  const a = winActs[i];
+  const d = a.date_local;
+  if (!actsByDate.has(d)) actsByDate.set(d, []);
+  actsByDate.get(d).push(a);
+  if (isCommuteOrMicroActivity(a)) {
+    commuteActs.push(a);
+  }
+}
+
+const allDatesSet = new Set(dailyWindow.map((r) => r.date));
+actsByDate.forEach((_, d) => allDatesSet.add(d));
+const sortedDates = Array.from(allDatesSet).sort();
+
+if (sortedDates.length === 0) {
+  return { hasData: false };
+}
+
+const dailyMap = new Map(dailyWindow.map((r) => [r.date, r]));
+let nativeStepDays = 0;
+let nativeStandDays = 0;
+const stepList = [];
+const standHrsList = [];
+
+for (let i = 0; i < sortedDates.length; i++) {
+  const d = sortedDates[i];
+  const hRec = dailyMap.get(d) || {};
+  const dayActs = actsByDate.get(d) || [];
+
+  if (Number.isFinite(hRec.steps) && hRec.steps >= 0) {
+    stepList.push(hRec.steps);
+    nativeStepDays++;
+  } else {
+    let actSteps = 0;
+    let actKcal = 0;
+    for (let k = 0; k < dayActs.length; k++) {
+      actSteps += estimateActivityStepsForRow(dayActs[k]);
+      actKcal += parseFloat(dayActs[k].calories_kcal) || 0;
+    }
+    let neatSteps = 2600;
+    if (Number.isFinite(hRec.cal_active_kcal)) {
+      const remKcal = Math.max(0, hRec.cal_active_kcal - actKcal * 0.85);
+      neatSteps = 1800 + Math.round((remKcal / 38) * 1000);
+    }
+    if (actSteps > 0 || Number.isFinite(hRec.cal_active_kcal)) {
+      stepList.push(clamp(actSteps + neatSteps, 1200, 38000));
+    }
+  }
+
+  if (Number.isFinite(hRec.hourly_stand_cnt) && hRec.hourly_stand_cnt >= 0) {
+    standHrsList.push(clamp(hRec.hourly_stand_cnt, 0, 16));
+    nativeStandDays++;
+  } else if (Number.isFinite(hRec.sedentary_min) && hRec.sedentary_min > 0) {
+    const sleepMin = Number.isFinite(hRec.sleep_duration_min) ? hRec.sleep_duration_min : 430;
+    const awakeHrs = clamp((1440 - sleepMin) / 60, 12, 18);
+    const sedHrs = hRec.sedentary_min / 60;
+    standHrsList.push(clamp(Math.round((awakeHrs - sedHrs * 0.72) * 10) / 10, 2, 15));
+    nativeStandDays++;
+  } else if (Number.isFinite(lsPrefs.habitualStandHrs) && lsPrefs.habitualStandHrs > 0) {
+    const distinctSlots = new Set(
+      dayActs.map((a) => {
+        const m = String(a.start_time_local || '').match(/\s(\d{2}):/);
+        return m ? m[1] : null;
+      }).filter(Boolean)
+    ).size;
+    standHrsList.push(clamp(lsPrefs.habitualStandHrs + Math.min(3, distinctSlots), 1, 16));
+  } else {
+    const distinctHours = new Set();
+    for (let k = 0; k < dayActs.length; k++) {
+      const m = String(dayActs[k].start_time_local || '').match(/\s(\d{2}):/);
+      const durH = Math.ceil(((parseFloat(dayActs[k].timer_time_sec) || 0) / 3600));
+      if (m) {
+        const h0 = Number(m[1]);
+        for (let dh = 0; dh < Math.max(1, durH); dh++) distinctHours.add((h0 + dh) % 24);
+      }
+    }
+    let estStand = 5.5 + distinctHours.size * 1.1;
+    if (Number.isFinite(hRec.cal_active_kcal)) {
+      estStand += clamp(hRec.cal_active_kcal / 160, 0, 4.0);
+    } else if (Number.isFinite(hRec.bb_activity_drain)) {
+      estStand += clamp(hRec.bb_activity_drain / 12, 0, 3.5);
+    }
+    standHrsList.push(clamp(Math.round(estStand * 10) / 10, 3, 14));
+  }
+}
+
+const avgSteps = stepList.length > 0 ? Math.round(mean(stepList)) : 0;
+const avgStandHrs = standHrsList.length > 0 ? Number(mean(standHrsList).toFixed(1)) : 0;
+
+const spanDays = Math.max(7, lsPrefs.days);
+const commutePerWeek = Number(((commuteActs.length / spanDays) * 7).toFixed(1));
+const commuteTotalMin = Math.round(commuteActs.reduce((acc, a) => acc + (parseFloat(a.timer_time_sec) || 0) / 60, 0));
+const commuteTotalKm = Number(commuteActs.reduce((acc, a) => acc + (parseFloat(a.distance_km) || 0), 0).toFixed(1));
+
+const stepRatio = avgSteps / Math.max(3000, lsPrefs.stepGoal || 8000);
+const stepScore = Math.round(clamp(stepRatio <= 1 ? stepRatio * 36 : 36 + (stepRatio - 1) * 10, 0, 40));
+
+const standRatio = avgStandHrs / Math.max(6, lsPrefs.standGoalHrs || 10);
+const standScore = Math.round(clamp(standRatio <= 1 ? standRatio * 31 : 31 + (standRatio - 1) * 12, 0, 35));
+
+const baseCommutePts = commutePerWeek >= 4
+  ? 22 + (commutePerWeek - 4) * 3
+  : commutePerWeek * 5.5;
+const neatBonus = avgSteps >= 7500 ? 6 : (avgSteps >= 5500 ? 3 : 0);
+const commuteScore = Math.round(clamp(baseCommutePts + neatBonus, 0, 25));
+
+const totalScore = clamp(stepScore + standScore + commuteScore, 0, 100);
+
+let levelLabel = '活力充沛';
+if (totalScore < 45) levelLabel = '高度久坐警訊';
+else if (totalScore < 65) levelLabel = '久坐偏多・待提升';
+else if (totalScore < 80) levelLabel = '日常活動達標';
+
+return {
+  hasData: true,
+  totalScore,
+  levelLabel,
+  stepScore,
+  standScore,
+  commuteScore,
+  avgSteps,
+  stepGoal: lsPrefs.stepGoal || 8000,
+  isStepEstimated: nativeStepDays < Math.ceil(stepList.length * 0.4),
+  nativeStepDays,
+  avgStandHrs,
+  standGoalHrs: lsPrefs.standGoalHrs || 10,
+  isStandEstimated: nativeStandDays === 0 && !Number.isFinite(lsPrefs.habitualStandHrs),
+  commuteCount: commuteActs.length,
+  commutePerWeek,
+  commuteTotalMin,
+  commuteTotalKm,
+};
+  }
+
+  function renderSleepConsistencySvg(sc) {
+const pts = sc.entries.slice(-21);
+if (pts.length < 2) return '';
+const W = 520, H = 176;
+const padL = 38, padR = 34, padT = 16, padB = 26;
+const plotW = W - padL - padR;
+const plotH = H - padT - padB;
+const midY = padT + plotH * 0.55;
+const n = pts.length;
+const slotW = plotW / n;
+const barW = clamp(slotW * 0.52, 5, 16);
+
+const hrvs = pts.map((p) => p.hrv).filter(Number.isFinite);
+const hMin = hrvs.length > 0 ? Math.min(...hrvs) - 4 : 30;
+const hMax = hrvs.length > 0 ? Math.max(...hrvs) + 4 : 70;
+const yHrv = (v) => padT + ((hMax - v) / Math.max(1, hMax - hMin)) * (plotH - 8);
+
+let barsSvg = '';
+let xLabels = '';
+const hrvSegs = [];
+let hrvDots = '';
+
+for (let i = 0; i < n; i++) {
+  const p = pts[i];
+  const cx = padL + slotW * (i + 0.5);
+  const dClamp = clamp(p.deltaMin, -150, 180);
+  const pxPerMin = (plotH * 0.44) / 160;
+  const bh = Math.max(2, Math.abs(dClamp) * pxPerMin);
+  const by = dClamp >= 0 ? midY - bh : midY;
+  const fill = dClamp > 45 ? '#fb7185' : (dClamp < -45 ? '#38bdf8' : '#34d399');
+  const tip = `${p.date}（${p.isWeekendWake ? '週末晨' : '平日晨'}）｜入睡 ${p.bedHm}（較平均 ${p.deltaMin >= 0 ? '+' : ''}${Math.round(p.deltaMin)} 分）｜隔天 HRV ${p.hrv ?? '--'} ms｜電量峰值 ${p.bbHigh ?? '--'}`;
+  barsSvg += `<rect x="${(cx - barW / 2).toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="2" fill="${fill}" opacity="0.82"><title>${safeEsc(tip)}</title></rect>`;
+
+  if (Number.isFinite(p.hrv)) {
+    const hy = yHrv(p.hrv);
+    hrvSegs.push(`${hrvSegs.length === 0 ? 'M' : 'L'}${cx.toFixed(1)},${hy.toFixed(1)}`);
+    hrvDots += `<circle cx="${cx.toFixed(1)}" cy="${hy.toFixed(1)}" r="2.6" fill="#4f46e5" stroke="#ffffff" stroke-width="1"><title>${safeEsc(tip)}</title></circle>`;
+  }
+
+  const stepLbl = Math.max(1, Math.ceil(n / 6));
+  if (i % stepLbl === 0 || i === n - 1) {
+    xLabels += `<text x="${cx.toFixed(1)}" y="${H - 7}" text-anchor="middle" font-size="9.5" fill="#64748b">${p.date.slice(5)}</text>`;
+  }
+}
+
+return `
+  <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto min-w-[320px]" role="img" aria-label="入睡時間偏差與隔日HRV對照圖">
+    <line x1="${padL}" y1="${midY.toFixed(1)}" x2="${W - padR}" y2="${midY.toFixed(1)}" stroke="#94a3b8" stroke-dasharray="3 3" />
+    <text x="${padL - 4}" y="${(midY + 3).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#64748b">均值</text>
+    <text x="${padL - 4}" y="${padT + 8}" text-anchor="end" font-size="9" fill="#e11d48">晚睡</text>
+    <text x="${padL - 4}" y="${H - padB - 2}" text-anchor="end" font-size="9" fill="#0284c7">早睡</text>
+    ${hrvs.length > 0 ? `<text x="${W - padR + 4}" y="${padT + 8}" text-anchor="start" font-size="9" fill="#4f46e5">${Math.round(hMax)}ms</text><text x="${W - padR + 4}" y="${H - padB - 2}" text-anchor="start" font-size="9" fill="#4f46e5">${Math.round(hMin)}ms</text>` : ''}
+    ${barsSvg}
+    ${hrvSegs.length > 1 ? `<path d="${hrvSegs.join(' ')}" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />` : ''}
+    ${hrvDots}
+    ${xLabels}
+  </svg>
+`;
+  }
+
+  function renderWeeklyStressSvg(weeks) {
+if (!weeks || weeks.length === 0) return '';
+const W = 520, H = 172;
+const padL = 34, padR = 34, padT = 20, padB = 28;
+const plotW = W - padL - padR;
+const plotH = H - padT - padB;
+const n = weeks.length;
+const slotW = plotW / n;
+const barW = clamp(slotW * 0.48, 10, 28);
+
+const stVals = weeks.map((w) => w.displayStress).filter(Number.isFinite);
+const sMax = Math.max(48, ...(stVals.length > 0 ? stVals : [40])) + 5;
+const hVals = weeks.map((w) => w.avgHrv).filter(Number.isFinite);
+const hMin = hVals.length > 0 ? Math.min(...hVals) - 4 : 35;
+const hMax = hVals.length > 0 ? Math.max(...hVals) + 4 : 65;
+
+let bars = '';
+let labels = '';
+const hSegs = [];
+let hDots = '';
+
+for (let i = 0; i < n; i++) {
+  const w = weeks[i];
+  const cx = padL + slotW * (i + 0.5);
+  const st = Number.isFinite(w.displayStress) ? w.displayStress : 0;
+  const bh = clamp((st / sMax) * plotH, 4, plotH);
+  const by = padT + plotH - bh;
+  const color = w.isHighStress ? '#e11d48' : (w.isCaution ? '#f59e0b' : '#38bdf8');
+  const tip = `${w.weekStart} ~ ${w.weekEnd}｜${w.tagType}｜${w.reasonsText}｜週運動 ${w.exMin} 分`;
+
+  bars += `<rect x="${(cx - barW / 2).toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${color}" opacity="0.88"><title>${safeEsc(tip)}</title></rect>`;
+  if (w.isHighStress) {
+    bars += `<text x="${cx.toFixed(1)}" y="${Math.max(11, by - 4).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="700" fill="#be123c">高壓</text>`;
+  }
+
+  if (Number.isFinite(w.avgHrv)) {
+    const hy = padT + ((hMax - w.avgHrv) / Math.max(1, hMax - hMin)) * plotH;
+    hSegs.push(`${hSegs.length === 0 ? 'M' : 'L'}${cx.toFixed(1)},${hy.toFixed(1)}`);
+    hDots += `<circle cx="${cx.toFixed(1)}" cy="${hy.toFixed(1)}" r="3" fill="#0f766e" stroke="#ffffff" stroke-width="1.2"><title>${safeEsc(tip)}</title></circle>`;
+  }
+
+  const showLbl = n <= 7 || i % Math.ceil(n / 6) === 0 || i === n - 1;
+  if (showLbl) {
+    labels += `<text x="${cx.toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="9.5" fill="${w.isHighStress ? '#be123c' : '#64748b'}" font-weight="${w.isHighStress ? '700' : '400'}">${w.weekStart.slice(5)}</text>`;
+  }
+}
+
+return `
+  <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto min-w-[320px]" role="img" aria-label="每週壓力與高壓週標記圖">
+    <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#cbd5e1" />
+    <text x="${padL - 4}" y="${padT + 8}" text-anchor="end" font-size="9" fill="#64748b">壓力</text>
+    ${hVals.length > 0 ? `<text x="${W - padR + 4}" y="${padT + 8}" text-anchor="start" font-size="9" fill="#0f766e">HRV</text>` : ''}
+    ${bars}
+    ${hSegs.length > 1 ? `<path d="${hSegs.join(' ')}" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />` : ''}
+    ${hDots}
+    ${labels}
+  </svg>
+`;
+  }
+
+  function refreshLifestyleSection() {
+const root = document.getElementById('ovLifestyleSection');
+const bodyEl = document.getElementById('lsSectionBody');
+const badgeEl = document.getElementById('lsOverallBadge');
+const rangeWrap = document.getElementById('lsRangeTabs');
+if (!root || !bodyEl) return;
+
+try {
+  if (rangeWrap) {
+    rangeWrap.querySelectorAll('button[data-ls-days]').forEach((btn) => {
+      const d = Number(btn.getAttribute('data-ls-days'));
+      const active = d === lsPrefs.days;
+      btn.className = active
+        ? 'ls-range-btn px-2.5 py-1 rounded-md font-semibold bg-brand-600 text-white shadow-sm cursor-pointer'
+        : 'ls-range-btn px-2.5 py-1 rounded-md font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer';
+    });
+  }
+
+  const rawDaily = (window.GarminHealth && typeof window.GarminHealth.getDailyList === 'function')
+    ? window.GarminHealth.getDailyList()
+    : [];
+  const summaries = (typeof state !== 'undefined' && Array.isArray(state.summaries)) ? state.summaries : [];
+
+  const sortedDaily = [...rawDaily].sort((a, b) => (a.date < b.date ? -1 : 1));
+  let anchorIso = sortedDaily.length > 0 ? sortedDaily[sortedDaily.length - 1].date : '';
+  for (let i = 0; i < summaries.length; i++) {
+    if (summaries[i].date_local && summaries[i].date_local > anchorIso) {
+      anchorIso = summaries[i].date_local;
+    }
+  }
+
+  if (!anchorIso) {
+    if (badgeEl) {
+      badgeEl.textContent = '待匯入資料';
+      badgeEl.className = 'inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold border g-badge-neutral';
+    }
+    bodyEl.innerHTML = `<div class="py-8 text-center text-xs sm:text-sm text-slate-400">匯入睡眠、HRV、壓力或日常活動紀錄後，將自動產出「作息一致性分數」、「工作日壓力與高壓週」及獨立「日常活動分數」。</div>`;
+    lastReportText = '';
+    return;
+  }
+
+  const startIso = msToIso(isoToMs(anchorIso) - (lsPrefs.days - 1) * 86400000);
+  const dailyWin = sortedDaily.filter((r) => r.date >= startIso && r.date <= anchorIso);
+
+  const sc = analyzeSleepConsistency(dailyWin);
+  const ws = analyzeWorkdayStress(dailyWin, sortedDaily, summaries);
+  const da = analyzeDailyActivity(dailyWin, startIso, anchorIso, summaries);
+
+  if (badgeEl) {
+    const parts = [];
+    if (sc.hasData) parts.push(`作息 ${sc.score} 分`);
+    if (ws.hasData && ws.highStressWeeks.length > 0) parts.push(`高壓 ${ws.highStressWeeks.length} 週`);
+    if (da.hasData) parts.push(`日常活動 ${da.totalScore} 分`);
+    badgeEl.textContent = parts.length > 0 ? parts.join('・') : `近 ${lsPrefs.days} 天生活指標`;
+    const avgSc = sc.hasData && da.hasData ? (sc.score + da.totalScore) / 2 : (da.hasData ? da.totalScore : 70);
+    badgeEl.className = `inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold border ${badgeClassForScore(avgSc)}`;
+  }
+
+  let card1Html = '';
+  if (!sc.hasData) {
+    card1Html = `
+      <div class="rounded-2xl border border-slate-200 bg-slate-50/50 p-4 flex flex-col justify-between space-y-3">
+        <div class="flex items-center justify-between">
+          <h4 class="text-sm font-bold text-slate-900">1. 作息一致性與週末補眠${infoIcon('sleep_consistency')}</h4>
+          <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold border g-badge-neutral">需 ≥3 晚入睡時間</span>
+        </div>
+        <p class="text-xs text-slate-500 leading-relaxed">此區間尚無足夠的入睡／起床時間紀錄（需 Garmin 睡眠摘要或 API 同步）。補齊後將自動計算入睡標準差、週末補眠時差，並對照隔天 HRV 與身體電量變化。</p>
+      </div>
+    `;
+  } else {
+    const hrvDeltaStr = sc.hrvDiff !== null
+      ? `${sc.hrvDiff >= 0 ? '+' : ''}${sc.hrvDiff.toFixed(1)} ms`
+      : '--';
+    const bbDeltaStr = sc.bbDiff !== null
+      ? `${sc.bbDiff >= 0 ? '+' : ''}${Math.round(sc.bbDiff)} 點`
+      : '--';
+    card1Html = `
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 space-y-3.5 flex flex-col justify-between shadow-sm">
+        <div class="space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h4 class="text-sm font-bold text-slate-900 flex items-center flex-wrap gap-1">
+                <span>1. 作息一致性分數</span>${infoIcon('sleep_consistency')}
+              </h4>
+              <p class="text-[11px] text-slate-500 mt-0.5">平均入睡 <span class="font-semibold text-slate-700 tabular-nums">${safeEsc(sc.meanBedHm)}</span>・平均起床 <span class="font-semibold text-slate-700 tabular-nums">${safeEsc(sc.meanWakeHm)}</span>（${sc.count} 晚）</p>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="inline-flex items-baseline gap-0.5 px-2.5 py-1 rounded-xl border font-extrabold tabular-nums ${badgeClassForScore(sc.score)}">
+                <span class="text-xl">${sc.score}</span><span class="text-[11px]">/100</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-2.5">
+              <div class="text-[11px] text-slate-500 flex items-center">入睡時間標準差${infoIcon('bedtime_sd')}</div>
+              <div class="mt-1 text-base font-extrabold text-slate-900 tabular-nums">±${sc.sdBedMin} <span class="text-xs font-semibold text-slate-500">分鐘</span></div>
+              <div class="text-[10px] text-slate-500 mt-0.5">${sc.sdBedMin <= 35 ? '生理時鐘極穩定' : (sc.sdBedMin <= 70 ? '有些微熬夜浮動' : '入睡時段落差偏大')}</div>
+            </div>
+            <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-2.5">
+              <div class="text-[11px] text-slate-500 flex items-center">週末補眠偵測${infoIcon('weekend_catchup')}</div>
+              <div class="mt-1 text-xs font-bold text-slate-900 leading-snug"><span class="inline-flex px-1.5 py-0.5 rounded border text-[11px] ${sc.catchupTone}">${safeEsc(sc.catchupLabel)}</span></div>
+              <div class="text-[10px] text-slate-500 mt-1 tabular-nums">平日 ${sc.avgWkdayDurMin ? `${(sc.avgWkdayDurMin / 60).toFixed(1)}h` : '--'} vs 週末 ${sc.avgWkendDurMin ? `${(sc.avgWkendDurMin / 60).toFixed(1)}h` : '--'}</div>
+            </div>
+          </div>
+
+          <!-- 對照隔天 HRV 與身體電量 -->
+          <div class="rounded-xl border border-indigo-100 bg-indigo-50/40 p-2.5 space-y-1.5 text-xs">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-bold text-slate-800">晚睡偏離 vs 隔天晨起恢復對照</span>
+              <span class="text-[10px] text-indigo-700 font-semibold tabular-nums">準時 ${sc.regularCount} 晚 vs 晚睡 ${sc.irregularCount} 晚</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-0.5 tabular-nums">
+              <div class="bg-white rounded-lg border border-slate-200/80 px-2.5 py-1.5">
+                <div class="text-[10px] text-slate-500">隔天單夜 HRV</div>
+                <div class="font-bold text-slate-900 mt-0.5">${sc.regHrv !== null ? Math.round(sc.regHrv) : '--'} <span class="text-slate-400 font-normal">→</span> ${sc.irrHrv !== null ? Math.round(sc.irrHrv) : '--'} ms <span class="text-[11px] ${sc.hrvDiff !== null && sc.hrvDiff < -1 ? 'text-rose-600' : 'text-slate-500'}">(${hrvDeltaStr})</span></div>
+              </div>
+              <div class="bg-white rounded-lg border border-slate-200/80 px-2.5 py-1.5">
+                <div class="text-[10px] text-slate-500">隔天身體電量峰值</div>
+                <div class="font-bold text-slate-900 mt-0.5">${sc.regBb !== null ? Math.round(sc.regBb) : '--'} <span class="text-slate-400 font-normal">→</span> ${sc.irrBb !== null ? Math.round(sc.irrBb) : '--'} <span class="text-[11px] ${sc.bbDiff !== null && sc.bbDiff < -3 ? 'text-rose-600' : 'text-slate-500'}">(${bbDeltaStr})</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="chart-scroll-wrap overflow-x-auto pt-1">
+            ${renderSleepConsistencySvg(sc)}
+          </div>
+        </div>
+        <p class="text-[11px] text-slate-600 bg-slate-50 rounded-lg px-3 py-2 border border-slate-200/70 leading-relaxed">
+          ${sc.bbDiff !== null && sc.bbDiff < -4
+            ? `數據顯示你晚睡偏離時，隔天身體電量平均少充 ${Math.abs(Math.round(sc.bbDiff))} 點${sc.hrvDiff !== null && sc.hrvDiff < -1 ? `、HRV 降低 ${Math.abs(sc.hrvDiff).toFixed(1)} ms` : ''}；守住 ${safeEsc(sc.meanBedHm)} 前入睡最能穩住恢復。`
+            : `目前入睡標準差為 ±${sc.sdBedMin} 分鐘${sc.catchupMin !== null && sc.catchupMin >= 45 ? `，但週末比平日多睡 ${sc.catchupMin} 分鐘，建議平日提早 30 分鐘熄燈減少睡眠債。` : '，平假日生理時鐘維持得相當不錯！'}`}
+        </p>
+      </div>
+    `;
+  }
+
+  let card2Html = '';
+  if (!ws.hasData) {
+    card2Html = `
+      <div class="rounded-2xl border border-slate-200 bg-slate-50/50 p-4 flex flex-col justify-between space-y-3">
+        <div class="flex items-center justify-between">
+          <h4 class="text-sm font-bold text-slate-900">2. 壓力與工作日關聯${infoIcon('workday_stress_gap')}</h4>
+          <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold border g-badge-neutral">待匯入壓力／HRV</span>
+        </div>
+        <p class="text-xs text-slate-500 leading-relaxed">匯入健康日報後，系統將自動比較週一至週五與週末的壓力、HRV、靜止心率落差，並標示出需要減量保護的高壓週。</p>
+      </div>
+    `;
+  } else {
+    const stDiff = ws.stressGap;
+    const hrvDiff = ws.hrvGap;
+    const rhrDiff = ws.rhrGap;
+    const hsCnt = ws.highStressWeeks.length;
+    const hsBadgeCls = hsCnt >= 2 ? 'g-badge-alert' : (hsCnt === 1 ? 'g-badge-caution' : 'g-badge-good');
+    const hsBadgeTxt = hsCnt > 0 ? `偵測到 ${hsCnt} 個高壓週` : '近期無異常高壓週';
+
+    const hsPillsHtml = ws.highStressWeeks.length > 0
+      ? ws.highStressWeeks.slice(-3).map((w) => `
+          <div class="flex items-center justify-between gap-2 rounded-lg bg-rose-50/90 border border-rose-200 px-2.5 py-1.5 text-[11px] text-rose-950">
+            <span class="font-bold tabular-nums shrink-0">🔴 ${safeEsc(w.shortLabel)}</span>
+            <span class="truncate text-rose-800">${safeEsc(w.reasonsText)}</span>
+          </div>
+        `).join('')
+      : `<div class="rounded-lg bg-emerald-50/80 border border-emerald-200 px-2.5 py-1.5 text-[11px] text-emerald-900">近 ${ws.weeks.length} 週壓力、HRV 與心率均在個人常態波動內，無失衡高壓週。</div>`;
+
+    card2Html = `
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 space-y-3.5 flex flex-col justify-between shadow-sm">
+        <div class="space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h4 class="text-sm font-bold text-slate-900 flex items-center flex-wrap gap-1">
+                <span>2. 壓力和工作日的關聯</span>${infoIcon('workday_stress_gap')}
+              </h4>
+              <p class="text-[11px] text-slate-500 mt-0.5">週一至週五 vs 週六日（口徑：${safeEsc(ws.stressModeLabel)}）</p>
+            </div>
+            <span class="inline-flex px-2.5 py-1 rounded-full text-[11px] font-bold border shrink-0 ${hsBadgeCls}">${safeEsc(hsBadgeTxt)}</span>
+          </div>
+
+          <!-- 平日 vs 週末 三指標比較列 -->
+          <div class="grid grid-cols-3 gap-2 text-xs tabular-nums">
+            <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-2.5">
+              <div class="text-[10px] text-slate-500">平均壓力 (平/假)</div>
+              <div class="mt-1 font-extrabold text-sm text-slate-900">${ws.wkdayStress !== null ? Math.round(ws.wkdayStress) : '--'} <span class="text-slate-400 font-normal">/</span> ${ws.wkendStress !== null ? Math.round(ws.wkendStress) : '--'}</div>
+              <div class="text-[10px] mt-0.5 ${stDiff !== null && stDiff >= 3 ? 'text-rose-600 font-semibold' : 'text-slate-500'}">${stDiff !== null ? `平日 ${stDiff >= 0 ? '+' : ''}${stDiff.toFixed(1)}` : '--'}</div>
+            </div>
+            <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-2.5">
+              <div class="text-[10px] text-slate-500">單夜 HRV (平/假)</div>
+              <div class="mt-1 font-extrabold text-sm text-slate-900">${ws.wkdayHrv !== null ? Math.round(ws.wkdayHrv) : '--'} <span class="text-slate-400 font-normal">/</span> ${ws.wkendHrv !== null ? Math.round(ws.wkendHrv) : '--'}</div>
+              <div class="text-[10px] mt-0.5 ${hrvDiff !== null && hrvDiff <= -2 ? 'text-amber-700 font-semibold' : 'text-slate-500'}">${hrvDiff !== null ? `平日 ${hrvDiff >= 0 ? '+' : ''}${hrvDiff.toFixed(1)} ms` : '--'}</div>
+            </div>
+            <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-2.5">
+              <div class="text-[10px] text-slate-500">${ws.rhrUsingFallback ? '夜均HR' : '靜止HR'} (平/假)</div>
+              <div class="mt-1 font-extrabold text-sm text-slate-900">${ws.wkdayRhr !== null ? Math.round(ws.wkdayRhr) : '--'} <span class="text-slate-400 font-normal">/</span> ${ws.wkendRhr !== null ? Math.round(ws.wkendRhr) : '--'}</div>
+              <div class="text-[10px] mt-0.5 ${rhrDiff !== null && rhrDiff >= 1.5 ? 'text-rose-600 font-semibold' : 'text-slate-500'}">${rhrDiff !== null ? `平日 ${rhrDiff >= 0 ? '+' : ''}${rhrDiff.toFixed(1)} bpm` : '--'}</div>
+            </div>
+          </div>
+
+          <!-- 高壓週清單 -->
+          <div class="space-y-1.5">
+            <div class="text-[11px] font-bold text-slate-700">高壓週自動偵測（近 ${ws.weeks.length} 週滾動基線比對）</div>
+            ${hsPillsHtml}
+          </div>
+
+          <div class="chart-scroll-wrap overflow-x-auto pt-1">
+            ${renderWeeklyStressSvg(ws.weeks)}
+          </div>
+        </div>
+        <p class="text-[11px] text-slate-600 bg-slate-50 rounded-lg px-3 py-2 border border-slate-200/70 leading-relaxed">
+          ${stDiff !== null && stDiff >= 3.5
+            ? `工作日壓力比週末高出 +${stDiff.toFixed(1)} 點，屬於典型「上班／課業緊繃型」；週三或週五傍晚建議以 Z1–Z2 輕鬆有氧排解交感壓力，避免在高壓日硬衝間歇。`
+            : (stDiff !== null && stDiff <= -3.0
+              ? `你的週末壓力反而高於平日 (${Math.abs(stDiff).toFixed(1)} 點)，常見於週末長距離騎乘／爬山後之生理恢復反應（EPOC）或假日晚睡，週日晚上宜提早收心休息。`
+              : `工作日與週末的自律神經壓力相當平衡；若遇紅字「高壓週」，當週訓練量打 8 折就能有效預防過度訓練。`)}
+        </p>
+      </div>
+    `;
+  }
+
+  let card3Html = '';
+  if (!da.hasData) {
+    card3Html = `
+      <div class="rounded-2xl border border-slate-200 bg-slate-50/50 p-4 flex flex-col justify-between space-y-3">
+        <div class="flex items-center justify-between">
+          <h4 class="text-sm font-bold text-slate-900">3. 久坐與日常活動分數${infoIcon('daily_activity_score')}</h4>
+          <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold border g-badge-neutral">待匯入資料</span>
+        </div>
+        <p class="text-xs text-slate-500 leading-relaxed">結合步數、每小時起身次數與主動通勤活動，獨立計算非專項運動的日常活力分數。</p>
+      </div>
+    `;
+  } else {
+    const stepPct = clamp(Math.round((da.stepScore / 40) * 100), 0, 100);
+    const standPct = clamp(Math.round((da.standScore / 35) * 100), 0, 100);
+    const commPct = clamp(Math.round((da.commuteScore / 25) * 100), 0, 100);
+    const todayIso = anchorIso;
+
+    card3Html = `
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 space-y-3.5 flex flex-col justify-between shadow-sm">
+        <div class="space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h4 class="text-sm font-bold text-slate-900 flex items-center flex-wrap gap-1">
+                <span>3. 久坐與日常活動分數</span>${infoIcon('daily_activity_score')}
+              </h4>
+              <p class="text-[11px] text-slate-500 mt-0.5">${safeEsc(da.levelLabel)}｜獨立評估步數・每小時起身・通勤微活動</p>
+            </div>
+            <div class="inline-flex items-baseline gap-0.5 px-2.5 py-1 rounded-xl border font-extrabold tabular-nums shrink-0 ${badgeClassForScore(da.totalScore)}">
+              <span class="text-xl">${da.totalScore}</span><span class="text-[11px]">/100</span>
+            </div>
+          </div>
+
+          <!-- 三維度進度拆解 -->
+          <div class="space-y-2.5 text-xs">
+            <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-2.5 space-y-1.5">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-bold text-slate-800">每日平均步數 <span class="text-[10px] font-medium text-slate-400">(${da.isStepEstimated ? '活動＋熱量推估' : '手錶實測'})</span></span>
+                <span class="font-extrabold text-slate-900 tabular-nums">${da.avgSteps.toLocaleString('zh-TW')} 步 <span class="text-[11px] text-brand-700">(${da.stepScore}/40分)</span></span>
+              </div>
+              <div class="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
+                <div class="bg-brand-600 h-1.5 rounded-full" style="width:${stepPct}%"></div>
+              </div>
+              <div class="text-[10px] text-slate-500 tabular-nums">目標 ${da.stepGoal.toLocaleString('zh-TW')} 步/日｜8,000 步以上顯著降低久坐代謝風險</div>
+            </div>
+
+            <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-2.5 space-y-1.5">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-bold text-slate-800 flex items-center">每小時起身活躍時數${infoIcon('hourly_stand')}</span>
+                <span class="font-extrabold text-slate-900 tabular-nums">${da.avgStandHrs} 小時/日 <span class="text-[11px] text-emerald-700">(${da.standScore}/35分)</span></span>
+              </div>
+              <div class="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
+                <div class="bg-emerald-500 h-1.5 rounded-full" style="width:${standPct}%"></div>
+              </div>
+              <div class="text-[10px] text-slate-500 tabular-nums">${da.isStandEstimated ? '依多時段活動與活躍消耗推估（可於下方校準平日習慣）' : `目標 ≥ ${da.standGoalHrs} 個活躍小時/日`}</div>
+            </div>
+
+            <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-2.5 space-y-1.5">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-bold text-slate-800 flex items-center">主動通勤與日常微活動${infoIcon('commute_mobility')}</span>
+                <span class="font-extrabold text-slate-900 tabular-nums">週均 ${da.commutePerWeek} 次 <span class="text-[11px] text-amber-700">(${da.commuteScore}/25分)</span></span>
+              </div>
+              <div class="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
+                <div class="bg-amber-500 h-1.5 rounded-full" style="width:${commPct}%"></div>
+              </div>
+              <div class="text-[10px] text-slate-500 tabular-nums">區間累計 ${da.commuteCount} 場（步行／電輔代步／單車通勤／呼吸伸展，共 ${da.commuteTotalMin} 分・${da.commuteTotalKm} km）</div>
+            </div>
+          </div>
+
+          <!-- 精簡互動校準／補登抽屜 -->
+          <div class="pt-0.5">
+            <button type="button" id="btnToggleDailyActCalib" class="text-[11px] font-semibold text-brand-700 hover:text-brand-800 hover:underline cursor-pointer">
+              ⚙️ 校準步數目標／補登今日步數與每小時起身次數
+            </button>
+            <div id="dailyActCalibBox" class="hidden mt-2 rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-2.5 text-xs">
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label for="lsInputStepGoal" class="block text-[10px] font-semibold text-slate-600 mb-0.5">每日步數目標</label>
+                  <input id="lsInputStepGoal" type="number" min="3000" max="25000" step="500" value="${da.stepGoal}" class="w-full px-2 py-1 rounded border border-slate-300 bg-white text-xs tabular-nums" />
+                </div>
+                <div>
+                  <label for="lsInputStandHabit" class="block text-[10px] font-semibold text-slate-600 mb-0.5">平日平均起身達標時數 (0-16)</label>
+                  <input id="lsInputStandHabit" type="number" min="1" max="16" step="1" placeholder="自動推估" value="${lsPrefs.habitualStandHrs ?? ''}" class="w-full px-2 py-1 rounded border border-slate-300 bg-white text-xs tabular-nums" />
+                </div>
+              </div>
+              <div class="grid grid-cols-3 gap-2 pt-1 border-t border-slate-200/80">
+                <div>
+                  <label for="lsLogDate" class="block text-[10px] font-semibold text-slate-600 mb-0.5">補登日期</label>
+                  <input id="lsLogDate" type="date" value="${todayIso}" class="w-full px-1.5 py-1 rounded border border-slate-300 bg-white text-[11px] tabular-nums" />
+                </div>
+                <div>
+                  <label for="lsLogSteps" class="block text-[10px] font-semibold text-slate-600 mb-0.5">當日步數</label>
+                  <input id="lsLogSteps" type="number" min="0" max="60000" placeholder="例 8500" class="w-full px-2 py-1 rounded border border-slate-300 bg-white text-xs tabular-nums" />
+                </div>
+                <div>
+                  <label for="lsLogStand" class="block text-[10px] font-semibold text-slate-600 mb-0.5">當日起身次數</label>
+                  <input id="lsLogStand" type="number" min="0" max="16" placeholder="例 9" class="w-full px-2 py-1 rounded border border-slate-300 bg-white text-xs tabular-nums" />
+                </div>
+              </div>
+              <div class="flex items-center justify-end gap-2">
+                <button type="button" id="btnSaveDailyActCalib" class="px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold cursor-pointer">儲存並重算日常分數</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="text-[11px] text-slate-600 bg-slate-50 rounded-lg px-3 py-2 border border-slate-200/70 leading-relaxed">
+          ${da.totalScore >= 75
+            ? `日常活動表現優異（${da.totalScore} 分）！除了專項訓練外，你的日常步行與通勤移動有效維持了全天代謝活性。`
+            : `目前日常活動 ${da.totalScore} 分；即使下班下課有練跑，白天每坐滿 50 分鐘起身走動 2 分鐘、或每週增加 2 次步行／電輔車通勤，就能輕鬆突破 80 分！`}
+        </p>
+      </div>
+    `;
+  }
+
+  bodyEl.innerHTML = `<div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-stretch">${card1Html}${card2Html}${card3Html}</div>`;
+
+  const btnCalib = document.getElementById('btnToggleDailyActCalib');
+  const calibBox = document.getElementById('dailyActCalibBox');
+  if (btnCalib && calibBox) {
+    btnCalib.addEventListener('click', () => calibBox.classList.toggle('hidden'));
+  }
+  const btnSaveCalib = document.getElementById('btnSaveDailyActCalib');
+  if (btnSaveCalib) {
+    btnSaveCalib.addEventListener('click', async () => {
+      const gEl = document.getElementById('lsInputStepGoal');
+      const hEl = document.getElementById('lsInputStandHabit');
+      const dEl = document.getElementById('lsLogDate');
+      const sEl = document.getElementById('lsLogSteps');
+      const stEl = document.getElementById('lsLogStand');
+
+      const newGoal = Number(gEl && gEl.value);
+      if (Number.isFinite(newGoal) && newGoal >= 3000 && newGoal <= 30000) {
+        lsPrefs.stepGoal = Math.round(newGoal);
+      }
+      const newHabit = hEl && hEl.value.trim() !== '' ? Number(hEl.value) : null;
+      lsPrefs.habitualStandHrs = (newHabit !== null && Number.isFinite(newHabit)) ? clamp(Math.round(newHabit), 1, 16) : null;
+      saveLsPrefs();
+
+      const patch = {};
+      if (sEl && sEl.value.trim() !== '' && Number.isFinite(Number(sEl.value))) {
+        patch.steps = Math.max(0, Math.round(Number(sEl.value)));
+      }
+      if (stEl && stEl.value.trim() !== '' && Number.isFinite(Number(stEl.value))) {
+        patch.hourly_stand_cnt = clamp(Math.round(Number(stEl.value)), 0, 16);
+      }
+      const logDate = dEl && dEl.value ? dEl.value.trim() : '';
+      if (logDate && Object.keys(patch).length > 0 && window.GarminHealth && typeof window.GarminHealth.patchDailyFields === 'function') {
+        await window.GarminHealth.patchDailyFields(logDate, patch);
+      } else {
+        refreshLifestyleSection();
+      }
+      if (typeof showToast === 'function') {
+        showToast('已更新日常活動目標與起身紀錄！', 'success');
+      }
+    });
+  }
+
+  const rep = [`[七、作息一致性、工作日壓力與日常活動（近 ${lsPrefs.days} 天）]`];
+  if (sc.hasData) {
+    rep.push(`- 作息一致性：${sc.score}/100 分｜平均入睡 ${sc.meanBedHm}（標準差 ±${sc.sdBedMin} 分）｜${sc.catchupLabel}`);
+  }
+  if (ws.hasData) {
+    rep.push(`- 工作日 vs 週末：壓力 ${ws.wkdayStress !== null ? Math.round(ws.wkdayStress) : '--'}/${ws.wkendStress !== null ? Math.round(ws.wkendStress) : '--'}｜HRV ${ws.wkdayHrv !== null ? Math.round(ws.wkdayHrv) : '--'}/${ws.wkendHrv !== null ? Math.round(ws.wkendHrv) : '--'} ms｜高壓週 ${ws.highStressWeeks.length} 週`);
+  }
+  if (da.hasData) {
+    rep.push(`- 日常活動分數：${da.totalScore}/100 分（日均 ${da.avgSteps} 步、活躍起身 ${da.avgStandHrs}h/日、主動通勤週均 ${da.commutePerWeek} 次）`);
+  }
+  lastReportText = rep.length > 1 ? rep.join('\n') : '';
+
+  if (window.GarminGlossaryMode && typeof window.GarminGlossaryMode.decorate === 'function') {
+    window.GarminGlossaryMode.decorate(root);
+  }
+} catch (err) {
+  console.error('[LifestyleWorkdayModule] 渲染異常:', err);
+  bodyEl.innerHTML = `<div class="rounded-xl border border-rose-200 bg-rose-50 p-4 text-xs text-rose-900">作息與日常活動模組載入異常（已隔離保護）：${safeEsc(err && err.message ? err.message : err)}</div>`;
+}
+  }
+
+  function bindLifestyleEvents() {
+const rangeWrap = document.getElementById('lsRangeTabs');
+if (rangeWrap) {
+  rangeWrap.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-ls-days]');
+    if (!btn) return;
+    lsPrefs.days = Number(btn.getAttribute('data-ls-days')) || 30;
+    saveLsPrefs();
+    refreshLifestyleSection();
+  });
+}
+['garmin:data-updated', 'garmin:health-updated'].forEach((ev) => {
+  window.addEventListener(ev, () => refreshLifestyleSection());
+});
+  }
+
+  window.LifestyleWorkdayModule = {
+refresh: refreshLifestyleSection,
+getReportText: () => lastReportText,
+  };
+
+  bindLifestyleEvents();
+  refreshLifestyleSection();
+})();
+  </script>
+
+  <script>
+(function initSocialShareOverlayModule() {
+  'use strict';
+
+  const CANVAS_W = 1080;
+  const CANVAS_H = 1920;
+  const PREFS_KEY = 'garmin_v57_social_overlay_prefs_v1';
+
+  const FONT_STACKS = {
+'inter-noto': {
+  label: 'Inter + Noto Sans TC（現代極簡無襯線）',
+  family: 'Inter, "Noto Sans TC", system-ui, -apple-system, sans-serif',
+},
+'noto-sans': {
+  label: 'Noto Sans TC（思源黑體・高辨識度）',
+  family: '"Noto Sans TC", Inter, system-ui, -apple-system, sans-serif',
+},
+'montserrat': {
+  label: 'Montserrat + Noto Sans TC（幾何運動粗體）',
+  family: 'Montserrat, Inter, "Noto Sans TC", sans-serif',
+},
+'oswald': {
+  label: 'Oswald + Noto Sans TC（競技窄體高張力）',
+  family: 'Oswald, Inter, "Noto Sans TC", sans-serif',
+},
+'roboto': {
+  label: 'Roboto + Noto Sans TC（經典俐落無襯線）',
+  family: 'Roboto, "Noto Sans TC", sans-serif',
+},
+  };
+
+  const PRESET_SWATCHES = [
+{ hex: '#FC4C02', name: '亮橘色 (預設)' },
+{ hex: '#FFFFFF', name: '純白色' },
+{ hex: '#00E5FF', name: '電光青' },
+{ hex: '#CCFF00', name: '螢光萊姆' },
+{ hex: '#FF2D55', name: '競速紅' },
+{ hex: '#FFD60A', name: '活力黃' },
+{ hex: '#38BDF8', name: '晴空藍' },
+  ];
+
+  const METRIC_DEFS = [
+{ key: 'distance', label: '距離', enLabel: 'DISTANCE' },
+{ key: 'pace_speed', label: '配速 / 均速', enLabel: 'PACE / SPEED' },
+{ key: 'duration', label: '運動時間', enLabel: 'TIME' },
+{ key: 'elevation', label: '總爬升', enLabel: 'ELEV GAIN' },
+{ key: 'hr', label: '平均心率', enLabel: 'AVG HR' },
+{ key: 'calories', label: '消耗熱量', enLabel: 'CALORIES' },
+{ key: 'cadence', label: '步頻 / 踏頻', enLabel: 'CADENCE' },
+{ key: 'power', label: '平均功率', enLabel: 'AVG POWER' },
+{ key: 'date_sport', label: '日期與運動副標', enLabel: 'DATE & SPORT' },
+  ];
+
+  const ssPrefs = {
+layout: 'classic-center',      // 'classic-center' | 'bottom-minimal' | 'left-editorial'
+fontKey: 'inter-noto',
+labelLang: 'zh',               // 'zh' | 'en'
+transparentExport: true,       // 預設匯出透明去背 PNG
+previewBackdrop: 'checker',    // 'checker' | 'dark' | 'photo'
+logoEnabled: true,
+logoText: 'GARMIN',
+logoPosition: 'top-center',    // 'top-center' | 'top-left' | 'top-right' | 'above-track' | 'bottom-center'
+logoSize: 52,
+trackEnabled: true,
+trackColor: '#FC4C02',
+trackWidth: 11,
+trackEndpoints: false,
+onlyGpsActivities: false,
+textShadow: false,
+metrics: {
+  distance: true,
+  pace_speed: true,
+  duration: true,
+  elevation: false,
+  hr: false,
+  calories: false,
+  cadence: false,
+  power: false,
+  date_sport: true,
+},
+  };
+
+  try {
+const raw = localStorage.getItem(PREFS_KEY);
+if (raw) {
+  const parsed = JSON.parse(raw);
+  if (parsed && typeof parsed === 'object') {
+    const mSaved = parsed.metrics;
+    Object.assign(ssPrefs, parsed);
+    if (mSaved && typeof mSaved === 'object') {
+      ssPrefs.metrics = Object.assign({
+        distance: true,
+        pace_speed: true,
+        duration: true,
+        elevation: false,
+        hr: false,
+        calories: false,
+        cadence: false,
+        power: false,
+        date_sport: true,
+      }, mSaved);
+    }
+  }
+}
+  } catch (e) {}
+
+  function saveSsPrefs() {
+try {
+  localStorage.setItem(PREFS_KEY, JSON.stringify(ssPrefs));
+} catch (e) {}
+  }
+
+  const ssState = {
+selectedActivityId: '',
+gpsPoints: [],       // [{ lat, lon }]
+useDemoTrack: false,
+photoBgImg: null,
+photoBgUrl: '',
+loadingDetail: false,
+initialized: false,
+  };
+
+  function safeEsc(str) {
+if (typeof escapeHtml === 'function') return escapeHtml(str);
+return String(str ?? '')
+  .replace(/&/g, '&amp;')
+  .replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;');
+  }
+
+  function normalizeHexColor(input, fallback) {
+const s = String(input || '').trim();
+if (/^#[0-9a-fA-F]{6}$/.test(s)) return s.toUpperCase();
+const m3 = s.match(/^#([0-9a-fA-F])([0-9a-fA-F])([0-9a-fA-F])$/);
+if (m3) {
+  return `#${m3[1]}${m3[1]}${m3[2]}${m3[2]}${m3[3]}${m3[3]}`.toUpperCase();
+}
+const mRaw6 = s.match(/^([0-9a-fA-F]{6})$/);
+if (mRaw6) return `#${mRaw6[1].toUpperCase()}`;
+return fallback || '#FC4C02';
+  }
+
+  function buildDemoLatLonArray() {
+const pts = [];
+const baseLat = 25.0330;
+const baseLon = 121.5350;
+const total = 180;
+for (let i = 0; i <= total; i++) {
+  const t = (i / total) * Math.PI * 2;
+  const rLat = 0.012 * (1 + 0.22 * Math.sin(3 * t) + 0.1 * Math.cos(5 * t));
+  const rLon = 0.015 * (1 + 0.18 * Math.cos(2 * t) - 0.12 * Math.sin(4 * t));
+  pts.push({
+    lat: baseLat + rLat * Math.sin(t),
+    lon: baseLon + rLon * Math.cos(t),
+  });
+}
+return pts;
+  }
+
+  function extractCleanGpsPoints(detailRows) {
+if (!Array.isArray(detailRows) || detailRows.length === 0) return [];
+const raw = [];
+let prevLat = null;
+let prevLon = null;
+
+for (let i = 0; i < detailRows.length; i++) {
+  const r = detailRows[i];
+  if (!r) continue;
+  const lat = parseFloat(r.latitude);
+  const lon = parseFloat(r.longitude);
+  if (!Number.isFinite(lat) || !Number.isFinite(lon)) continue;
+  if (Math.abs(lat) < 0.001 && Math.abs(lon) < 0.001) continue;
+  if (Math.abs(lat) > 89.9 || Math.abs(lon) > 180) continue;
+
+  if (prevLat !== null && (Math.abs(lat - prevLat) > 0.015 || Math.abs(lon - prevLon) > 0.015)) {
+    prevLat = lat;
+    prevLon = lon;
+    continue;
+  }
+  if (prevLat !== null && Math.abs(lat - prevLat) < 1e-7 && Math.abs(lon - prevLon) < 1e-7) {
+    continue;
+  }
+  raw.push({ lat, lon });
+  prevLat = lat;
+  prevLon = lon;
+}
+
+if (raw.length <= 1800) return raw;
+const step = Math.ceil(raw.length / 1600);
+const sampled = [];
+for (let i = 0; i < raw.length; i += step) {
+  sampled.push(raw[i]);
+}
+if (sampled[sampled.length - 1] !== raw[raw.length - 1]) {
+  sampled.push(raw[raw.length - 1]);
+}
+return sampled;
+  }
+
+  function formatCleanDuration(secRaw) {
+const sec = Math.round(parseFloat(secRaw) || 0);
+if (sec <= 0) return '--:--';
+const h = Math.floor(sec / 3600);
+const m = Math.floor((sec % 3600) / 60);
+const s = sec % 60;
+if (h > 0) return `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+return `${m}:${String(s).padStart(2, '0')}`;
+  }
+
+  function getSportDisplayPair(row) {
+if (!row) return { zh: '戶外跑步', en: 'OUTDOOR RUN', isCycling: false };
+const cat = (window.GarminShared && window.GarminShared.classifySport)
+  ? window.GarminShared.classifySport(row)
+  : String(row.sport || '');
+const zhLabel = (window.GarminShared && window.GarminShared.getStandardSportLabel)
+  ? window.GarminShared.getStandardSportLabel(row)
+  : (row.sport_profile_name || row.sport || '運動紀錄');
+const enMap = {
+  running: 'RUNNING',
+  cycling: 'CYCLING',
+  hiking: 'HIKING',
+  walking: 'WALKING',
+  strength: 'STRENGTH',
+  swimming: 'SWIMMING',
+  meditation: 'MINDFULNESS',
+  breathwork: 'BREATHWORK',
+};
+return {
+  zh: zhLabel,
+  en: enMap[cat] || String(row.sport || 'WORKOUT').toUpperCase(),
+  isCycling: cat === 'cycling',
+};
+  }
+
+  function collectSelectedMetricItems(summaryRow) {
+const isZh = ssPrefs.labelLang !== 'en';
+const act = summaryRow || {
+  date_local: '2026-11-29',
+  sport: 'running',
+  sport_profile_name: '戶外跑步',
+  distance_km: 10.05,
+  avg_pace_min_km: '5:18',
+  avg_speed_kmh: 11.32,
+  timer_time_sec: 3196,
+  total_ascent_m: 112,
+  avg_hr_bpm: 152,
+  calories_kcal: 645,
+  avg_cadence: 176,
+  avg_power_w: 278,
+};
+
+const spInfo = getSportDisplayPair(act);
+const out = [];
+
+if (ssPrefs.metrics.distance) {
+  const d = parseFloat(act.distance_km);
+  out.push({
+    key: 'distance',
+    label: isZh ? '距離' : 'DISTANCE',
+    value: Number.isFinite(d) && d > 0 ? d.toFixed(2) : '0.00',
+    unit: 'km',
+  });
+}
+
+if (ssPrefs.metrics.pace_speed) {
+  if (spInfo.isCycling) {
+    const spd = parseFloat(act.avg_speed_kmh);
+    out.push({
+      key: 'pace_speed',
+      label: isZh ? '平均速度' : 'AVG SPEED',
+      value: Number.isFinite(spd) && spd > 0 ? spd.toFixed(1) : '--',
+      unit: 'km/h',
+    });
+  } else {
+    let paceStr = String(act.avg_pace_min_km || '').trim();
+    if (!paceStr) {
+      const spd = parseFloat(act.avg_speed_kmh);
+      if (Number.isFinite(spd) && spd > 0.3) {
+        const secPerKm = Math.round(3600 / spd);
+        paceStr = `${Math.floor(secPerKm / 60)}:${String(secPerKm % 60).padStart(2, '0')}`;
+      } else {
+        paceStr = '--:--';
+      }
+    }
+    out.push({
+      key: 'pace_speed',
+      label: isZh ? '平均配速' : 'AVG PACE',
+      value: paceStr,
+      unit: '/km',
+    });
+  }
+}
+
+if (ssPrefs.metrics.duration) {
+  out.push({
+    key: 'duration',
+    label: isZh ? '運動時間' : 'TIME',
+    value: formatCleanDuration(act.timer_time_sec || act.elapsed_time_sec),
+    unit: '',
+  });
+}
+
+if (ssPrefs.metrics.elevation) {
+  const asc = parseFloat(act.total_ascent_m);
+  out.push({
+    key: 'elevation',
+    label: isZh ? '總爬升' : 'ELEV GAIN',
+    value: Number.isFinite(asc) && asc >= 0 ? String(Math.round(asc)) : '0',
+    unit: 'm',
+  });
+}
+
+if (ssPrefs.metrics.hr) {
+  const hr = parseFloat(act.avg_hr_bpm);
+  out.push({
+    key: 'hr',
+    label: isZh ? '平均心率' : 'AVG HR',
+    value: Number.isFinite(hr) && hr > 0 ? String(Math.round(hr)) : '--',
+    unit: 'bpm',
+  });
+}
+
+if (ssPrefs.metrics.calories) {
+  const cal = parseFloat(act.calories_kcal);
+  out.push({
+    key: 'calories',
+    label: isZh ? '消耗熱量' : 'CALORIES',
+    value: Number.isFinite(cal) && cal > 0 ? String(Math.round(cal)) : '--',
+    unit: 'kcal',
+  });
+}
+
+if (ssPrefs.metrics.cadence) {
+  const cad = parseFloat(act.avg_cadence);
+  out.push({
+    key: 'cadence',
+    label: spInfo.isCycling ? (isZh ? '平均踏頻' : 'CADENCE') : (isZh ? '平均步頻' : 'CADENCE'),
+    value: Number.isFinite(cad) && cad > 0 ? String(Math.round(cad)) : '--',
+    unit: spInfo.isCycling ? 'rpm' : 'spm',
+  });
+}
+
+if (ssPrefs.metrics.power) {
+  const pw = parseFloat(act.avg_power_w);
+  out.push({
+    key: 'power',
+    label: isZh ? '平均功率' : 'POWER',
+    value: Number.isFinite(pw) && pw > 0 ? String(Math.round(pw)) : '--',
+    unit: 'W',
+  });
+}
+
+const dateFormatted = String(act.date_local || '').replace(/-/g, '.');
+const subtitle = ssPrefs.metrics.date_sport
+  ? `${dateFormatted || '2026.11.29'}  ·  ${isZh ? spInfo.zh : spInfo.en}`
+  : '';
+
+return { items: out, subtitle };
+  }
+
+  function drawNormalizedTrack(ctx, pts, boxCenterX, boxCenterY, boxMaxW, boxMaxH) {
+if (!pts || pts.length < 2) return null;
+
+let minLat = Infinity, maxLat = -Infinity;
+let minLon = Infinity, maxLon = -Infinity;
+for (let i = 0; i < pts.length; i++) {
+  const p = pts[i];
+  if (p.lat < minLat) minLat = p.lat;
+  if (p.lat > maxLat) maxLat = p.lat;
+  if (p.lon < minLon) minLon = p.lon;
+  if (p.lon > maxLon) maxLon = p.lon;
+}
+
+const midLatRad = (((minLat + maxLat) * 0.5) * Math.PI) / 180;
+const cosLat = Math.max(0.2, Math.cos(midLatRad));
+
+const proj = new Array(pts.length);
+let minX = Infinity, maxX = -Infinity;
+let minY = Infinity, maxY = -Infinity;
+for (let i = 0; i < pts.length; i++) {
+  const x = (pts[i].lon - minLon) * cosLat;
+  const y = -(pts[i].lat - maxLat);
+  proj[i] = { x, y };
+  if (x < minX) minX = x;
+  if (x > maxX) maxX = x;
+  if (y < minY) minY = y;
+  if (y > maxY) maxY = y;
+}
+
+const spanX = Math.max(maxX - minX, 1e-6);
+const spanY = Math.max(maxY - minY, 1e-6);
+const scale = Math.min(boxMaxW / spanX, boxMaxH / spanY);
+const midX = (minX + maxX) * 0.5;
+const midY = (minY + maxY) * 0.5;
+
+const screenPts = new Array(proj.length);
+let topScreenY = Infinity;
+let bottomScreenY = -Infinity;
+for (let i = 0; i < proj.length; i++) {
+  const sx = boxCenterX + (proj[i].x - midX) * scale;
+  const sy = boxCenterY + (proj[i].y - midY) * scale;
+  screenPts[i] = { x: sx, y: sy };
+  if (sy < topScreenY) topScreenY = sy;
+  if (sy > bottomScreenY) bottomScreenY = sy;
+}
+
+const strokeColor = normalizeHexColor(ssPrefs.trackColor, '#FC4C02');
+const lineW = Math.max(3, Math.min(28, Number(ssPrefs.trackWidth) || 11));
+
+ctx.save();
+if (ssPrefs.textShadow) {
+  ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
+  ctx.shadowBlur = 18;
+  ctx.shadowOffsetX = 0;
+  ctx.shadowOffsetY = 4;
+}
+ctx.beginPath();
+ctx.lineCap = 'round';
+ctx.lineJoin = 'round';
+ctx.lineWidth = lineW;
+ctx.strokeStyle = strokeColor;
+
+ctx.moveTo(screenPts[0].x, screenPts[0].y);
+for (let i = 1; i < screenPts.length; i++) {
+  ctx.lineTo(screenPts[i].x, screenPts[i].y);
+}
+ctx.stroke();
+
+if (ssPrefs.trackEndpoints && screenPts.length >= 2) {
+  const pStart = screenPts[0];
+  const pEnd = screenPts[screenPts.length - 1];
+  const rDot = Math.max(8, lineW * 1.05);
+  ctx.shadowColor = 'transparent';
+  ctx.beginPath();
+  ctx.arc(pStart.x, pStart.y, rDot, 0, Math.PI * 2);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(pStart.x, pStart.y, rDot * 0.52, 0, Math.PI * 2);
+  ctx.fillStyle = strokeColor;
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(pEnd.x, pEnd.y, rDot * 1.08, 0, Math.PI * 2);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fill();
+}
+ctx.restore();
+
+return { topY: topScreenY, bottomY: bottomScreenY };
+  }
+
+  function drawCustomWordmark(ctx, fontFamily, trackBounds) {
+if (!ssPrefs.logoEnabled) return;
+const rawText = String(ssPrefs.logoText || '').trim();
+if (!rawText) return;
+
+const fontSize = Math.max(24, Math.min(96, Number(ssPrefs.logoSize) || 52));
+const pos = ssPrefs.logoPosition || 'top-center';
+
+ctx.save();
+if (ssPrefs.textShadow) {
+  ctx.shadowColor = 'rgba(0, 0, 0, 0.5)';
+  ctx.shadowBlur = 14;
+  ctx.shadowOffsetY = 3;
+}
+ctx.fillStyle = '#FFFFFF';
+ctx.font = `800 ${fontSize}px ${fontFamily}`;
+ctx.textBaseline = 'middle';
+
+if ('letterSpacing' in ctx) {
+  ctx.letterSpacing = `${Math.round(fontSize * 0.08)}px`;
+}
+
+let x = CANVAS_W / 2;
+let y = 148;
+ctx.textAlign = 'center';
+
+if (pos === 'top-left') {
+  x = 92;
+  y = 148;
+  ctx.textAlign = 'left';
+} else if (pos === 'top-right') {
+  x = CANVAS_W - 92;
+  y = 148;
+  ctx.textAlign = 'right';
+} else if (pos === 'bottom-center') {
+  x = CANVAS_W / 2;
+  y = CANVAS_H - 118;
+  ctx.textAlign = 'center';
+} else if (pos === 'above-track') {
+  x = CANVAS_W / 2;
+  y = trackBounds ? Math.max(120, trackBounds.topY - 76) : 360;
+  ctx.textAlign = 'center';
+}
+
+ctx.fillText(rawText, x, y);
+ctx.restore();
+  }
+
+  function drawMetricBlock(ctx, item, x, y, align, valSize, lblSize, fontFamily) {
+ctx.save();
+if (ssPrefs.textShadow) {
+  ctx.shadowColor = 'rgba(0, 0, 0, 0.5)';
+  ctx.shadowBlur = 14;
+  ctx.shadowOffsetY = 3;
+}
+
+ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
+ctx.font = `600 ${lblSize}px ${fontFamily}`;
+ctx.textAlign = align;
+ctx.textBaseline = 'alphabetic';
+if ('letterSpacing' in ctx) ctx.letterSpacing = '2px';
+ctx.fillText(item.label, x, y);
+
+if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+const valY = y + valSize * 1.06;
+const unitSize = Math.round(valSize * 0.42);
+
+ctx.font = `800 ${valSize}px ${fontFamily}`;
+const valW = ctx.measureText(item.value).width;
+let unitW = 0;
+const gap = item.unit ? Math.round(valSize * 0.12) : 0;
+if (item.unit) {
+  ctx.font = `700 ${unitSize}px ${fontFamily}`;
+  unitW = ctx.measureText(item.unit).width;
+}
+const totalW = valW + gap + unitW;
+
+let startX = x;
+if (align === 'center') startX = x - totalW / 2;
+else if (align === 'right') startX = x - totalW;
+
+ctx.textAlign = 'left';
+ctx.fillStyle = '#FFFFFF';
+ctx.font = `800 ${valSize}px ${fontFamily}`;
+ctx.fillText(item.value, startX, valY);
+
+if (item.unit) {
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
+  ctx.font = `700 ${unitSize}px ${fontFamily}`;
+  ctx.fillText(item.unit, startX + valW + gap, valY);
+}
+
+ctx.restore();
+  }
+
+  function renderToTargetCanvas(canvas, options) {
+if (!canvas) return;
+const opts = options || {};
+const withPhotoBg = Boolean(opts.includePhotoBg && ssState.photoBgImg);
+const ctx = canvas.getContext('2d');
+if (!ctx) return;
+
+ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+
+if (withPhotoBg && ssState.photoBgImg) {
+  const img = ssState.photoBgImg;
+  const scale = Math.max(CANVAS_W / img.width, CANVAS_H / img.height);
+  const dw = img.width * scale;
+  const dh = img.height * scale;
+  ctx.drawImage(img, (CANVAS_W - dw) / 2, (CANVAS_H - dh) / 2, dw, dh);
+}
+
+const fontObj = FONT_STACKS[ssPrefs.fontKey] || FONT_STACKS['inter-noto'];
+const fontFamily = fontObj.family;
+
+const sumRow = getSelectedSummaryRow();
+const { items, subtitle } = collectSelectedMetricItems(sumRow);
+const hasMetrics = items.length > 0 || Boolean(subtitle);
+
+const activePts = ssPrefs.trackEnabled
+  ? (ssState.gpsPoints.length >= 2 ? ssState.gpsPoints : (ssState.useDemoTrack ? buildDemoLatLonArray() : []))
+  : [];
+
+const layout = ssPrefs.layout || 'classic-center';
+let trackBounds = null;
+
+if (layout === 'left-editorial') {
+  if (activePts.length >= 2) {
+    const tCx = hasMetrics ? 680 : 540;
+    const tCy = hasMetrics ? 860 : 960;
+    const tW = hasMetrics ? 620 : 820;
+    const tH = hasMetrics ? 860 : 1120;
+    trackBounds = drawNormalizedTrack(ctx, activePts, tCx, tCy, tW, tH);
+  }
+
+  drawCustomWordmark(ctx, fontFamily, trackBounds);
+
+  if (subtitle) {
+    ctx.save();
+    if (ssPrefs.textShadow) {
+      ctx.shadowColor = 'rgba(0,0,0,0.45)';
+      ctx.shadowBlur = 12;
+    }
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.82)';
+    ctx.font = `700 28px ${fontFamily}`;
+    ctx.textAlign = 'left';
+    ctx.fillText(subtitle, 92, 260);
+    ctx.restore();
+  }
+
+  if (items.length > 0) {
+    const maxPerCol = 5;
+    const valSz = items.length > 5 ? 74 : 92;
+    const lblSz = 26;
+    const rowStep = items.length > 5 ? 168 : 205;
+    const totalRows = Math.min(items.length, maxPerCol);
+    const startY = Math.max(360, 960 - ((totalRows - 1) * rowStep) / 2);
+
+    for (let i = 0; i < items.length; i++) {
+      const col = Math.floor(i / maxPerCol);
+      const row = i % maxPerCol;
+      const bx = 92 + col * 440;
+      const by = startY + row * rowStep;
+      drawMetricBlock(ctx, items[i], bx, by, 'left', valSz, lblSz, fontFamily);
+    }
+  }
+} else if (layout === 'bottom-minimal') {
+  if (activePts.length >= 2) {
+    const tCy = hasMetrics ? 790 : 960;
+    const tH = hasMetrics ? 880 : 1160;
+    trackBounds = drawNormalizedTrack(ctx, activePts, CANVAS_W / 2, tCy, 820, tH);
+  }
+
+  drawCustomWordmark(ctx, fontFamily, trackBounds);
+
+  if (items.length > 0) {
+    const cols = Math.min(items.length, items.length === 4 ? 2 : 3);
+    const rows = Math.ceil(items.length / cols);
+    const valSz = cols >= 3 ? 72 : 86;
+    const lblSz = 25;
+    const rowGap = 158;
+    const baseBottomY = ssPrefs.logoEnabled && ssPrefs.logoPosition === 'bottom-center' ? 1640 : 1710;
+    const firstRowY = baseBottomY - (rows - 1) * rowGap - valSz;
+
+    if (subtitle) {
+      ctx.save();
+      if (ssPrefs.textShadow) { ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 12; }
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+      ctx.font = `600 27px ${fontFamily}`;
+      ctx.textAlign = 'center';
+      ctx.fillText(subtitle, CANVAS_W / 2, firstRowY - 64);
+      ctx.restore();
+    }
+
+    for (let r = 0; r < rows; r++) {
+      const rowItems = items.slice(r * cols, (r + 1) * cols);
+      const slotW = (CANVAS_W - 140) / rowItems.length;
+      for (let c = 0; c < rowItems.length; c++) {
+        const cx = 70 + slotW * (c + 0.5);
+        const cy = firstRowY + r * rowGap;
+        drawMetricBlock(ctx, rowItems[c], cx, cy, 'center', valSz, lblSz, fontFamily);
+      }
+    }
+  } else if (subtitle) {
+    ctx.save();
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+    ctx.font = `700 30px ${fontFamily}`;
+    ctx.textAlign = 'center';
+    ctx.fillText(subtitle, CANVAS_W / 2, 1720);
+    ctx.restore();
+  }
+} else {
+  const rowsCnt = items.length > 0 ? Math.ceil(items.length / (items.length <= 2 ? Math.max(1, items.length) : (items.length === 4 ? 2 : 3))) : 0;
+  const metricsBlockH = rowsCnt * 175 + (subtitle ? 70 : 0);
+
+  if (activePts.length >= 2) {
+    const topReserve = (ssPrefs.logoEnabled && (ssPrefs.logoPosition === 'top-center' || ssPrefs.logoPosition === 'top-left' || ssPrefs.logoPosition === 'top-right')) ? 240 : 140;
+    const botReserve = Math.max(180, metricsBlockH + (ssPrefs.logoEnabled && ssPrefs.logoPosition === 'bottom-center' ? 210 : 150));
+    const availH = Math.max(460, CANVAS_H - topReserve - botReserve);
+    const tCy = topReserve + availH / 2;
+    trackBounds = drawNormalizedTrack(ctx, activePts, CANVAS_W / 2, tCy, 780, Math.min(860, availH * 0.88));
+  }
+
+  drawCustomWordmark(ctx, fontFamily, trackBounds);
+
+  if (items.length > 0 || subtitle) {
+    const cols = items.length <= 2 ? Math.max(1, items.length) : (items.length === 4 ? 2 : 3);
+    const rows = items.length > 0 ? Math.ceil(items.length / cols) : 0;
+    const valSz = items.length === 1 ? 112 : (cols === 2 ? 92 : 76);
+    const lblSz = 26;
+    const rowGap = 172;
+    const bottomAnchor = (ssPrefs.logoEnabled && ssPrefs.logoPosition === 'bottom-center') ? 1635 : 1725;
+    const startY = rows > 0 ? bottomAnchor - (rows - 1) * rowGap - valSz : bottomAnchor;
+
+    if (subtitle) {
+      ctx.save();
+      if (ssPrefs.textShadow) { ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 12; }
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.80)';
+      ctx.font = `600 28px ${fontFamily}`;
+      ctx.textAlign = 'center';
+      ctx.fillText(subtitle, CANVAS_W / 2, rows > 0 ? startY - 68 : bottomAnchor);
+      ctx.restore();
+    }
+
+    for (let r = 0; r < rows; r++) {
+      const slice = items.slice(r * cols, (r + 1) * cols);
+      const usableW = CANVAS_W - 140;
+      const slotW = usableW / slice.length;
+      for (let c = 0; c < slice.length; c++) {
+        const cx = 70 + slotW * (c + 0.5);
+        const cy = startY + r * rowGap;
+        drawMetricBlock(ctx, slice[c], cx, cy, 'center', valSz, lblSz, fontFamily);
+      }
+    }
+  }
+}
+  }
+
+  function getSelectedSummaryRow() {
+if (typeof state === 'undefined' || !Array.isArray(state.summaries) || state.summaries.length === 0) {
+  return null;
+}
+if (ssState.selectedActivityId && state.summaryMap && state.summaryMap.has(ssState.selectedActivityId)) {
+  return state.summaryMap.get(ssState.selectedActivityId);
+}
+return state.summaries[0] || null;
+  }
+
+  function redrawPreview() {
+const canvas = document.getElementById('ssOverlayCanvas');
+if (!canvas) return;
+renderToTargetCanvas(canvas, { includePhotoBg: false });
+
+const wrap = document.getElementById('ssPreviewStage');
+if (wrap) {
+  wrap.classList.remove('ss-checkerboard', 'ss-dark-backdrop', 'ss-photo-backdrop');
+  if (ssPrefs.previewBackdrop === 'photo' && ssState.photoBgUrl) {
+    wrap.classList.add('ss-photo-backdrop');
+    wrap.style.backgroundImage = `url("${ssState.photoBgUrl}")`;
+  } else if (ssPrefs.previewBackdrop === 'dark') {
+    wrap.classList.add('ss-dark-backdrop');
+    wrap.style.backgroundImage = '';
+  } else {
+    wrap.classList.add('ss-checkerboard');
+    wrap.style.backgroundImage = '';
+  }
+}
+
+const statusEl = document.getElementById('ssTrackStatusNote');
+if (statusEl) {
+  if (!ssPrefs.trackEnabled) {
+    statusEl.textContent = '已關閉軌跡顯示（僅輸出文字與數據）';
+  } else if (ssState.loadingDetail) {
+    statusEl.textContent = '正在讀取活動 GPS 經緯度軌跡...';
+  } else if (ssState.gpsPoints.length >= 2) {
+    statusEl.textContent = `已載入 ${ssState.gpsPoints.length.toLocaleString('zh-TW')} 個真實 GPS 點（等比例縮放置中・無底圖）`;
+  } else if (ssState.useDemoTrack) {
+    statusEl.textContent = '目前顯示「範例環狀軌跡」（匯入戶外活動後可切換真實路線）';
+  } else {
+    statusEl.textContent = '此筆活動無戶外 GPS 經緯度（如跑步機／重訓），可點右側預覽範例路線或改選戶外活動';
+  }
+}
+  }
+
+  async function loadSelectedActivityTrack(actId) {
+ssState.selectedActivityId = String(actId || '');
+if (!ssState.selectedActivityId) {
+  ssState.gpsPoints = [];
+  ssState.useDemoTrack = (typeof state === 'undefined' || !state.summaries || state.summaries.length === 0);
+  redrawPreview();
+  return;
+}
+ssState.loadingDetail = true;
+redrawPreview();
+try {
+  const rows = (typeof getSharedActivityDetail === 'function')
+    ? await getSharedActivityDetail(ssState.selectedActivityId)
+    : [];
+  ssState.gpsPoints = extractCleanGpsPoints(rows);
+  if (ssState.gpsPoints.length >= 2) {
+    ssState.useDemoTrack = false;
+  }
+} catch (e) {
+  ssState.gpsPoints = [];
+} finally {
+  ssState.loadingDetail = false;
+  redrawPreview();
+}
+  }
+
+  function isLikelyOutdoorWithGps(row) {
+if (!row) return false;
+if (window.GarminShared && window.GarminShared.isTreadmillActivity && window.GarminShared.isTreadmillActivity(row)) return false;
+const cat = window.GarminShared && window.GarminShared.classifySport ? window.GarminShared.classifySport(row) : '';
+if (cat === 'strength' || cat === 'meditation' || cat === 'breathwork') return false;
+const sub = String(row.sub_sport || '').toLowerCase();
+if (/indoor|spin|virtual|treadmill/.test(sub)) return false;
+const id = String(row.activity_id || '');
+const dCnt = (typeof state !== 'undefined' && state.detailCountMap && state.detailCountMap.has(id))
+  ? state.detailCountMap.get(id)
+  : Number(row.record_count || 0);
+const dist = parseFloat(row.distance_km) || 0;
+return dCnt >= 15 && dist > 0.2;
+  }
+
+  function populateActivitySelect(preferredActId) {
+const sel = document.getElementById('ssActivitySelect');
+if (!sel) return;
+const all = (typeof state !== 'undefined' && Array.isArray(state.summaries)) ? state.summaries : [];
+const sorted = [...all].sort((a, b) => String(b.start_time_local || '').localeCompare(String(a.start_time_local || '')));
+const filtered = ssPrefs.onlyGpsActivities ? sorted.filter(isLikelyOutdoorWithGps) : sorted;
+
+if (filtered.length === 0) {
+  sel.innerHTML = `<option value="">${all.length === 0 ? '尚未匯入活動（目前使用範例數據預覽）' : '無符合篩選之戶外 GPS 活動'}</option>`;
+  loadSelectedActivityTrack('');
+  return;
+}
+
+let html = '';
+for (let i = 0; i < filtered.length; i++) {
+  const r = filtered[i];
+  const id = String(r.activity_id);
+  const sp = getSportDisplayPair(r).zh;
+  const dist = parseFloat(r.distance_km);
+  const distTxt = Number.isFinite(dist) && dist > 0 ? ` · ${dist.toFixed(2)} km` : '';
+  const gpsTag = isLikelyOutdoorWithGps(r) ? ' 📍' : '';
+  html += `<option value="${safeEsc(id)}">${safeEsc(r.date_local || '')}｜${safeEsc(sp)}${distTxt} (${formatCleanDuration(r.timer_time_sec)})${gpsTag}</option>`;
+}
+sel.innerHTML = html;
+
+let targetId = preferredActId || ssState.selectedActivityId;
+if (!targetId || !filtered.some((r) => String(r.activity_id) === String(targetId))) {
+  const firstGps = filtered.find(isLikelyOutdoorWithGps);
+  targetId = firstGps ? String(firstGps.activity_id) : String(filtered[0].activity_id);
+}
+sel.value = targetId;
+loadSelectedActivityTrack(targetId);
+  }
+
+  function exportOverlayPng(forceMergePhoto) {
+const offscreen = document.createElement('canvas');
+offscreen.width = CANVAS_W;
+offscreen.height = CANVAS_H;
+
+const mergePhoto = Boolean(forceMergePhoto && ssState.photoBgImg);
+renderToTargetCanvas(offscreen, { includePhotoBg: mergePhoto });
+
+const sumRow = getSelectedSummaryRow();
+const datePart = sumRow && sumRow.date_local ? sumRow.date_local.replace(/-/g, '') : 'demo';
+const suffix = mergePhoto ? 'merged' : 'transparent';
+const filename = `garmin_overlay_${datePart}_1080x1920_${suffix}.png`;
+
+offscreen.toBlob((blob) => {
+  if (!blob) {
+    if (typeof showToast === 'function') showToast('PNG 產出失敗，請重試。', 'error');
+    return;
+  }
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 3000);
+  if (typeof showToast === 'function') {
+    showToast(
+      mergePhoto
+        ? `已匯出合成照片 PNG (${CANVAS_W}×${CANVAS_H})！`
+        : `已匯出「透明背景去背 PNG」(${CANVAS_W}×${CANVAS_H})，可直接疊加於照片或 IG/剪映影片上！`,
+      'success'
+    );
+  }
+}, 'image/png');
+  }
+
+  async function copyOverlayToClipboard() {
+if (typeof ClipboardItem === 'undefined' || !navigator.clipboard || !navigator.clipboard.write) {
+  exportOverlayPng(false);
+  return;
+}
+const offscreen = document.createElement('canvas');
+offscreen.width = CANVAS_W;
+offscreen.height = CANVAS_H;
+renderToTargetCanvas(offscreen, { includePhotoBg: false });
+
+offscreen.toBlob(async (blob) => {
+  if (!blob) return;
+  try {
+    await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+    if (typeof showToast === 'function') {
+      showToast('已複製 1080×1920 透明背景 PNG 至剪貼簿！', 'success');
+    }
+  } catch (e) {
+    exportOverlayPng(false);
+  }
+}, 'image/png');
+  }
+
+  function syncControlsFromPrefs() {
+const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+const setChk = (id, v) => { const el = document.getElementById(id); if (el) el.checked = Boolean(v); };
+
+setChk('ssOnlyGpsChk', ssPrefs.onlyGpsActivities);
+setVal('ssLayoutSelect', ssPrefs.layout);
+setVal('ssFontSelect', ssPrefs.fontKey);
+setVal('ssLabelLangSelect', ssPrefs.labelLang);
+setChk('ssTransparentChk', ssPrefs.transparentExport);
+setChk('ssLogoEnableChk', ssPrefs.logoEnabled);
+setVal('ssLogoTextInput', ssPrefs.logoText);
+setVal('ssLogoPosSelect', ssPrefs.logoPosition);
+setVal('ssLogoSizeRange', ssPrefs.logoSize);
+const logoSzLbl = document.getElementById('ssLogoSizeVal');
+if (logoSzLbl) logoSzLbl.textContent = `${ssPrefs.logoSize}px`;
+
+setChk('ssTrackEnableChk', ssPrefs.trackEnabled);
+const normColor = normalizeHexColor(ssPrefs.trackColor, '#FC4C02');
+setVal('ssTrackColorHex', normColor);
+setVal('ssTrackColorPicker', normColor);
+setVal('ssTrackWidthRange', ssPrefs.trackWidth);
+const trkWLbl = document.getElementById('ssTrackWidthVal');
+if (trkWLbl) trkWLbl.textContent = `${ssPrefs.trackWidth}px`;
+setChk('ssTrackEndpointsChk', ssPrefs.trackEndpoints);
+setChk('ssTextShadowChk', ssPrefs.textShadow);
+
+document.querySelectorAll('#ssColorSwatches button[data-ss-swatch]').forEach((btn) => {
+  const hex = btn.getAttribute('data-ss-swatch');
+  const active = hex.toUpperCase() === normColor;
+  btn.className = active
+    ? 'w-7 h-7 rounded-full border-2 border-slate-900 ring-2 ring-brand-500 ring-offset-1 transition-transform scale-110 cursor-pointer shadow-sm'
+    : 'w-7 h-7 rounded-full border border-slate-300 hover:scale-105 transition-transform cursor-pointer shadow-sm';
+});
+
+document.querySelectorAll('#ssBackdropTabs button[data-ss-bg]').forEach((btn) => {
+  const bg = btn.getAttribute('data-ss-bg');
+  const active = bg === ssPrefs.previewBackdrop;
+  btn.className = active
+    ? 'px-2.5 py-1 rounded-md text-xs font-bold bg-slate-900 text-white cursor-pointer'
+    : 'px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:bg-slate-100 cursor-pointer';
+});
+
+document.querySelectorAll('#ssMetricsGrid input[data-ss-metric]').forEach((chk) => {
+  const k = chk.getAttribute('data-ss-metric');
+  chk.checked = Boolean(ssPrefs.metrics[k]);
+});
+  }
+
+  function bindSharePanelEvents() {
+const panel = document.getElementById('ssPanelShare');
+if (!panel || ssState.initialized) return;
+ssState.initialized = true;
+
+const swatchWrap = document.getElementById('ssColorSwatches');
+if (swatchWrap) {
+  swatchWrap.innerHTML = PRESET_SWATCHES.map((s) =>
+    `<button type="button" data-ss-swatch="${s.hex}" title="${safeEsc(s.name)} (${s.hex})" aria-label="${safeEsc(s.name)}" style="background-color:${s.hex}"></button>`
+  ).join('');
+  swatchWrap.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-ss-swatch]');
+    if (!btn) return;
+    ssPrefs.trackColor = btn.getAttribute('data-ss-swatch');
+    saveSsPrefs();
+    syncControlsFromPrefs();
+    redrawPreview();
+  });
+}
+
+const metricsGrid = document.getElementById('ssMetricsGrid');
+if (metricsGrid) {
+  metricsGrid.innerHTML = METRIC_DEFS.map((m) => `
+    <label class="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white text-xs font-semibold text-slate-700 cursor-pointer select-none transition-colors">
+      <input type="checkbox" data-ss-metric="${m.key}" class="w-4 h-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500" />
+      <span class="truncate">${safeEsc(m.label)}</span>
+    </label>
+  `).join('');
+  metricsGrid.addEventListener('change', (e) => {
+    const chk = e.target.closest('input[data-ss-metric]');
+    if (!chk) return;
+    const k = chk.getAttribute('data-ss-metric');
+    ssPrefs.metrics[k] = Boolean(chk.checked);
+    saveSsPrefs();
+    redrawPreview();
+  });
+}
+
+const setMetricPreset = (keysOn) => {
+  const set = new Set(keysOn);
+  METRIC_DEFS.forEach((m) => { ssPrefs.metrics[m.key] = set.has(m.key); });
+  saveSsPrefs();
+  syncControlsFromPrefs();
+  redrawPreview();
+};
+const btnPreset3 = document.getElementById('ssBtnPresetMinimal');
+const btnPresetFull = document.getElementById('ssBtnPresetFull');
+const btnPresetNone = document.getElementById('ssBtnPresetNone');
+if (btnPreset3) btnPreset3.addEventListener('click', () => setMetricPreset(['distance', 'pace_speed', 'duration', 'date_sport']));
+if (btnPresetFull) btnPresetFull.addEventListener('click', () => setMetricPreset(['distance', 'pace_speed', 'duration', 'elevation', 'hr', 'calories', 'date_sport']));
+if (btnPresetNone) btnPresetNone.addEventListener('click', () => setMetricPreset([]));
+
+const actSel = document.getElementById('ssActivitySelect');
+if (actSel) {
+  actSel.addEventListener('change', () => loadSelectedActivityTrack(actSel.value));
+}
+const gpsOnlyChk = document.getElementById('ssOnlyGpsChk');
+if (gpsOnlyChk) {
+  gpsOnlyChk.addEventListener('change', () => {
+    ssPrefs.onlyGpsActivities = Boolean(gpsOnlyChk.checked);
+    saveSsPrefs();
+    populateActivitySelect();
+  });
+}
+const demoBtn = document.getElementById('ssBtnToggleDemoTrack');
+if (demoBtn) {
+  demoBtn.addEventListener('click', () => {
+    ssState.useDemoTrack = !ssState.useDemoTrack;
+    redrawPreview();
+  });
+}
+
+const bindSelect = (id, prop, waitFont) => {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.addEventListener('change', () => {
+    ssPrefs[prop] = el.value;
+    saveSsPrefs();
+    redrawPreview();
+    if (waitFont && document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => redrawPreview());
+    }
+  });
+};
+bindSelect('ssLayoutSelect', 'layout', false);
+bindSelect('ssFontSelect', 'fontKey', true);
+bindSelect('ssLabelLangSelect', 'labelLang', false);
+bindSelect('ssLogoPosSelect', 'logoPosition', false);
+
+const logoChk = document.getElementById('ssLogoEnableChk');
+if (logoChk) {
+  logoChk.addEventListener('change', () => {
+    ssPrefs.logoEnabled = Boolean(logoChk.checked);
+    saveSsPrefs();
+    redrawPreview();
+  });
+}
+const logoTxt = document.getElementById('ssLogoTextInput');
+if (logoTxt) {
+  logoTxt.addEventListener('input', () => {
+    ssPrefs.logoText = logoTxt.value;
+    saveSsPrefs();
+    redrawPreview();
+  });
+}
+const logoSz = document.getElementById('ssLogoSizeRange');
+if (logoSz) {
+  logoSz.addEventListener('input', () => {
+    ssPrefs.logoSize = Number(logoSz.value) || 52;
+    const lbl = document.getElementById('ssLogoSizeVal');
+    if (lbl) lbl.textContent = `${ssPrefs.logoSize}px`;
+    saveSsPrefs();
+    redrawPreview();
+  });
+}
+
+const trkChk = document.getElementById('ssTrackEnableChk');
+if (trkChk) {
+  trkChk.addEventListener('change', () => {
+    ssPrefs.trackEnabled = Boolean(trkChk.checked);
+    saveSsPrefs();
+    redrawPreview();
+  });
+}
+const hexInput = document.getElementById('ssTrackColorHex');
+if (hexInput) {
+  hexInput.addEventListener('input', () => {
+    const raw = hexInput.value.trim();
+    if (/^#?[0-9a-fA-F]{3}([0-9a-fA-F]{3})?$/.test(raw)) {
+      ssPrefs.trackColor = normalizeHexColor(raw, '#FC4C02');
+      const picker = document.getElementById('ssTrackColorPicker');
+      if (picker) picker.value = ssPrefs.trackColor;
+      saveSsPrefs();
+      redrawPreview();
+    }
+  });
+  hexInput.addEventListener('blur', () => {
+    ssPrefs.trackColor = normalizeHexColor(hexInput.value, '#FC4C02');
+    saveSsPrefs();
+    syncControlsFromPrefs();
+    redrawPreview();
+  });
+}
+const colorPicker = document.getElementById('ssTrackColorPicker');
+if (colorPicker) {
+  colorPicker.addEventListener('input', () => {
+    ssPrefs.trackColor = normalizeHexColor(colorPicker.value, '#FC4C02');
+    if (hexInput) hexInput.value = ssPrefs.trackColor;
+    saveSsPrefs();
+    syncControlsFromPrefs();
+    redrawPreview();
+  });
+}
+const trkW = document.getElementById('ssTrackWidthRange');
+if (trkW) {
+  trkW.addEventListener('input', () => {
+    ssPrefs.trackWidth = Number(trkW.value) || 11;
+    const lbl = document.getElementById('ssTrackWidthVal');
+    if (lbl) lbl.textContent = `${ssPrefs.trackWidth}px`;
+    saveSsPrefs();
+    redrawPreview();
+  });
+}
+const epChk = document.getElementById('ssTrackEndpointsChk');
+if (epChk) {
+  epChk.addEventListener('change', () => {
+    ssPrefs.trackEndpoints = Boolean(epChk.checked);
+    saveSsPrefs();
+    redrawPreview();
+  });
+}
+const shChk = document.getElementById('ssTextShadowChk');
+if (shChk) {
+  shChk.addEventListener('change', () => {
+    ssPrefs.textShadow = Boolean(shChk.checked);
+    saveSsPrefs();
+    redrawPreview();
+  });
+}
+
+const bgTabs = document.getElementById('ssBackdropTabs');
+const photoInput = document.getElementById('ssPhotoBgInput');
+if (bgTabs) {
+  bgTabs.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-ss-bg]');
+    if (!btn) return;
+    const mode = btn.getAttribute('data-ss-bg');
+    if (mode === 'photo' && !ssState.photoBgUrl && photoInput) {
+      photoInput.click();
+      return;
+    }
+    ssPrefs.previewBackdrop = mode;
+    saveSsPrefs();
+    syncControlsFromPrefs();
+    redrawPreview();
+  });
+}
+if (photoInput) {
+  photoInput.addEventListener('change', () => {
+    const file = photoInput.files && photoInput.files[0];
+    if (!file) return;
+    if (ssState.photoBgUrl) URL.revokeObjectURL(ssState.photoBgUrl);
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      ssState.photoBgImg = img;
+      ssState.photoBgUrl = url;
+      ssPrefs.previewBackdrop = 'photo';
+      const btnMerged = document.getElementById('ssBtnExportMergedPng');
+      if (btnMerged) btnMerged.classList.remove('hidden');
+      syncControlsFromPrefs();
+      redrawPreview();
+    };
+    img.src = url;
+  });
+}
+
+const transChk = document.getElementById('ssTransparentChk');
+if (transChk) {
+  transChk.addEventListener('change', () => {
+    ssPrefs.transparentExport = Boolean(transChk.checked);
+    saveSsPrefs();
+  });
+}
+const btnExport = document.getElementById('ssBtnExportPng');
+if (btnExport) {
+  btnExport.addEventListener('click', () => {
+    const wantTransparent = transChk ? transChk.checked : true;
+    if (!wantTransparent && ssState.photoBgImg) {
+      exportOverlayPng(true);
+    } else {
+      exportOverlayPng(false);
+    }
+  });
+}
+const btnExportMerged = document.getElementById('ssBtnExportMergedPng');
+if (btnExportMerged) {
+  btnExportMerged.addEventListener('click', () => exportOverlayPng(true));
+}
+const btnCopy = document.getElementById('ssBtnCopyPng');
+if (btnCopy) {
+  btnCopy.addEventListener('click', copyOverlayToClipboard);
+}
+
+syncControlsFromPrefs();
+populateActivitySelect();
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(() => redrawPreview());
+}
+  }
+
+  function openForActivity(activityId) {
+if (window.RunningZoneModule && typeof window.RunningZoneModule.switchTab === 'function') {
+  window.RunningZoneModule.switchTab('share');
+}
+bindSharePanelEvents();
+if (activityId) {
+  populateActivitySelect(String(activityId));
+}
+  }
+
+  function syncIfNeeded() {
+bindSharePanelEvents();
+populateActivitySelect(ssState.selectedActivityId);
+  }
+
+  window.addEventListener('garmin:data-updated', () => {
+if (ssState.initialized) {
+  populateActivitySelect(ssState.selectedActivityId);
+}
+  });
+
+  document.addEventListener('click', (e) => {
+const shareBtn = e.target.closest('[data-open-share-act]');
+if (!shareBtn) return;
+e.preventDefault();
+const actId = shareBtn.getAttribute('data-open-share-act');
+openForActivity(actId);
+  });
+
+  window.SocialShareOverlayModule = {
+syncIfNeeded,
+openForActivity,
+redraw: redrawPreview,
+isReady: () => ssState.initialized,
+  };
+})();
+  </script>
+
+  <script>
 (function initGarminBackupModule() {
   'use strict';
 
@@ -30815,6 +34398,9 @@ function bindEvents() {
     'garmin_overview_rank_profile_v1',
     'garmin_intervals_icu_sync_prefs_v1',
     'garmin_personal_api_worker_prefs_v1',
+    'garmin_v57_beginner_mode',
+    'garmin_v57_lifestyle_prefs_v1',
+    'garmin_v57_social_overlay_prefs_v1',
   ];
   const SECRET_PREF_KEYS = new Set([
     'garmin_intervals_icu_sync_prefs_v1',
@@ -30917,7 +34503,7 @@ function bindEvents() {
         format: SNAPSHOT_FORMAT,
         version: SNAPSHOT_VERSION,
         app: 'Garmin運動數據分析',
-        appVersion: 'v56',
+        appVersion: 'v57',
         exportedAt: new Date().toISOString(),
         includeDetails,
         recent90dOnly,
