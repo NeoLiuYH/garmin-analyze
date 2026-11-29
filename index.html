@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Garmin運動數據分析 V54</title>
+  <title>Garmin運動數據分析 V55</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -108,7 +108,7 @@
             title="點擊查看歷來版本更新說明"
             class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 text-xs sm:text-sm font-bold tracking-tight transition-colors shrink-0 cursor-pointer"
           >
-            <span>V54</span>
+            <span>V55</span>
             <svg id="versionChangelogChevron" class="w-3.5 h-3.5 transition-transform duration-150" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
             </svg>
@@ -130,7 +130,7 @@
       </button>
     </div>
 
-    <!-- 可折疊：歷來版本更新說明抽屜（點擊頂部 V54 按鈕展開／收合） -->
+    <!-- 可折疊：歷來版本更新說明抽屜（點擊頂部 V55 按鈕展開／收合） -->
     <div id="versionChangelogDrawer" class="hidden border-t border-slate-200 bg-slate-50/90">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-3">
         <div class="flex items-center justify-between gap-2">
@@ -147,9 +147,13 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
           <div class="rounded-xl bg-white border border-brand-200 p-3 space-y-1 shadow-sm">
             <div class="flex items-center justify-between gap-2">
-              <span class="font-bold text-brand-700">V54（目前版本）</span>
+              <span class="font-bold text-brand-700">V55（目前版本）</span>
               <span class="px-1.5 py-0.5 rounded bg-brand-50 text-brand-700 text-[10px] font-bold">最新</span>
             </div>
+            <p class="text-slate-600 leading-relaxed">統一 Intervals.icu 與 Garmin Personal API 同步卡片視覺、預設折疊與文案；肌力訓練改為依實際結束時間與課表負荷計算指數平滑恢復曲線；跑步總爬升滿 50m 自動補上地形爬升快捷引導；更新頁尾免責聲明與本機隱私保障。</p>
+          </div>
+          <div class="rounded-xl bg-white border border-slate-200 p-3 space-y-1">
+            <div class="font-bold text-slate-800">V54</div>
             <p class="text-slate-600 leading-relaxed">區分「強度（Z 區）」與「負荷量（TRIMP／時長）」消除誤判；今日運動快捷鍵直達該場次分析；新增 FIT 即時體力 Stamina、預估流汗補水、原生 EPOC 與 API 睡眠教練／HRV 峰值欄位；標題版本號可展開更新歷程。</p>
           </div>
           <div class="rounded-xl bg-white border border-slate-200 p-3 space-y-1">
@@ -286,8 +290,8 @@
   <section id="ovPanelDashboard" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
     <!-- 頂部極簡控制列 -->
-    <div class="bg-white rounded-xl border border-slate-200 px-5 py-4 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-      <div>
+    <div class="bg-white rounded-xl border border-slate-200 px-5 py-4 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div class="min-w-0">
         <div class="flex items-center gap-2.5 flex-wrap">
           <h2 class="text-base sm:text-lg font-bold text-slate-900">個人運動與健康總覽</h2>
           <span id="ovSyncCoveragePill" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200 tabular-nums">快速摘要模式</span>
@@ -828,33 +832,145 @@
     </section>
 
     <!-- 1.5 Intervals.icu 一鍵雲端同步（手機友善，與手動上傳 Garmin 原生檔案自動去重不衝突） -->
-    <section id="icuSyncSection" class="bg-white rounded-xl border border-emerald-200 shadow-sm overflow-hidden">
-      <div class="px-5 py-4 border-b border-emerald-100 bg-emerald-50/60 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
-        <div>
+    <section id="icuSyncSection" class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+      <!-- 常駐折疊列 -->
+      <div class="px-5 py-4 bg-slate-50/70 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="min-w-0 space-y-1">
           <div class="flex items-center gap-2 flex-wrap">
-            <svg class="w-5 h-5 text-emerald-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+            <svg class="w-5 h-5 text-brand-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" />
             </svg>
-            <h2 class="text-base font-bold text-slate-900">Intervals.icu 一鍵同步（手機免電腦導出推薦）</h2>
-            <span id="icuStatusPill" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white text-slate-600 border border-slate-200">尚未設定金鑰</span>
+            <h2 class="text-base font-bold text-slate-900">Intervals.icu 雲端同步</h2>
+            <span id="icuStatusPill" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white text-slate-600 border border-slate-200">尚未設定</span>
+            <span id="icuLastSyncText" class="text-[11px] text-slate-400 tabular-nums">尚未同步</span>
           </div>
-          <p class="text-xs text-slate-600 mt-0.5">純瀏覽器直連 Intervals.icu Open API，自動拉取最新運動（優先下載原始 FIT 逐秒檔）與睡眠／HRV／靜止心率／體重</p>
+          <p class="text-xs text-slate-500">純瀏覽器直連 Intervals.icu Open API，自動拉取最新運動（優先下載原始 FIT）與睡眠／HRV／靜止心率／體重</p>
         </div>
-        <button
-          id="icuBtnToggleGuide"
-          type="button"
-          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold transition-colors self-start sm:self-center shrink-0"
-        >
-          <span id="icuGuideToggleText">展開手機 3 步驟綁定教學</span>
-        </button>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <select
+            id="icuDaysRange"
+            aria-label="Intervals.icu 同步回溯天數"
+            class="px-2.5 py-2 text-xs sm:text-sm border border-slate-300 rounded-lg bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500"
+          >
+            <option value="14">最近 14 天</option>
+            <option value="30" selected>最近 30 天</option>
+            <option value="60">最近 60 天</option>
+            <option value="90">最近 90 天</option>
+            <option value="180">最近 180 天</option>
+            <option value="365">最近 365 天</option>
+          </select>
+          <button
+            id="icuBtnSyncNow"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors cursor-pointer"
+          >
+            立即同步
+          </button>
+          <button
+            id="icuBtnToggleSettings"
+            type="button"
+            data-collapse-target="icuSettingsDrawer"
+            data-collapse-open="展開設定"
+            data-collapse-close="收合設定"
+            aria-expanded="false"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+          >
+            <span class="collapse-label">展開設定</span>
+            <svg class="collapse-chevron w-3.5 h-3.5 transition-transform duration-150" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </button>
+        </div>
       </div>
 
-      <div class="p-5 space-y-4">
-        <!-- 折疊式手機 3 步驟圖文綁定教學（內嵌實機截圖，點擊可全螢幕放大） -->
+      <!-- 外層進度條與結果提示 -->
+      <div id="icuProgressWrap" class="hidden px-5 py-3 border-t border-slate-100 space-y-1.5">
+        <div class="flex items-center justify-between text-xs font-medium text-brand-800">
+          <span id="icuProgressLabel">正在連線至 Intervals.icu...</span>
+          <span id="icuProgressPct" class="tabular-nums">0%</span>
+        </div>
+        <div class="w-full bg-brand-100 rounded-full h-2 overflow-hidden">
+          <div id="icuProgressBar" class="bg-brand-600 h-2 rounded-full transition-all duration-150" style="width: 0%"></div>
+        </div>
+      </div>
+      <div id="icuResultBanner" class="hidden mx-5 my-3 rounded-lg border px-3.5 py-2.5 text-xs leading-relaxed"></div>
+
+      <!-- 預設折疊：詳細設定與 3 步驟截圖教學 -->
+      <div id="icuSettingsDrawer" class="hidden border-t border-slate-200 p-5 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+          <div class="sm:col-span-7">
+            <label for="icuApiKey" class="block text-xs font-semibold text-slate-600 mb-1">Intervals.icu API Key（僅存於本機瀏覽器）</label>
+            <div class="relative flex items-center">
+              <input
+                id="icuApiKey"
+                type="password"
+                autocomplete="off"
+                placeholder="貼上 Developer Settings 中的 API Key"
+                class="w-full pl-3 pr-14 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 font-mono"
+              />
+              <button
+                id="icuBtnToggleKey"
+                type="button"
+                class="absolute right-2 px-2 py-1 text-[11px] font-semibold text-slate-500 hover:text-slate-800 rounded cursor-pointer"
+              >
+                顯示
+              </button>
+            </div>
+          </div>
+          <div class="sm:col-span-5">
+            <label for="icuAthleteId" class="block text-xs font-semibold text-slate-600 mb-1">Athlete ID（可留空）</label>
+            <input
+              id="icuAthleteId"
+              type="text"
+              autocomplete="off"
+              placeholder="留空預設 0（自動辨識）"
+              class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 font-mono"
+            />
+          </div>
+        </div>
+
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 pt-1">
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-600">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+              <input id="icuSyncDetails" type="checkbox" checked class="w-3.5 h-3.5 rounded border-slate-300 text-brand-600 focus:ring-brand-500" />
+              <span>下載逐秒明細（優先原始 FIT，其次 Streams）</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+              <input id="icuSyncWellness" type="checkbox" checked class="w-3.5 h-3.5 rounded border-slate-300 text-brand-600 focus:ring-brand-500" />
+              <span>同步睡眠／HRV／靜止心率／體重／血壓</span>
+            </label>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              id="icuBtnTest"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs sm:text-sm font-medium transition-colors cursor-pointer"
+            >
+              測試連線
+            </button>
+            <button
+              id="icuBtnToggleGuide"
+              type="button"
+              class="inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs sm:text-sm font-medium transition-colors cursor-pointer"
+            >
+              <span id="icuGuideToggleText">展開教學</span>
+            </button>
+            <button
+              id="icuBtnClearKey"
+              type="button"
+              class="inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 text-xs sm:text-sm font-medium transition-colors cursor-pointer"
+            >
+              清除設定
+            </button>
+          </div>
+        </div>
+
+        <!-- 折疊式手機 3 步驟圖文綁定教學（完整保留 3 張 Base64 實機截圖與放大預覽） -->
         <div id="icuGuideBox" class="hidden rounded-xl bg-slate-50 border border-slate-200 p-4 sm:p-5 space-y-4 text-xs text-slate-700 leading-relaxed">
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
             <div class="font-bold text-sm text-slate-900">手機 3 步驟圖文綁定教學（一次性設定，約 2 分鐘完成）</div>
-            <span class="text-[11px] text-emerald-700 font-semibold">點擊任一張截圖可放大檢視</span>
+            <span class="text-[11px] text-brand-700 font-semibold">點擊任一張截圖可放大檢視</span>
           </div>
           <p class="text-xs text-slate-600">
             前置作業：先用手機瀏覽器或 Intervals.icu 介面登入免費帳號，並在底部「連接（Connections）」連結 <span class="font-semibold text-slate-800">Garmin Connect</span>（勾選同步活動與健康數據），接著依下方 3 步驟取得個人 API 密鑰：
@@ -864,8 +980,8 @@
           <div id="icuGuideCards" class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <!-- 步驟 1 -->
             <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm flex flex-col">
-              <div class="px-3.5 py-2.5 bg-emerald-50/70 border-b border-emerald-100 flex items-center gap-2">
-                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-bold shrink-0">1</span>
+              <div class="px-3.5 py-2.5 bg-brand-50/70 border-b border-brand-100 flex items-center gap-2">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-brand-600 text-white text-xs font-bold shrink-0">1</span>
                 <span class="text-xs sm:text-sm font-bold text-slate-900">展開左側選單，點擊「設置」</span>
               </div>
               <button
@@ -888,8 +1004,8 @@
 
             <!-- 步驟 2 -->
             <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm flex flex-col">
-              <div class="px-3.5 py-2.5 bg-emerald-50/70 border-b border-emerald-100 flex items-center gap-2">
-                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-bold shrink-0">2</span>
+              <div class="px-3.5 py-2.5 bg-brand-50/70 border-b border-brand-100 flex items-center gap-2">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-brand-600 text-white text-xs font-bold shrink-0">2</span>
                 <span class="text-xs sm:text-sm font-bold text-slate-900">滑至「開發者設置」點 API 密鑰</span>
               </div>
               <button
@@ -912,8 +1028,8 @@
 
             <!-- 步驟 3 -->
             <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm flex flex-col">
-              <div class="px-3.5 py-2.5 bg-emerald-50/70 border-b border-emerald-100 flex items-center gap-2">
-                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-bold shrink-0">3</span>
+              <div class="px-3.5 py-2.5 bg-brand-50/70 border-b border-brand-100 flex items-center gap-2">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-brand-600 text-white text-xs font-bold shrink-0">3</span>
                 <span class="text-xs sm:text-sm font-bold text-slate-900">點擊「生成」並複製貼回下方</span>
               </div>
               <button
@@ -930,141 +1046,168 @@
                 <span class="absolute bottom-3 right-3 px-2 py-0.5 rounded-md bg-slate-900/80 text-white text-[10px] font-semibold border border-white/20">點擊放大</span>
               </button>
               <div class="p-3 text-xs text-slate-600 leading-relaxed mt-auto">
-                在彈出的視窗中點擊紅框「<span class="font-semibold text-slate-900">生成</span>」產生密鑰，複製貼入下方「API Key」欄位並按「<span class="font-semibold text-emerald-700">立即一鍵同步</span>」；金鑰僅存在本機瀏覽器，之後在首頁按一鍵即可更新。
+                在彈出的視窗中點擊紅框「<span class="font-semibold text-slate-900">生成</span>」產生密鑰，複製貼入下方「API Key」欄位並按「<span class="font-semibold text-brand-700">立即同步</span>」；金鑰僅存在本機瀏覽器，之後在首頁按一鍵即可更新。
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- 設定輸入表單 -->
+        <div class="rounded-lg bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-[11px] sm:text-xs text-slate-600">
+          <span class="font-bold text-slate-800">雙來源零衝突去重規則：</span>同場活動依 Garmin ID 與「開跑時間＋運動＋距離」三重比對絕不重複計入；手動上傳的 Garmin 原生 FIT／CSV 永遠優先保留，日後補傳原生檔也會自動升級覆蓋 Intervals 摘要。
+        </div>
+      </div>
+    </section>
+
+    <!-- 1.6 Garmin Connect Personal API 私人直連同步（透過自建 Cloudflare Worker，免第三方、原生 FIT ＋ 完整健康數據） -->
+    <section id="gapiSyncSection" class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+      <!-- 常駐折疊列 -->
+      <div class="px-5 py-4 bg-slate-50/70 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="min-w-0 space-y-1">
+          <div class="flex items-center gap-2 flex-wrap">
+            <svg class="w-5 h-5 text-brand-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+            </svg>
+            <h2 class="text-base font-bold text-slate-900">Garmin Personal API 私人直連同步</h2>
+            <span id="gapiStatusPill" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white text-slate-600 border border-slate-200">尚未設定</span>
+            <span id="gapiLastSyncText" class="text-[11px] text-slate-400 tabular-nums">尚未同步</span>
+          </div>
+          <p class="text-xs text-slate-500">透過私人 Cloudflare Worker 直連官方 API，一鍵拉取原始 .FIT 逐秒檔與完整睡眠、HRV、靜止心率、壓力、身體能量與體重</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <select
+            id="gapiDaysRange"
+            aria-label="Garmin Personal API 同步回溯天數"
+            class="px-2.5 py-2 text-xs sm:text-sm border border-slate-300 rounded-lg bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500"
+          >
+            <option value="14">最近 14 天</option>
+            <option value="30" selected>最近 30 天</option>
+            <option value="60">最近 60 天</option>
+            <option value="90">最近 90 天</option>
+            <option value="180">最近 180 天</option>
+            <option value="365">最近 365 天</option>
+          </select>
+          <button
+            id="gapiBtnSyncNow"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors cursor-pointer"
+          >
+            立即同步
+          </button>
+          <button
+            id="gapiBtnToggleSettings"
+            type="button"
+            data-collapse-target="gapiSettingsDrawer"
+            data-collapse-open="展開設定"
+            data-collapse-close="收合設定"
+            aria-expanded="false"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+          >
+            <span class="collapse-label">展開設定</span>
+            <svg class="collapse-chevron w-3.5 h-3.5 transition-transform duration-150" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 外層進度條與結果提示 -->
+      <div id="gapiProgressWrap" class="hidden px-5 py-3 border-t border-slate-100 space-y-1.5">
+        <div class="flex items-center justify-between text-xs font-medium text-brand-800">
+          <span id="gapiProgressLabel">正在連線至私人 Worker...</span>
+          <span id="gapiProgressPct" class="tabular-nums">0%</span>
+        </div>
+        <div class="w-full bg-brand-100 rounded-full h-2 overflow-hidden">
+          <div id="gapiProgressBar" class="bg-brand-600 h-2 rounded-full transition-all duration-150" style="width: 0%"></div>
+        </div>
+      </div>
+      <div id="gapiResultBanner" class="hidden mx-5 my-3 rounded-lg border px-3.5 py-2.5 text-xs leading-relaxed"></div>
+
+      <!-- 預設折疊：詳細設定與 Worker 程式碼預覽及下載 -->
+      <div id="gapiSettingsDrawer" class="hidden border-t border-slate-200 p-5 space-y-4">
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
           <div class="sm:col-span-5">
-            <label for="icuApiKey" class="block text-xs font-semibold text-slate-600 mb-1">Intervals.icu API Key（僅存於本機瀏覽器）</label>
-            <div class="relative flex items-center">
-              <input
-                id="icuApiKey"
-                type="password"
-                autocomplete="off"
-                placeholder="貼上 Developer Settings 中的 API Key"
-                class="w-full pl-3 pr-14 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 font-mono"
-              />
-              <button
-                id="icuBtnToggleKey"
-                type="button"
-                class="absolute right-2 px-2 py-1 text-[11px] font-semibold text-slate-500 hover:text-slate-800 rounded"
-              >
-                顯示
-              </button>
-            </div>
-          </div>
-
-          <div class="sm:col-span-3">
-            <label for="icuAthleteId" class="block text-xs font-semibold text-slate-600 mb-1">Athlete ID（可留空）</label>
+            <label for="gapiWorkerUrl" class="block text-xs font-semibold text-slate-600 mb-1">私人 Cloudflare Worker 網址*</label>
             <input
-              id="icuAthleteId"
-              type="text"
+              id="gapiWorkerUrl"
+              type="url"
               autocomplete="off"
-              placeholder="留空預設 0（自動辨識）"
-              class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 font-mono"
+              placeholder="https://garmin-personal-proxy.你的帳號.workers.dev"
+              class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 font-mono"
             />
           </div>
 
+          <div class="sm:col-span-3">
+            <label for="gapiProxySecret" class="block text-xs font-semibold text-slate-600 mb-1">Worker 存取密碼 (PROXY_PASSWORD)</label>
+            <div class="relative flex items-center">
+              <input
+                id="gapiProxySecret"
+                type="password"
+                autocomplete="off"
+                placeholder="對應 Worker Secret"
+                class="w-full pl-3 pr-12 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 font-mono"
+              />
+              <button id="gapiBtnToggleSecret" type="button" class="absolute right-2 px-1.5 py-1 text-[11px] font-semibold text-slate-500 hover:text-slate-800 rounded cursor-pointer">顯示</button>
+            </div>
+          </div>
+
           <div class="sm:col-span-4">
-            <label for="icuDaysRange" class="block text-xs font-semibold text-slate-600 mb-1">同步回溯天數</label>
-            <select
-              id="icuDaysRange"
-              class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
-            >
-              <option value="14">最近 14 天（日常快速更新）</option>
-              <option value="30" selected>最近 30 天（手機推薦）</option>
-              <option value="90">最近 90 天（一季完整趨勢）</option>
-              <option value="180">最近 180 天（半年紀錄）</option>
-              <option value="365">最近 365 天（一年歷史）</option>
-            </select>
+            <label for="gapiApiKey" class="block text-xs font-semibold text-slate-600 mb-1">Garmin API Key（已存 Worker Secret 請留空）</label>
+            <div class="relative flex items-center">
+              <input
+                id="gapiApiKey"
+                type="password"
+                autocomplete="off"
+                placeholder="選填：留空則使用 Worker 託管金鑰"
+                class="w-full pl-3 pr-12 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 font-mono"
+              />
+              <button id="gapiBtnToggleKey" type="button" class="absolute right-2 px-1.5 py-1 text-[11px] font-semibold text-slate-500 hover:text-slate-800 rounded cursor-pointer">顯示</button>
+            </div>
           </div>
         </div>
 
-        <!-- 同步選項與按鈕列 -->
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 pt-1">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pt-1">
           <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-600">
+            <div class="inline-flex items-center gap-2">
+              <label for="gapiRegion" class="font-semibold text-slate-600">帳號區域</label>
+              <select id="gapiRegion" class="px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                <option value="global" selected>國際版 (connect.garmin.com / 台灣)</option>
+                <option value="cn">中國區 (connect.garmin.cn)</option>
+              </select>
+            </div>
             <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
-              <input id="icuSyncDetails" type="checkbox" checked class="w-3.5 h-3.5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500" />
-              <span>下載逐秒明細（優先原始 FIT，其次 Streams）</span>
+              <input id="gapiSyncFit" type="checkbox" checked class="w-3.5 h-3.5 rounded border-slate-300 text-brand-600 focus:ring-brand-500" />
+              <span>下載官方原始 FIT 檔</span>
             </label>
             <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
-              <input id="icuSyncWellness" type="checkbox" checked class="w-3.5 h-3.5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500" />
-              <span>同步睡眠／HRV／靜止心率／體重／血壓</span>
+              <input id="gapiSyncHealth" type="checkbox" checked class="w-3.5 h-3.5 rounded border-slate-300 text-brand-600 focus:ring-brand-500" />
+              <span>同步每日摘要、睡眠、HRV、身體能量與體重</span>
             </label>
           </div>
 
           <div class="flex flex-wrap items-center gap-2 shrink-0">
             <button
-              id="icuBtnTest"
+              id="gapiBtnTest"
               type="button"
-              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs sm:text-sm font-medium transition-colors"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs sm:text-sm font-medium transition-colors cursor-pointer"
             >
               測試連線
             </button>
             <button
-              id="icuBtnSyncNow"
+              id="gapiBtnToggleGuide"
               type="button"
-              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors"
+              class="inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs sm:text-sm font-medium transition-colors cursor-pointer"
             >
-              立即一鍵同步
+              <span id="gapiGuideToggleText">展開教學</span>
             </button>
             <button
-              id="icuBtnClearKey"
+              id="gapiBtnClear"
               type="button"
-              class="inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 text-xs font-medium transition-colors"
+              class="inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 text-xs sm:text-sm font-medium transition-colors cursor-pointer"
             >
-              清除金鑰
+              清除設定
             </button>
           </div>
         </div>
 
-        <!-- 原生優先防衝突保障說明 -->
-        <div class="rounded-lg bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-[11px] sm:text-xs text-slate-600 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
-          <span><span class="font-bold text-slate-800">雙來源零衝突去重規則：</span>同場活動依 Garmin ID 與「開跑時間＋運動＋距離」三重比對絕不重複計入；手動上傳的 Garmin 原生 FIT／CSV 永遠優先保留，日後補傳原生檔也會自動升級覆蓋 Intervals 摘要。</span>
-          <span id="icuLastSyncText" class="text-[11px] text-slate-400 tabular-nums shrink-0">尚未同步</span>
-        </div>
-
-        <!-- 同步進度條與結果回饋 -->
-        <div id="icuProgressWrap" class="hidden pt-1 space-y-1.5">
-          <div class="flex items-center justify-between text-xs font-medium text-emerald-800">
-            <span id="icuProgressLabel">正在連線至 Intervals.icu...</span>
-            <span id="icuProgressPct" class="tabular-nums">0%</span>
-          </div>
-          <div class="w-full bg-emerald-100 rounded-full h-2 overflow-hidden">
-            <div id="icuProgressBar" class="bg-emerald-600 h-2 rounded-full transition-all duration-150" style="width: 0%"></div>
-          </div>
-        </div>
-        <div id="icuResultBanner" class="hidden rounded-lg border px-3.5 py-2.5 text-xs leading-relaxed"></div>
-      </div>
-    </section>
-
-    <!-- 1.6 Garmin Connect Personal API 私人直連同步（透過自建 Cloudflare Worker，免第三方、原生 FIT ＋ 完整健康數據） -->
-    <section id="gapiSyncSection" class="bg-white rounded-xl border border-indigo-200 shadow-sm overflow-hidden">
-      <div class="px-5 py-4 border-b border-indigo-100 bg-indigo-50/60 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
-        <div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <svg class="w-5 h-5 text-indigo-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
-            </svg>
-            <h2 class="text-base font-bold text-slate-900">Garmin Personal API 私人直連同步（透過私人 Cloudflare Worker）</h2>
-            <span id="gapiStatusPill" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white text-slate-600 border border-slate-200">尚未設定 Worker</span>
-          </div>
-          <p class="text-xs text-slate-600 mt-0.5">直連官方 personal.connectapi.garmin.com，免經第三方平台即可一鍵拉取官方原始 .FIT 逐秒檔與完整睡眠、HRV、靜止心率、壓力、身體能量、體重</p>
-        </div>
-        <button
-          id="gapiBtnToggleGuide"
-          type="button"
-          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white hover:bg-indigo-50 text-indigo-800 border border-indigo-200 text-xs font-semibold transition-colors self-start sm:self-center shrink-0"
-        >
-          <span id="gapiGuideToggleText">展開 Worker 程式碼與部署教學</span>
-        </button>
-      </div>
-
-      <div class="p-5 space-y-4">
         <!-- 折疊式私人 Cloudflare Worker 部署教學與程式碼操作列 -->
         <div id="gapiGuideBox" class="hidden rounded-xl bg-slate-50 border border-slate-200 p-4 sm:p-5 space-y-3.5 text-xs text-slate-700 leading-relaxed">
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
@@ -1073,7 +1216,7 @@
               <button
                 id="gapiBtnCopyWorker"
                 type="button"
-                class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors"
+                class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition-colors"
               >
                 一鍵複製 Worker 程式碼
               </button>
@@ -1088,8 +1231,8 @@
           </div>
 
           <ol class="list-decimal list-inside space-y-1.5 text-xs text-slate-700">
-            <li><span class="font-semibold text-slate-900">申請個人 API Key</span>：登入 Garmin Connect 網頁版並開啟 <span class="font-mono text-indigo-700 font-semibold">https://connect.garmin.com/app/settings/personalApiToken</span>（中國區為 <span class="font-mono text-indigo-700">connect.garmin.cn</span>），點選建立金鑰（建議效期選 1 年），複製 <span class="font-mono font-semibold">GCDC_...</span> 金鑰（僅顯示一次）。</li>
-            <li><span class="font-semibold text-slate-900">建立免費 Worker</span>：登入 <span class="font-mono font-semibold text-indigo-700">dash.cloudflare.com</span> → 左側 <span class="font-semibold">Workers &amp; Pages</span> → 建立新的 Worker（例如命名 <span class="font-mono">garmin-personal-proxy</span>）→ 點 <span class="font-semibold">Edit code</span>，全選覆貼上方複製的 Worker 程式碼後按 <span class="font-semibold">Deploy</span>。</li>
+            <li><span class="font-semibold text-slate-900">申請個人 API Key</span>：登入 Garmin Connect 網頁版並開啟 <span class="font-mono text-brand-700 font-semibold">https://connect.garmin.com/app/settings/personalApiToken</span>（中國區為 <span class="font-mono text-brand-700">connect.garmin.cn</span>），點選建立金鑰（建議效期選 1 年），複製 <span class="font-mono font-semibold">GCDC_...</span> 金鑰（僅顯示一次）。</li>
+            <li><span class="font-semibold text-slate-900">建立免費 Worker</span>：登入 <span class="font-mono font-semibold text-brand-700">dash.cloudflare.com</span> → 左側 <span class="font-semibold">Workers &amp; Pages</span> → 建立新的 Worker（例如命名 <span class="font-mono">garmin-personal-proxy</span>）→ 點 <span class="font-semibold">Edit code</span>，全選覆貼上方複製的 Worker 程式碼後按 <span class="font-semibold">Deploy</span>。</li>
             <li><span class="font-semibold text-slate-900">設定加密環境變數（最安全）</span>：進入該 Worker 的 <span class="font-semibold">Settings → Variables and Secrets</span>，新增兩組 <span class="font-semibold text-rose-700">Secret（加密）</span>：
               <span class="font-mono bg-white border border-slate-200 px-1.5 py-0.5 rounded">GARMIN_API_KEY</span>（貼入你的 GCDC 金鑰）與
               <span class="font-mono bg-white border border-slate-200 px-1.5 py-0.5 rounded">PROXY_PASSWORD</span>（自訂 12 字以上專屬密碼）；另可加 Text 變數
@@ -1101,121 +1244,6 @@
             <pre id="gapiWorkerCodePreview" class="whitespace-pre"></pre>
           </div>
         </div>
-
-        <!-- 設定表單 -->
-        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
-          <div class="sm:col-span-5">
-            <label for="gapiWorkerUrl" class="block text-xs font-semibold text-slate-600 mb-1">私人 Cloudflare Worker 網址*</label>
-            <input
-              id="gapiWorkerUrl"
-              type="url"
-              autocomplete="off"
-              placeholder="https://garmin-personal-proxy.你的帳號.workers.dev"
-              class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 font-mono"
-            />
-          </div>
-
-          <div class="sm:col-span-3">
-            <label for="gapiProxySecret" class="block text-xs font-semibold text-slate-600 mb-1">Worker 存取密碼 (PROXY_PASSWORD)</label>
-            <div class="relative flex items-center">
-              <input
-                id="gapiProxySecret"
-                type="password"
-                autocomplete="off"
-                placeholder="對應 Worker Secret"
-                class="w-full pl-3 pr-12 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 font-mono"
-              />
-              <button id="gapiBtnToggleSecret" type="button" class="absolute right-2 px-1.5 py-1 text-[11px] font-semibold text-slate-500 hover:text-slate-800 rounded">顯示</button>
-            </div>
-          </div>
-
-          <div class="sm:col-span-4">
-            <label for="gapiApiKey" class="block text-xs font-semibold text-slate-600 mb-1">Garmin API Key（已存 Worker Secret 請留空）</label>
-            <div class="relative flex items-center">
-              <input
-                id="gapiApiKey"
-                type="password"
-                autocomplete="off"
-                placeholder="選填：留空則使用 Worker 託管金鑰"
-                class="w-full pl-3 pr-12 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 font-mono"
-              />
-              <button id="gapiBtnToggleKey" type="button" class="absolute right-2 px-1.5 py-1 text-[11px] font-semibold text-slate-500 hover:text-slate-800 rounded">顯示</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- 區域、天數與同步選項列 -->
-        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
-          <div class="sm:col-span-3">
-            <label for="gapiRegion" class="block text-xs font-semibold text-slate-600 mb-1">Garmin 帳號區域</label>
-            <select id="gapiRegion" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-              <option value="global" selected>國際版 (connect.garmin.com / 台灣)</option>
-              <option value="cn">中國區 (connect.garmin.cn)</option>
-            </select>
-          </div>
-
-          <div class="sm:col-span-3">
-            <label for="gapiDaysRange" class="block text-xs font-semibold text-slate-600 mb-1">同步回溯天數</label>
-            <select id="gapiDaysRange" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-              <option value="14">最近 14 天（日常快速更新）</option>
-              <option value="30" selected>最近 30 天（手機推薦）</option>
-              <option value="60">最近 60 天（兩個月）</option>
-              <option value="90">最近 90 天（一季完整趨勢）</option>
-              <option value="180">最近 180 天（半年紀錄）</option>
-              <option value="365">最近 365 天（一年歷史）</option>
-            </select>
-          </div>
-
-          <div class="sm:col-span-6 flex flex-wrap items-center justify-end gap-2">
-            <button
-              id="gapiBtnTest"
-              type="button"
-              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs sm:text-sm font-medium transition-colors"
-            >
-              測試連線
-            </button>
-            <button
-              id="gapiBtnSyncNow"
-              type="button"
-              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors"
-            >
-              立即同步 Garmin 官方資料
-            </button>
-            <button
-              id="gapiBtnClear"
-              type="button"
-              class="inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 text-xs font-medium transition-colors"
-            >
-              清除設定
-            </button>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
-          <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5">
-            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
-              <input id="gapiSyncFit" type="checkbox" checked class="w-3.5 h-3.5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
-              <span>下載官方原始 FIT 檔（含跑姿、心率帶來源、海拔與溫度）</span>
-            </label>
-            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
-              <input id="gapiSyncHealth" type="checkbox" checked class="w-3.5 h-3.5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
-              <span>同步每日摘要、睡眠、HRV、身體能量與體重（自動分段不超窗）</span>
-            </label>
-          </div>
-          <span id="gapiLastSyncText" class="text-[11px] text-slate-400 tabular-nums shrink-0">尚未同步</span>
-        </div>
-
-        <!-- 進度條與結果提示 -->
-        <div id="gapiProgressWrap" class="hidden pt-1 space-y-1.5">
-          <div class="flex items-center justify-between text-xs font-medium text-indigo-800">
-            <span id="gapiProgressLabel">正在連線至私人 Worker...</span>
-            <span id="gapiProgressPct" class="tabular-nums">0%</span>
-          </div>
-          <div class="w-full bg-indigo-100 rounded-full h-2 overflow-hidden">
-            <div id="gapiProgressBar" class="bg-indigo-600 h-2 rounded-full transition-all duration-150" style="width: 0%"></div>
-          </div>
-        </div>
-        <div id="gapiResultBanner" class="hidden rounded-lg border px-3.5 py-2.5 text-xs leading-relaxed"></div>
       </div>
     </section>
 
@@ -1407,6 +1435,10 @@
               <span>包含逐秒明細 (details)</span>
             </label>
             <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+              <input id="chkBackupGzip" type="checkbox" checked class="w-3.5 h-3.5 rounded border-slate-300 text-brand-600 focus:ring-brand-500" />
+              <span>Gzip 壓縮瘦身（省約 93% 體積，推薦）</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
               <input id="chkBackupIncludeSecrets" type="checkbox" class="w-3.5 h-3.5 rounded border-slate-300 text-brand-600 focus:ring-brand-500" />
               <span>包含 API 連線金鑰（預設自動遮蔽）</span>
             </label>
@@ -1414,26 +1446,26 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <input id="inputSnapshotJson" type="file" accept=".json,application/json" class="hidden" />
+          <input id="inputSnapshotJson" type="file" accept=".json,.gz,application/json,application/gzip" class="hidden" />
           <button
             id="btnExportSnapshot"
             type="button"
-            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors cursor-pointer"
           >
             <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
             </svg>
-            匯出完整備份 (.json)
+            匯出完整備份
           </button>
           <button
             id="btnImportSnapshot"
             type="button"
-            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs sm:text-sm font-semibold transition-colors"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
           >
             <svg class="w-4 h-4 shrink-0 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
             </svg>
-            還原／合併備份 (.json)
+            還原／合併備份 (.json / .gz)
           </button>
         </div>
       </div>
@@ -4715,10 +4747,10 @@
   </section>
 
   <!-- 頁尾 -->
-  <footer class="border-t border-slate-200 bg-white mt-8">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-      <span>純原生 JavaScript FIT 二進位與 ZIP Deflate 解析引擎</span>
-      <span>所有資料皆儲存於瀏覽器本機 IndexedDB，重新整理頁面不會遺失</span>
+  <footer class="bg-white border-t border-slate-200 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-slate-500 leading-relaxed">
+      <p>免責聲明：本工具之數據分析與訓練建議僅供個人參考，非屬專業醫療或教練診斷，相關執行風險請自行評估並自負後果。</p>
+      <p class="sm:text-right">隱私保障：所有運動與健康資料僅儲存於您的瀏覽器本機（IndexedDB），不經外部伺服器留存，資料絕不外洩。</p>
     </div>
   </footer>
 
@@ -6446,7 +6478,7 @@
         const lower = f.name.toLowerCase();
         if (lower.endsWith('.zip') || lower.endsWith('.fit') || lower.endsWith('.csv')) {
           validFiles.push(f);
-        } else if (lower.endsWith('.json') && window.GarminBackupModule && typeof window.GarminBackupModule.isSnapshotFile === 'function' && await window.GarminBackupModule.isSnapshotFile(f)) {
+        } else if ((lower.endsWith('.json') || lower.endsWith('.gz')) && window.GarminBackupModule && typeof window.GarminBackupModule.isSnapshotFile === 'function' && await window.GarminBackupModule.isSnapshotFile(f)) {
           snapshotJsonFiles.push(f);
         } else {
           unsupportedFiles.push(f);
@@ -10909,11 +10941,23 @@
         if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
 
+      function reloadRzPrefsFromStorage() {
+        const fresh = loadPrefs();
+        Object.keys(prefs).forEach((k) => { delete prefs[k]; });
+        Object.assign(prefs, fresh);
+        const freshOv = loadOverrides();
+        Object.keys(activityOverrides).forEach((k) => { delete activityOverrides[k]; });
+        Object.assign(activityOverrides, freshOv);
+        if (typeof applyPrefsToInputs === 'function') applyPrefsToInputs();
+        rzDirty = true;
+      }
+
       window.RunningZoneModule = {
         syncFromSummaries,
         sync: syncWithClear,
         syncIfNeeded: syncIfNeededRz,
         focusActivity: focusActivityRz,
+        reloadPrefs: reloadRzPrefsFromStorage,
         markDirty: () => { rzDirty = true; detailQualityCache.clear(); },
         isReady: () => !rzDirty && rzSyncedOnce,
         switchTab,
@@ -12986,6 +13030,7 @@
         sync: syncAd,
         syncIfNeeded: syncIfNeededAd,
         focusActivity: focusActivityAd,
+        reloadPrefs: () => { Object.assign(adPrefs, loadAdPrefs()); adDirty = true; },
         markDirty: () => { adDirty = true; },
         isReady: () => !adDirty && adSyncedOnce,
         getReportText: getDecouplingReportText,
@@ -13695,10 +13740,10 @@
       }
 
       function classifySingleLoad(loadVal) {
-        if (loadVal < 35) return { label: '輕鬆恢復', cls: 'bg-slate-100 text-slate-700 border-slate-200' };
-        if (loadVal < 75) return { label: '適中有氧', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' };
-        if (loadVal < 120) return { label: '高強度訓練', cls: 'bg-amber-50 text-amber-800 border-amber-200' };
-        return { label: '極限大負荷', cls: 'bg-rose-50 text-rose-700 border-rose-200' };
+        if (loadVal < 35) return { label: '輕量負荷', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' };
+        if (loadVal < 75) return { label: '中等負荷', cls: 'bg-sky-50 text-sky-700 border-sky-200' };
+        if (loadVal < 120) return { label: '偏大負荷', cls: 'bg-amber-50 text-amber-800 border-amber-200' };
+        return { label: '極大負荷', cls: 'bg-rose-50 text-rose-700 border-rose-200' };
       }
 
       // 取得活動清單與逐秒明細快取
@@ -13771,8 +13816,16 @@
             tlUi.settingsSummary.textContent = `目前設定：${scopeTxt} · ${activeModel.label} · ${endTxt} · 門檻 ${wThNum}/${hThNum}${hrBrief ? ` ｜ 心率 ${hrBrief} bpm` : ''}`;
           }
 
+          const isMindfulActTl = (row) => {
+            const sp = String((row && row.sport) || '').toLowerCase().trim();
+            const sub = String((row && row.sub_sport) || '').toLowerCase().trim();
+            const prof = String((row && row.sport_profile_name) || '').toLowerCase().trim();
+            const txt = `${sp} ${sub} ${prof}`;
+            return sp === '67' || sub === '62' || /meditat|冥想|正念|breath|呼吸/.test(txt);
+          };
+          const aerobicPool = allSummaries.filter((s) => !isMindfulActTl(s));
           const scopedSummaries =
-            tlPrefs.sportScope === 'running' ? allSummaries.filter(isRunningAct) : allSummaries;
+            tlPrefs.sportScope === 'running' ? aerobicPool.filter(isRunningAct) : aerobicPool;
 
           if (scopedSummaries.length === 0 || !activeModel.model) {
             renderEmptyState(allSummaries.length, scopedSummaries.length, activeModel.fallbackNote);
@@ -14105,8 +14158,12 @@
         tlUi.alertDesc.textContent = descTxt;
 
         // 讀取最新生理恢復快照與最新下肢跑步耐受度，組裝「心肺 × 下肢 × 生理恢復」三維綜合處方
+        const latestHealthIsoTl = window.GarminHealth && typeof window.GarminHealth.getDailyList === 'function' && window.GarminHealth.getDailyList().length > 0
+          ? window.GarminHealth.getDailyList()[0].date
+          : '';
+        const recTargetIsoTl = latestHealthIsoTl && latestHealthIsoTl > latest.date ? latestHealthIsoTl : latest.date;
         const recSnap = window.GarminHealth && typeof window.GarminHealth.getLatestRecoverySnapshot === 'function'
-          ? window.GarminHealth.getLatestRecoverySnapshot(latest.date)
+          ? window.GarminHealth.getLatestRecoverySnapshot(recTargetIsoTl)
           : { hasData: false };
         renderRecoveryStrip(recSnap);
 
@@ -14714,7 +14771,7 @@
         }
         if (tlUi.tolSubtitle) {
           if (activeMode === 'native') {
-            tlUi.tolSubtitle.textContent = '直接採用匯入之 Garmin Running Tolerance 12 週原生數據，對照心肺 ACWR 與同週恢復指標';
+            tlUi.tolSubtitle.textContent = `直接採用匯入之 Garmin Running Tolerance ${weeks.length} 週原生數據，對照心肺 ACWR 與同週恢復指標`;
           } else {
             const baseKmh = modelRes && Number.isFinite(modelRes.baseRunKmh) ? modelRes.baseRunKmh : 9.0;
             const paceSec = 3600 / baseKmh;
@@ -15090,10 +15147,21 @@
         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
 
+      function reloadTlPrefsFromStorage() {
+        Object.assign(tlPrefs, loadTlPrefs());
+        if (tlUi.sportScope) tlUi.sportScope.value = tlPrefs.sportScope;
+        if (tlUi.loadModel) tlUi.loadModel.value = tlPrefs.loadModel;
+        if (tlUi.genderFactor) tlUi.genderFactor.value = tlPrefs.gender;
+        if (tlUi.endDateMode) tlUi.endDateMode.value = tlPrefs.endDateMode;
+        if (tlUi.chartRange) tlUi.chartRange.value = tlPrefs.chartRange;
+        tlDirty = true;
+      }
+
       window.TrainingLoadModule = {
         sync: syncTl,
         syncIfNeeded: syncIfNeededTl,
         focusLoadChart: focusLoadChartTl,
+        reloadPrefs: reloadTlPrefsFromStorage,
         markDirty: () => { tlDirty = true; },
         isReady: () => !tlDirty && tlSyncedOnce,
         getReportText: getLoadReportText,
@@ -18094,6 +18162,7 @@
         sync: syncRd,
         syncIfNeeded: syncIfNeededRd,
         focusActivity: focusActivityRd,
+        reloadPrefs: () => { Object.assign(rdPrefs, loadRdPrefs()); if (rdUi && rdUi.heightCm && rdPrefs.heightCm) rdUi.heightCm.value = rdPrefs.heightCm; rdDirty = true; },
         markDirty: () => { rdDirty = true; },
         isReady: () => !rdDirty && rdSyncedOnce,
         getReportText: getDynamicsReportText,
@@ -19837,6 +19906,7 @@
         sync: syncDq,
         syncIfNeeded: syncIfNeededDq,
         focusActivity: focusActivityDq,
+        reloadPrefs: () => { Object.assign(dqPrefs, loadDqPrefs()); dqDirty = true; },
         markDirty: () => { dqDirty = true; },
         isReady: () => !dqDirty && dqSyncedOnce,
         getReportText: getQualityReportText,
@@ -21788,6 +21858,7 @@
         sync: syncEl,
         syncIfNeeded: syncIfNeededEl,
         focusActivity: focusActivityEl,
+        reloadPrefs: () => { Object.assign(elPrefs, loadElPrefs()); elDirty = true; },
         markDirty: () => { elDirty = true; },
         isReady: () => !elDirty && elSyncedOnce,
         getReportText: getElevationReportText,
@@ -23253,11 +23324,13 @@
           : healthState.daily.slice(0, 28);
         const pool = list.length >= 3 ? list : healthState.daily.slice(0, 28);
         const rhrs = pool.map((r) => r.rhr_bpm).filter((v) => Number.isFinite(v));
+        const sleepHrs = pool.map((r) => r.sleep_avg_hr_bpm).filter((v) => Number.isFinite(v));
         const hrvs = pool.map((r) => (Number.isFinite(r.hrv_night_ms) ? r.hrv_night_ms : r.hrv_7d_avg_ms)).filter((v) => Number.isFinite(v));
         const stresses = pool.map((r) => r.stress_avg).filter((v) => Number.isFinite(v));
         const bbs = pool.map((r) => r.bb_high).filter((v) => Number.isFinite(v));
         return {
           rhrMedian: medianOf(rhrs),
+          sleepHrMedian: medianOf(sleepHrs),
           hrvMedian: medianOf(hrvs),
           stressMedian: medianOf(stresses),
           bbHighMedian: medianOf(bbs),
@@ -23321,8 +23394,11 @@
           }
         }
 
-        // 2. 靜止心率 RHR 偏移
+        // 2. 靜止心率 RHR 偏移（若無獨立 RHR 欄位，則以同口徑「夜間均心率 vs 28日夜間均線」備援）
         const rhrDelta = Number.isFinite(rec.rhr_bpm) && base.rhrMedian !== null ? rec.rhr_bpm - base.rhrMedian : null;
+        const sleepHrDelta = rhrDelta === null && Number.isFinite(rec.sleep_avg_hr_bpm) && base.sleepHrMedian !== null
+          ? rec.sleep_avg_hr_bpm - base.sleepHrMedian
+          : null;
         if (rhrDelta !== null) {
           if (rhrDelta >= 3.5) {
             score -= 20;
@@ -23330,6 +23406,14 @@
           } else if (rhrDelta >= 2.0) {
             score -= 10;
             warnFlags.push(`靜止心率略升（+${rhrDelta.toFixed(0)} bpm）`);
+          }
+        } else if (sleepHrDelta !== null) {
+          if (sleepHrDelta >= 4.0) {
+            score -= 18;
+            redFlags.push(`夜間均心率 ${rec.sleep_avg_hr_bpm} bpm（高於均線 +${sleepHrDelta.toFixed(0)}）`);
+          } else if (sleepHrDelta >= 2.5) {
+            score -= 9;
+            warnFlags.push(`夜間均心率略升（+${sleepHrDelta.toFixed(0)} bpm）`);
           }
         }
 
@@ -24891,29 +24975,35 @@
       function evaluateFourDimRecovery(ctx) {
         const {
           recSnap, latestDay, rhrSum, tlSnap, lowBaseAcwr,
-          latestTolUtil, recentStrength48h, recentLongHike48h, recentLongBike48h, latestWtKg,
+          latestTolUtil, strengthRecovery, recentLongHike48h, recentLongBike48h, latestWtKg,
         } = ctx;
         const rec = (recSnap && recSnap.hasData && recSnap.rec) ? recSnap.rec : latestDay;
         const rhrBase = (recSnap && recSnap.base && Number.isFinite(recSnap.base.rhrMedian))
           ? recSnap.base.rhrMedian
           : (rhrSum ? (rhrSum.median28d || rhrSum.median7d) : null);
+        const sleepHrBase = (recSnap && recSnap.base && Number.isFinite(recSnap.base.sleepHrMedian))
+          ? recSnap.base.sleepHrMedian
+          : null;
 
-        // 1. 心肺恢復（靜止心率 RHR、短期/長期訓練負荷比 ACWR/TSB、夜間皮溫）
+        // 1. 心肺恢復（靜止心率 RHR／夜間均心率備援、短期/長期訓練負荷比 ACWR/TSB、夜間皮溫）
         let dCardio = {
           key: 'cardio', title: '1. 心肺恢復', level: 'nodata', state: '資料不足',
           pct: null, tone: 'slate', sub: '缺少靜止心率與訓練負荷資料，尚未確認心肺狀態',
           tags: [],
         };
         const hasRhr = rec && Number.isFinite(rec.rhr_bpm);
+        const hasSleepHrFallback = !hasRhr && rec && Number.isFinite(rec.sleep_avg_hr_bpm);
         const hasTemp = rec && Number.isFinite(rec.skin_temp_delta_c);
         const hasAcwr = tlSnap && Number.isFinite(tlSnap.acwr);
         const hasTsb = tlSnap && Number.isFinite(tlSnap.tsb);
-        if (hasRhr || hasAcwr || hasTemp) {
+        if (hasRhr || hasSleepHrFallback || hasAcwr || hasTemp) {
           const rhrDelta = hasRhr && Number.isFinite(rhrBase)
             ? (recSnap && Number.isFinite(recSnap.rhrDelta) ? recSnap.rhrDelta : (rec.rhr_bpm - rhrBase))
-            : null;
-          const rhrRed = rhrDelta !== null && rhrDelta >= 3.5;
-          const rhrWarn = !rhrRed && rhrDelta !== null && rhrDelta >= 2.0;
+            : (hasSleepHrFallback && Number.isFinite(sleepHrBase) ? (rec.sleep_avg_hr_bpm - sleepHrBase) : null);
+          const hrRedTh = hasRhr ? 3.5 : 4.0;
+          const hrWarnTh = hasRhr ? 2.0 : 2.5;
+          const rhrRed = rhrDelta !== null && rhrDelta >= hrRedTh;
+          const rhrWarn = !rhrRed && rhrDelta !== null && rhrDelta >= hrWarnTh;
           const tempRed = hasTemp && rec.skin_temp_delta_c >= 0.6;
           const tempWarn = !tempRed && hasTemp && rec.skin_temp_delta_c >= 0.5;
           const acwrRed = hasAcwr && tlSnap.acwr > 1.50 && !lowBaseAcwr;
@@ -24921,13 +25011,15 @@
           const tsbWarn = hasTsb && tlSnap.tsb <= -25;
 
           const parts = [];
+          const hrLabelName = hasRhr ? '靜止心率' : '夜間均心率';
           if (hasRhr) parts.push(`靜止心率 ${rec.rhr_bpm} bpm${rhrDelta !== null ? `（較基準 ${rhrDelta >= 0 ? '+' : ''}${Math.round(rhrDelta)}）` : ''}`);
+          else if (hasSleepHrFallback) parts.push(`夜間均心率 ${rec.sleep_avg_hr_bpm} bpm${rhrDelta !== null ? `（較基準 ${rhrDelta >= 0 ? '+' : ''}${Math.round(rhrDelta)}）` : ''}`);
           if (hasAcwr) parts.push(`負荷比 ${tlSnap.acwr.toFixed(2)}`);
           if (hasTemp && rec.skin_temp_delta_c >= 0.4) parts.push(`皮溫 +${rec.skin_temp_delta_c.toFixed(1)}°C`);
 
           const tags = [];
-          if (rhrRed) tags.push({ text: `靜止心率偏高 (+${Math.round(rhrDelta)} bpm)`, severity: 'low' });
-          else if (rhrWarn) tags.push({ text: `靜止心率略升 (+${Math.round(rhrDelta)} bpm)`, severity: 'caution' });
+          if (rhrRed) tags.push({ text: `${hrLabelName}偏高 (+${Math.round(rhrDelta)} bpm)`, severity: 'low' });
+          else if (rhrWarn) tags.push({ text: `${hrLabelName}略升 (+${Math.round(rhrDelta)} bpm)`, severity: 'caution' });
           if (tempRed) tags.push({ text: `夜間皮溫偏高 (+${rec.skin_temp_delta_c.toFixed(1)}°C)`, severity: 'low' });
           else if (tempWarn) tags.push({ text: `夜間皮溫略升 (+${rec.skin_temp_delta_c.toFixed(1)}°C)`, severity: 'caution' });
           if (acwrRed) tags.push({ text: `負荷比跳升 (${tlSnap.acwr.toFixed(2)})`, severity: 'low' });
@@ -24973,7 +25065,7 @@
         };
         const hrvVal = recSnap && recSnap.hrvVal !== null ? recSnap.hrvVal : (rec && Number.isFinite(rec.hrv_night_ms) ? rec.hrv_night_ms : null);
         const hrvLowBound = recSnap && recSnap.hrvLow !== null ? recSnap.hrvLow : (rec && Number.isFinite(rec.hrv_baseline_low) ? rec.hrv_baseline_low : null);
-        const hrvStatusStr = rec && rec.hrv_status ? String(rec.hrv_status) : '';
+        const hrvStatusStr = rec && (rec.hrv_status_label || rec.hrv_status) ? String(rec.hrv_status_label || rec.hrv_status) : '';
         const hrvStatusPoor = /低|不平衡|失衡|poor|low|unbalanced/i.test(hrvStatusStr);
         const hasSlpScore = rec && Number.isFinite(rec.sleep_score);
         const stressRef = recSnap && recSnap.prevRec && Number.isFinite(recSnap.prevRec.stress_avg)
@@ -25050,33 +25142,37 @@
           }
         }
 
-        // 3. 肌肉與骨骼（跑步衝擊耐受度、近 48h 肌力與長距離健行／騎乘；常態肌力歸類「需留意」而非「異常」）
+        // 3. 肌肉與骨骼（跑步衝擊耐受度、肌力漸進恢復曲線與長距離健行／騎乘；修復尾段自動解鎖）
+        const strRec = strengthRecovery && strengthRecovery.active ? strengthRecovery : null;
         let dMusc = {
           key: 'musc', title: '3. 肌肉與骨骼', level: 'nodata', state: '尚未評估',
           pct: null, tone: 'slate', sub: '無跑步耐受度與近期肌力／長程活動紀錄（請留意主觀痠痛）',
           tags: [],
         };
-        if (latestTolUtil !== null || recentStrength48h || recentLongHike48h || recentLongBike48h) {
+        if (latestTolUtil !== null || strRec || recentLongHike48h || recentLongBike48h) {
           const tolRed = latestTolUtil !== null && latestTolUtil > 100;
           const tolWarn = !tolRed && latestTolUtil !== null && latestTolUtil >= 85;
           const parts = [];
           if (latestTolUtil !== null) parts.push(`雙腿耐受使用 ${Math.round(latestTolUtil)}%`);
-          if (recentStrength48h) parts.push('48h 內有肌力訓練');
+          if (strRec) parts.push(strRec.label);
           if (recentLongHike48h) parts.push('48h 內有長程健行');
           if (recentLongBike48h) parts.push('48h 內有長距離騎乘');
+
+          let recPct = latestTolUtil !== null ? clampNum(Math.round(105 - latestTolUtil * 0.6), 20, 95) : 90;
+          if (strRec) recPct -= strRec.muscPenalty;
+          if (recentLongHike48h) recPct -= 26;
+          if (recentLongBike48h) recPct -= 18;
+          recPct = clampNum(Math.round(recPct), 18, 96);
+
+          // 尾段解鎖：當肌力修復進度 >= 75% 或計算後肌肉骨骼恢復度仍 >= 75%，不再強制掛「需留意」鎖死恢復日上限
+          const strNeedsCaution = Boolean(strRec && strRec.progressPct < 75 && recPct < 75);
 
           const tags = [];
           if (tolRed) tags.push({ text: `雙腿衝擊超載 (${Math.round(latestTolUtil)}%)`, severity: 'low' });
           else if (tolWarn) tags.push({ text: `雙腿負荷接近上限 (${Math.round(latestTolUtil)}%)`, severity: 'caution' });
-          if (recentStrength48h) tags.push({ text: '48h 內有肌力訓練', severity: 'caution' });
+          if (strNeedsCaution) tags.push({ text: strRec.label, severity: 'caution' });
           if (recentLongHike48h) tags.push({ text: '48h 內有長程健行', severity: 'caution' });
           if (recentLongBike48h) tags.push({ text: '48h 內有長程騎乘', severity: 'caution' });
-
-          let recPct = latestTolUtil !== null ? clampNum(Math.round(105 - latestTolUtil * 0.6), 20, 95) : 90;
-          if (recentStrength48h) recPct -= 22;
-          if (recentLongHike48h) recPct -= 26;
-          if (recentLongBike48h) recPct -= 18;
-          recPct = clampNum(Math.round(recPct), 18, 96);
 
           if (tolRed) {
             dMusc = {
@@ -25085,18 +25181,18 @@
               sub: `${parts.join(' · ')}，下肢落地衝擊超載，建議改採低衝擊交叉訓練`,
               tags,
             };
-          } else if (tolWarn || recentStrength48h || recentLongHike48h || recentLongBike48h) {
+          } else if (tolWarn || strNeedsCaution || recentLongHike48h || recentLongBike48h) {
             dMusc = {
               key: 'musc', title: '3. 肌肉與骨骼', level: 'caution', state: '需留意',
-              pct: clampNum(recPct, 48, 68), tone: 'amber',
+              pct: clampNum(recPct, 48, 74), tone: 'amber',
               sub: `${parts.join(' · ')}，肌群仍在修復期，避免疊加高衝擊課表`,
               tags,
             };
           } else {
             dMusc = {
               key: 'musc', title: '3. 肌肉與骨骼', level: 'good', state: '良好',
-              pct: Math.max(80, recPct), tone: 'green',
-              sub: `${parts.join(' · ')}，下肢承受餘裕充足`,
+              pct: strRec ? Math.max(75, recPct) : Math.max(80, recPct), tone: 'green',
+              sub: strRec ? `${parts.join(' · ')}，修復已入尾聲，下肢承受餘裕充足` : `${parts.join(' · ')}，下肢承受餘裕充足`,
               tags: [],
             };
           }
@@ -25312,23 +25408,156 @@
           pairedDays: Math.max(mindfulHrvCnt, mindfulSlpCnt),
         };
 
-        // 近 48 小時肌力疲勞旗標（採最新健康日與最新活動日之較新者，避免連續休息多日後仍滯留疲勞標籤）
-        const fatigueRefMs = Number.isFinite(refNowMs) ? refNowMs : latestActMs;
-        let recentStrength48h = false;
-        if (fatigueRefMs !== null && map.strength.latestDate) {
-          const sMs = parseIsoMs(map.strength.latestDate);
-          if (sMs !== null && (fatigueRefMs - sMs) / DAY <= 2) recentStrength48h = true;
-        }
-        map._recentStrength48h = recentStrength48h;
+        // V55 肌力訓練漸進恢復曲線：依最近一次肌力「實際結束時間（start_time_local + 計時）」與負荷計算指數平滑衰減
+        const strengthRec = computeStrengthRecoveryCurve(summaries, refNowMs, latestActMs, dailyList);
+        map._strengthRecovery = strengthRec;
+        map._recentStrength48h = strengthRec.active;
         map._rangeKey = rangeKey || 'all';
         return map;
+      }
+
+      function parseLocalDateTimeMs(tsStr, dateFallbackStr, defaultHour) {
+        const s = String(tsStr || '').trim();
+        const mFull = s.match(/^(\d{4})-(\d{2})-(\d{2})[T\s](\d{2}):(\d{2})(?::(\d{2})(?:\.(\d+))?)?/);
+        if (mFull) {
+          return new Date(
+            Number(mFull[1]),
+            Number(mFull[2]) - 1,
+            Number(mFull[3]),
+            Number(mFull[4]),
+            Number(mFull[5]),
+            Number(mFull[6] || 0)
+          ).getTime();
+        }
+        const dStr = String(dateFallbackStr || s).trim();
+        const mDate = dStr.match(/^(\d{4})-(\d{2})-(\d{2})/);
+        if (mDate) {
+          return new Date(Number(mDate[1]), Number(mDate[2]) - 1, Number(mDate[3]), defaultHour ?? 12, 0, 0).getTime();
+        }
+        return null;
+      }
+
+      function resolveReferenceNowEpochMs(summaries, dailyList, refNowMs) {
+        let latestActEndEpoch = null;
+        if (Array.isArray(summaries)) {
+          for (let i = 0; i < summaries.length; i++) {
+            const s = summaries[i];
+            const stMs = parseLocalDateTimeMs(s.start_time_local, s.date_local, 12);
+            if (stMs === null) continue;
+            const tSec = parseFloat(s.timer_time_sec);
+            const eSec = parseFloat(s.elapsed_time_sec);
+            const durSec = Number.isFinite(tSec) && tSec > 0 ? tSec : (Number.isFinite(eSec) && eSec > 0 ? eSec : 0);
+            const endMs = stMs + durSec * 1000;
+            if (latestActEndEpoch === null || endMs > latestActEndEpoch) latestActEndEpoch = endMs;
+          }
+        }
+        let latestHealthEpoch = null;
+        if (Array.isArray(dailyList) && dailyList.length > 0 && dailyList[0] && dailyList[0].date) {
+          const d0 = dailyList[0];
+          const wm = String(d0.waketime_str || '').match(/^(\d{1,2}):(\d{2})/);
+          const md = String(d0.date).match(/^(\d{4})-(\d{2})-(\d{2})/);
+          if (md) {
+            latestHealthEpoch = wm
+              ? new Date(Number(md[1]), Number(md[2]) - 1, Number(md[3]), Number(wm[1]), Number(wm[2]), 0).getTime()
+              : new Date(Number(md[1]), Number(md[2]) - 1, Number(md[3]), 9, 0, 0).getTime();
+          }
+        }
+        const dataAnchor = Math.max(latestActEndEpoch || 0, latestHealthEpoch || 0);
+        const wallNow = Date.now();
+        if (dataAnchor > 0) {
+          // 若資料基準日落在當下真實時間 48 小時內，直接採用即時時鐘推進漸進修復曲線；若檢視歷史舊備份則釘住當時最新事件時間
+          if (wallNow >= dataAnchor && wallNow - dataAnchor <= 48 * 3600000) {
+            return wallNow;
+          }
+          return dataAnchor;
+        }
+        if (Number.isFinite(refNowMs)) {
+          const iso = msToIso(refNowMs);
+          return parseLocalDateTimeMs('', iso, 12) || wallNow;
+        }
+        return wallNow;
+      }
+
+      function computeStrengthRecoveryCurve(summaries, refNowMs, latestActMs, dailyList) {
+        const empty = {
+          active: false,
+          r: 0,
+          progressPct: 100,
+          elapsedHours: null,
+          tRecHours: null,
+          muscPenalty: 0,
+          heroPenalty: 0,
+          label: '',
+          latestEndIso: '',
+        };
+        if (!Array.isArray(summaries) || summaries.length === 0) return empty;
+
+        const tNow = resolveReferenceNowEpochMs(summaries, dailyList, Number.isFinite(refNowMs) ? refNowMs : latestActMs);
+        let bestRow = null;
+        let bestEndMs = null;
+
+        for (let i = 0; i < summaries.length; i++) {
+          const s = summaries[i];
+          if (classifySportCategory(s) !== 'strength') continue;
+          const stMs = parseLocalDateTimeMs(s.start_time_local, s.date_local, 12);
+          if (stMs === null) continue;
+          const tSec = parseFloat(s.timer_time_sec);
+          const eSec = parseFloat(s.elapsed_time_sec);
+          const durSec = Number.isFinite(tSec) && tSec > 0 ? tSec : (Number.isFinite(eSec) && eSec > 0 ? eSec : 1800);
+          const endMs = stMs + durSec * 1000;
+          if (bestEndMs === null || endMs > bestEndMs) {
+            bestEndMs = endMs;
+            bestRow = { row: s, durSec };
+          }
+        }
+        if (!bestRow || bestEndMs === null) return empty;
+
+        const elapsedHours = Math.max(0, (tNow - bestEndMs) / 3600000);
+        if (elapsedHours > 72) return empty;
+
+        const durMin = bestRow.durSec / 60;
+        const hrP = resolveOverviewHrParams(summaries, null);
+        const loadObj = computeSingleActivityLoadOv(bestRow.row, hrP, rankState.gender, null, 'TRIMP');
+        const loadVal = Number.isFinite(loadObj.load) && loadObj.load > 0 ? loadObj.load : durMin * 0.85;
+        const anaTe = parseFloat(bestRow.row.anaerobic_te) || 0;
+
+        // 動態恢復時間窗 T_rec：輕量 (<30m 且 TRIMP<35 且無氧TE<2.0) 為 24–30h；中高負荷為 36–48h
+        let tRecHours;
+        if (durMin < 30 && loadVal < 35 && anaTe < 2.0) {
+          const u = clampNum(Math.max(durMin / 30, loadVal / 35), 0, 1);
+          tRecHours = 24 + 6 * u;
+        } else {
+          const v = clampNum(Math.max((durMin - 30) / 45, (loadVal - 35) / 55, (anaTe - 1.5) / 2.5), 0, 1);
+          tRecHours = 36 + 12 * v;
+        }
+
+        if (elapsedHours >= tRecHours) return empty;
+        const k = 3;
+        const rRaw = Math.exp(-k * (elapsedHours / tRecHours));
+        if (rRaw < 0.05) return empty;
+
+        const progressPct = clampNum(Math.round((1 - rRaw) * 100), 1, 99);
+        const muscPenalty = Math.round(22 * rRaw);
+        const heroPenalty = Math.round(5 * rRaw);
+        const label = `肌力修復中・約 ${progressPct}%`;
+
+        return {
+          active: true,
+          r: rRaw,
+          progressPct,
+          elapsedHours,
+          tRecHours,
+          muscPenalty,
+          heroPenalty,
+          label,
+        };
       }
 
       function renderSportStripWithRange() {
         const inp = rankState.lastSportStripInputs;
         if (!inp) return;
         const rk = rankState.sportStripRange || 'all';
-        const statsMap = computeSportStripStats(inp.summaries, inp.dailyList, inp.latestActMs, rk);
+        const statsMap = computeSportStripStats(inp.summaries, inp.dailyList, inp.latestActMs, rk, inp.refNowMs);
         renderSportStrip(statsMap);
       }
 
@@ -25516,7 +25745,11 @@
         if (st.count === 0) {
           insight = `${rangeLabel}內尚無「${sp.label}」紀錄。可切換上方時間區間檢視歷史全部，或匯入對應 Garmin 活動後自動整合統計。`;
         } else if (key === 'strength') {
-          insight = `補強判讀：肌力訓練均心率偏低（約 ${avgHrStr}），純看有氧負荷容易低估肌肉微損傷；本系統已將肌力獨立追蹤（近 28 天 ${st.d28Count} 次），並在近 48 小時有安排肌力時於狀態判斷中提醒神經肌肉疲勞。`;
+          const sr = statsMap._strengthRecovery;
+          const srNote = sr && sr.active
+            ? `目前處於「${sr.label}」（距收操約 ${sr.elapsedHours.toFixed(1)}h／動態恢復窗 ${Math.round(sr.tRecHours)}h）`
+            : '最近一次肌力課表已完成漸進恢復';
+          insight = `補強判讀：肌力訓練均心率偏低（約 ${avgHrStr}），純看有氧負荷容易低估肌肉微損傷；本系統獨立追蹤肌力（近 28 天 ${st.d28Count} 次），並依實際收操時間與課表負荷（輕量 24–30h、中高負荷 36–48h）計算指數平滑恢復曲線——${srNote}。`;
         } else if (key === 'walking') {
           insight = `補強判讀：步行歸類為「低衝擊動態恢復」，已納入 80/20 強度配比的輕鬆恢復區，且完全排除於跑步耐受度與 VDOT 計算之外，不干擾跑力評估。步數依實測步頻與時間（或距離 0.72m/步）估算。`;
         } else if (key === 'breathwork' || key === 'meditation') {
@@ -26302,6 +26535,9 @@
           jumpBtns.push({ target: 'analysis', label: '定位這場心率區間' });
           jumpBtns.push({ target: 'decoupling', label: '定位這場心率漂移' });
           jumpBtns.push({ target: 'dynamics', label: '定位這場跑姿分析' });
+          if (p.ascM !== null && p.ascM >= 50) {
+            jumpBtns.push({ target: 'elevation', label: '定位這場地形爬升' });
+          }
           jumpBtns.push({ target: 'load', label: '看負荷趨勢圖' });
           jumpBtns.push({ target: 'quality', label: '檢核這場數據品質' });
         } else if (p.cat === 'cycling' || p.cat === 'hiking' || p.cat === 'walking') {
@@ -26526,7 +26762,7 @@
           tlSnap,
           lowBaseAcwr,
           latestTolUtil,
-          recentStrength48h: sportStatsMap._recentStrength48h,
+          strengthRecovery: sportStatsMap._strengthRecovery,
           recentLongHike48h,
           recentLongBike48h,
           latestWtKg,
@@ -26571,9 +26807,10 @@
             scoreSteps.push('雙腿偏緊 -8');
           }
         }
-        if (sportStatsMap._recentStrength48h) {
-          heroScore -= 5;
-          scoreSteps.push('48h 肌力修復 -5');
+        if (sportStatsMap._strengthRecovery && sportStatsMap._strengthRecovery.active && sportStatsMap._strengthRecovery.heroPenalty > 0) {
+          const spen = sportStatsMap._strengthRecovery.heroPenalty;
+          heroScore -= spen;
+          scoreSteps.push(`${sportStatsMap._strengthRecovery.label} -${spen}`);
         }
         if (recentLongHike48h) {
           heroScore -= 8;
@@ -26759,7 +26996,7 @@
         const todayReviewReportLine = renderTodayActivityReview(todayBundle, heroTier, hBadgePre, latestWtKg);
 
         // 渲染各項運動與恢復總覽（支援 30 天 / 90 天 / 歷史全部即時切換，主狀態閘門仍依完整歷史判定）
-        rankState.lastSportStripInputs = { summaries, dailyList, latestActMs };
+        rankState.lastSportStripInputs = { summaries, dailyList, latestActMs, refNowMs };
         renderSportStripWithRange();
 
         // =====================================================================
@@ -27598,14 +27835,25 @@
           });
         }
         if (actions.length < 2) {
-          actions.push({
-            prio: '持續保持',
-            tone: 'green',
-            title: '目前節奏非常理想，穩穩推進下一階段目標',
-            desc: '你的體力、恢復與運動量目前沒有明顯紅燈，可以維持每週 3 到 4 次規律練習，並偶爾安排一次 5 公里平路測驗來更新你的最新實力。',
-            target: 'analysis',
-            btnText: '查看配速與完賽目標',
-          });
+          if (heroReds.length === 0 && heroTier !== 'rest' && heroTier !== 'easy') {
+            actions.push({
+              prio: '持續保持',
+              tone: 'green',
+              title: '目前節奏非常理想，穩穩推進下一階段目標',
+              desc: '你的體力、恢復與運動量目前沒有明顯紅燈，可以維持每週 3 到 4 次規律練習，並偶爾安排一次 5 公里平路測驗來更新你的最新實力。',
+              target: 'analysis',
+              btnText: '查看配速與完賽目標',
+            });
+          } else {
+            actions.push({
+              prio: '恢復配套',
+              tone: 'amber',
+              title: '搭配充足水分、優質蛋白質與輕緩伸展加速回血',
+              desc: '今日身體處於修復階段，白天留意分次補水與均衡碳水蛋白質，睡前減少藍光刺激，有助明晨 HRV 與身體電量更快彈回穩定區間。',
+              target: 'import',
+              btnText: '檢視近期睡眠與健康紀錄',
+            });
+          }
         }
         if (readyCount < 6 && hasActivities && actions.length < 4) {
           actions.push({
@@ -28053,6 +28301,8 @@
       const icuUi = {
         section: document.getElementById('icuSyncSection'),
         statusPill: document.getElementById('icuStatusPill'),
+        btnToggleSettings: document.getElementById('icuBtnToggleSettings'),
+        settingsDrawer: document.getElementById('icuSettingsDrawer'),
         btnToggleGuide: document.getElementById('icuBtnToggleGuide'),
         guideToggleText: document.getElementById('icuGuideToggleText'),
         guideBox: document.getElementById('icuGuideBox'),
@@ -28363,31 +28613,49 @@
           error: 'bg-rose-50 border-rose-200 text-rose-900',
           info: 'bg-sky-50 border-sky-200 text-sky-900',
         };
-        icuUi.resultBanner.className = `rounded-lg border px-3.5 py-2.5 text-xs leading-relaxed ${clsMap[tone] || clsMap.info}`;
+        icuUi.resultBanner.className = `mx-5 my-3 rounded-lg border px-3.5 py-2.5 text-xs leading-relaxed ${clsMap[tone] || clsMap.info}`;
         icuUi.resultBanner.textContent = text;
         icuUi.resultBanner.classList.remove('hidden');
+      }
+
+      function expandIcuSettingsDrawer() {
+        if (!icuUi.settingsDrawer) return;
+        icuUi.settingsDrawer.classList.remove('hidden');
+        if (icuUi.btnToggleSettings) {
+          icuUi.btnToggleSettings.setAttribute('aria-expanded', 'true');
+          const lbl = icuUi.btnToggleSettings.querySelector('.collapse-label');
+          if (lbl) lbl.textContent = icuUi.btnToggleSettings.getAttribute('data-collapse-close') || '收合設定';
+          const chev = icuUi.btnToggleSettings.querySelector('.collapse-chevron');
+          if (chev) chev.classList.add('rotate-180');
+        }
       }
 
       function refreshIcuUiState() {
         const hasKey = Boolean(String(icuPrefs.apiKey || '').trim());
         if (icuUi.apiKey && document.activeElement !== icuUi.apiKey) icuUi.apiKey.value = icuPrefs.apiKey || '';
         if (icuUi.athleteId && document.activeElement !== icuUi.athleteId) icuUi.athleteId.value = icuPrefs.athleteId || '';
-        if (icuUi.daysRange) icuUi.daysRange.value = String(icuPrefs.days || 30);
+        if (icuUi.daysRange) {
+          const dStr = String(icuPrefs.days || 30);
+          icuUi.daysRange.value = ['14', '30', '60', '90', '180', '365'].includes(dStr) ? dStr : '30';
+        }
         if (icuUi.syncDetails) icuUi.syncDetails.checked = icuPrefs.syncDetails !== false;
         if (icuUi.syncWellness) icuUi.syncWellness.checked = icuPrefs.syncWellness !== false;
 
         if (icuUi.statusPill) {
           if (icuSyncRunning) {
             icuUi.statusPill.textContent = '同步中...';
+            icuUi.statusPill.removeAttribute('title');
             icuUi.statusPill.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-900 border border-amber-300';
           } else if (hasKey) {
-            const label = icuPrefs.athleteName
-              ? `已連結：${icuPrefs.athleteName}${icuPrefs.resolvedAthleteId ? ` (${icuPrefs.resolvedAthleteId})` : ''}`
-              : '已儲存 API Key（可一鍵同步）';
-            icuUi.statusPill.textContent = label;
+            const detailTip = icuPrefs.athleteName
+              ? `已連線帳號：${icuPrefs.athleteName}${icuPrefs.resolvedAthleteId ? ` (${icuPrefs.resolvedAthleteId})` : ''}`
+              : '已儲存 API Key';
+            icuUi.statusPill.textContent = '已連線';
+            icuUi.statusPill.title = detailTip;
             icuUi.statusPill.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 border border-emerald-300';
           } else {
-            icuUi.statusPill.textContent = '尚未設定金鑰';
+            icuUi.statusPill.textContent = '尚未設定';
+            icuUi.statusPill.removeAttribute('title');
             icuUi.statusPill.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white text-slate-600 border border-slate-200';
           }
         }
@@ -28416,7 +28684,9 @@
       async function testConnection() {
         readInputsIntoPrefs();
         if (!icuPrefs.apiKey) {
-          showIcuBanner('warn', '請先貼上 Intervals.icu 的個人 API Key。');
+          expandIcuSettingsDrawer();
+          showIcuBanner('warn', '請先於下方設定區貼上 Intervals.icu API Key。');
+          if (icuUi.apiKey) setTimeout(() => icuUi.apiKey.focus(), 60);
           return;
         }
         icuSyncRunning = true;
@@ -28428,7 +28698,7 @@
           icuPrefs.resolvedAthleteId = ath.id || '';
           if (!icuPrefs.athleteId && ath.id) icuPrefs.athleteId = ath.id;
           saveIcuPrefs();
-          showIcuBanner('success', `連線成功！已認證帳號：${icuPrefs.athleteName}（ID: ${ath.id || '--'}）。你可以直接按「立即一鍵同步」拉取資料。`);
+          showIcuBanner('success', `連線成功！已認證帳號：${icuPrefs.athleteName}（ID: ${ath.id || '--'}）。可直接點擊「立即同步」拉取資料。`);
           showToast(`Intervals.icu 連線成功（${icuPrefs.athleteName}）`, 'success');
         } catch (err) {
           const msg = err && err.message ? err.message : String(err);
@@ -28444,8 +28714,10 @@
         if (icuSyncRunning) return;
         readInputsIntoPrefs();
         if (!icuPrefs.apiKey) {
-          showIcuBanner('warn', '請先輸入 Intervals.icu API Key 後再執行同步。');
-          showToast('請先輸入 Intervals.icu API Key。', 'warn');
+          expandIcuSettingsDrawer();
+          showIcuBanner('warn', '尚未填寫連線資料，已為您展開設定區，請貼上 Intervals.icu API Key 後再按「立即同步」。');
+          showToast('請先填寫 Intervals.icu API Key。', 'warn');
+          if (icuUi.apiKey) setTimeout(() => icuUi.apiKey.focus(), 80);
           return;
         }
 
@@ -28645,9 +28917,10 @@
         if (window.RunningZoneModule && typeof window.RunningZoneModule.switchTab === 'function') {
           window.RunningZoneModule.switchTab('import');
         }
+        expandIcuSettingsDrawer();
         if (!hasKey && icuUi.guideBox) {
           icuUi.guideBox.classList.remove('hidden');
-          if (icuUi.guideToggleText) icuUi.guideToggleText.textContent = '收合手機 3 步驟綁定教學';
+          if (icuUi.guideToggleText) icuUi.guideToggleText.textContent = '收合教學';
         }
         if (icuUi.section) {
           icuUi.section.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -28663,7 +28936,7 @@
             const willOpen = icuUi.guideBox.classList.contains('hidden');
             icuUi.guideBox.classList.toggle('hidden', !willOpen);
             if (icuUi.guideToggleText) {
-              icuUi.guideToggleText.textContent = willOpen ? '收合手機 3 步驟綁定教學' : '展開手機 3 步驟綁定教學';
+              icuUi.guideToggleText.textContent = willOpen ? '收合教學' : '展開教學';
             }
           });
         }
@@ -28693,7 +28966,7 @@
             saveIcuPrefs();
             if (icuUi.apiKey) icuUi.apiKey.value = '';
             if (icuUi.athleteId) icuUi.athleteId.value = '';
-            showIcuBanner('info', '已清除本機儲存的 Intervals.icu 金鑰（既已同步進本機的運動與健康紀錄不受影響）。');
+            showIcuBanner('info', '已清除本機儲存的 Intervals.icu 連線設定（既已同步進本機的運動與健康紀錄不受影響）。');
             refreshIcuUiState();
           });
         }
@@ -28732,10 +29005,19 @@
       bindIcuEvents();
       refreshIcuUiState();
 
+      function reloadIcuPrefsFromStorage() {
+        try {
+          const raw = localStorage.getItem(ICU_PREFS_KEY);
+          if (raw) Object.assign(icuPrefs, JSON.parse(raw));
+        } catch (e) {}
+        refreshIcuUiState();
+      }
+
       window.IntervalsSyncModule = {
         syncNow: runIntervalsSync,
         testConnection,
         openOrQuickSync,
+        reloadPrefs: reloadIcuPrefsFromStorage,
         isConfigured: () => Boolean(String(icuPrefs.apiKey || '').trim()),
       };
     })();
@@ -28775,6 +29057,8 @@
       const gapiUi = {
         section: document.getElementById('gapiSyncSection'),
         statusPill: document.getElementById('gapiStatusPill'),
+        btnToggleSettings: document.getElementById('gapiBtnToggleSettings'),
+        settingsDrawer: document.getElementById('gapiSettingsDrawer'),
         btnToggleGuide: document.getElementById('gapiBtnToggleGuide'),
         guideToggleText: document.getElementById('gapiGuideToggleText'),
         guideBox: document.getElementById('gapiGuideBox'),
@@ -29016,11 +29300,23 @@
           success: 'bg-emerald-50 border-emerald-200 text-emerald-900',
           warn: 'bg-amber-50 border-amber-200 text-amber-900',
           error: 'bg-rose-50 border-rose-200 text-rose-900',
-          info: 'bg-indigo-50 border-indigo-200 text-indigo-900',
+          info: 'bg-sky-50 border-sky-200 text-sky-900',
         };
-        gapiUi.resultBanner.className = `rounded-lg border px-3.5 py-2.5 text-xs leading-relaxed ${clsMap[tone] || clsMap.info}`;
+        gapiUi.resultBanner.className = `mx-5 my-3 rounded-lg border px-3.5 py-2.5 text-xs leading-relaxed ${clsMap[tone] || clsMap.info}`;
         gapiUi.resultBanner.textContent = text;
         gapiUi.resultBanner.classList.remove('hidden');
+      }
+
+      function expandGapiSettingsDrawer() {
+        if (!gapiUi.settingsDrawer) return;
+        gapiUi.settingsDrawer.classList.remove('hidden');
+        if (gapiUi.btnToggleSettings) {
+          gapiUi.btnToggleSettings.setAttribute('aria-expanded', 'true');
+          const lbl = gapiUi.btnToggleSettings.querySelector('.collapse-label');
+          if (lbl) lbl.textContent = gapiUi.btnToggleSettings.getAttribute('data-collapse-close') || '收合設定';
+          const chev = gapiUi.btnToggleSettings.querySelector('.collapse-chevron');
+          if (chev) chev.classList.add('rotate-180');
+        }
       }
 
       function readGapiInputsIntoPrefs() {
@@ -29040,21 +29336,25 @@
         if (gapiUi.proxySecret && document.activeElement !== gapiUi.proxySecret) gapiUi.proxySecret.value = gapiPrefs.proxySecret || '';
         if (gapiUi.apiKey && document.activeElement !== gapiUi.apiKey) gapiUi.apiKey.value = gapiPrefs.apiKey || '';
         if (gapiUi.region) gapiUi.region.value = gapiPrefs.region === 'cn' ? 'cn' : 'global';
-        if (gapiUi.daysRange) gapiUi.daysRange.value = String(gapiPrefs.days || 30);
+        if (gapiUi.daysRange) {
+          const dStr = String(gapiPrefs.days || 30);
+          gapiUi.daysRange.value = ['14', '30', '60', '90', '180', '365'].includes(dStr) ? dStr : '30';
+        }
         if (gapiUi.syncFit) gapiUi.syncFit.checked = gapiPrefs.syncFit !== false;
         if (gapiUi.syncHealth) gapiUi.syncHealth.checked = gapiPrefs.syncHealth !== false;
 
         if (gapiUi.statusPill) {
           if (gapiSyncRunning) {
-            gapiUi.statusPill.textContent = 'Garmin 同步中...';
+            gapiUi.statusPill.textContent = '同步中...';
+            gapiUi.statusPill.removeAttribute('title');
             gapiUi.statusPill.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-900 border border-amber-300';
           } else if (hasUrl) {
-            gapiUi.statusPill.textContent = gapiPrefs.serverKeyDetected
-              ? '已連結（Worker 託管金鑰）'
-              : '已設定 Worker（可一鍵同步）';
-            gapiUi.statusPill.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-100 text-indigo-800 border border-indigo-300';
+            gapiUi.statusPill.textContent = '已連線';
+            gapiUi.statusPill.title = gapiPrefs.serverKeyDetected ? '已連線（Worker 託管金鑰）' : '已設定私人 Worker 網址';
+            gapiUi.statusPill.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 border border-emerald-300';
           } else {
-            gapiUi.statusPill.textContent = '尚未設定 Worker';
+            gapiUi.statusPill.textContent = '尚未設定';
+            gapiUi.statusPill.removeAttribute('title');
             gapiUi.statusPill.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white text-slate-600 border border-slate-200';
           }
         }
@@ -29074,7 +29374,9 @@
       async function testGarminWorkerConnection() {
         readGapiInputsIntoPrefs();
         if (!cleanWorkerBase(gapiPrefs.workerUrl)) {
-          showGapiBanner('warn', '請先貼入你的私人 Cloudflare Worker 網址（例如 https://garmin-personal-proxy.xxx.workers.dev）。');
+          expandGapiSettingsDrawer();
+          showGapiBanner('warn', '請先於下方設定區貼入私人 Cloudflare Worker 網址（例如 https://garmin-personal-proxy.xxx.workers.dev）。');
+          if (gapiUi.workerUrl) setTimeout(() => gapiUi.workerUrl.focus(), 60);
           return;
         }
         gapiSyncRunning = true;
@@ -29107,8 +29409,10 @@
         if (gapiSyncRunning) return;
         readGapiInputsIntoPrefs();
         if (!cleanWorkerBase(gapiPrefs.workerUrl)) {
-          showGapiBanner('warn', '請先填入私人 Cloudflare Worker 網址後再同步。');
-          showToast('請先填入私人 Cloudflare Worker 網址。', 'warn');
+          expandGapiSettingsDrawer();
+          showGapiBanner('warn', '尚未填寫連線資料，已為您展開設定區，請填入私人 Cloudflare Worker 網址後再按「立即同步」。');
+          showToast('請先填寫私人 Cloudflare Worker 網址。', 'warn');
+          if (gapiUi.workerUrl) setTimeout(() => gapiUi.workerUrl.focus(), 80);
           return;
         }
 
@@ -29234,9 +29538,9 @@
             const bbReports = [];
             const weightList = [];
 
-            // (a) 每日摘要（60 天一段）
+            // (a) 每日摘要（28 天一段；若批次端點無回應則對近期逐日退回單日摘要）
             setDualProg(74, '3/3 同步每日摘要（靜止心率、壓力、能量、卡路里）...');
-            const dailyChunks = buildDateChunks(totalDays, 60);
+            const dailyChunks = buildDateChunks(totalDays, 28);
             for (const ch of dailyChunks) {
               try {
                 const res = await workerFetchWithRetry(`/api/usersummary-service/v2/dailysummaries?startDate=${ch.startDate}&endDate=${ch.endDate}`, false);
@@ -29244,6 +29548,17 @@
                 else if (res && Array.isArray(res.dailySummaries)) dailySummaries.push(...res.dailySummaries);
               } catch (e) {}
               await sleepMs(100);
+            }
+            if (dailySummaries.length === 0) {
+              const probeDays = Math.min(14, totalDays);
+              for (let d = 0; d < probeDays; d++) {
+                try {
+                  const dt = shiftIsoDateLocal(-d);
+                  const res = await workerFetchWithRetry(`/api/usersummary-service/usersummary/daily?calendarDate=${dt}`, false);
+                  if (res && typeof res === 'object') dailySummaries.push(res);
+                } catch (e) {}
+                await sleepMs(80);
+              }
             }
 
             // (b) 睡眠摘要（28 天一段；若端點無資料則對最近 7 天逐日退回 dailySleep）
@@ -29362,9 +29677,10 @@
         if (window.RunningZoneModule && typeof window.RunningZoneModule.switchTab === 'function') {
           window.RunningZoneModule.switchTab('import');
         }
+        expandGapiSettingsDrawer();
         if (!hasUrl && gapiUi.guideBox) {
           gapiUi.guideBox.classList.remove('hidden');
-          if (gapiUi.guideToggleText) gapiUi.guideToggleText.textContent = '收合 Worker 程式碼與部署教學';
+          if (gapiUi.guideToggleText) gapiUi.guideToggleText.textContent = '收合教學';
         }
         if (gapiUi.section) {
           gapiUi.section.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -29380,7 +29696,7 @@
             const willOpen = gapiUi.guideBox.classList.contains('hidden');
             gapiUi.guideBox.classList.toggle('hidden', !willOpen);
             if (gapiUi.guideToggleText) {
-              gapiUi.guideToggleText.textContent = willOpen ? '收合 Worker 程式碼與部署教學' : '展開 Worker 程式碼與部署教學';
+              gapiUi.guideToggleText.textContent = willOpen ? '收合教學' : '展開教學';
             }
           });
         }
@@ -29462,10 +29778,19 @@
       bindGapiEvents();
       refreshGapiUiState();
 
+      function reloadGapiPrefsFromStorage() {
+        try {
+          const raw = localStorage.getItem(GAPI_PREFS_KEY);
+          if (raw) Object.assign(gapiPrefs, JSON.parse(raw));
+        } catch (e) {}
+        refreshGapiUiState();
+      }
+
       window.GarminPersonalApiModule = {
         syncNow: runGarminPersonalSync,
         testConnection: testGarminWorkerConnection,
         openOrQuickSync,
+        reloadPrefs: reloadGapiPrefsFromStorage,
         isConfigured: () => Boolean(cleanWorkerBase(gapiPrefs.workerUrl)),
       };
     })();
@@ -29990,7 +30315,7 @@
 
     // 全域統一清單展開 / 收合控制器
     (function initGlobalCollapsibleDrawers() {
-      // 頂部主標題版本號（V54）更新歷程抽屜切換
+      // 頂部主標題版本號（V55）更新歷程抽屜切換
       const btnVerLog = document.getElementById('btnVersionChangelog');
       const verDrawer = document.getElementById('versionChangelogDrawer');
       const verChev = document.getElementById('versionChangelogChevron');
@@ -30679,6 +31004,7 @@
 
       const bkUi = {
         chkDetails: document.getElementById('chkBackupIncludeDetails'),
+        chkGzip: document.getElementById('chkBackupGzip'),
         chkSecrets: document.getElementById('chkBackupIncludeSecrets'),
         btnExport: document.getElementById('btnExportSnapshot'),
         btnImport: document.getElementById('btnImportSnapshot'),
@@ -30734,7 +31060,7 @@
             format: SNAPSHOT_FORMAT,
             version: SNAPSHOT_VERSION,
             app: 'Garmin運動數據分析',
-            appVersion: 'v54',
+            appVersion: 'v55',
             exportedAt: new Date().toISOString(),
             includeDetails,
             includeSecrets,
@@ -30751,13 +31077,42 @@
           };
 
           if (typeof setGlobalAsyncProgress === 'function') {
-            setGlobalAsyncProgress('backup', true, '正在產生備份檔案...', 88);
+            setGlobalAsyncProgress('backup', true, '正在分段打包備份資料...', 88);
           }
-          const jsonText = JSON.stringify(payload);
-          const blob = new Blob([jsonText], { type: 'application/json;charset=utf-8' });
+          // 分段組裝 JSON Blob，徹底避免巨量逐秒明細觸發 V8 單一字串長度上限 (512M chars)
+          const headerMeta = Object.assign({}, payload);
+          delete headerMeta.stores;
+          delete headerMeta.prefs;
+          const headStr = JSON.stringify(headerMeta).slice(0, -1);
+          const blobParts = [headStr, ',"stores":{'];
+          const storeKeys = Object.keys(stores);
+          for (let si = 0; si < storeKeys.length; si++) {
+            const sk = storeKeys[si];
+            if (si > 0) blobParts.push(',');
+            blobParts.push(`${JSON.stringify(sk)}:[`);
+            const arr = Array.isArray(stores[sk]) ? stores[sk] : [];
+            for (let ri = 0; ri < arr.length; ri++) {
+              if (ri > 0) blobParts.push(',');
+              blobParts.push(JSON.stringify(arr[ri]));
+            }
+            blobParts.push(']');
+            if (typeof yieldToMain === 'function') await yieldToMain();
+          }
+          blobParts.push(`},"prefs":${JSON.stringify(prefs)}}`);
+          const rawBlob = new Blob(blobParts, { type: 'application/json;charset=utf-8' });
+
+          const useGzip = Boolean(bkUi.chkGzip && bkUi.chkGzip.checked && typeof CompressionStream !== 'undefined');
+          let blob = rawBlob;
+          if (useGzip) {
+            if (typeof setGlobalAsyncProgress === 'function') {
+              setGlobalAsyncProgress('backup', true, '正在執行 Gzip 高效壓縮...', 94);
+            }
+            const gzStream = rawBlob.stream().pipeThrough(new CompressionStream('gzip'));
+            blob = await new Response(gzStream).blob();
+          }
           const now = new Date();
           const stamp = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}_${String(now.getHours()).padStart(2, '0')}${String(now.getMinutes()).padStart(2, '0')}`;
-          const fname = `Garmin運動數據分析_備份_${stamp}.json`;
+          const fname = `Garmin運動數據分析_備份_${stamp}${useGzip ? '.json.gz' : '.json'}`;
 
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
@@ -30789,8 +31144,19 @@
       }
 
       async function isSnapshotFile(file) {
-        if (!file || !file.name.toLowerCase().endsWith('.json')) return false;
+        if (!file) return false;
+        const lower = file.name.toLowerCase();
+        if (!lower.endsWith('.json') && !lower.endsWith('.gz')) return false;
         try {
+          const b = new Uint8Array(await file.slice(0, 4).arrayBuffer());
+          if (b.length >= 2 && b[0] === 0x1F && b[1] === 0x8B) {
+            if (typeof DecompressionStream === 'undefined') return false;
+            const reader = file.slice(0, 4096).stream().pipeThrough(new DecompressionStream('gzip')).getReader();
+            const { value } = await reader.read();
+            reader.cancel().catch(() => {});
+            const txt = value ? new TextDecoder().decode(value) : '';
+            return txt.includes(SNAPSHOT_FORMAT);
+          }
           const head = await file.slice(0, 600).text();
           return head.includes(SNAPSHOT_FORMAT);
         } catch (e) {
@@ -30805,8 +31171,17 @@
           if (typeof setGlobalAsyncProgress === 'function') {
             setGlobalAsyncProgress('backup', true, `正在讀取備份檔：${file.name}...`, 10);
           }
-          const text = await file.text();
-          const data = JSON.parse(text);
+          let streamOrBlob = file;
+          const headBytes = new Uint8Array(await file.slice(0, 4).arrayBuffer());
+          if (headBytes.length >= 2 && headBytes[0] === 0x1F && headBytes[1] === 0x8B) {
+            if (typeof DecompressionStream === 'undefined') {
+              throw new Error('目前瀏覽器不支援 DecompressionStream(gzip)，無法解壓 .gz 備份檔');
+            }
+            streamOrBlob = file.stream().pipeThrough(new DecompressionStream('gzip'));
+          }
+          const data = typeof Response !== 'undefined'
+            ? await new Response(streamOrBlob).json()
+            : JSON.parse(await file.text());
           if (!data || data.format !== SNAPSHOT_FORMAT || !data.stores || typeof data.stores !== 'object') {
             throw new Error('檔案不是有效的 Garmin運動數據分析備份檔 (.json)');
           }
@@ -30878,10 +31253,31 @@
           if (typeof setGlobalAsyncProgress === 'function') {
             setGlobalAsyncProgress('backup', true, '正在重新載入資料庫與儀表板...', 90);
           }
+          // 先讓各分析模組重新載入剛還原至 localStorage 的偏好（如手動靜止心率、LTHR、延伸至今日），避免後續重算時以預設值覆蓋
+          [
+            window.RunningZoneModule,
+            window.AerobicDecouplingModule,
+            window.TrainingLoadModule,
+            window.RunningDynamicsModule,
+            window.DataQualityModule,
+            window.ElevationTerrainModule,
+            window.IntervalsSyncModule,
+            window.GarminPersonalApiModule,
+          ].forEach((mod) => {
+            if (mod && typeof mod.reloadPrefs === 'function') {
+              try { mod.reloadPrefs(); } catch (e) {}
+            }
+          });
           if (typeof clearSharedDetailCache === 'function') clearSharedDetailCache();
           if (typeof reloadFromDb === 'function') await reloadFromDb();
           if (window.GarminHealth && typeof window.GarminHealth.reload === 'function') {
             await window.GarminHealth.reload(true);
+          }
+          if (window.IntervalsSyncModule && typeof window.IntervalsSyncModule.reloadPrefs === 'function') {
+            window.IntervalsSyncModule.reloadPrefs();
+          }
+          if (window.GarminPersonalApiModule && typeof window.GarminPersonalApiModule.reloadPrefs === 'function') {
+            window.GarminPersonalApiModule.reloadPrefs();
           }
           if (window.OverviewDashboardModule && typeof window.OverviewDashboardModule.refresh === 'function') {
             window.OverviewDashboardModule.refresh();
