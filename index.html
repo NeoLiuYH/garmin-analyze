@@ -5123,6 +5123,8 @@
 'step_length_m',
 'stamina_potential_pct',
 'stamina_pct',
+'performance_condition',
+'native_gap_kmh',
   ];
 
   function pad2(n) {
@@ -5916,6 +5918,8 @@ const SUMMARY_COLUMNS = [
   'aerobic_te', 'anaerobic_te', 'avg_vertical_oscillation_mm', 'avg_stance_time_ms',
   'avg_vertical_ratio_pct', 'avg_step_length_m', 'min_hr_bpm', 'total_cycles',
   'garmin_epoc_load', 'sweat_loss_ml', 'stamina_start_pct', 'stamina_min_pct', 'stamina_end_pct',
+  'perf_condition_start', 'perf_condition_end', 'native_gap_speed_kmh',
+  'start_lat', 'start_lon', 'end_lat', 'end_lon',
   'num_laps', 'record_count', 'device_serial', 'sensor_hr_source', 'sensor_sources', 'imported_at'
 ];
 
@@ -5924,7 +5928,7 @@ const DETAIL_COLUMNS = [
   'latitude', 'longitude', 'altitude_m', 'speed_kmh', 'heart_rate_bpm',
   'cadence', 'power_w', 'temperature_c', 'vertical_oscillation_mm',
   'stance_time_ms', 'vertical_ratio_pct', 'step_length_m',
-  'stamina_potential_pct', 'stamina_pct'
+  'stamina_potential_pct', 'stamina_pct', 'performance_condition', 'native_gap_kmh'
 ];
 
 const UTF8_DECODER = new TextDecoder('utf-8');
@@ -6425,6 +6429,15 @@ function parseFitActivity(fitBytes, sourceLabel) {
   const avgCad = session[18] !== undefined ? session[18] * cadenceMult : '';
   const maxCad = session[19] !== undefined ? session[19] * cadenceMult : '';
 
+  const fracAsc = session[199] !== undefined && session[199] >= 0 && session[199] < 100 ? session[199] / 100.0 : 0;
+  const fracDesc = session[200] !== undefined && session[200] >= 0 && session[200] < 100 ? session[200] / 100.0 : 0;
+  const exactAscM = session[22] !== undefined ? roundVal(session[22] + fracAsc, 2) : '';
+  const exactDescM = session[23] !== undefined ? roundVal(session[23] + fracDesc, 2) : '';
+  const toDegOrEmpty = (semi) => (semi !== undefined && Number.isFinite(semi) && Math.abs(semi) > 1000 ? roundVal(semi * SEMICIRCLE_TO_DEG, 6) : '');
+  const nativeGapSpdKmh = session[211] !== undefined && session[211] > 100 && session[211] <= 12000
+    ? roundVal((session[211] / 1000.0) * 3.6, 2)
+    : '';
+
   const summaryRow = {
     activity_id: activityId,
     source_file: sourceLabel,
@@ -6449,8 +6462,8 @@ function parseFitActivity(fitBytes, sourceLabel) {
     avg_power_w: session[20] !== undefined ? session[20] : '',
     max_power_w: session[21] !== undefined ? session[21] : '',
     normalized_power_w: session[34] !== undefined ? session[34] : '',
-    total_ascent_m: session[22] !== undefined ? session[22] : '',
-    total_descent_m: session[23] !== undefined ? session[23] : '',
+    total_ascent_m: exactAscM,
+    total_descent_m: exactDescM,
     avg_altitude_m: roundVal(avgAlt, 1),
     min_altitude_m: roundVal(minAlt, 1),
     max_altitude_m: roundVal(maxAlt, 1),
@@ -6469,6 +6482,13 @@ function parseFitActivity(fitBytes, sourceLabel) {
     stamina_start_pct: session[205] !== undefined && session[205] >= 0 && session[205] <= 100 ? Math.round(session[205]) : '',
     stamina_min_pct: session[206] !== undefined && session[206] >= 0 && session[206] <= 100 ? Math.round(session[206]) : '',
     stamina_end_pct: session[207] !== undefined && session[207] >= 0 && session[207] <= 100 ? Math.round(session[207]) : '',
+    perf_condition_start: '',
+    perf_condition_end: '',
+    native_gap_speed_kmh: nativeGapSpdKmh,
+    start_lat: toDegOrEmpty(session[3]),
+    start_lon: toDegOrEmpty(session[4]),
+    end_lat: toDegOrEmpty(session[38]),
+    end_lon: toDegOrEmpty(session[39]),
     num_laps: laps.length,
     record_count: records.length,
     device_serial: fileId[3] !== undefined ? String(fileId[3]) : '',
@@ -6479,6 +6499,8 @@ function parseFitActivity(fitBytes, sourceLabel) {
 
   const detailRows = new Array(records.length);
   const firstRecTs = records.length > 0 && records[0][253] !== undefined ? records[0][253] : startTs;
+  let perfStartVal = null;
+  let perfEndVal = null;
 
   for (let i = 0; i < records.length; i++) {
     const r = records[i];
@@ -6498,6 +6520,22 @@ function parseFitActivity(fitBytes, sourceLabel) {
       const frac = r[53] !== undefined ? r[53] / 128.0 : 0.0;
       rCad = roundVal((r[4] + frac) * cadenceMult, 1);
     }
+
+    let perfCond = '';
+    if (r[90] !== undefined && Number.isFinite(r[90])) {
+      const signedPc = r[90] > 127 && r[90] <= 255 ? r[90] - 256 : r[90];
+      if (signedPc >= -20 && signedPc <= 20 && (signedPc !== 0 || (Number.isFinite(rElapsed) && rElapsed >= 360))) {
+        perfCond = Math.round(signedPc);
+        if (perfStartVal === null && (!Number.isFinite(rElapsed) || rElapsed >= 300 || signedPc !== 0)) {
+          perfStartVal = perfCond;
+        }
+        perfEndVal = perfCond;
+      }
+    }
+
+    const nativeGapKmh = r[140] !== undefined && r[140] > 0 && r[140] <= 12000
+      ? roundVal((r[140] / 1000.0) * 3.6, 2)
+      : '';
 
     detailRows[i] = {
       activity_id: activityId,
@@ -6519,7 +6557,18 @@ function parseFitActivity(fitBytes, sourceLabel) {
       step_length_m: r[85] !== undefined ? roundVal(r[85] / 10000.0, 3) : '',
       stamina_potential_pct: r[137] !== undefined && r[137] >= 0 && r[137] <= 100 ? Math.round(r[137]) : '',
       stamina_pct: r[138] !== undefined && r[138] >= 0 && r[138] <= 100 ? Math.round(r[138]) : '',
+      performance_condition: perfCond,
+      native_gap_kmh: nativeGapKmh,
     };
+  }
+
+  if (perfStartVal !== null) summaryRow.perf_condition_start = perfStartVal;
+  if (perfEndVal !== null) summaryRow.perf_condition_end = perfEndVal;
+  if (summaryRow.start_lat === '' && detailRows.length > 0) {
+    const firstGps = detailRows.find((d) => d.latitude !== '' && d.longitude !== '');
+    const lastGps = [...detailRows].reverse().find((d) => d.latitude !== '' && d.longitude !== '');
+    if (firstGps) { summaryRow.start_lat = firstGps.latitude; summaryRow.start_lon = firstGps.longitude; }
+    if (lastGps) { summaryRow.end_lat = lastGps.latitude; summaryRow.end_lon = lastGps.longitude; }
   }
 
   if (window.GarminUnclassifiedInbox) {
@@ -24678,14 +24727,17 @@ getSummarySnapshot: () => {
   'use strict';
 
   const HEALTH_DAILY_EXPORT_COLS = [
-    'date', 'rhr_bpm', 'sleep_score', 'sleep_quality', 'sleep_duration_min', 'sleep_need_min', 'sleep_debt_min',
+    'date', 'rhr_bpm', 'rhr_7d_avg_bpm', 'hr_day_min', 'hr_day_max',
+    'sleep_score', 'sleep_quality', 'sleep_duration_min', 'sleep_need_min', 'sleep_debt_min',
     'bedtime_str', 'waketime_str', 'sleep_circadian', 'sleep_deep_min', 'sleep_light_min', 'sleep_rem_min',
     'sleep_awake_min', 'sleep_awake_cnt', 'nap_min', 'sleep_breath_disruption',
     'next_sleep_need_min', 'optimal_bedtime_str', 'sleep_stress_avg', 'sleep_restless_cnt', 'sleep_avg_hr_bpm',
     'hrv_night_ms', 'hrv_5min_high_ms', 'hrv_7d_avg_ms', 'hrv_baseline_low', 'hrv_baseline_high', 'hrv_status_label',
-    'spo2_avg_pct', 'spo2_min_pct', 'resp_avg_brpm', 'resp_min_brpm', 'skin_temp_delta_c',
-    'stress_avg', 'bb_high', 'bb_low', 'bb_sleep_charge', 'bb_activity_drain',
-    'steps', 'step_goal', 'active_min', 'sedentary_min', 'hourly_stand_cnt', 'floors_climbed',
+    'spo2_avg_pct', 'spo2_min_pct', 'resp_avg_brpm', 'resp_min_brpm', 'resp_max_brpm', 'skin_temp_delta_c', 'avg_env_altitude_m',
+    'stress_avg', 'stress_max', 'stress_rest_pct', 'stress_low_pct', 'stress_high_pct',
+    'bb_high', 'bb_low', 'bb_wake', 'bb_sleep_charge', 'bb_charged', 'bb_total_drain', 'bb_activity_drain', 'bb_latest',
+    'steps', 'step_goal', 'daily_dist_m', 'active_min', 'mod_intensity_min', 'vig_intensity_min', 'intensity_goal_wk',
+    'sedentary_min', 'hourly_stand_cnt', 'floors_climbed', 'floors_descended', 'floors_goal',
     'cal_active_kcal', 'cal_static_kcal', 'cal_total_kcal',
     'nut_kcal', 'nut_protein_g', 'nut_fat_g', 'nut_carbs_g', 'nut_fiber_g', 'nut_sugar_g',
     'nut_sodium_mg', 'nut_potassium_mg', 'nut_calcium_mg', 'nut_iron_mg'
@@ -25713,8 +25765,8 @@ getSummarySnapshot: () => {
     const cards = [
       { name: '1. 睡眠', cnt: `${sleepCnt} 天`, sub: sleepLatest ? `最新 ${sleepLatest.sleep_score} 分｜${Number.isFinite(sleepLatest.rhr_bpm) ? `RHR ${sleepLatest.rhr_bpm}` : (Number.isFinite(sleepLatest.sleep_avg_hr_bpm) ? `夜HR ${sleepLatest.sleep_avg_hr_bpm}` : 'RHR -')} (${shortDate(sleepLatest.date)})` : '建議匯入 4 週檔', ok: sleepCnt > 0 },
       { name: '2. HRV 狀態', cnt: `${hrvCnt} 天`, sub: hrvLatest ? `單夜 ${hrvLatest.hrv_night_ms} ms (${shortDate(hrvLatest.date)})` : '建議匯入 4 週檔', ok: hrvCnt > 0 },
-      { name: '3. 全日壓力', cnt: `${stressCnt} 天`, sub: stressLatest ? `最新均壓 ${stressLatest.stress_avg} (${shortDate(stressLatest.date)})` : '建議匯入 4 週檔', ok: stressCnt > 0 },
-      { name: '4. 身體電量', cnt: `${bbCnt} 天`, sub: bbLatest ? `高${bbLatest.bb_high}/低${bbLatest.bb_low} (${shortDate(bbLatest.date)})` : '建議匯入 4 週檔', ok: bbCnt > 0 },
+      { name: '3. 全日壓力', cnt: `${stressCnt} 天`, sub: stressLatest ? `最新均壓 ${stressLatest.stress_avg}${Number.isFinite(stressLatest.stress_rest_pct) ? `·休${Math.round(stressLatest.stress_rest_pct)}%` : ''} (${shortDate(stressLatest.date)})` : '建議匯入 4 週檔', ok: stressCnt > 0 },
+      { name: '4. 身體電量', cnt: `${bbCnt} 天`, sub: bbLatest ? `高${bbLatest.bb_high}/低${bbLatest.bb_low}${Number.isFinite(bbLatest.bb_wake) ? `·晨${bbLatest.bb_wake}` : ''} (${shortDate(bbLatest.date)})` : '建議匯入 4 週檔', ok: bbCnt > 0 },
       { name: '5. 全日卡路里', cnt: `${calCnt} 天`, sub: calLatest ? `最新 ${Math.round(calLatest.cal_total_kcal)} kcal (${shortDate(calLatest.date)})` : (healthState.staticCalMedian ? `靜態 BMR 中位 ${Math.round(healthState.staticCalMedian)}` : '選配（熱量平衡）'), ok: calCnt > 0 },
       { name: '6. 營養攝取', cnt: `${nutCnt} 天`, sub: nutLatest ? `最新 ${Math.round(nutLatest.nut_kcal)} kcal (${shortDate(nutLatest.date)})` : '選配（飲食記錄）', ok: nutCnt > 0 },
       { name: '7. 跑步耐受度', cnt: `${tolCnt} 週`, sub: tolLatest ? `上限 ${tolLatest.tolerance_km} / 衝擊 ${tolLatest.impact_load_km} km (${shortDate(tolLatest.week_start || tolLatest.date)})` : '選配（12 週衝擊）', ok: tolCnt > 0 },
@@ -25808,8 +25860,12 @@ getSummarySnapshot: () => {
         const hrvTxt = Number.isFinite(r.hrv_night_ms) || Number.isFinite(r.hrv_7d_avg_ms)
           ? `${r.hrv_night_ms ?? '-'} / ${r.hrv_7d_avg_ms ?? '-'}`
           : '-';
-        const bbTxt = Number.isFinite(r.bb_high) || Number.isFinite(r.bb_sleep_charge)
-          ? `${r.bb_high ?? '-'}/${r.bb_low ?? '-'}${Number.isFinite(r.bb_sleep_charge) ? ` (+${r.bb_sleep_charge})` : ''}`
+        const bbChargeShow = Number.isFinite(r.bb_sleep_charge) ? r.bb_sleep_charge : (Number.isFinite(r.bb_charged) ? r.bb_charged : null);
+        const bbTxt = Number.isFinite(r.bb_high) || bbChargeShow !== null
+          ? `${r.bb_high ?? '-'}/${r.bb_low ?? '-'}${Number.isFinite(r.bb_wake) ? ` 晨${r.bb_wake}` : ''}${bbChargeShow !== null ? ` (+${bbChargeShow}${Number.isFinite(r.bb_total_drain) ? `/-${r.bb_total_drain}` : ''})` : ''}`
+          : '-';
+        const stressCellTxt = r.stress_avg !== undefined && r.stress_avg !== null
+          ? `${r.stress_avg}${Number.isFinite(r.stress_rest_pct) ? ` (休${Math.round(r.stress_rest_pct)}%)` : ''}`
           : '-';
         const calTxt = Number.isFinite(r.cal_total_kcal)
           ? `${r.cal_total_kcal}${isIncompleteCal ? ' [進行中]' : ''}${neat !== null ? ` (NEAT ${neat})` : ''}`
@@ -25828,7 +25884,7 @@ getSummarySnapshot: () => {
             <td class="px-3 py-2 text-slate-700 whitespace-nowrap">${sleepTxt}</td>
             <td class="px-3 py-2 text-right whitespace-nowrap">${rhrCellHtml}</td>
             <td class="px-3 py-2 text-right text-brand-700 whitespace-nowrap">${hrvTxt}</td>
-            <td class="px-3 py-2 text-right text-slate-700 whitespace-nowrap">${r.stress_avg ?? '-'}</td>
+            <td class="px-3 py-2 text-right text-slate-700 whitespace-nowrap">${stressCellTxt}</td>
             <td class="px-3 py-2 text-right text-slate-700 whitespace-nowrap">${bbTxt}</td>
             <td class="px-3 py-2 text-right ${isIncompleteCal ? 'text-amber-700' : 'text-slate-700'} whitespace-nowrap">${calTxt}</td>
             <td class="px-3 py-2 text-right ${isIncompleteNut ? 'text-amber-700' : 'text-slate-700'} whitespace-nowrap">${nutTxt}</td>
@@ -26195,23 +26251,28 @@ getSummarySnapshot: () => {
       }
     }
 
+    const envAltM = Number.isFinite(rec.avg_env_altitude_m) ? rec.avg_env_altitude_m : null;
+    const isHighAltStay = envAltM !== null && envAltM >= 1600;
+    const altHrAllow = isHighAltStay ? (envAltM >= 2500 ? 5.0 : 3.0) : 0;
     const rhrDelta = Number.isFinite(rec.rhr_bpm) && base.rhrMedian !== null ? rec.rhr_bpm - base.rhrMedian : null;
     const sleepHrDelta = rhrDelta === null && Number.isFinite(rec.sleep_avg_hr_bpm) && base.sleepHrMedian !== null
       ? rec.sleep_avg_hr_bpm - base.sleepHrMedian
       : null;
     if (rhrDelta !== null) {
-      if (rhrDelta >= 3.5) {
+      if (rhrDelta >= 3.5 + altHrAllow) {
         score -= 20;
         redFlags.push(`靜止心率 ${rec.rhr_bpm} bpm（高於均線 +${rhrDelta.toFixed(0)}）`);
-      } else if (rhrDelta >= 2.0) {
+      } else if (rhrDelta >= 2.0 + altHrAllow * 0.7) {
         score -= 10;
         warnFlags.push(`靜止心率略升（+${rhrDelta.toFixed(0)} bpm）`);
+      } else if (isHighAltStay && rhrDelta >= 2.0) {
+        warnFlags.push(`高海拔過夜 (${Math.round(envAltM)}m) 正常適應心率微升`);
       }
     } else if (sleepHrDelta !== null) {
-      if (sleepHrDelta >= 4.0) {
+      if (sleepHrDelta >= 4.0 + altHrAllow) {
         score -= 18;
         redFlags.push(`夜間均心率 ${rec.sleep_avg_hr_bpm} bpm（高於均線 +${sleepHrDelta.toFixed(0)}）`);
-      } else if (sleepHrDelta >= 2.5) {
+      } else if (sleepHrDelta >= 2.5 + altHrAllow * 0.7) {
         score -= 9;
         warnFlags.push(`夜間均心率略升（+${sleepHrDelta.toFixed(0)} bpm）`);
       }
@@ -26368,10 +26429,30 @@ getSummarySnapshot: () => {
     if (window.GarminUnclassifiedInbox) {
       try {
         window.GarminUnclassifiedInbox.inspectApiArray('garmin-api:dailySummaries', data.dailySummaries, [
-          'calendarDate', 'date', 'restingHeartRate', 'averageStressLevel', 'bodyBatteryHighestValue',
-          'bodyBatteryLowestValue', 'activeKilocalories', 'bmrKilocalories', 'totalKilocalories',
-          'averageSpo2', 'lowestSpo2', 'avgWakingRespirationValue', 'averageRespirationValue', 'lowestRespirationValue',
-          'totalSteps', 'dailyStepGoal', 'highlyActiveSeconds', 'activeSeconds', 'sedentarySeconds', 'floorsAscended'
+          'calendarDate', 'date', 'restingHeartRate', 'lastSevenDaysAvgRestingHeartRate',
+          'minHeartRate', 'maxHeartRate', 'minAvgHeartRate', 'maxAvgHeartRate', 'abnormalHeartRateAlertsCount',
+          'averageStressLevel', 'maxStressLevel', 'stressQualifier',
+          'restStressPercentage', 'lowStressPercentage', 'mediumStressPercentage', 'highStressPercentage', 'activityStressPercentage',
+          'bodyBatteryHighestValue', 'bodyBatteryLowestValue', 'bodyBatteryAtWakeTime',
+          'bodyBatteryDuringSleep', 'bodyBatteryChargedValue', 'bodyBatteryDrainedValue', 'bodyBatteryMostRecentValue', 'bodyBatteryActivityEventList',
+          'activeKilocalories', 'bmrKilocalories', 'totalKilocalories', 'wellnessActiveKilocalories', 'wellnessKilocalories',
+          'consumedKilocalories', 'burnedKilocalories', 'remainingKilocalories', 'netRemainingKilocalories', 'netCalorieGoal',
+          'averageSpo2', 'lowestSpo2', 'latestSpo2',
+          'avgWakingRespirationValue', 'averageRespirationValue', 'lowestRespirationValue', 'highestRespirationValue', 'latestRespirationValue',
+          'totalSteps', 'dailyStepGoal', 'wellnessDistanceMeters', 'totalDistanceMeters',
+          'highlyActiveSeconds', 'activeSeconds', 'sedentarySeconds', 'sleepingSeconds',
+          'moderateIntensityMinutes', 'vigorousIntensityMinutes', 'intensityMinutesGoal',
+          'floorsAscended', 'floorsDescended', 'floorsAscendedInMeters', 'floorsDescendedInMeters', 'userFloorsAscendedGoal',
+          'averageMonitoringEnvironmentAltitude',
+          'userProfileId', 'userDailySummaryId', 'uuid',
+          'wellnessStartTimeGmt', 'wellnessStartTimeLocal', 'wellnessEndTimeGmt', 'wellnessEndTimeLocal',
+          'durationInMilliseconds', 'includesWellnessData', 'includesActivityData', 'includesCalorieConsumedData', 'source',
+          'stressDuration', 'restStressDuration', 'activityStressDuration', 'totalStressDuration',
+          'lowStressDuration', 'mediumStressDuration', 'highStressDuration', 'uncategorizedStressDuration',
+          'stressPercentage', 'uncategorizedStressPercentage', 'measurableAwakeDuration', 'measurableAsleepDuration',
+          'lastSyncTimestampGMT', 'bodyBatteryVersion', 'latestSpo2ReadingTimeGmt', 'latestSpo2ReadingTimeLocal',
+          'bodyBatteryDynamicFeedbackEvent', 'endOfDayBodyBatteryDynamicFeedbackEvent',
+          'latestRespirationTimeGMT', 'respirationAlgorithmVersion'
         ]);
         window.GarminUnclassifiedInbox.inspectApiArray('garmin-api:sleepSummaries', data.sleepSummaries, [
           'calendarDate', 'date', 'dailySleepDTO', 'sleepScore', 'sleepQuality', 'sleepScores',
@@ -26411,24 +26492,111 @@ getSummarySnapshot: () => {
       const dIso = toDateStr(r.calendarDate || r.date);
       const p = ensurePatch(dIso);
       if (!p) continue;
-      if (Number.isFinite(r.restingHeartRate) && r.restingHeartRate >= 30 && r.restingHeartRate <= 120) p.rhr_bpm = Math.round(r.restingHeartRate);
+      if (Number.isFinite(r.restingHeartRate) && r.restingHeartRate >= 30 && r.restingHeartRate <= 120) {
+        p.rhr_bpm = Math.round(r.restingHeartRate);
+      } else if (Number.isFinite(r.lastSevenDaysAvgRestingHeartRate) && r.lastSevenDaysAvgRestingHeartRate >= 30 && r.lastSevenDaysAvgRestingHeartRate <= 120 && p.rhr_bpm === undefined) {
+        p.rhr_bpm = Math.round(r.lastSevenDaysAvgRestingHeartRate);
+      }
+      if (Number.isFinite(r.lastSevenDaysAvgRestingHeartRate) && r.lastSevenDaysAvgRestingHeartRate >= 30 && r.lastSevenDaysAvgRestingHeartRate <= 120) {
+        p.rhr_7d_avg_bpm = Number(r.lastSevenDaysAvgRestingHeartRate.toFixed(1));
+      }
+      const minHrVal = Number.isFinite(r.minHeartRate) ? r.minHeartRate : r.minAvgHeartRate;
+      const maxHrVal = Number.isFinite(r.maxHeartRate) ? r.maxHeartRate : r.maxAvgHeartRate;
+      if (Number.isFinite(minHrVal) && minHrVal >= 28 && minHrVal <= 150) p.hr_day_min = Math.round(minHrVal);
+      if (Number.isFinite(maxHrVal) && maxHrVal >= 45 && maxHrVal <= 235) p.hr_day_max = Math.round(maxHrVal);
+
       if (Number.isFinite(r.averageStressLevel) && r.averageStressLevel > 0 && r.averageStressLevel <= 100) p.stress_avg = Math.round(r.averageStressLevel);
+      if (Number.isFinite(r.maxStressLevel) && r.maxStressLevel > 0 && r.maxStressLevel <= 100) p.stress_max = Math.round(r.maxStressLevel);
+      if (Number.isFinite(r.restStressPercentage) && r.restStressPercentage >= 0 && r.restStressPercentage <= 100) {
+        p.stress_rest_pct = Number(r.restStressPercentage.toFixed(1));
+      }
+      if (Number.isFinite(r.lowStressPercentage) && r.lowStressPercentage >= 0 && r.lowStressPercentage <= 100) {
+        p.stress_low_pct = Number(r.lowStressPercentage.toFixed(1));
+      }
+      const medPct = Number.isFinite(r.mediumStressPercentage) ? r.mediumStressPercentage : 0;
+      const hiPct = Number.isFinite(r.highStressPercentage) ? r.highStressPercentage : 0;
+      if (Number.isFinite(r.mediumStressPercentage) || Number.isFinite(r.highStressPercentage)) {
+        p.stress_high_pct = Number(Math.min(100, Math.max(0, medPct + hiPct)).toFixed(1));
+      }
+
       if (Number.isFinite(r.bodyBatteryHighestValue) && r.bodyBatteryHighestValue >= 0) p.bb_high = Math.round(r.bodyBatteryHighestValue);
       if (Number.isFinite(r.bodyBatteryLowestValue) && r.bodyBatteryLowestValue >= 0) p.bb_low = Math.round(r.bodyBatteryLowestValue);
-      if (Number.isFinite(r.activeKilocalories) && r.activeKilocalories >= 0) p.cal_active_kcal = Math.round(r.activeKilocalories);
+      if (Number.isFinite(r.bodyBatteryAtWakeTime) && r.bodyBatteryAtWakeTime >= 0 && r.bodyBatteryAtWakeTime <= 100) {
+        p.bb_wake = Math.round(r.bodyBatteryAtWakeTime);
+      }
+      if (Number.isFinite(r.bodyBatteryDuringSleep) && r.bodyBatteryDuringSleep >= 0 && r.bodyBatteryDuringSleep <= 100) {
+        p.bb_sleep_charge = Math.round(r.bodyBatteryDuringSleep);
+      }
+      if (Number.isFinite(r.bodyBatteryChargedValue) && r.bodyBatteryChargedValue >= 0 && r.bodyBatteryChargedValue <= 150) {
+        p.bb_charged = Math.round(r.bodyBatteryChargedValue);
+        if (p.bb_sleep_charge === undefined && r.bodyBatteryChargedValue <= 100) p.bb_sleep_charge = Math.round(r.bodyBatteryChargedValue);
+      }
+      if (Number.isFinite(r.bodyBatteryDrainedValue) && r.bodyBatteryDrainedValue >= 0 && r.bodyBatteryDrainedValue <= 150) {
+        p.bb_total_drain = Math.round(r.bodyBatteryDrainedValue);
+      }
+      if (Number.isFinite(r.bodyBatteryMostRecentValue) && r.bodyBatteryMostRecentValue >= 0 && r.bodyBatteryMostRecentValue <= 100) {
+        p.bb_latest = Math.round(r.bodyBatteryMostRecentValue);
+      }
+      if (r.bodyBatteryActivityEventList) {
+        let evList = r.bodyBatteryActivityEventList;
+        if (typeof evList === 'string') {
+          try { evList = JSON.parse(evList); } catch (e) { evList = null; }
+        }
+        if (Array.isArray(evList) && evList.length > 0 && p.bb_activity_drain === undefined) {
+          let actDrain = 0;
+          for (let k = 0; k < evList.length; k++) {
+            const ev = evList[k];
+            if (!ev || String(ev.eventType || '').toUpperCase() === 'SLEEP') continue;
+            const imp = Number(ev.bodyBatteryImpact);
+            if (Number.isFinite(imp) && imp < 0) actDrain += Math.abs(imp);
+          }
+          if (actDrain > 0) p.bb_activity_drain = Math.round(actDrain);
+        }
+      }
+
+      const actKcal = Number.isFinite(r.activeKilocalories) ? r.activeKilocalories : r.wellnessActiveKilocalories;
+      const totKcal = Number.isFinite(r.totalKilocalories) ? r.totalKilocalories : (Number.isFinite(r.burnedKilocalories) ? r.burnedKilocalories : r.wellnessKilocalories);
+      if (Number.isFinite(actKcal) && actKcal >= 0) p.cal_active_kcal = Math.round(actKcal);
       if (Number.isFinite(r.bmrKilocalories) && r.bmrKilocalories > 0) p.cal_static_kcal = Math.round(r.bmrKilocalories);
-      if (Number.isFinite(r.totalKilocalories) && r.totalKilocalories > 0) p.cal_total_kcal = Math.round(r.totalKilocalories);
-      if (Number.isFinite(r.averageSpo2) && r.averageSpo2 >= 70 && r.averageSpo2 <= 100) p.spo2_avg_pct = Number(r.averageSpo2.toFixed(1));
+      if (Number.isFinite(totKcal) && totKcal > 0) p.cal_total_kcal = Math.round(totKcal);
+      if (Number.isFinite(r.consumedKilocalories) && r.consumedKilocalories >= 100 && p.nut_kcal === undefined) {
+        p.nut_kcal = Math.round(r.consumedKilocalories);
+      }
+
+      const spo2Avg = Number.isFinite(r.averageSpo2) ? r.averageSpo2 : r.latestSpo2;
+      if (Number.isFinite(spo2Avg) && spo2Avg >= 70 && spo2Avg <= 100) p.spo2_avg_pct = Number(spo2Avg.toFixed(1));
       if (Number.isFinite(r.lowestSpo2) && r.lowestSpo2 >= 60 && r.lowestSpo2 <= 100) p.spo2_min_pct = Math.round(r.lowestSpo2);
-      const respAvg = Number.isFinite(r.avgWakingRespirationValue) ? r.avgWakingRespirationValue : r.averageRespirationValue;
+      const respAvg = Number.isFinite(r.avgWakingRespirationValue)
+        ? r.avgWakingRespirationValue
+        : (Number.isFinite(r.averageRespirationValue) ? r.averageRespirationValue : r.latestRespirationValue);
       if (Number.isFinite(respAvg) && respAvg >= 5 && respAvg <= 40) p.resp_avg_brpm = Number(respAvg.toFixed(1));
       if (Number.isFinite(r.lowestRespirationValue) && r.lowestRespirationValue >= 4 && r.lowestRespirationValue <= 35) p.resp_min_brpm = Math.round(r.lowestRespirationValue);
+      if (Number.isFinite(r.highestRespirationValue) && r.highestRespirationValue >= 6 && r.highestRespirationValue <= 50) p.resp_max_brpm = Math.round(r.highestRespirationValue);
+
       if (Number.isFinite(r.totalSteps) && r.totalSteps >= 0) p.steps = Math.round(r.totalSteps);
       if (Number.isFinite(r.dailyStepGoal) && r.dailyStepGoal > 0) p.step_goal = Math.round(r.dailyStepGoal);
+      const distM = Number.isFinite(r.totalDistanceMeters) ? r.totalDistanceMeters : r.wellnessDistanceMeters;
+      if (Number.isFinite(distM) && distM >= 0) p.daily_dist_m = Math.round(distM);
       const actSec = (Number.isFinite(r.highlyActiveSeconds) ? r.highlyActiveSeconds : 0) + (Number.isFinite(r.activeSeconds) ? r.activeSeconds : 0);
       if (actSec > 0) p.active_min = Math.round(actSec / 60);
       if (Number.isFinite(r.sedentarySeconds) && r.sedentarySeconds >= 0) p.sedentary_min = Math.round(r.sedentarySeconds / 60);
-      if (Number.isFinite(r.floorsAscended) && r.floorsAscended >= 0) p.floors_climbed = Number(r.floorsAscended.toFixed(1));
+      if (Number.isFinite(r.sleepingSeconds) && r.sleepingSeconds >= 1800 && p.sleep_duration_min === undefined) {
+        p.sleep_duration_min = Math.round(r.sleepingSeconds / 60);
+      }
+
+      if (Number.isFinite(r.moderateIntensityMinutes) && r.moderateIntensityMinutes >= 0) p.mod_intensity_min = Math.round(r.moderateIntensityMinutes);
+      if (Number.isFinite(r.vigorousIntensityMinutes) && r.vigorousIntensityMinutes >= 0) p.vig_intensity_min = Math.round(r.vigorousIntensityMinutes);
+      if (Number.isFinite(r.intensityMinutesGoal) && r.intensityMinutesGoal >= 30) p.intensity_goal_wk = Math.round(r.intensityMinutesGoal);
+
+      const flUp = Number.isFinite(r.floorsAscended) ? r.floorsAscended : (Number.isFinite(r.floorsAscendedInMeters) ? r.floorsAscendedInMeters / 3.048 : null);
+      const flDn = Number.isFinite(r.floorsDescended) ? r.floorsDescended : (Number.isFinite(r.floorsDescendedInMeters) ? r.floorsDescendedInMeters / 3.048 : null);
+      if (flUp !== null && flUp >= 0) p.floors_climbed = Number(flUp.toFixed(1));
+      if (flDn !== null && flDn >= 0) p.floors_descended = Number(flDn.toFixed(1));
+      if (Number.isFinite(r.userFloorsAscendedGoal) && r.userFloorsAscendedGoal > 0) p.floors_goal = Math.round(r.userFloorsAscendedGoal);
+
+      if (Number.isFinite(r.averageMonitoringEnvironmentAltitude) && r.averageMonitoringEnvironmentAltitude >= -400 && r.averageMonitoringEnvironmentAltitude <= 9000) {
+        p.avg_env_altitude_m = Math.round(r.averageMonitoringEnvironmentAltitude);
+      }
     }
 
     const sleepArr = Array.isArray(data.sleepSummaries) ? data.sleepSummaries : [];
@@ -27782,12 +27950,15 @@ getSummarySnapshot: () => {
     const hasTemp = rec && Number.isFinite(rec.skin_temp_delta_c);
     const hasAcwr = tlSnap && Number.isFinite(tlSnap.acwr);
     const hasTsb = tlSnap && Number.isFinite(tlSnap.tsb);
+    const envAltM = rec && Number.isFinite(rec.avg_env_altitude_m) ? rec.avg_env_altitude_m : null;
+    const isHighAltStay = envAltM !== null && envAltM >= 1600;
     if (hasRhr || hasSleepHrFallback || hasAcwr || hasTemp) {
       const rhrDelta = hasRhr && Number.isFinite(rhrBase)
         ? (recSnap && Number.isFinite(recSnap.rhrDelta) ? recSnap.rhrDelta : (rec.rhr_bpm - rhrBase))
         : (hasSleepHrFallback && Number.isFinite(sleepHrBase) ? (rec.sleep_avg_hr_bpm - sleepHrBase) : null);
-      const hrRedTh = hasRhr ? 3.5 : 4.0;
-      const hrWarnTh = hasRhr ? 2.0 : 2.5;
+      const altAllowance = isHighAltStay ? (envAltM >= 2500 ? 5.0 : 3.0) : 0;
+      const hrRedTh = (hasRhr ? 3.5 : 4.0) + altAllowance;
+      const hrWarnTh = (hasRhr ? 2.0 : 2.5) + altAllowance * 0.7;
       const rhrRed = rhrDelta !== null && rhrDelta >= hrRedTh;
       const rhrWarn = !rhrRed && rhrDelta !== null && rhrDelta >= hrWarnTh;
       const tempRed = hasTemp && rec.skin_temp_delta_c >= 0.6;
@@ -27800,6 +27971,7 @@ getSummarySnapshot: () => {
       const hrLabelName = hasRhr ? '靜止心率' : '夜間均心率';
       if (hasRhr) parts.push(`靜止心率 ${rec.rhr_bpm} bpm${rhrDelta !== null ? `（較基準 ${rhrDelta >= 0 ? '+' : ''}${Math.round(rhrDelta)}）` : ''}`);
       else if (hasSleepHrFallback) parts.push(`夜間均心率 ${rec.sleep_avg_hr_bpm} bpm${rhrDelta !== null ? `（較基準 ${rhrDelta >= 0 ? '+' : ''}${Math.round(rhrDelta)}）` : ''}`);
+      if (isHighAltStay) parts.push(`高海拔環境 ${Math.round(envAltM)}m 適應中`);
       if (hasAcwr) parts.push(`負荷比 ${tlSnap.acwr.toFixed(2)}`);
       if (hasTemp && rec.skin_temp_delta_c >= 0.4) parts.push(`皮溫 +${rec.skin_temp_delta_c.toFixed(1)}°C`);
 
@@ -27887,7 +28059,14 @@ getSummarySnapshot: () => {
       if (rec && rec.sleep_breath_disruption && /HIGH|ELEVATED|MODERATE/i.test(rec.sleep_breath_disruption)) {
         parts.push('夜間呼吸波動偏高');
       }
-      if (stressRef !== null) parts.push(`${stressIsPrev ? '昨日' : '日間'}壓力 ${stressRef}`);
+      if (stressRef !== null) {
+        const stressDayObj = stressIsPrev ? recSnap.prevRec : rec;
+        const restPct = stressDayObj && Number.isFinite(stressDayObj.stress_rest_pct) ? Math.round(stressDayObj.stress_rest_pct) : null;
+        const highPct = stressDayObj && Number.isFinite(stressDayObj.stress_high_pct) ? Math.round(stressDayObj.stress_high_pct) : null;
+        const pctNote = restPct !== null ? `（休息佔 ${restPct}%${highPct !== null && highPct > 0 ? `／中高壓 ${highPct}%` : ''}）` : '';
+        parts.push(`${stressIsPrev ? '昨日' : '日間'}壓力 ${stressRef}${pctNote}`);
+      }
+      if (isHighAltStay) parts.push(`過夜海拔 ${Math.round(envAltM)}m`);
 
       const tags = [];
       if (hrvRed && Number.isFinite(hrvVal)) tags.push({ text: `HRV 偏低 (${hrvVal} ms)`, severity: 'low' });
@@ -28024,7 +28203,14 @@ getSummarySnapshot: () => {
         parts.push(`睡眠債 ${Math.round(slpDebt)} 分`);
       }
       if (rec && Number.isFinite(rec.nap_min) && rec.nap_min > 0) parts.push(`午睡 +${rec.nap_min} 分`);
-      if (bbH !== null) parts.push(`身體電量高點 ${bbH}`);
+      if (rec && Number.isFinite(rec.bb_wake)) {
+        parts.push(`晨起電量 ${rec.bb_wake}${bbH !== null && bbH > rec.bb_wake ? `（高點 ${bbH}）` : ''}`);
+      } else if (bbH !== null) {
+        parts.push(`身體電量高點 ${bbH}`);
+      }
+      if (rec && Number.isFinite(rec.bb_charged) && Number.isFinite(rec.bb_total_drain)) {
+        parts.push(`充 +${rec.bb_charged}／耗 -${rec.bb_total_drain}`);
+      }
       if (rec && Number.isFinite(rec.next_sleep_need_min)) {
         parts.push(`明晚建議睡 ${(rec.next_sleep_need_min / 60).toFixed(1)}h${rec.optimal_bedtime_str ? `（理想就寢 ${rec.optimal_bedtime_str}）` : ''}`);
       } else if (latestWtKg && !slpRed && !bbRed && !slpWarn && !bbWarn) {
@@ -29242,6 +29428,9 @@ getSummarySnapshot: () => {
       const epocLoad = parseFloat(row.garmin_epoc_load);
       const avgCad = parseFloat(row.avg_cadence);
       const avgGct = parseFloat(row.avg_stance_time_ms);
+      const perfStart = parseFloat(row.perf_condition_start);
+      const perfEnd = parseFloat(row.perf_condition_end);
+      const nativeGapSpd = parseFloat(row.native_gap_speed_kmh);
       const zN = hrZone ? hrZone.zNum : null;
       const isHighIntensity = (zN !== null && zN >= 4) || (Number.isFinite(anaTe) && anaTe >= 2.5);
       const isModIntensity = !isHighIntensity && zN === 3;
@@ -29272,6 +29461,9 @@ getSummarySnapshot: () => {
         epocLoad: Number.isFinite(epocLoad) && epocLoad > 0 ? Number(epocLoad.toFixed(1)) : null,
         avgCad: Number.isFinite(avgCad) && avgCad > 0 ? Math.round(avgCad) : null,
         avgGct: Number.isFinite(avgGct) && avgGct > 0 ? Math.round(avgGct) : null,
+        perfStart: Number.isFinite(perfStart) && Math.abs(perfStart) <= 25 ? Math.round(perfStart) : null,
+        perfEnd: Number.isFinite(perfEnd) && Math.abs(perfEnd) <= 25 ? Math.round(perfEnd) : null,
+        nativeGapSpd: Number.isFinite(nativeGapSpd) && nativeGapSpd > 0.5 ? nativeGapSpd : null,
         hrZone,
         load: loadInfo.load,
         loadUnit: loadInfo.unit,
@@ -29345,7 +29537,10 @@ getSummarySnapshot: () => {
       kpi2Title = '平均配速';
       if (p.avgSpd !== null) {
         kpi2Val = `${ovFmtPace(3600 / p.avgSpd)} /km`;
-        kpi2Sub = `均速 ${p.avgSpd.toFixed(1)} km/h${p.avgPwr !== null ? ` ｜ 均功 ${Math.round(p.avgPwr)} W` : ''}`;
+        const gapBit = p.nativeGapSpd !== null && Math.abs(p.nativeGapSpd - p.avgSpd) >= 0.15
+          ? ` ｜ 原生GAP ${ovFmtPace(3600 / p.nativeGapSpd)}`
+          : '';
+        kpi2Sub = `均速 ${p.avgSpd.toFixed(1)} km/h${p.avgPwr !== null ? ` ｜ 均功 ${Math.round(p.avgPwr)} W` : ''}${gapBit}`;
       } else {
         kpi2Sub = '無配速資料';
       }
@@ -29421,8 +29616,18 @@ getSummarySnapshot: () => {
     }
 
     const physioHighlights = [];
+    if (p.perfStart !== null) {
+      const fmtPc = (v) => `${v >= 0 ? '+' : ''}${v}`;
+      const pcTxt = (p.perfEnd !== null && p.perfEnd !== p.perfStart)
+        ? `體能狀況指數 ${fmtPc(p.perfStart)} → ${fmtPc(p.perfEnd)}`
+        : `體能狀況指數 ${fmtPc(p.perfStart)}`;
+      physioHighlights.push(pcTxt);
+    }
     if (p.staminaStart !== null && p.staminaEnd !== null) {
       physioHighlights.push(`即時體力 ${p.staminaStart}% → ${p.staminaEnd}%（消耗 ${Math.max(0, p.staminaStart - p.staminaEnd)}%）`);
+    }
+    if (p.nativeGapSpd !== null && (p.cat === 'running' || p.cat === 'hiking')) {
+      physioHighlights.push(`手錶原生 GAP ${ovFmtPace(3600 / p.nativeGapSpd)} /km`);
     }
     if (p.sweatMl !== null) {
       const recLow = Math.max(300, Math.round((p.sweatMl * 1.2) / 50) * 50);
@@ -32768,13 +32973,13 @@ getSummarySnapshot: () => {
     312: 'split', 313: 'split_summary', 325: 'garmin_ext_325', 326: 'garmin_ext_326',
   };
   const FIT_USED_SESSION_FIELDS = new Set([
-    0, 1, 2, 5, 6, 7, 8, 9, 10, 11, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 28,
-    34, 48, 49, 50, 57, 58, 64, 71, 78, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94,
+    0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 28,
+    29, 30, 31, 32, 34, 38, 39, 48, 49, 50, 57, 58, 64, 71, 78, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94,
     106, 109, 110, 124, 125, 126, 127, 128, 132, 134, 137, 150, 151, 152, 168, 178, 184, 185,
-    188, 192, 193, 196, 202, 205, 206, 207, 212, 215, 216, 221, 233, 253, 254,
+    188, 192, 193, 196, 199, 200, 202, 205, 206, 207, 211, 212, 215, 216, 221, 233, 253, 254,
   ]);
   const FIT_USED_RECORD_FIELDS = new Set([
-    0, 1, 2, 3, 4, 5, 6, 7, 13, 29, 39, 41, 42, 53, 73, 78, 83, 85, 135, 136, 137, 138, 143, 145, 253,
+    0, 1, 2, 3, 4, 5, 6, 7, 13, 29, 39, 41, 42, 53, 73, 78, 83, 85, 87, 90, 107, 135, 136, 137, 138, 140, 141, 143, 145, 253,
   ]);
 
   const uncUi = {
@@ -32808,6 +33013,23 @@ getSummarySnapshot: () => {
             'retro', 'sleepFromDevice', 'highestSpO2Value', 'averageSpO2HRSleep', 'highestRespirationValue',
             'awakeCount', 'ageGroup', 'sleepScoreFeedback', 'sleepScoreInsight', 'sleepScorePersonalizedInsight',
             'sleepVersion', 'nextSleepNeed', 'breathingDisruptionSeverity', 'sleepAlignment',
+            'userProfileId', 'totalDistanceMeters', 'wellnessDistanceMeters', 'userDailySummaryId', 'uuid',
+            'wellnessStartTimeGmt', 'wellnessStartTimeLocal', 'wellnessEndTimeGmt', 'wellnessEndTimeLocal',
+            'durationInMilliseconds', 'sleepingSeconds', 'includesWellnessData', 'includesActivityData', 'includesCalorieConsumedData',
+            'moderateIntensityMinutes', 'vigorousIntensityMinutes', 'floorsAscendedInMeters', 'floorsDescendedInMeters', 'floorsDescended',
+            'intensityMinutesGoal', 'userFloorsAscendedGoal', 'minHeartRate', 'maxHeartRate', 'lastSevenDaysAvgRestingHeartRate',
+            'source', 'maxStressLevel', 'stressDuration', 'restStressDuration', 'activityStressDuration', 'totalStressDuration',
+            'lowStressDuration', 'mediumStressDuration', 'highStressDuration', 'uncategorizedStressDuration',
+            'stressPercentage', 'restStressPercentage', 'activityStressPercentage', 'uncategorizedStressPercentage',
+            'lowStressPercentage', 'mediumStressPercentage', 'highStressPercentage', 'stressQualifier',
+            'measurableAwakeDuration', 'measurableAsleepDuration', 'lastSyncTimestampGMT',
+            'minAvgHeartRate', 'maxAvgHeartRate', 'abnormalHeartRateAlertsCount',
+            'bodyBatteryChargedValue', 'bodyBatteryDrainedValue', 'bodyBatteryMostRecentValue',
+            'bodyBatteryDuringSleep', 'bodyBatteryAtWakeTime', 'bodyBatteryVersion', 'bodyBatteryActivityEventList',
+            'latestSpo2', 'latestSpo2ReadingTimeGmt', 'latestSpo2ReadingTimeLocal',
+            'averageMonitoringEnvironmentAltitude', 'latestRespirationValue', 'latestRespirationTimeGMT', 'respirationAlgorithmVersion',
+            'wellnessActiveKilocalories', 'wellnessKilocalories', 'consumedKilocalories', 'burnedKilocalories',
+            'remainingKilocalories', 'netRemainingKilocalories', 'netCalorieGoal',
           ]);
           let pruned = false;
           items = parsed.items.filter((it) => {
@@ -32819,23 +33041,40 @@ getSummarySnapshot: () => {
               }
             }
             if (it.category === 'unused_api_fields' && it.payload && it.payload.unusedSampleValues) {
-              const remain = Object.keys(it.payload.unusedSampleValues).filter((k) => !knownApiKeys.has(k));
+              const allKeys = Object.keys(it.payload.unusedSampleValues);
+              const remain = allKeys.filter((k) => !knownApiKeys.has(k));
               if (remain.length === 0) {
                 pruned = true;
                 return false;
               }
+              if (remain.length < allKeys.length) {
+                const nextSample = {};
+                remain.forEach((rk) => { nextSample[rk] = it.payload.unusedSampleValues[rk]; });
+                it.payload.unusedSampleValues = nextSample;
+                it.payload.unusedKeyCount = remain.length;
+                it.summary = `${it.payload.endpoint || it.source} 回傳 ${it.payload.recordsChecked || '--'} 筆，含 ${remain.length} 個未被網頁利用的欄位`;
+                pruned = true;
+              }
             }
             if (it.category === 'unmapped_fit_data' && it.payload) {
               const unMsg = it.payload.unmappedMessages ? Object.keys(it.payload.unmappedMessages).length : 0;
-              const remSess = it.payload.unusedSessionFields
-                ? Object.keys(it.payload.unusedSessionFields).filter((k) => !FIT_USED_SESSION_FIELDS.has(Number(k.replace(/^f/, ''))))
-                : [];
-              const remRec = it.payload.unusedRecordFields
-                ? Object.keys(it.payload.unusedRecordFields).filter((k) => !FIT_USED_RECORD_FIELDS.has(Number(k.replace(/^f/, ''))))
-                : [];
+              const origSess = it.payload.unusedSessionFields ? Object.keys(it.payload.unusedSessionFields) : [];
+              const remSess = origSess.filter((k) => !FIT_USED_SESSION_FIELDS.has(Number(k.replace(/^f/, ''))));
+              const origRec = it.payload.unusedRecordFields ? Object.keys(it.payload.unusedRecordFields) : [];
+              const remRec = origRec.filter((k) => !FIT_USED_RECORD_FIELDS.has(Number(k.replace(/^f/, ''))));
               if (unMsg === 0 && remSess.length === 0 && remRec.length === 0) {
                 pruned = true;
                 return false;
+              }
+              if (remSess.length < origSess.length || remRec.length < origRec.length) {
+                const nextSess = {};
+                remSess.forEach((sk) => { nextSess[sk] = it.payload.unusedSessionFields[sk]; });
+                const nextRec = {};
+                remRec.forEach((rk) => { nextRec[rk] = it.payload.unusedRecordFields[rk]; });
+                it.payload.unusedSessionFields = nextSess;
+                it.payload.unusedRecordFields = nextRec;
+                it.summary = `FIT [${it.payload.sport || 'unknown'}] 含 ${unMsg} 種未解析訊息、Session ${remSess.length} 個未用欄、Record ${remRec.length} 個未用欄`;
+                pruned = true;
               }
             }
             return true;
@@ -32926,8 +33165,16 @@ getSummarySnapshot: () => {
   }
 
   function isCoreThreeSport(sportStr, subSportStr, profileStr) {
+    if (window.GarminShared && typeof window.GarminShared.classifySport === 'function') {
+      const cat = window.GarminShared.classifySport({
+        sport: sportStr,
+        sub_sport: subSportStr,
+        sport_profile_name: profileStr,
+      });
+      if (cat && cat !== 'other') return true;
+    }
     const s = `${sportStr || ''} ${subSportStr || ''} ${profileStr || ''}`.toLowerCase();
-    return /run|trail|treadmill|track|jog|馬拉松|跑|hik|mount|climb|trek|山|健行|登山|cycl|bik|ride|gravel|mtb|車|騎|strength|肌力|重訓|核心|walk|步行|散步|健走|breath|呼吸|meditat|冥想|正念/.test(s)
+    return /run|trail|treadmill|track|jog|馬拉松|跑|hik|mount|climb|trek|山|健行|登山|cycl|bik|ride|gravel|mtb|車|騎|swim|pool|open_water|游|蛙|自由式|strength|肌力|重訓|核心|walk|步行|散步|健走|breath|呼吸|meditat|冥想|正念|tennis|badminton|basketball|soccer|table_tennis|pickleball|球|ski|snowboard|滑雪|row|kayak|sup|划船|hiit|cardio|有氧|間歇/.test(s)
       || String(sportStr) === '67' || String(subSportStr) === '62';
   }
 
@@ -34704,6 +34951,38 @@ swim_hr_comp: {
   alert: '別在泳池硬追陸地跑步的心率數字（例如陸地 Z2 145 bpm，水中約 133 bpm 就已經達標了！）',
   tip: '長跑或爬山隔天去輕鬆游 1,000 公尺，水壓按摩能讓雙腿排酸恢復超有感！',
 },
+perf_condition: {
+  title: '體能狀況指數 (Performance Condition, -20 ～ +20)',
+  explain: 'Garmin Firstbeat 在你起跑約 6–12 分鐘後跳出的「當日臨場狀態加減分」：即時比對當下配速、心率與 HRV 跟你的平時跑力基準差幾 %（每 +1 約代表當下效率好 1%）。',
+  good: '+1 ～ +10：今天雙腿輕快、心肺省力，非常適合跑主課表｜0 附近：發揮符合平時實力',
+  caution: '起跑 +2 → 收尾跌到 -4：後半程開始出現疲勞、體溫升高或補水不足',
+  alert: '一開跑就低於 -5：代表前幾天累積疲勞未消、沒睡飽或天氣太悶熱，建議果斷降速改輕鬆跑',
+  tip: '看「開跑初值 → 結束終值」的落差，就能一眼看出這趟課表的耐力續航度！',
+},
+intensity_minutes: {
+  title: 'WHO 每週熱血時間 (Intensity Minutes)',
+  explain: '世界衛生組織（WHO）與 Garmin 共同採用的心血管健康黃金指標：每週累積「中強度有氧分鐘 ＋ 2 倍高強度有氧分鐘」，預設健康達標門檻為每週 150 分鐘。',
+  good: '≥ 150–300 分鐘/週：顯著降低心血管與代謝疾病風險，心肺底子穩健',
+  caution: '75–149 分鐘/週：已有基礎活動量，每週多加 1–2 趟 30 分鐘快走或慢跑即可達標',
+  alert: '< 75 分鐘/週：中高強度心肺刺激偏少，建議從通勤快走或週末輕鬆騎車開始累積',
+  tip: '高強度運動（如間歇跑、爬陡坡）每 1 分鐘會自動乘以 2 倍計算熱血時間喔！',
+},
+stress_rest_ratio: {
+  title: '全天壓力結構（休息放鬆佔比 vs 中高壓佔比）',
+  explain: '不只看一整天的平均壓力分數，更拆開看你一天 24 小時裡「真正處於藍區休息放鬆（壓力 0–25）的時間佔幾 %」，以及「橘紅區緊繃高壓（壓力 > 50）佔幾 %」。',
+  good: '全天休息放鬆佔比 ≥ 35%–50%+，且中高壓佔比 < 15%：自律神經收放自如',
+  caution: '休息佔比 20%–34%：白天連午休都緊繃，僅靠夜間睡眠回血',
+  alert: '休息佔比 < 20% 或中高壓佔比 ≥ 25%：全天候交感神經超載，身體電量會快速漏光',
+  tip: '就算工作忙，只要在會議空檔創造幾段 5 分鐘「藍區微休息」，整天疲勞感就會少一半！',
+},
+env_altitude: {
+  title: '環境監測海拔與高山過夜適應',
+  explain: '手錶氣壓計記錄的全天平均所處海拔高度；當你在海拔 ≥ 1,600 公尺的山屋或營地過夜時，稀薄空氣會讓心跳自然加快、血氧略降，這是正常的「高山生理適應」而非生病！',
+  good: '系統偵測到高海拔過夜時，會自動放寬靜止心率警報門檻，避免誤判你恢復崩盤',
+  caution: '海拔 2,000–3,000m 過夜靜止心率比平地高 4–8 bpm 屬常見適應現象',
+  alert: '若伴隨劇烈頭痛、噁心嘔吐或血氧持續極低，請務必警覺急性高山症並優先下撤高度',
+  tip: '上百岳前一晚住在中海拔民宿（如清境、武陵）做高度適應，隔天起登爆心率機率會大幅降低！',
+},
   };
 
   const AUTO_MATCH_RULES = [
@@ -34712,6 +34991,10 @@ swim_hr_comp: {
 { key: 'downhill_eccentric', rx: /下坡肌力離心衰減/ },
 { key: 'shanghe_itra', rx: /台灣上河步程倍數|ITRA 等效平路體能距離/ },
 { key: 'swim_hr_comp', rx: /水中實測均心率|游泳無衝擊交叉/ },
+{ key: 'perf_condition', rx: /體能狀況指數|Performance Condition/i },
+{ key: 'intensity_minutes', rx: /每週熱血時間|熱血時間/ },
+{ key: 'stress_rest_ratio', rx: /全天壓力結構|休息放鬆佔比/ },
+{ key: 'env_altitude', rx: /高海拔環境|過夜海拔/ },
 
 { key: 'sleep_consistency', rx: /作息一致性/ },
 { key: 'bedtime_sd', rx: /入睡時間標準差/ },
@@ -35501,9 +35784,15 @@ const getRhr = (r) => (Number.isFinite(r.rhr_bpm) ? r.rhr_bpm : (Number.isFinite
 
 const wkday = { stress: [], hrv: [], rhr: [] };
 const wkend = { stress: [], hrv: [], rhr: [] };
+const restPcts = [];
+const highPcts = [];
+const maxStresses = [];
 
 for (let i = 0; i < dailyWindow.length; i++) {
   const r = dailyWindow[i];
+  if (Number.isFinite(r.stress_rest_pct)) restPcts.push(r.stress_rest_pct);
+  if (Number.isFinite(r.stress_high_pct)) highPcts.push(r.stress_high_pct);
+  if (Number.isFinite(r.stress_max)) maxStresses.push(r.stress_max);
   const dow = getDayOfWeek(r.date);
   if (dow === null) continue;
   const bucket = (dow >= 1 && dow <= 5) ? wkday : wkend;
@@ -35521,6 +35810,9 @@ const wkdayHrv = mean(wkday.hrv);
 const wkendHrv = mean(wkend.hrv);
 const wkdayRhr = mean(wkday.rhr);
 const wkendRhr = mean(wkend.rhr);
+const avgRestPct = mean(restPcts);
+const avgHighPct = mean(highPcts);
+const maxStressPeak = maxStresses.length > 0 ? Math.max(...maxStresses) : null;
 
 const anchorIso = allDailySorted.length > 0 ? allDailySorted[allDailySorted.length - 1].date : null;
 const lookbackDays = Math.max(lsPrefs.days, 56);
@@ -35659,9 +35951,38 @@ return {
   wkdayRhr,
   wkendRhr,
   rhrGap: wkdayRhr !== null && wkendRhr !== null ? wkdayRhr - wkendRhr : null,
+  avgRestPct,
+  avgHighPct,
+  maxStressPeak,
   weeks: evaluatedWeeks.slice(-10),
   highStressWeeks: evaluatedWeeks.filter((w) => w.isHighStress),
 };
+  }
+
+  function calcAbDisplacementKm(act) {
+if (!act) return null;
+const sLat = parseFloat(act.start_lat);
+const sLon = parseFloat(act.start_lon);
+const eLat = parseFloat(act.end_lat);
+const eLon = parseFloat(act.end_lon);
+if (!Number.isFinite(sLat) || !Number.isFinite(sLon) || !Number.isFinite(eLat) || !Number.isFinite(eLon)) return null;
+if (Math.abs(sLat) < 0.01 && Math.abs(sLon) < 0.01) return null;
+if (Math.abs(eLat) < 0.01 && Math.abs(eLon) < 0.01) return null;
+const R = 6371;
+const toRad = (deg) => (deg * Math.PI) / 180;
+const dLat = toRad(eLat - sLat);
+const dLon = toRad(eLon - sLon);
+const a = Math.sin(dLat / 2) * Math.sin(dLat / 2)
+  + Math.cos(toRad(sLat)) * Math.cos(toRad(eLat)) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  function isPointToPointAbTrip(act) {
+const abKm = calcAbDisplacementKm(act);
+if (abKm === null) return false;
+const distKm = parseFloat(act.distance_km) || 0;
+const dispRatio = distKm > 0.3 ? abKm / distKm : 0;
+return abKm >= 1.2 && dispRatio >= 0.45 && distKm <= 28;
   }
 
   function isCommuteOrMicroActivity(act) {
@@ -35672,6 +35993,8 @@ const prof = String(act.sport_profile_name || '').toLowerCase();
 const txt = `${sp} ${sub} ${prof}`;
 const distKm = parseFloat(act.distance_km) || 0;
 const durMin = (parseFloat(act.timer_time_sec) || 0) / 60;
+const abKm = calcAbDisplacementKm(act);
+const isAbTrip = isPointToPointAbTrip(act);
 
 if (sub === 'commuting' || sub === '48' || /通勤|代步|上下班|買菜/.test(txt)) return true;
 if (sp === '67' || sub === '62' || /冥想|呼吸|伸展|meditat|breath|yoga/.test(txt)) return true;
@@ -35680,14 +36003,24 @@ if ((sp === 'walking' || sp === '11' || /步行|健走|walk/.test(txt)) && durMi
 let hour = null;
 const mHr = String(act.start_time_local || '').match(/\s(\d{2}):(\d{2})/);
 if (mHr) hour = Number(mHr[1]) + Number(mHr[2]) / 60;
-const inCommuteSlot = hour !== null && ((hour >= 6 && hour <= 10.2) || (hour >= 11.5 && hour <= 13.8) || (hour >= 16 && hour <= 21.3));
+const inCommuteSlot = hour !== null && ((hour >= 6 && hour <= 10.25) || (hour >= 11.5 && hour <= 13.85) || (hour >= 16 && hour <= 21.35));
+
+const cat = window.GarminShared && window.GarminShared.classifySport
+  ? window.GarminShared.classifySport(act)
+  : sp;
+if (isAbTrip && (cat === 'walking' || cat === 'cycling' || (cat === 'running' && durMin <= 55 && inCommuteSlot))) {
+  return true;
+}
 
 const isEbike = window.GarminShared && window.GarminShared.isEbikeActivity
   ? window.GarminShared.isEbikeActivity(act)
   : /e_bike|電動自行車|電輔/.test(txt);
 if (isEbike && (distKm <= 25 || durMin <= 55)) return true;
 
-if ((sp === 'cycling' || sp === '2') && !isEbike && distKm > 0.5 && distKm <= 18 && inCommuteSlot) return true;
+if ((sp === 'cycling' || sp === '2') && !isEbike && distKm > 0.5 && distKm <= 18 && inCommuteSlot) {
+  if (abKm !== null && abKm < 0.4 && distKm >= 5) return false;
+  return true;
+}
 
 return false;
   }
@@ -35812,6 +36145,34 @@ const spanDays = Math.max(7, lsPrefs.days);
 const commutePerWeek = Number(((commuteActs.length / spanDays) * 7).toFixed(1));
 const commuteTotalMin = Math.round(commuteActs.reduce((acc, a) => acc + (parseFloat(a.timer_time_sec) || 0) / 60, 0));
 const commuteTotalKm = Number(commuteActs.reduce((acc, a) => acc + (parseFloat(a.distance_km) || 0), 0).toFixed(1));
+const abCommuteCount = commuteActs.filter((a) => isPointToPointAbTrip(a)).length;
+
+let intensityDays = 0;
+let sumModMin = 0;
+let sumVigMin = 0;
+let intensityGoalWk = 150;
+const floorsUpList = [];
+const floorsDownList = [];
+for (let i = 0; i < dailyWindow.length; i++) {
+  const dr = dailyWindow[i];
+  if (Number.isFinite(dr.mod_intensity_min) || Number.isFinite(dr.vig_intensity_min)) {
+    intensityDays++;
+    sumModMin += Number.isFinite(dr.mod_intensity_min) ? dr.mod_intensity_min : 0;
+    sumVigMin += Number.isFinite(dr.vig_intensity_min) ? dr.vig_intensity_min : 0;
+  }
+  if (Number.isFinite(dr.intensity_goal_wk) && dr.intensity_goal_wk >= 60) {
+    intensityGoalWk = Math.round(dr.intensity_goal_wk);
+  }
+  if (Number.isFinite(dr.floors_climbed)) floorsUpList.push(dr.floors_climbed);
+  if (Number.isFinite(dr.floors_descended)) floorsDownList.push(dr.floors_descended);
+}
+const weeklyIntensityMin = intensityDays > 0
+  ? Math.round(((sumModMin + 2 * sumVigMin) / Math.max(7, intensityDays)) * 7)
+  : null;
+const weeklyModMin = intensityDays > 0 ? Math.round((sumModMin / Math.max(7, intensityDays)) * 7) : null;
+const weeklyVigMin = intensityDays > 0 ? Math.round((sumVigMin / Math.max(7, intensityDays)) * 7) : null;
+const avgFloors = floorsUpList.length > 0 ? Number(mean(floorsUpList).toFixed(1)) : null;
+const avgFloorsDesc = floorsDownList.length > 0 ? Number(mean(floorsDownList).toFixed(1)) : null;
 
 const stepRatio = avgSteps / Math.max(3000, lsPrefs.stepGoal || 8000);
 const stepScore = Math.round(clamp(stepRatio <= 1 ? stepRatio * 36 : 36 + (stepRatio - 1) * 10, 0, 40));
@@ -35850,6 +36211,13 @@ return {
   commutePerWeek,
   commuteTotalMin,
   commuteTotalKm,
+  abCommuteCount,
+  weeklyIntensityMin,
+  weeklyModMin,
+  weeklyVigMin,
+  intensityGoalWk,
+  avgFloors,
+  avgFloorsDesc,
 };
   }
 
@@ -36170,6 +36538,13 @@ try {
             </div>
           </div>
 
+          ${ws.avgRestPct !== null || ws.avgHighPct !== null ? `
+            <div class="rounded-xl bg-sky-50/70 border border-sky-200/80 px-2.5 py-1.5 flex items-center justify-between gap-2 text-[11px] text-slate-700 tabular-nums">
+              <span class="font-semibold text-slate-800 flex items-center">全天壓力結構${infoIcon('stress_rest_ratio')}</span>
+              <span>休息放鬆 <strong class="text-emerald-700">${ws.avgRestPct !== null ? Math.round(ws.avgRestPct) : '--'}%</strong> ｜ 中高壓 <strong class="${ws.avgHighPct !== null && ws.avgHighPct >= 20 ? 'text-rose-600' : 'text-slate-800'}">${ws.avgHighPct !== null ? Math.round(ws.avgHighPct) : '--'}%</strong>${ws.maxStressPeak !== null ? `（峰值 ${Math.round(ws.maxStressPeak)}）` : ''}</span>
+            </div>
+          ` : ''}
+
           <!-- 高壓週清單 -->
           <div class="space-y-1.5">
             <div class="text-[11px] font-bold text-slate-700">高壓週自動偵測（近 ${ws.weeks.length} 週滾動基線比對）</div>
@@ -36255,8 +36630,27 @@ try {
               <div class="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
                 <div class="bg-amber-500 h-1.5 rounded-full" style="width:${commPct}%"></div>
               </div>
-              <div class="text-[10px] text-slate-500 tabular-nums">區間累計 ${da.commuteCount} 場（步行／電輔代步／單車通勤／呼吸伸展，共 ${da.commuteTotalMin} 分・${da.commuteTotalKm} km）</div>
+              <div class="text-[10px] text-slate-500 tabular-nums">區間累計 ${da.commuteCount} 場（步行／電輔代步／單車通勤／呼吸伸展，共 ${da.commuteTotalMin} 分・${da.commuteTotalKm} km${da.abCommuteCount > 0 ? `，含 ${da.abCommuteCount} 趟 A→B 點對點位移` : ''}）</div>
             </div>
+
+            ${da.weeklyIntensityMin !== null || da.avgFloors !== null ? `
+              <div class="rounded-xl bg-indigo-50/55 border border-indigo-100 p-2.5 grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] tabular-nums">
+                ${da.weeklyIntensityMin !== null ? `
+                  <div>
+                    <div class="text-[10px] text-slate-500 flex items-center">WHO 每週熱血時間${infoIcon('intensity_minutes')}</div>
+                    <div class="font-extrabold text-slate-900 mt-0.5">${da.weeklyIntensityMin} <span class="text-[10px] font-medium text-slate-500">/ ${da.intensityGoalWk} 分/週</span></div>
+                    <div class="text-[10px] ${da.weeklyIntensityMin >= da.intensityGoalWk ? 'text-emerald-700 font-semibold' : 'text-slate-500'}">中強 ${da.weeklyModMin}m ＋ 高強×2 (${(da.weeklyVigMin || 0) * 2}m)</div>
+                  </div>
+                ` : ''}
+                ${da.avgFloors !== null ? `
+                  <div>
+                    <div class="text-[10px] text-slate-500">每日平均爬梯樓層</div>
+                    <div class="font-extrabold text-slate-900 mt-0.5">↑${da.avgFloors} 層${da.avgFloorsDesc !== null ? ` <span class="text-slate-400 font-normal">/</span> ↓${da.avgFloorsDesc} 層` : ''}</div>
+                    <div class="text-[10px] text-slate-500">融入日常走樓梯強化下肢代謝</div>
+                  </div>
+                ` : ''}
+              </div>
+            ` : ''}
           </div>
 
           <!-- 精簡互動校準／補登抽屜 -->
