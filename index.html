@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Garmin運動數據分析 V58</title>
+  <title>Garmin運動數據分析 V59</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:wght@600;700;800;900&family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Oswald:wght@600;700&family=Roboto:wght@500;700;900&display=swap" rel="stylesheet" />
@@ -207,7 +207,7 @@
             title="點擊查看歷來版本更新說明"
             class="inline-flex items-center gap-0.5 sm:gap-1 px-1.5 sm:px-2 py-0.5 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 text-[11px] sm:text-sm font-bold tracking-tight transition-colors shrink-0 cursor-pointer"
           >
-            <span>V58</span>
+            <span>V59</span>
             <svg id="versionChangelogChevron" class="w-3 h-3 sm:w-3.5 sm:h-3.5 transition-transform duration-150" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
             </svg>
@@ -260,9 +260,13 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
           <div class="rounded-xl bg-white border border-brand-200 p-3 space-y-1 shadow-sm">
             <div class="flex items-center justify-between gap-2">
-              <span class="font-bold text-brand-700">V58（目前版本）</span>
+              <span class="font-bold text-brand-700">V59（目前版本）</span>
               <span class="px-1.5 py-0.5 rounded bg-brand-50 text-brand-700 text-[10px] font-bold">最新</span>
             </div>
+            <p class="text-slate-600 leading-relaxed">導入「事實／模型推估／行動建議」三層科學可信度架構：健行 GPX 升級為「高負荷停頓四分類偵測、留一法獨立盲測隔離驗證（MAE/MAPE）與三情境完登區間」；游泳改為原始水中心率預設＋個人校準雙軌制；ACWR 改為多模型適應基期與可信度分級；下肢負荷拆解為「落地衝擊／下坡離心／小腿跟腱」三軸並新增 Garmin 原生耐受度雙軌對照；首頁導入「四維獨立短板優先決策制」、「7 部位人體局部負荷推估圖」、「個人運動後 24/48/72h 生理反應實證」與「控溫控坡個人有氧效率資料庫」；跑姿新增「同配速個人歷史效率對照」；同步設定新增「僅本次工作階段使用金鑰」保護並精確化隱私連線聲明。</p>
+          </div>
+          <div class="rounded-xl bg-white border border-slate-200 p-3 space-y-1">
+            <div class="font-bold text-slate-800">V58</div>
             <p class="text-slate-600 leading-relaxed">導入「資料驅動漸進式運動模組解鎖」（無紀錄時聚焦跑步與步行，匯入健行、單車、游泳、球類、滑雪、划船、間歇等首筆紀錄後自動解鎖對應資訊模塊）；升級多運動穿插生理交互評估（游泳水中心率 +12 bpm 補償與下肢零衝擊分流、球類急停變向與滑雪離心修復曲線、高低衝擊交替診斷）；於「地形爬升 → 健行」內建專屬「個人化 GPX 新路線完登時間預估＆心率紅線被迫休息因果模型」（含 7 級坡度個人速度曲線、紅區主動降速 VAM 處方與歷史留一法回測校準）。</p>
           </div>
           <div class="rounded-xl bg-white border border-slate-200 p-3 space-y-1">
@@ -518,6 +522,7 @@
               <span id="ovHeroDate" class="text-xs opacity-75 tabular-nums"></span>
             </div>
             <h3 id="ovHeroTitle" class="text-lg sm:text-xl font-bold tracking-tight"></h3>
+            <div id="ovHeroFourDimStrip" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 pt-0.5"></div>
             <div id="ovHeroTags" class="flex flex-wrap items-center gap-1.5"></div>
             <p id="ovHeroDesc" class="text-xs leading-relaxed opacity-85"></p>
             <div id="ovHeroBreakdown" class="hidden rounded-lg bg-white/75 border border-current/15 px-3 py-2 text-[11px] leading-relaxed text-slate-700 tabular-nums"></div>
@@ -574,6 +579,8 @@
 
           <div id="ovFatigueMetersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
 
+          <div id="ovBodyPartLoadBox" class="hidden rounded-xl border border-slate-200 bg-slate-50/50 p-4 space-y-3"></div>
+
           <div class="rounded-xl border border-slate-200 p-4 space-y-2.5">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
               <div>
@@ -623,6 +630,8 @@
 
             <div id="ovAdaptScorecardGrid" class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5"></div>
           </div>
+
+          <div id="ovAeroEfficiencyDbBox" class="hidden rounded-xl border border-slate-200 bg-slate-50/50 p-4 space-y-3"></div>
 
           <div id="ovAdaptNarrativeBox" class="rounded-xl border p-4 space-y-1">
             <div id="ovAdaptNarrativeTitle" class="text-sm font-bold"></div>
@@ -1045,6 +1054,10 @@
               <input id="icuSyncWellness" type="checkbox" checked class="w-3.5 h-3.5 rounded border-slate-300 text-brand-600 focus:ring-brand-500" />
               <span>同步睡眠／HRV／靜止心率／體重／血壓</span>
             </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-amber-800 font-medium" title="勾選後金鑰僅暫存於本次分頁記憶體/SessionStorage，關閉分頁即自動銷毀，避免共用電腦持久殘留">
+              <input id="icuSessionOnlyKey" type="checkbox" class="w-3.5 h-3.5 rounded border-amber-400 text-amber-600 focus:ring-amber-500" />
+              <span>🔒 僅本次工作階段使用金鑰（不持久保存）</span>
+            </label>
           </div>
 
           <div class="flex flex-wrap items-center gap-2 shrink-0">
@@ -1279,6 +1292,10 @@
             <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
               <input id="gapiSyncHealth" type="checkbox" checked class="w-3.5 h-3.5 rounded border-slate-300 text-brand-600 focus:ring-brand-500" />
               <span>同步每日摘要、睡眠、HRV、身體電量與體重</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-amber-800 font-medium" title="勾選後密碼與 API 金鑰僅暫存於本次工作階段，關閉分頁即自動清除，不寫入 localStorage">
+              <input id="gapiSessionOnlyKey" type="checkbox" class="w-3.5 h-3.5 rounded border-amber-400 text-amber-600 focus:ring-amber-500" />
+              <span>🔒 僅本次工作階段使用密碼／金鑰</span>
             </label>
           </div>
 
@@ -3055,6 +3072,15 @@
               <label for="tlQuickHrRest" class="text-slate-500 whitespace-nowrap">靜止心率 HRrest：</label>
               <input id="tlQuickHrRest" type="number" min="30" max="110" step="1" placeholder="選填 bpm" class="w-16 px-1.5 py-0.5 text-xs border border-slate-300 rounded tabular-nums focus:outline-none focus:ring-1 focus:ring-brand-500" />
             </div>
+            <div class="inline-flex items-center gap-1.5 bg-white border border-slate-200 rounded-md px-2 py-1">
+              <label for="tlSwimHrComp" class="text-slate-500 whitespace-nowrap" title="預設保留 Garmin 原始水中心率；僅在具備個人水陸對照測試時選填補償">游泳心率校準：</label>
+              <select id="tlSwimHrComp" class="px-1.5 py-0.5 text-xs border border-slate-300 rounded bg-white text-slate-800 tabular-nums focus:outline-none focus:ring-1 focus:ring-brand-500">
+                <option value="0" selected>0 bpm（保留原始水中心率）</option>
+                <option value="6">+6 bpm（個人輕度水陸差）</option>
+                <option value="10">+10 bpm（個人中度水陸差）</option>
+                <option value="13">+13 bpm（個人顯著水陸差）</option>
+              </select>
+            </div>
           </div>
         </div>
       </div>
@@ -3117,7 +3143,7 @@
             <span id="tlKpiAcwrGrade" class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold border">--</span>
           </div>
           <p id="tlKpiAcwr" class="mt-2 text-2xl font-bold text-slate-900 tabular-nums">--</p>
-          <p id="tlKpiAcwrSub" class="mt-1 text-[11px] text-slate-500 tabular-nums">安全成長帶 0.80–1.30</p>
+          <p id="tlKpiAcwrSub" class="mt-1 text-[11px] text-slate-500 tabular-nums">參考觀察範圍 0.80–1.30</p>
         </div>
 
         <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
@@ -3158,11 +3184,11 @@
         <div class="px-5 py-4 border-b border-slate-100 bg-slate-50/70 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
           <div class="space-y-0.5">
             <div class="flex items-center gap-2 flex-wrap">
-              <h3 class="text-sm sm:text-base font-bold text-slate-900">下肢衝擊負荷與每週耐受度</h3>
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">下肢機械負荷代理值與個人近期參考上限</h3>
               <span id="tlTolSourceBadge" class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-bold border bg-slate-100 text-slate-600 border-slate-200">--</span>
               <span id="tlTolStatusBadge" class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold border tabular-nums">--</span>
             </div>
-            <p id="tlTolSubtitle" class="text-xs text-slate-500">補足純心率負荷看不見的骨骼肌落地衝擊（速度 × 上下坡離心煞車 × 跑姿微調）</p>
+            <p id="tlTolSubtitle" class="text-xs text-slate-500">拆解「跑步落地衝擊、下坡離心負荷、小腿／跟腱張力」三軸代理指標（非直接實測組織損傷），並比對 Garmin 原生與推導差異</p>
           </div>
           <div id="tlTolSourceTabs" class="hidden inline-flex rounded-lg border border-slate-300 bg-white p-0.5 text-xs self-start lg:self-center shrink-0">
             <button type="button" data-tl-tol-source="native" class="tl-tol-src-btn px-2.5 py-1 rounded-md font-semibold text-slate-600 hover:bg-slate-50 transition-colors cursor-pointer">Garmin 原生</button>
@@ -3173,6 +3199,10 @@
         <div class="p-5 space-y-4">
 
           <div id="tlTolDualAlert" class="rounded-xl border px-4 py-3 text-xs sm:text-sm leading-relaxed"></div>
+
+          <div id="tlTolDualModelDiff" class="hidden rounded-xl border border-indigo-200 bg-indigo-50/55 px-4 py-2.5 text-xs text-indigo-950 leading-relaxed"></div>
+
+          <div id="tlTolThreeAxisGrid" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch">
             <div class="lg:col-span-5 rounded-xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col justify-between space-y-2.5">
@@ -3335,10 +3365,10 @@
         <div class="px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
           <div class="space-y-0.5 min-w-0">
             <div class="flex items-center gap-2 flex-wrap">
-              <h3 class="text-sm sm:text-base font-bold text-slate-900">隔晚生理恢復滯後對照（訓練日 D → 次晨 D+1）</h3>
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">運動後 24／48／72 小時生理恢復反應實證（D → D+1 / D+2 / D+3）</h3>
               <span id="tlLagSummaryBadge" class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-brand-50 text-brand-700 border border-brand-200 tabular-nums">--</span>
             </div>
-            <p id="tlLagShortSummary" class="text-xs text-slate-500 tabular-nums">比對高負荷日與輕量／休息日隔天早上的單夜 HRV、靜止心率與睡眠恢復表現</p>
+            <p id="tlLagShortSummary" class="text-xs text-slate-500 tabular-nums">追蹤不同運動類型後 1～3 天的靜止心率、單夜 HRV 與睡眠反應曲線，建立個人化恢復實證基準</p>
           </div>
           <button
             type="button"
@@ -3355,6 +3385,7 @@
           </button>
         </div>
         <div id="tlLagBodyDrawer" class="hidden border-t border-slate-200 p-5 space-y-4">
+          <div id="tlLag2472Box" class="hidden space-y-2"></div>
           <div id="tlLagCompareGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
           <div class="overflow-x-auto rounded-lg border border-slate-200">
             <table class="min-w-full divide-y divide-slate-200 text-xs">
@@ -3536,7 +3567,7 @@
         <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
             <div>
-              <span class="text-xs font-semibold text-slate-500">歷史綜合跑姿經濟性評分</span>
+              <span class="text-xs font-semibold text-slate-500">A 軌：歷史跑姿經濟性評分（配速校正群體參考常模）</span>
               <div class="mt-1 flex items-baseline gap-2.5 flex-wrap">
                 <span id="rdOverallScore" class="text-3xl sm:text-4xl font-extrabold text-slate-900 tabular-nums">--</span>
                 <span class="text-xs text-slate-400">/ 100</span>
@@ -3600,6 +3631,8 @@
       </div>
 
       <div id="rdFiveMetricCards" class="grid grid-cols-2 md:grid-cols-5 gap-3.5"></div>
+
+      <div id="rdMatchedPacePersonalBox" class="hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3"></div>
 
       <div id="rdCrossSection" class="scroll-mt-16 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="px-5 py-4 border-b border-slate-100 bg-slate-50/70 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
@@ -4932,9 +4965,9 @@
   </section>
 
   <footer class="bg-white border-t border-slate-200 mt-auto">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-slate-500 leading-relaxed">
-      <p>免責聲明：本工具之數據分析與訓練建議僅供個人參考，非屬專業醫療或教練診斷，相關執行風險請自行評估並自負後果。</p>
-      <p class="sm:text-right">隱私保障：所有運動與健康資料僅儲存於您的瀏覽器本機（IndexedDB），不經外部伺服器留存，資料絕不外洩。</p>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col lg:flex-row lg:items-start lg:justify-between gap-2 text-xs text-slate-500 leading-relaxed">
+      <p class="lg:max-w-[46%]">免責聲明：本工具之運動負荷、局部疲勞與恢復分析屬經驗模型推估，僅供個人訓練參考，非屬專業醫療診斷或實測組織檢測；執行課表前請結合主觀體感與疼痛訊號自行評估風險。</p>
+      <p class="lg:max-w-[52%] lg:text-right">隱私與連線聲明：運動與健康資料庫主要儲存在您的瀏覽器本機（IndexedDB），不由本網站集中保存。啟用雲端同步時，資料會依您的設定與所選服務（Intervals.icu 或您的私人 Cloudflare Worker）直接通訊，頁面字型與樣式則載入自 Google Fonts／Tailwind CDN。請妥善保管 API 金鑰與備份檔案，共用裝置建議開啟「僅本次工作階段使用金鑰」。</p>
     </div>
   </footer>
 
@@ -5202,7 +5235,7 @@ cycling: {
 },
 swimming: {
   key: 'swimming', label: '游泳', shortLabel: '游泳', group: 'core', baselineDefault: false,
-  steadyEndurance: true, hasElevation: false, lowerLimbImpact: 'zero_upper', hrCompBpm: 12, loadMult: 1.12,
+  steadyEndurance: true, hasElevation: false, lowerLimbImpact: 'zero_ground_impact', hrCompBpm: 0, loadMult: 1.0,
 },
 ball_sports: {
   key: 'ball_sports', label: '球類運動', shortLabel: '球類', group: 'complex', baselineDefault: false,
@@ -5280,12 +5313,27 @@ return {
 };
   }
 
+  const SWIM_HR_COMP_KEY = 'garmin_v59_swim_hr_comp_bpm';
+  function getSwimHrCompBpm() {
+try {
+  const v = Number(localStorage.getItem(SWIM_HR_COMP_KEY));
+  if (Number.isFinite(v) && v >= 0 && v <= 18) return Math.round(v);
+} catch (e) {}
+return 0; // V59 預設保留 Garmin 原始水中心率（0 bpm），僅在使用者設定個人水陸差校準時才啟用陸地等效換算
+  }
+
+  function setSwimHrCompBpm(val) {
+try {
+  const n = Math.max(0, Math.min(18, Math.round(Number(val) || 0)));
+  localStorage.setItem(SWIM_HR_COMP_KEY, String(n));
+} catch (e) {}
+  }
+
   function getEffectivePhysioHeartRate(row, rawHr, hrMaxCap) {
 const hr = parseFloat(rawHr);
 if (!Number.isFinite(hr) || hr <= 0) return null;
 const cat = classifySport(row);
-const meta = SPORT_REGISTRY[cat];
-const comp = meta ? (meta.hrCompBpm || 0) : 0;
+const comp = cat === 'swimming' ? getSwimHrCompBpm() : ((SPORT_REGISTRY[cat] && SPORT_REGISTRY[cat].hrCompBpm) || 0);
 if (comp <= 0) return hr;
 const cap = Number.isFinite(hrMaxCap) && hrMaxCap > 120 ? hrMaxCap : 205;
 return Math.min(cap, hr + comp);
@@ -5294,7 +5342,7 @@ return Math.min(cap, hr + comp);
   function getModalityLoadMultiplier(row) {
 if (!row) return 1.0;
 const cat = classifySport(row);
-if (cat === 'swimming') return 1.08;
+if (cat === 'swimming') return 1.0;
 if (cat === 'ball_sports') {
   const ana = parseFloat(row.anaerobic_te) || 0;
   return ana >= 2.0 ? 1.28 : 1.18;
@@ -5572,7 +5620,10 @@ Object.defineProperty(calibrated, '_treadmillCalibrated', {
 return calibrated;
   }
 
-  function evaluateCrossSportMuscularRecovery(summaries, tNowMs, estimateLoadFn) {
+  function evaluateCrossSportMuscularRecovery(summaries, tNowMs, estimateLoadFn, providedDailyList) {
+const dailyList = Array.isArray(providedDailyList)
+  ? providedDailyList
+  : (window.GarminHealth && typeof window.GarminHealth.getDailyList === 'function' ? window.GarminHealth.getDailyList() : []);
 const emptyItem = {
   active: false, r: 0, progressPct: 100, elapsedHours: null, tRecHours: null,
   muscPenalty: 0, neuroPenalty: 0, heroPenalty: 0, label: '', isEbike: false, upperBodyOnly: false,
@@ -5663,17 +5714,30 @@ const calcDecay = (elapsedH, tRecH, maxMuscPen, maxHeroPen, prefix, extra) => {
   const rRaw = Math.exp(-3 * (elapsedH / tRecH));
   if (rRaw < 0.05) return Object.assign({}, emptyItem);
   const progressPct = clamp(Math.round((1 - rRaw) * 100), 1, 99);
+  const stageTxt = elapsedH < tRecH * 0.35
+    ? '高峰期'
+    : (elapsedH < tRecH * 0.72 ? '修復中段' : '修復尾段');
+  const basisTag = extra && extra.calibrated ? '個人反應校準' : '經驗推估';
   return Object.assign({}, emptyItem, {
     active: true,
     r: rRaw,
     progressPct,
+    stageTxt,
     elapsedHours: elapsedH,
     tRecHours: tRecH,
     muscPenalty: Math.round(maxMuscPen * rRaw),
     heroPenalty: Math.round(maxHeroPen * rRaw),
-    label: `${prefix}修復中・約 ${progressPct}%`,
+    label: `${prefix}${stageTxt}（已過 ${Math.round(elapsedH)}h／推估窗 ${Math.round(tRecH)}h · ${basisTag}）`,
   }, extra || {});
 };
+
+const empResp = Array.isArray(dailyList) && dailyList.length >= 10
+  ? computeEmpiricalRecoveryResponse(summaries, dailyList)
+  : null;
+const getScale = (key) => (empResp && empResp.byKey && empResp.byKey[key] && empResp.byKey[key].calibrated)
+  ? empResp.byKey[key].recScale
+  : 1.0;
+const isCalib = (key) => Boolean(empResp && empResp.byKey && empResp.byKey[key] && empResp.byKey[key].calibrated);
 
 if (bestStr) {
   const elapsedH = Math.max(0, (tNowMs - bestStr.endMs) / 3600000);
@@ -5682,20 +5746,21 @@ if (bestStr) {
     const ld = typeof estimateLoadFn === 'function' ? estimateLoadFn(bestStr.row) : null;
     const loadVal = Number.isFinite(ld) && ld > 0 ? ld : durMin * 0.85;
     const anaTe = parseFloat(bestStr.row.anaerobic_te) || 0;
-    const tRec = (durMin < 30 && loadVal < 35 && anaTe < 2.0)
+    const baseTRec = (durMin < 30 && loadVal < 35 && anaTe < 2.0)
       ? (24 + 6 * clamp(Math.max(durMin / 30, loadVal / 35), 0, 1))
       : (36 + 12 * clamp(Math.max((durMin - 30) / 45, (loadVal - 35) / 55, (anaTe - 1.5) / 2.5), 0, 1));
-    result.strength = calcDecay(elapsedH, tRec, 22, 5, '肌力');
+    result.strength = calcDecay(elapsedH, baseTRec * getScale('strength'), 22, 5, '肌力局部', { calibrated: isCalib('strength') });
   }
 }
 
 if (bestHike) {
   const elapsedH = Math.max(0, (tNowMs - bestHike.endMs) / 3600000);
-  if (elapsedH <= 80) {
+  if (elapsedH <= 84) {
     const durHr = bestHike.durSec / 3600;
     const eccScore = (bestHike.desc * 1.25 + bestHike.asc * 0.75) / 1000;
     const sev = clamp(Math.max((durHr - 1.5) / 4.5, (eccScore - 0.5) / 1.5), 0, 1);
-    result.hiking = calcDecay(elapsedH, 30 + 42 * sev, Math.round(18 + 12 * sev), Math.round(5 + 5 * sev), '健行下肢');
+    const tRec = (30 + 42 * sev) * getScale('hiking');
+    result.hiking = calcDecay(elapsedH, tRec, Math.round(18 + 12 * sev), Math.round(5 + 5 * sev), '健行下肢離心', { calibrated: isCalib('hiking') });
   }
 }
 
@@ -5705,13 +5770,14 @@ if (bestBike) {
     const durHr = bestBike.durSec / 3600;
     const rawSev = clamp(Math.max((durHr - 1.5) / 3.5, bestBike.dist / 110, bestBike.asc / 1200), 0, 1);
     const ebikeFactor = bestBike.ebike ? 0.55 : 1.0;
-    const tRec = bestBike.ebike ? (18 + 14 * rawSev) : (24 + 18 * rawSev);
+    const bKey = bestBike.ebike ? 'ebike' : 'cycling';
+    const tRec = (bestBike.ebike ? (18 + 14 * rawSev) : (24 + 18 * rawSev)) * getScale(bKey);
     result.cycling = calcDecay(
       elapsedH, tRec,
       Math.round((14 + 8 * rawSev) * ebikeFactor),
       Math.max(2, Math.round((4 + 3 * rawSev) * ebikeFactor)),
       bestBike.ebike ? '電輔長騎' : '長程單車',
-      { isEbike: bestBike.ebike }
+      { isEbike: bestBike.ebike, calibrated: isCalib(bKey) }
     );
   }
 }
@@ -5722,9 +5788,10 @@ if (bestBall) {
     const durMin = bestBall.durSec / 60;
     const anaTe = parseFloat(bestBall.row.anaerobic_te) || 0;
     const sev = clamp(Math.max((durMin - 30) / 90, anaTe / 4.0), 0, 1);
-    const tRec = 26 + 22 * sev; // 26h ~ 48h
+    const tRec = (26 + 22 * sev) * getScale('ball_sports');
     result.ball_sports = calcDecay(elapsedH, tRec, Math.round(18 + 10 * sev), Math.round(4 + 4 * sev), '球類變向肌腱', {
       neuroPenalty: Math.round((6 + 6 * sev) * Math.exp(-3 * (elapsedH / tRec))),
+      calibrated: isCalib('ball_sports'),
     });
   }
 }
@@ -5735,7 +5802,7 @@ if (bestSnow) {
     const descM = parseFloat(bestSnow.row.total_descent_m) || 0;
     const durHr = bestSnow.durSec / 3600;
     const sev = clamp(Math.max((durHr - 1.0) / 4.0, descM / 3500), 0, 1);
-    result.snow_sports = calcDecay(elapsedH, 36 + 24 * sev, Math.round(20 + 12 * sev), Math.round(5 + 5 * sev), '滑雪股四頭肌');
+    result.snow_sports = calcDecay(elapsedH, (36 + 24 * sev) * getScale('snow_sports'), Math.round(20 + 12 * sev), Math.round(5 + 5 * sev), '滑雪股四頭肌', { calibrated: isCalib('snow_sports') });
   }
 }
 
@@ -5744,8 +5811,14 @@ if (bestSwim) {
   if (elapsedH <= 42) {
     const durMin = bestSwim.durSec / 60;
     const sev = clamp((durMin - 25) / 55, 0, 1);
-    const prefix = bestSwim.cat === 'swimming' ? '游泳上肢心肺' : '划船上肢後側鏈';
-    result.swimming = calcDecay(elapsedH, 18 + 14 * sev, 0, Math.round(3 + 3 * sev), prefix, { upperBodyOnly: true });
+    const swimTxt = `${bestSwim.row.sport_profile_name || ''} ${bestSwim.row.sub_sport || ''}`.toLowerCase();
+    const isBreast = /breast|蛙/.test(swimTxt);
+    const prefix = bestSwim.cat === 'swimming' ? (isBreast ? '蛙式上肢與膝內側' : '游泳上肢心肺') : '划船上肢後側鏈';
+    result.swimming = calcDecay(elapsedH, (18 + 14 * sev) * getScale('swimming'), isBreast ? Math.round(6 + 4 * sev) : 0, Math.round(3 + 3 * sev), prefix, {
+      upperBodyOnly: !isBreast,
+      isBreaststroke: isBreast,
+      calibrated: isCalib('swimming'),
+    });
   }
 }
 
@@ -5754,7 +5827,7 @@ if (bestHiit) {
   if (elapsedH <= 48) {
     const durMin = bestHiit.durSec / 60;
     const sev = clamp((durMin - 20) / 45, 0, 1);
-    result.hiit_cardio = calcDecay(elapsedH, 24 + 16 * sev, Math.round(14 + 8 * sev), Math.round(4 + 3 * sev), '間歇體能');
+    result.hiit_cardio = calcDecay(elapsedH, (24 + 16 * sev) * getScale('hiit_cardio'), Math.round(14 + 8 * sev), Math.round(4 + 3 * sev), '間歇體能', { calibrated: isCalib('hiit_cardio') });
   }
 }
 
@@ -5803,6 +5876,339 @@ if (recent14d.length > 0) {
 return result;
   }
 
+  function shiftIsoUtc(isoStr, deltaDays) {
+const m = String(isoStr || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+if (!m) return '';
+const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])) + deltaDays * 86400000);
+return `${d.getUTCFullYear()}-${pad2(d.getUTCMonth() + 1)}-${pad2(d.getUTCDate())}`;
+  }
+
+  function medianNum(arr) {
+if (!arr || arr.length === 0) return null;
+const s = [...arr].sort((a, b) => a - b);
+const mid = Math.floor(s.length / 2);
+return s.length % 2 === 1 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
+  }
+
+  function meanNum(arr) {
+if (!arr || arr.length === 0) return null;
+let sum = 0;
+for (let i = 0; i < arr.length; i++) sum += arr[i];
+return sum / arr.length;
+  }
+
+  function computeEmpiricalRecoveryResponse(summaries, dailyList) {
+const empty = { hasData: false, rows: [], byKey: {} };
+if (!Array.isArray(summaries) || !Array.isArray(dailyList) || summaries.length === 0 || dailyList.length < 7) {
+  return empty;
+}
+const dailyMap = new Map();
+const sortedDates = [];
+for (let i = 0; i < dailyList.length; i++) {
+  const r = dailyList[i];
+  if (r && r.date) {
+    dailyMap.set(r.date, r);
+    sortedDates.push(r.date);
+  }
+}
+sortedDates.sort();
+
+const baseByDate = new Map();
+for (let i = 0; i < sortedDates.length; i++) {
+  const d = sortedDates[i];
+  const rPool = [];
+  const hPool = [];
+  for (let back = 1; back <= 28; back++) {
+    const bd = shiftIsoUtc(d, -back);
+    const rec = dailyMap.get(bd);
+    if (!rec) continue;
+    const rhr = Number.isFinite(rec.rhr_bpm) ? rec.rhr_bpm : (Number.isFinite(rec.sleep_avg_hr_bpm) ? rec.sleep_avg_hr_bpm : null);
+    if (rhr !== null) rPool.push(rhr);
+    if (Number.isFinite(rec.hrv_night_ms)) hPool.push(rec.hrv_night_ms);
+  }
+  if (rPool.length >= 4 || hPool.length >= 4) {
+    baseByDate.set(d, {
+      rhrMed: medianNum(rPool),
+      hrvMed: medianNum(hPool),
+    });
+  }
+}
+
+const BUCKET_META = {
+  run_quality: { key: 'run_quality', calKey: 'running', label: '中高負荷／長距離跑步', order: 1 },
+  run_easy:    { key: 'run_easy',    calKey: 'running_easy', label: '輕鬆有氧跑步 (<10km)', order: 2 },
+  hiking:      { key: 'hiking',      calKey: 'hiking', label: '登山健行（含上下坡）', order: 3 },
+  cycling:     { key: 'cycling',     calKey: 'cycling', label: '一般單車騎乘', order: 4 },
+  ebike:       { key: 'ebike',       calKey: 'ebike', label: '電輔單車騎乘', order: 5 },
+  strength:    { key: 'strength',    calKey: 'strength', label: '肌力／重訓', order: 6 },
+  swimming:    { key: 'swimming',    calKey: 'swimming', label: '游泳／水上划槳', order: 7 },
+  ball_sports: { key: 'ball_sports', calKey: 'ball_sports', label: '球類／間歇／滑雪', order: 8 },
+};
+
+const buckets = {};
+Object.keys(BUCKET_META).forEach((k) => {
+  buckets[k] = {
+    meta: BUCKET_META[k],
+    lags: {
+      1: { rhr: [], hrv: [], sleep: [] },
+      2: { rhr: [], hrv: [], sleep: [] },
+      3: { rhr: [], hrv: [], sleep: [] },
+    },
+  };
+});
+
+const primaryByDate = new Map();
+for (let i = 0; i < summaries.length; i++) {
+  const s = summaries[i];
+  const cat = classifySport(s);
+  if (cat === 'meditation' || cat === 'breathwork' || cat === 'walking') continue;
+  const d0 = s.date_local || String(s.start_time_local || '').slice(0, 10);
+  const dur = parseFloat(s.timer_time_sec) || 0;
+  if (!d0 || dur < 1200) continue;
+  const prev = primaryByDate.get(d0);
+  if (!prev || dur > prev.dur) primaryByDate.set(d0, { s, cat, dur });
+}
+
+primaryByDate.forEach(({ s, cat, dur }, d0) => {
+  const base = baseByDate.get(d0);
+  if (!base) return;
+  const dist = parseFloat(s.distance_km) || 0;
+  const aerTe = parseFloat(s.aerobic_te) || 0;
+  let bKey = null;
+  if (cat === 'running') {
+    bKey = (dist >= 9.5 || dur >= 3300 || aerTe >= 3.4) ? 'run_quality' : 'run_easy';
+  } else if (cat === 'hiking') {
+    bKey = 'hiking';
+  } else if (cat === 'cycling') {
+    bKey = isEbikeActivity(s) ? 'ebike' : 'cycling';
+  } else if (cat === 'strength') {
+    bKey = 'strength';
+  } else if (cat === 'swimming' || cat === 'water_paddle') {
+    bKey = 'swimming';
+  } else if (cat === 'ball_sports' || cat === 'hiit_cardio' || cat === 'snow_sports') {
+    bKey = 'ball_sports';
+  }
+  if (!bKey || !buckets[bKey]) return;
+
+  for (let lag = 1; lag <= 3; lag++) {
+    const dk = shiftIsoUtc(d0, lag);
+    const rec = dailyMap.get(dk);
+    if (!rec) continue;
+    const rVal = Number.isFinite(rec.rhr_bpm) ? rec.rhr_bpm : (Number.isFinite(rec.sleep_avg_hr_bpm) ? rec.sleep_avg_hr_bpm : null);
+    if (rVal !== null && base.rhrMed !== null) {
+      buckets[bKey].lags[lag].rhr.push(rVal - base.rhrMed);
+    }
+    if (Number.isFinite(rec.hrv_night_ms) && base.hrvMed !== null) {
+      buckets[bKey].lags[lag].hrv.push(rec.hrv_night_ms - base.hrvMed);
+    }
+    if (Number.isFinite(rec.sleep_score)) {
+      buckets[bKey].lags[lag].sleep.push(rec.sleep_score);
+    }
+  }
+});
+
+const rows = [];
+const byKey = {};
+Object.values(buckets)
+  .sort((a, b) => a.meta.order - b.meta.order)
+  .forEach((b) => {
+    const n1 = Math.max(b.lags[1].rhr.length, b.lags[1].hrv.length);
+    if (n1 < 1) return;
+    const d1Rhr = meanNum(b.lags[1].rhr);
+    const d1Hrv = meanNum(b.lags[1].hrv);
+    const d2Rhr = meanNum(b.lags[2].rhr);
+    const d2Hrv = meanNum(b.lags[2].hrv);
+    const d3Rhr = meanNum(b.lags[3].rhr);
+    const d3Hrv = meanNum(b.lags[3].hrv);
+
+    let recScale = 1.0;
+    const calibrated = n1 >= 3;
+    if (calibrated) {
+      const strainD1 = (d1Rhr !== null ? Math.max(0, d1Rhr - 1.5) * 0.05 : 0) + (d1Hrv !== null && d1Hrv < -1.5 ? Math.abs(d1Hrv + 1.5) * 0.03 : 0);
+      const strainD2 = (d2Rhr !== null ? Math.max(0, d2Rhr - 1.0) * 0.06 : 0) + (d2Hrv !== null && d2Hrv < -1.0 ? Math.abs(d2Hrv + 1.0) * 0.04 : 0);
+      const fastBounce = (d1Rhr !== null && d1Rhr <= 1.0 && (d1Hrv === null || d1Hrv >= -0.5)) ? -0.08 : 0;
+      recScale = clamp(Number((1 + strainD1 + strainD2 + fastBounce).toFixed(2)), 0.85, 1.22);
+    }
+
+    let patternNote = '自律神經反應平穩（24h 內回到基線）';
+    if (d1Rhr !== null && d1Rhr >= 2.5 && d2Rhr !== null && d2Rhr < 1.2) {
+      patternNote = '首晚交感負荷明顯，48h 心率／HRV 回穩（惟陡下坡局部肌肉仍需留意延遲痠痛）';
+    } else if ((d2Rhr !== null && d2Rhr >= 2.0) || (d2Hrv !== null && d2Hrv <= -2.0)) {
+      patternNote = '疲勞反應延續至 48–72h，建議此類活動後預留 2 天輕鬆緩衝';
+    } else if (d1Rhr !== null && d1Rhr >= 1.8) {
+      patternNote = '隔晨心率微幅墊高 (24h)，第 2 天起即平順吸收';
+    }
+
+    const item = {
+      key: b.meta.key,
+      calKey: b.meta.calKey,
+      label: b.meta.label,
+      sampleCount: n1,
+      calibrated,
+      recScale,
+      d1Rhr: d1Rhr !== null ? Number(d1Rhr.toFixed(1)) : null,
+      d1Hrv: d1Hrv !== null ? Number(d1Hrv.toFixed(1)) : null,
+      d2Rhr: d2Rhr !== null ? Number(d2Rhr.toFixed(1)) : null,
+      d2Hrv: d2Hrv !== null ? Number(d2Hrv.toFixed(1)) : null,
+      d3Rhr: d3Rhr !== null ? Number(d3Rhr.toFixed(1)) : null,
+      d3Hrv: d3Hrv !== null ? Number(d3Hrv.toFixed(1)) : null,
+      patternNote,
+    };
+    rows.push(item);
+    byKey[b.meta.calKey] = item;
+  });
+
+return {
+  hasData: rows.length > 0,
+  rows,
+  byKey,
+};
+  }
+
+  function computeBodyPartLoadMap(summaries, tNowMs) {
+const PARTS = [
+  { key: 'cardio',   label: '心肺有氧系統',   sub: '跑步・騎車・游泳・爬坡・間歇' },
+  { key: 'quads',    label: '股四頭肌（前側煞車）', sub: '陡下坡離心・滑雪・單車爬坡・重訓' },
+  { key: 'calves',   label: '小腿與阿基里斯腱', sub: '跑步推進・上坡・球類急停跳躍' },
+  { key: 'glutes',   label: '臀肌與後側動力鏈', sub: '上坡登階・配速跑・單車・划船' },
+  { key: 'plantar',  label: '足底筋膜與足弓',   sub: '跑步總步數・長距離健行步行' },
+  { key: 'upper',    label: '上肢與肩背肌群',   sub: '游泳・划船・肌力訓練・重裝健行' },
+  { key: 'core_cns', label: '核心穩定與神經敏捷', sub: '球類變向・山徑地形・高強度間歇' },
+];
+if (!Array.isArray(summaries) || summaries.length === 0 || !Number.isFinite(tNowMs)) {
+  return { hasData: false, regions: [] };
+}
+
+const rawScores = {};
+const contribMap = {};
+PARTS.forEach((p) => { rawScores[p.key] = 0; contribMap[p.key] = []; });
+
+for (let i = 0; i < summaries.length; i++) {
+  const s = summaries[i];
+  const cat = classifySport(s);
+  if (cat === 'meditation' || cat === 'breathwork') continue;
+  const stMs = parseLocalEpochMs(s.start_time_local, s.date_local, 12);
+  if (stMs === null) continue;
+  const durSec = parseFloat(s.timer_time_sec) || parseFloat(s.elapsed_time_sec) || 0;
+  const endMs = stMs + durSec * 1000;
+  const ageDays = (tNowMs - endMs) / 86400000;
+  if (ageDays < -0.2 || ageDays > 7.5 || durSec < 300) continue;
+
+  const decay = Math.exp(-Math.max(0, ageDays) / 3.2);
+  const durHr = durSec / 3600;
+  const distKm = parseFloat(s.distance_km) || 0;
+  const ascM = parseFloat(s.total_ascent_m) || 0;
+  const descM = parseFloat(s.total_descent_m) || 0;
+  const aerTe = parseFloat(s.aerobic_te) || 2.2;
+  const anaTe = parseFloat(s.anaerobic_te) || 0;
+  const intMult = clamp(0.7 + (aerTe - 2.0) * 0.22 + anaTe * 0.12, 0.55, 1.65);
+  const sportTag = getStandardSportLabel(s);
+
+  const addLoad = (partKey, pts) => {
+    const wPts = pts * decay;
+    if (wPts <= 0.5) return;
+    rawScores[partKey] += wPts;
+    contribMap[partKey].push({ tag: sportTag, pts: wPts });
+  };
+
+  if (cat === 'running') {
+    const spd = durHr > 0 && distKm > 0 ? distKm / durHr : 9.5;
+    const spdF = clamp(spd / 9.5, 0.75, 1.55);
+    addLoad('cardio', (distKm * 3.8 + durHr * 28) * intMult);
+    addLoad('calves', (distKm * 4.6 * spdF + (ascM / 100) * 9.5));
+    addLoad('quads', (distKm * 3.1 * spdF + (descM / 100) * 14.0));
+    addLoad('glutes', (distKm * 3.0 * spdF + (ascM / 100) * 8.5));
+    addLoad('plantar', distKm * 4.4 + durHr * 10);
+    addLoad('core_cns', (distKm * 2.0 + anaTe * 7));
+  } else if (cat === 'hiking') {
+    addLoad('cardio', (durHr * 22 + (ascM / 100) * 6.5) * intMult);
+    addLoad('quads', (descM / 100) * 13.5 + durHr * 10);
+    addLoad('calves', (ascM / 100) * 10.5 + distKm * 1.8);
+    addLoad('glutes', (ascM / 100) * 11.0 + durHr * 9);
+    addLoad('plantar', distKm * 2.8 + durHr * 11);
+    addLoad('upper', durHr * 7 + (ascM >= 500 ? 10 : 4));
+    addLoad('core_cns', durHr * 11 + (descM / 100) * 3.5);
+  } else if (cat === 'cycling') {
+    const eb = isEbikeActivity(s) ? 0.52 : 1.0;
+    addLoad('cardio', (durHr * 26 + (ascM / 100) * 4.5) * eb * intMult);
+    addLoad('quads', (durHr * 24 + (ascM / 100) * 7.5) * eb);
+    addLoad('glutes', (durHr * 20 + (ascM / 100) * 6.5) * eb);
+    addLoad('calves', durHr * 7 * eb);
+    addLoad('core_cns', durHr * 10 * (eb < 1 ? 0.75 : 1.0));
+    addLoad('upper', durHr * 6);
+  } else if (cat === 'swimming' || cat === 'water_paddle') {
+    const swimTxt = `${s.sport_profile_name || ''} ${s.sub_sport || ''}`.toLowerCase();
+    const isBreast = cat === 'swimming' && /breast|蛙/.test(swimTxt);
+    addLoad('cardio', durHr * 34 * intMult);
+    addLoad('upper', durHr * 44 * intMult);
+    addLoad('core_cns', durHr * 22);
+    addLoad('glutes', durHr * (cat === 'water_paddle' ? 24 : 14));
+    if (isBreast) addLoad('quads', durHr * 20);
+  } else if (cat === 'strength') {
+    addLoad('upper', durHr * 34 * intMult);
+    addLoad('quads', durHr * 28 * intMult);
+    addLoad('glutes', durHr * 28 * intMult);
+    addLoad('core_cns', durHr * 26 * intMult);
+    addLoad('cardio', durHr * 12);
+  } else if (cat === 'ball_sports') {
+    addLoad('cardio', durHr * 30 * intMult);
+    addLoad('calves', durHr * 36 * intMult);
+    addLoad('quads', durHr * 30 * intMult);
+    addLoad('plantar', durHr * 28);
+    addLoad('core_cns', durHr * 38 * intMult);
+    addLoad('upper', durHr * 18);
+  } else if (cat === 'snow_sports') {
+    addLoad('quads', durHr * 38 + (descM / 500) * 8);
+    addLoad('glutes', durHr * 28);
+    addLoad('core_cns', durHr * 30);
+    addLoad('calves', durHr * 18);
+    addLoad('cardio', durHr * 20);
+  } else if (cat === 'walking') {
+    addLoad('plantar', distKm * 2.2 + durHr * 6);
+    addLoad('calves', distKm * 1.6 + (ascM / 100) * 4);
+    addLoad('cardio', durHr * 10);
+  } else {
+    addLoad('cardio', durHr * 28 * intMult);
+    addLoad('quads', durHr * 22 * intMult);
+    addLoad('calves', durHr * 20 * intMult);
+    addLoad('core_cns', durHr * 24 * intMult);
+  }
+}
+
+const regions = PARTS.map((p) => {
+  const pct = clamp(Math.round(rawScores[p.key]), 0, 100);
+  let status = '餘裕充足', tone = 'emerald';
+  if (pct >= 75) { status = '負荷滿載'; tone = 'rose'; }
+  else if (pct >= 50) { status = '中度累積'; tone = 'amber'; }
+  else if (pct >= 25) { status = '良性刺激'; tone = 'sky'; }
+
+  const byTag = new Map();
+  contribMap[p.key].forEach((c) => {
+    byTag.set(c.tag, (byTag.get(c.tag) || 0) + c.pts);
+  });
+  const topSources = Array.from(byTag.entries())
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 2)
+    .map((x) => x[0]);
+
+  return {
+    key: p.key,
+    label: p.label,
+    sub: p.sub,
+    loadPct: pct,
+    status,
+    tone,
+    topSourcesText: topSources.length > 0 ? topSources.join('、') : '近 7 天無顯著負荷',
+  };
+});
+
+const anyActive = regions.some((r) => r.loadPct > 0);
+return {
+  hasData: anyActive,
+  regions,
+};
+  }
+
   window.GarminShared = {
 CANDIDATE_DETAIL_COLS,
 SPORT_REGISTRY,
@@ -5811,6 +6217,8 @@ roundTo,
 parseLocalEpochMs,
 classifySport,
 discoverUnlockedSports,
+getSwimHrCompBpm,
+setSwimHrCompBpm,
 getEffectivePhysioHeartRate,
 getModalityLoadMultiplier,
 isSteadyEnduranceSport,
@@ -5822,6 +6230,8 @@ packDetailRecord,
 unpackDetailRecord,
 applyTreadmillCalibration,
 evaluateCrossSportMuscularRecovery,
+computeEmpiricalRecoveryResponse,
+computeBodyPartLoadMap,
   };
 })();
   </script>
@@ -13934,6 +14344,7 @@ function bindEvents() {
     chartRange: document.getElementById('tlChartRange'),
     hrSummaryText: document.getElementById('tlHrSummaryText'),
     quickHrRest: document.getElementById('tlQuickHrRest'),
+    swimHrComp: document.getElementById('tlSwimHrComp'),
     acwrWarnInput: document.getElementById('tlAcwrWarn'),
     acwrHighInput: document.getElementById('tlAcwrHigh'),
     mainContent: document.getElementById('tlMainContent'),
@@ -13973,6 +14384,8 @@ function bindEvents() {
     tolOverVal: document.getElementById('tlTolOverVal'),
     tolOverSub: document.getElementById('tlTolOverSub'),
     tolDualAlert: document.getElementById('tlTolDualAlert'),
+    tolDualModelDiff: document.getElementById('tlTolDualModelDiff'),
+    tolThreeAxisGrid: document.getElementById('tlTolThreeAxisGrid'),
     tolTableBody: document.getElementById('tlTolTableBody'),
     recStrip: document.getElementById('tlRecoveryStrip'),
     recStripBadge: document.getElementById('tlRecStripBadge'),
@@ -13983,6 +14396,7 @@ function bindEvents() {
     lagSummaryBadge: document.getElementById('tlLagSummaryBadge'),
     lagShortSummary: document.getElementById('tlLagShortSummary'),
     lagCompareGrid: document.getElementById('tlLagCompareGrid'),
+    lag2472Box: document.getElementById('tlLag2472Box'),
     lagTableBody: document.getElementById('tlLagTableBody'),
     settingsSummary: document.getElementById('tlSettingsSummary'),
     heroAcwrVal: document.getElementById('tlHeroAcwrVal'),
@@ -14116,6 +14530,8 @@ function bindEvents() {
       return { load: 0, method: '主動恢復（不計入有氧負荷）' };
     }
     const gs = window.GarminShared || null;
+    const cat = gs && typeof gs.classifySport === 'function' ? gs.classifySport(summary) : '';
+    const swimComp = cat === 'swimming' && gs && typeof gs.getSwimHrCompBpm === 'function' ? gs.getSwimHrCompBpm() : 0;
     const modMult = gs && typeof gs.getModalityLoadMultiplier === 'function'
       ? gs.getModalityLoadMultiplier(summary)
       : 1.0;
@@ -14125,8 +14541,31 @@ function bindEvents() {
       }
       return rawHr;
     };
-    const modSuffix = modMult > 1.01 ? `（含專項負荷 ×${modMult.toFixed(2)}）` : '';
+    const swimTag = cat === 'swimming'
+      ? (swimComp > 0 ? `（個人水陸校準 +${swimComp} bpm）` : '（原始水中心率）')
+      : '';
+    const modSuffix = (modMult > 1.01 ? `（含專項負荷 ×${modMult.toFixed(2)}）` : '') + swimTag;
     const timerSec = parseFloat(summary.timer_time_sec);
+    const distKm = parseFloat(summary.distance_km);
+
+    const applySwimPaceFloor = (hrLoad, baseMethod) => {
+      if (cat !== 'swimming' || !Number.isFinite(timerSec) || timerSec < 120) {
+        return { load: hrLoad, method: baseMethod };
+      }
+      let swimPaceFloor = 0;
+      if (Number.isFinite(distKm) && distKm >= 0.15) {
+        const pace100Sec = timerSec / (distKm * 10); // sec per 100m
+        const cssRel = clampVal(135 / Math.max(70, pace100Sec), 0.62, 1.18);
+        const tssEq = (timerSec / 3600) * 68 * cssRel * cssRel;
+        swimPaceFloor = modelKey === 'edwards' ? tssEq * 1.6 : (modelKey === 'hrtss' ? tssEq : tssEq * 0.92);
+      } else {
+        swimPaceFloor = (timerSec / 60) * 0.95;
+      }
+      if (swimPaceFloor > hrLoad * 1.12) {
+        return { load: swimPaceFloor, method: `游泳配速時長基準${swimTag}` };
+      }
+      return { load: hrLoad, method: baseMethod };
+    };
     const rawAvgHr = parseFloat(summary.avg_hr_bpm);
     const avgHr = Number.isFinite(rawAvgHr) ? toEffHr(rawAvgHr) : NaN;
     const k1 = gender === 'female' ? 0.86 : 0.64;
@@ -14163,12 +14602,15 @@ function bindEvents() {
             trimp += (dtSec / 60) * ratio * k1 * Math.exp(k2 * ratio);
           }
         }
-        return { load: trimp * modMult, method: `Banister 逐秒積分${modSuffix}` };
+        return applySwimPaceFloor(trimp * modMult, `Banister 逐秒積分${modSuffix}`);
       }
       if (Number.isFinite(timerSec) && timerSec > 0 && Number.isFinite(avgHr) && avgHr > hrParams.hrRest) {
         const ratio = Math.max(0, Math.min(1.05, (avgHr - hrParams.hrRest) / hrr));
         const trimp = (timerSec / 60) * ratio * k1 * Math.exp(k2 * ratio);
-        return { load: trimp * modMult, method: `Banister 均心率法${modSuffix}` };
+        return applySwimPaceFloor(trimp * modMult, `Banister 均心率法${modSuffix}`);
+      }
+      if (cat === 'swimming' && Number.isFinite(timerSec) && timerSec >= 120) {
+        return applySwimPaceFloor(0, '游泳配速時長基準');
       }
       return null;
     }
@@ -14187,12 +14629,15 @@ function bindEvents() {
             tss += (dtSec / 3600) * 100 * rel * rel;
           }
         }
-        return { load: tss * modMult, method: `hrTSS 逐秒積分${modSuffix}` };
+        return applySwimPaceFloor(tss * modMult, `hrTSS 逐秒積分${modSuffix}`);
       }
       if (Number.isFinite(timerSec) && timerSec > 0 && Number.isFinite(avgHr) && avgHr >= 50) {
         const rel = Math.max(0, Math.min(1.25, avgHr / hrParams.lthr));
         const tss = (timerSec / 3600) * 100 * rel * rel;
-        return { load: tss * modMult, method: `hrTSS 均心率法${modSuffix}` };
+        return applySwimPaceFloor(tss * modMult, `hrTSS 均心率法${modSuffix}`);
+      }
+      if (cat === 'swimming' && Number.isFinite(timerSec) && timerSec >= 120) {
+        return applySwimPaceFloor(0, '游泳配速時長基準');
       }
       return null;
     }
@@ -14217,11 +14662,14 @@ function bindEvents() {
           }
           pts += (dtSec / 60) * weightOfHr(hrPoints[i].hr);
         }
-        return { load: pts * modMult, method: `Edwards 逐秒積分${modSuffix}` };
+        return applySwimPaceFloor(pts * modMult, `Edwards 逐秒積分${modSuffix}`);
       }
       if (Number.isFinite(timerSec) && timerSec > 0 && Number.isFinite(avgHr) && avgHr >= 50) {
         const pts = (timerSec / 60) * weightOfHr(avgHr);
-        return { load: pts * modMult, method: `Edwards 均心率法${modSuffix}` };
+        return applySwimPaceFloor(pts * modMult, `Edwards 均心率法${modSuffix}`);
+      }
+      if (cat === 'swimming' && Number.isFinite(timerSec) && timerSec >= 120) {
+        return applySwimPaceFloor(0, '游泳配速時長基準');
       }
       return null;
     }
@@ -14311,6 +14759,9 @@ function bindEvents() {
 
       if (pts.length >= 20) {
         let impactKm = 0;
+        let groundImpactKm = 0;
+        let downhillEccKm = 0;
+        let calfAchillesKm = 0;
         let actualKm = 0;
         let backIdx = 0;
         const sumFormFallback = calcRunningFormFactor(summary.avg_cadence, summary.avg_vertical_oscillation_mm);
@@ -14357,10 +14808,14 @@ function bindEvents() {
             : clampVal(Math.pow(spd / vBase, 0.55), 0.80, 1.65);
 
           let fGrade = 1.0;
+          let eccAdd = 0;
+          let calfAdd = 0;
           if (gradePct < -0.5) {
             const ag = Math.abs(gradePct);
-            fGrade = Math.min(2.60, 1 + 0.11 * ag + 0.004 * ag * ag);
+            eccAdd = Math.min(1.60, 0.11 * ag + 0.004 * ag * ag);
+            fGrade = 1 + eccAdd;
           } else if (gradePct > 0.5) {
+            calfAdd = Math.min(0.65, 0.042 * gradePct);
             fGrade = Math.min(1.45, 1 + 0.028 * gradePct);
           }
 
@@ -14371,19 +14826,26 @@ function bindEvents() {
           const mult = clampVal(fSpeed * fGrade * fForm, 0.45, 3.0);
           const dKm = dM / 1000;
           impactKm += dKm * mult;
+          groundImpactKm += dKm * fSpeed * fForm;
+          downhillEccKm += dKm * eccAdd * fSpeed;
+          calfAchillesKm += dKm * (Math.max(0, fSpeed - 0.85) * 0.8 + calfAdd);
           actualKm += dKm;
         }
 
         if (actualKm >= 0.3) {
           const ratio = impactKm / actualKm;
-          const finalActual = (Number.isFinite(sumDistKm) && sumDistKm > 0 && actualKm / sumDistKm >= 0.7 && actualKm / sumDistKm <= 1.3)
-            ? sumDistKm
-            : actualKm;
+          const scale = (Number.isFinite(sumDistKm) && sumDistKm > 0 && actualKm / sumDistKm >= 0.7 && actualKm / sumDistKm <= 1.3)
+            ? (sumDistKm / actualKm)
+            : 1.0;
+          const finalActual = actualKm * scale;
           return {
             impactKm: finalActual * ratio,
             actualKm: finalActual,
+            groundImpactKm: groundImpactKm * scale,
+            downhillEccKm: downhillEccKm * scale,
+            calfAchillesKm: calfAchillesKm * scale,
             ratio,
-            method: '逐秒生物力學推導',
+            method: '逐秒三軸力學代理推導',
           };
         }
       }
@@ -14406,15 +14868,20 @@ function bindEvents() {
     const descM = Math.max(0, parseFloat(summary.total_descent_m) || 0);
     const descPerKm = descM / Math.max(0.5, sumDistKm);
     const ascPerKm = ascM / Math.max(0.5, sumDistKm);
-    const fGrade = clampVal(1 + (descPerKm / 10) * 0.11 + (ascPerKm / 10) * 0.025, 1.0, 2.40);
+    const eccPart = (descPerKm / 10) * 0.11;
+    const upPart = (ascPerKm / 10) * 0.042;
+    const fGrade = clampVal(1 + eccPart + (ascPerKm / 10) * 0.025, 1.0, 2.40);
     const fForm = calcRunningFormFactor(summary.avg_cadence, summary.avg_vertical_oscillation_mm);
     const mult = clampVal(fSpeed * fGrade * fForm, 0.45, 3.0);
 
     return {
       impactKm: sumDistKm * mult,
       actualKm: sumDistKm,
+      groundImpactKm: sumDistKm * fSpeed * fForm,
+      downhillEccKm: sumDistKm * eccPart * fSpeed,
+      calfAchillesKm: sumDistKm * (Math.max(0, fSpeed - 0.85) * 0.8 + upPart),
       ratio: mult,
-      method: '總覽公式估算',
+      method: '總覽三軸公式估算',
     };
   }
 
@@ -14444,9 +14911,12 @@ function bindEvents() {
       if (monMs < minMonMs) minMonMs = monMs;
       if (monMs > maxMonMs) maxMonMs = monMs;
       const key = utcMsToDateStr(monMs);
-      const cur = weekBuckets.get(key) || { impact: 0, actual: 0, count: 0 };
+      const cur = weekBuckets.get(key) || { impact: 0, actual: 0, ground: 0, downhillEcc: 0, calfAchilles: 0, count: 0 };
       cur.impact += imp.impactKm;
       cur.actual += imp.actualKm;
+      cur.ground += imp.groundImpactKm || imp.actualKm;
+      cur.downhillEcc += imp.downhillEccKm || 0;
+      cur.calfAchilles += imp.calfAchillesKm || 0;
       cur.count += 1;
       weekBuckets.set(key, cur);
     }
@@ -14469,7 +14939,7 @@ function bindEvents() {
     for (let monMs = minMonMs; monMs <= maxMonMs; monMs += WEEK_MS) {
       const wStart = utcMsToDateStr(monMs);
       const wEnd = utcMsToDateStr(monMs + 6 * 86400000);
-      const b = weekBuckets.get(wStart) || { impact: 0, actual: 0, count: 0 };
+      const b = weekBuckets.get(wStart) || { impact: 0, actual: 0, ground: 0, downhillEcc: 0, calfAchilles: 0, count: 0 };
 
       if (chronic === null) {
         chronic = clampVal(b.impact, 10, 35);
@@ -14488,6 +14958,9 @@ function bindEvents() {
         tolerance_km: Number(prevTol.toFixed(1)),
         impact_load_km: Number(b.impact.toFixed(1)),
         actual_dist_km: Number(b.actual.toFixed(1)),
+        ground_impact_km: Number((b.ground || 0).toFixed(1)),
+        downhill_ecc_km: Number((b.downhillEcc || 0).toFixed(1)),
+        calf_achilles_km: Number((b.calfAchilles || 0).toFixed(1)),
         run_count: b.count,
         is_estimated: true,
       });
@@ -14518,11 +14991,19 @@ function bindEvents() {
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   }
 
-  function rateAcwr(acwr, spanDays, chronic28) {
-    if (!Number.isFinite(acwr) || chronic28 < 2) {
+  function getModelChronicRefThreshold(modelKey) {
+    if (modelKey === 'edwards') return 32;
+    if (modelKey === 'hrtss') return 22;
+    return 18; // banister TRIMP
+  }
+
+  function rateAcwr(acwr, spanDays, chronic28, modelKey) {
+    const minRef = getModelChronicRefThreshold(modelKey);
+    if (!Number.isFinite(acwr) || !Number.isFinite(chronic28) || chronic28 <= 0.05) {
       return {
-        grade: '暖機',
-        label: '基準累積中',
+        grade: '尚無基期',
+        confidence: '無',
+        label: '長期負荷累積中',
         badgeCls: 'bg-slate-100 text-slate-700 border-slate-200',
         boxCls: 'bg-slate-50 border-slate-200 text-slate-800',
         dotColor: '#64748b',
@@ -14530,11 +15011,26 @@ function bindEvents() {
     }
     const warnTh = Number.isFinite(parseFloat(tlPrefs.acwrWarn)) ? parseFloat(tlPrefs.acwrWarn) : 1.30;
     const highTh = Math.max(warnTh + 0.05, Number.isFinite(parseFloat(tlPrefs.acwrHigh)) ? parseFloat(tlPrefs.acwrHigh) : 1.50);
-    const lowBase = Number.isFinite(chronic28) && chronic28 < 18;
-    const warmupTag = spanDays < 21 ? '（未滿21天參考）' : (lowBase ? '（低基期易放大）' : '');
+    const veryLowBase = chronic28 < minRef * 0.35;
+    const lowBase = chronic28 < minRef;
+    const confidence = (spanDays >= 28 && !lowBase)
+      ? '高'
+      : ((spanDays >= 14 && !veryLowBase) ? '中' : '低（低基期易放大）');
+    const warmupTag = confidence !== '高' ? `［比值可信度：${confidence}］` : '';
+    if (veryLowBase) {
+      return {
+        grade: '低基期參考',
+        confidence,
+        label: `基期偏低比值僅供參考${warmupTag}`,
+        badgeCls: 'bg-slate-100 text-slate-700 border-slate-300',
+        boxCls: 'bg-slate-50 border-slate-200 text-slate-800',
+        dotColor: '#64748b',
+      };
+    }
     if (acwr > highTh) {
       return {
         grade: '負荷跳升',
+        confidence,
         label: `值得留意的負荷變化${warmupTag}`,
         badgeCls: 'bg-amber-50 text-amber-900 border-amber-300',
         boxCls: 'bg-amber-50/85 border-amber-300 text-amber-950',
@@ -14544,6 +15040,7 @@ function bindEvents() {
     if (acwr > warnTh) {
       return {
         grade: '偏高觀察',
+        confidence,
         label: `短期負荷增幅較快${warmupTag}`,
         badgeCls: 'bg-amber-50 text-amber-800 border-amber-200',
         boxCls: 'bg-amber-50/70 border-amber-200 text-amber-900',
@@ -14552,8 +15049,9 @@ function bindEvents() {
     }
     if (acwr >= 0.80) {
       return {
-        grade: '穩定帶',
-        label: `負荷變化平穩觀察帶${warmupTag}`,
+        grade: '觀察平穩',
+        confidence,
+        label: `落在參考觀察範圍${warmupTag}`,
         badgeCls: 'bg-emerald-50 text-emerald-700 border-emerald-200',
         boxCls: 'bg-emerald-50/80 border-emerald-200 text-emerald-900',
         dotColor: '#10b981',
@@ -14561,6 +15059,7 @@ function bindEvents() {
     }
     return {
       grade: '減量期',
+      confidence,
       label: `負荷偏低 / 減量恢復帶${warmupTag}`,
       badgeCls: 'bg-sky-50 text-sky-700 border-sky-200',
       boxCls: 'bg-sky-50/80 border-sky-200 text-sky-900',
@@ -14802,7 +15301,7 @@ function bindEvents() {
           ewma28 = load * lamC + ewma28 * (1 - lamC);
         }
 
-        const acwr = ewma28 >= 1.5 ? ewma7 / ewma28 : null;
+        const acwr = ewma28 > 0.05 ? ewma7 / ewma28 : null;
         const point = {
           date: dateStr,
           utcMs: curMs,
@@ -14857,8 +15356,9 @@ function bindEvents() {
         if (timeline[ci].load >= highDayCutoff) consecHighDays++;
         else break;
       }
+      const minChronicRef = getModelChronicRefThreshold(activeModel.model);
       const restDays7 = last7.filter((p) => p.load < 5).length;
-      const lowBaseline = latest.ewma28 < 18;
+      const lowBaseline = latest.ewma28 < minChronicRef;
 
       scoredActivities.sort((a, b) => (a.startTime < b.startTime ? 1 : a.startTime > b.startTime ? -1 : 0));
       const enrichedActivities = scoredActivities.map((a) => {
@@ -14941,29 +15441,30 @@ function bindEvents() {
     tlUi.mainContent.classList.remove('hidden');
 
     const { latest, totalDays, activeModel, weekLoad, prevWeekLoad, weekWowPct, monotony, strain } = res;
-    const acwrRating = rateAcwr(latest.acwr, totalDays, latest.ewma28);
+    const acwrRating = rateAcwr(latest.acwr, totalDays, latest.ewma28, activeModel.model);
     const tsbRating = rateTsb(latest.tsb);
     const monoRating = rateMonotony(monotony);
+    const minChronicRef = getModelChronicRefThreshold(activeModel.model);
 
     tlUi.statusBadge.textContent = Number.isFinite(latest.acwr) ? `ACWR ${latest.acwr.toFixed(2)}` : `${res.activities.length} 筆負荷`;
     tlUi.statusBadge.className = `inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold border tabular-nums ${acwrRating.badgeCls}`;
     const tlDot = document.getElementById('tlAlertDot');
     if (tlDot) {
-      const isHighRisk = (Number.isFinite(latest.acwr) && latest.acwr > 1.50 && Number.isFinite(latest.ewma28) && latest.ewma28 >= 18) || (Number.isFinite(latest.tsb) && latest.tsb <= -25);
+      const isHighRisk = (Number.isFinite(latest.acwr) && latest.acwr > 1.50 && Number.isFinite(latest.ewma28) && latest.ewma28 >= minChronicRef) || (Number.isFinite(latest.tsb) && latest.tsb <= -25);
       tlDot.classList.toggle('hidden', !isHighRisk);
       if (isHighRisk) tlDot.title = `訓練負荷警示：ACWR ${Number.isFinite(latest.acwr) ? latest.acwr.toFixed(2) : '--'}`;
     }
 
     tlUi.alertBox.className = `rounded-2xl border p-5 space-y-4 shadow-sm ${acwrRating.boxCls}`;
     tlUi.alertBadge.className = `inline-flex px-2 py-0.5 rounded-full text-[11px] font-bold border ${acwrRating.badgeCls}`;
-    tlUi.alertBadge.textContent = acwrRating.grade;
+    tlUi.alertBadge.textContent = `${acwrRating.grade} · 可信度:${acwrRating.confidence}`;
     tlUi.refDateLabel.textContent = `基準日：${latest.date} ｜ ${totalDays} 天（${res.activities.length} 筆）`;
     if (tlUi.heroAcwrVal) {
       tlUi.heroAcwrVal.textContent = Number.isFinite(latest.acwr) ? latest.acwr.toFixed(2) : '--';
     }
     if (tlUi.heroAcwrSub) {
       tlUi.heroAcwrSub.textContent = Number.isFinite(latest.acwr)
-        ? `7天 ${latest.ewma7.toFixed(1)} ／ 28天 ${latest.ewma28.toFixed(1)}`
+        ? `7天 ${latest.ewma7.toFixed(1)} ／ 28天 ${latest.ewma28.toFixed(1)}（參考門檻 ≥${minChronicRef}）`
         : '長期負荷基期累積中';
     }
     if (tlUi.heroTsbLine) {
@@ -14975,9 +15476,9 @@ function bindEvents() {
     const wTh = res.warnTh || 1.30;
     const hTh = res.highTh || 1.50;
     const ctxMeta = `近 7 天總負荷 ${Math.round(weekLoad)} ${activeModel.unit}、休息日 ${res.restDays7 ?? '--'} 天、連續高負荷 ${res.consecHighDays ?? 0} 天`;
-    if (!Number.isFinite(latest.acwr) || latest.ewma28 < 2) {
-      titleTxt = '體能基準建構初期（資料累積中）';
-      descTxt = '目前的歷史活動天數或長期負荷基期尚低，系統已開始建立每日體能曲線。建議持續累積至少 3 至 4 週紀錄，短期／長期負荷比才具備參考意義。';
+    if (!Number.isFinite(latest.acwr) || latest.ewma28 < minChronicRef * 0.35) {
+      titleTxt = `長期基期偏低・比值可信度低（目前比值 ${Number.isFinite(latest.acwr) ? latest.acwr.toFixed(2) : '--'}）`;
+      descTxt = `系統仍如實呈現短期／長期比值，但目前 28 天慢性負荷（${latest.ewma28.toFixed(1)} ${activeModel.unit}）顯著低於 ${activeModel.label} 穩定判讀基期（≥${minChronicRef} ${activeModel.unit}），單場活動即會大幅放大比值。請優先觀察絕對負荷（${ctxMeta}）與隔日生理反應。`;
     } else if (latest.acwr > hTh) {
       titleTxt = `值得留意的負荷跳升（短期／長期負荷比 ${latest.acwr.toFixed(2)}，超過觀察線 ${hTh.toFixed(2)}）`;
       descTxt = `近 7 天短期負荷（${latest.ewma7.toFixed(1)}）高於 28 天長期平均（${latest.ewma28.toFixed(1)}）達 ${latest.acwr.toFixed(2)} 倍（${ctxMeta}，TSB ${latest.tsb >= 0 ? '+' : ''}${latest.tsb.toFixed(1)}）。比值本身不直接等同受傷機率，但代表近期加量幅度明顯；請搭配睡眠、HRV、下肢痠痛與運動類型綜合決定是否安排輕鬆日。`;
@@ -15050,9 +15551,9 @@ function bindEvents() {
     tlUi.tomorrowPrescription.textContent = basePresc;
 
     tlUi.kpiAcwr.textContent = Number.isFinite(latest.acwr) ? latest.acwr.toFixed(2) : '--';
-    tlUi.kpiAcwrGrade.textContent = acwrRating.grade;
+    tlUi.kpiAcwrGrade.textContent = `${acwrRating.grade}`;
     tlUi.kpiAcwrGrade.className = `inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold border ${acwrRating.badgeCls}`;
-    tlUi.kpiAcwrSub.textContent = Number.isFinite(latest.acwr) ? `短期 ${latest.ewma7.toFixed(1)} ／ 長期 ${latest.ewma28.toFixed(1)}` : '長期基期累積中';
+    tlUi.kpiAcwrSub.textContent = Number.isFinite(latest.acwr) ? `短期 ${latest.ewma7.toFixed(1)} ／ 長期 ${latest.ewma28.toFixed(1)} · 可信度:${acwrRating.confidence}` : '參考觀察範圍 0.80–1.30';
 
     tlUi.kpiCtl.textContent = latest.ctl.toFixed(1);
     const ctl7Ago = res.timeline.length >= 8 ? res.timeline[res.timeline.length - 8].ctl : res.timeline[0].ctl;
@@ -15526,6 +16027,62 @@ function bindEvents() {
       fmtCard(`高負荷日隔晨平均恢復（>= ${Math.round(highThresh)} ${unit}）`, `${sHi.n} 天 · 警訊 ${sHi.poorCnt} 次`, sHi, 'border-rose-200 bg-rose-50/40') +
       fmtCard(`輕量 / 休息日隔晨平均恢復（< ${Math.round(highThresh)} ${unit}）`, `${sLo.n} 天 · 警訊 ${sLo.poorCnt} 次`, sLo, 'border-emerald-200 bg-emerald-50/40');
 
+    if (tlUi.lag2472Box) {
+      const gs = window.GarminShared;
+      const emp = gs && typeof gs.computeEmpiricalRecoveryResponse === 'function'
+        ? gs.computeEmpiricalRecoveryResponse(res.allSummariesRef || [], dailyList)
+        : null;
+      if (emp && emp.hasData && emp.rows.length > 0) {
+        tlUi.lag2472Box.classList.remove('hidden');
+        const fmtDelta = (rhr, hrv) => {
+          if (rhr === null && hrv === null) return '<span class="text-slate-400">--</span>';
+          const rPart = rhr !== null
+            ? `<span class="${rhr >= 2.2 ? 'text-rose-700 font-bold' : 'text-slate-800'}">RHR ${rhr >= 0 ? '+' : ''}${rhr.toFixed(1)}</span>`
+            : '';
+          const hPart = hrv !== null
+            ? `<span class="${hrv <= -2.0 ? 'text-amber-800 font-bold' : (hrv >= 1.5 ? 'text-emerald-700 font-semibold' : 'text-slate-600')}">HRV ${hrv >= 0 ? '+' : ''}${hrv.toFixed(1)}ms</span>`
+            : '';
+          return [rPart, hPart].filter(Boolean).join(' · ');
+        };
+        tlUi.lag2472Box.innerHTML = `
+          <div class="rounded-xl border border-indigo-200 bg-indigo-50/40 p-3.5 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs font-bold text-indigo-950">個人跨運動 24h／48h／72h 生理反應實證（對照前 28 天個人滾動中位基線）</div>
+              <span class="text-[11px] font-semibold text-indigo-700">樣本 ≥3 場自動校準跨運動恢復窗</span>
+            </div>
+            <div class="overflow-x-auto rounded-lg border border-indigo-100 bg-white">
+              <table class="min-w-full divide-y divide-slate-200 text-xs">
+                <thead class="bg-slate-50 text-slate-600 font-semibold">
+                  <tr>
+                    <th class="px-3 py-2 text-left whitespace-nowrap">主活動類型 (樣本數)</th>
+                    <th class="px-3 py-2 text-right whitespace-nowrap">24h (D+1 次晨)</th>
+                    <th class="px-3 py-2 text-right whitespace-nowrap">48h (D+2 隔日)</th>
+                    <th class="px-3 py-2 text-right whitespace-nowrap">72h (D+3 第三日)</th>
+                    <th class="px-3 py-2 text-center whitespace-nowrap">恢復窗係數</th>
+                    <th class="px-3 py-2 text-left">實證恢復特徵判讀</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 tabular-nums">
+                  ${emp.rows.map((row) => `
+                    <tr class="hover:bg-slate-50">
+                      <td class="px-3 py-2 font-semibold text-slate-900 whitespace-nowrap">${escapeHtml(row.label)} <span class="text-[10px] text-slate-500">(n=${row.sampleCount})</span></td>
+                      <td class="px-3 py-2 text-right whitespace-nowrap">${fmtDelta(row.d1Rhr, row.d1Hrv)}</td>
+                      <td class="px-3 py-2 text-right whitespace-nowrap">${fmtDelta(row.d2Rhr, row.d2Hrv)}</td>
+                      <td class="px-3 py-2 text-right whitespace-nowrap">${fmtDelta(row.d3Rhr, row.d3Hrv)}</td>
+                      <td class="px-3 py-2 text-center whitespace-nowrap"><span class="inline-flex px-1.5 py-0.5 rounded text-[10px] font-bold border ${row.calibrated ? 'bg-indigo-50 text-indigo-700 border-indigo-200' : 'bg-slate-100 text-slate-500 border-slate-200'}">${row.calibrated ? `×${row.recScale.toFixed(2)} 實測校準` : '樣本待累積'}</span></td>
+                      <td class="px-3 py-2 text-slate-600">${escapeHtml(row.patternNote)}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      } else {
+        tlUi.lag2472Box.classList.add('hidden');
+      }
+    }
+
     const displayRows = [...(activeDays.length > 0 ? activeDays : pairedAll)].reverse().slice(0, 14);
     tlUi.lagTableBody.innerHTML = displayRows
       .map((p) => {
@@ -15740,6 +16297,84 @@ function bindEvents() {
     tlUi.tolDualAlert.className = `rounded-xl border px-4 py-3 text-xs sm:text-sm leading-relaxed ${alertCls}`;
     tlUi.tolDualAlert.textContent = alertMsg;
 
+    if (tlUi.tolDualModelDiff) {
+      if (hasNative && hasEst) {
+        const estByStart = new Map(estWeeks.map((ew) => [ew.week_start, ew]));
+        const diffs = [];
+        nativeWeeks.forEach((nw) => {
+          const ew = estByStart.get(nw.week_start);
+          if (ew && nw.impact_load_km > 0.5) {
+            diffs.push({
+              wk: nw.week_label || nw.week_start,
+              natImp: nw.impact_load_km,
+              estImp: ew.impact_load_km,
+              natTol: nw.tolerance_km,
+              estTol: ew.tolerance_km,
+              diffKm: ew.impact_load_km - nw.impact_load_km,
+              diffPct: ((ew.impact_load_km - nw.impact_load_km) / nw.impact_load_km) * 100,
+            });
+          }
+        });
+        if (diffs.length > 0) {
+          const d0 = diffs[0];
+          const meanAbsPct = diffs.reduce((s, x) => s + Math.abs(x.diffPct), 0) / diffs.length;
+          tlUi.tolDualModelDiff.classList.remove('hidden');
+          tlUi.tolDualModelDiff.innerHTML = `
+            <strong>雙模型口徑差異對照（重疊 ${diffs.length} 週）：</strong>
+            最近重疊週（${escapeHtml(d0.wk)}）Garmin 原生衝擊 <strong>${d0.natImp.toFixed(1)} km</strong>（上限 ${d0.natTol.toFixed(1)} km） vs 本系統三軸推導 <strong>${d0.estImp.toFixed(1)} km</strong>（近期參考上限 ${d0.estTol.toFixed(1)} km，差值 ${d0.diffKm >= 0 ? '+' : ''}${d0.diffKm.toFixed(1)} km）；歷史平均絕對差異 <strong>±${meanAbsPct.toFixed(1)}%</strong>。兩者屬不同生物力學代理公式，建議固定單一口徑追蹤長期趨勢。
+          `;
+        } else {
+          tlUi.tolDualModelDiff.classList.add('hidden');
+        }
+      } else {
+        tlUi.tolDualModelDiff.classList.add('hidden');
+      }
+    }
+
+    if (tlUi.tolThreeAxisGrid) {
+      const exactEst = estWeeks.find((ew) => ew.week_start === latest.week_start);
+      const refEstWeek = (exactEst && exactEst.impact_load_km > 0)
+        ? exactEst
+        : (estWeeks.find((ew) => ew.impact_load_km > 0) || exactEst || (estWeeks.length > 0 ? estWeeks[0] : null));
+      if (refEstWeek) {
+        const wkTag = escapeHtml(refEstWeek.week_label || refEstWeek.week_start || '');
+        const gndKm = Number.isFinite(refEstWeek.ground_impact_km) ? refEstWeek.ground_impact_km : refEstWeek.actual_dist_km;
+        const runEccKm = Number.isFinite(refEstWeek.downhill_ecc_km) ? refEstWeek.downhill_ecc_km : 0;
+        const hikeEccKm = latestHikeEcc.eqKm || 0;
+        const totalEccKm = runEccKm + hikeEccKm;
+        const calfKm = Number.isFinite(refEstWeek.calf_achilles_km) ? refEstWeek.calf_achilles_km : 0;
+        tlUi.tolThreeAxisGrid.classList.remove('hidden');
+        tlUi.tolThreeAxisGrid.innerHTML = `
+          <div class="rounded-xl border border-slate-200 bg-white p-3.5 space-y-1">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="font-bold text-slate-800">① 跑步垂直落地衝擊量</span>
+              <span class="px-1.5 py-0.5 rounded bg-sky-50 text-sky-700 text-[10px] font-semibold">${wkTag ? `${wkTag}` : '代理指標'}</span>
+            </div>
+            <div class="text-lg font-extrabold text-slate-900 tabular-nums">${gndKm.toFixed(1)} <span class="text-xs font-medium text-slate-500">等效 km</span></div>
+            <div class="text-[11px] text-slate-500">反映總步數 × 配速地面反作用力與跑姿振幅（骨骼／半月板）</div>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-white p-3.5 space-y-1">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="font-bold text-slate-800">② 下坡離心煞車負荷</span>
+              <span class="px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 text-[10px] font-semibold">股四頭肌／膝前側</span>
+            </div>
+            <div class="text-lg font-extrabold text-amber-900 tabular-nums">+${totalEccKm.toFixed(1)} <span class="text-xs font-medium text-slate-500">附加 km</span></div>
+            <div class="text-[11px] text-slate-500">跑步下坡 +${runEccKm.toFixed(1)}k${hikeEccKm > 0 ? ` ＋ 健行下坡 +${hikeEccKm.toFixed(1)}k` : ''}（延遲性鐵腿主因）</div>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-white p-3.5 space-y-1">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="font-bold text-slate-800">③ 小腿／阿基里斯腱負荷</span>
+              <span class="px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 text-[10px] font-semibold">跟腱／比目魚肌</span>
+            </div>
+            <div class="text-lg font-extrabold text-rose-900 tabular-nums">+${calfKm.toFixed(1)} <span class="text-xs font-medium text-slate-500">張力指數</span></div>
+            <div class="text-[11px] text-slate-500">反映上坡推蹬與快配速前足推進張力（跟腱緊繃時應降坡降速）</div>
+          </div>
+        `;
+      } else {
+        tlUi.tolThreeAxisGrid.classList.add('hidden');
+      }
+    }
+
     tlUi.tolTableBody.innerHTML = sortedDesc
       .map((w) => {
         const util = w.tolerance_km > 0 ? (w.impact_load_km / w.tolerance_km) * 100 : 0;
@@ -15928,6 +16563,20 @@ function bindEvents() {
       });
     }
 
+    if (tlUi.swimHrComp) {
+      if (window.GarminShared && typeof window.GarminShared.getSwimHrCompBpm === 'function') {
+        tlUi.swimHrComp.value = String(window.GarminShared.getSwimHrCompBpm());
+      }
+      tlUi.swimHrComp.addEventListener('change', () => {
+        if (window.GarminShared && typeof window.GarminShared.setSwimHrCompBpm === 'function') {
+          window.GarminShared.setSwimHrCompBpm(Number(tlUi.swimHrComp.value) || 0);
+        }
+        tlDirty = true;
+        syncTrainingLoad();
+        window.dispatchEvent(new CustomEvent('garmin:hr-prefs-updated'));
+      });
+    }
+
     tlUi.quickHrRest.addEventListener('input', () => {
       const rzRest = document.getElementById('rzHrRest');
       if (rzRest) {
@@ -16103,6 +16752,7 @@ function bindEvents() {
     coachAction: document.getElementById('rdCoachAction'),
     radarSvgWrap: document.getElementById('rdRadarSvgWrap'),
     fiveMetricCards: document.getElementById('rdFiveMetricCards'),
+    matchedPacePersonalBox: document.getElementById('rdMatchedPacePersonalBox'),
     fatigueTitle: document.getElementById('rdFatigueTitle'),
     fatigueSub: document.getElementById('rdFatigueSub'),
     fatigueGradeBadge: document.getElementById('rdFatigueGradeBadge'),
@@ -16882,7 +17532,141 @@ function bindEvents() {
     selectedFatigue = analyzeFatigueBreakdown(detailRows, rdPrefs.warmupMin);
     renderFatigueSection(current, selectedFatigue);
 
+    renderMatchedPacePersonalBenchmark(current, dynamicsRuns, selectedFatigue);
+
     renderHistoryTableRd();
+  }
+
+  function renderMatchedPacePersonalBenchmark(current, allRuns, fatigue) {
+    if (!rdUi.matchedPacePersonalBox) return;
+    if (!current || !Number.isFinite(current.paceSec) || !Array.isArray(allRuns) || allRuns.length < 3) {
+      rdUi.matchedPacePersonalBox.classList.add('hidden');
+      return;
+    }
+    const others = allRuns.filter((r) => r.activityId !== current.activityId && Number.isFinite(r.paceSec));
+    let winSec = 20;
+    let peers = others.filter((r) => Math.abs(r.paceSec - current.paceSec) <= winSec);
+    if (peers.length < 2) {
+      winSec = 32;
+      peers = others.filter((r) => Math.abs(r.paceSec - current.paceSec) <= winSec);
+    }
+    if (peers.length < 2) {
+      rdUi.matchedPacePersonalBox.innerHTML = `
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-2">
+            <h3 class="text-sm font-bold text-slate-900">B 軌：個人同配速歷史基準對照</h3>
+            <span data-glossary="rd_personal_pace" class="inline-flex items-center"></span>
+          </div>
+          <span class="text-xs text-slate-400 tabular-nums">選定配速 ${escapeHtml(current.paceStr || formatPaceRd(current.paceSec))}/km（目前相近配速歷史樣本未滿 2 場，隨場次增加將自動解鎖）</span>
+        </div>
+      `;
+      rdUi.matchedPacePersonalBox.classList.remove('hidden');
+      return;
+    }
+
+    const medOf = (arr) => {
+      const v = arr.filter((x) => Number.isFinite(x)).sort((a, b) => a - b);
+      if (!v.length) return null;
+      const m = Math.floor(v.length / 2);
+      return v.length % 2 === 1 ? v[m] : (v[m - 1] + v[m]) / 2;
+    };
+
+    const baseCad = medOf(peers.map((r) => r.metrics.cad));
+    const baseGct = medOf(peers.map((r) => r.metrics.gct));
+    const baseVoCm = medOf(peers.map((r) => r.metrics.voMm !== null ? r.metrics.voMm / 10 : null));
+    const baseVr = medOf(peers.map((r) => r.metrics.vrPct));
+    const baseStep = medOf(peers.map((r) => r.metrics.stepM));
+    const baseHr = medOf(peers.map((r) => r.avgHr));
+
+    const cm = current.metrics;
+    const curVoCm = cm.voMm !== null ? cm.voMm / 10 : null;
+
+    const evalPeerDelta = (curV, baseV, tolNeutral, lowerIsBetter, unit, dec) => {
+      if (!Number.isFinite(curV) || !Number.isFinite(baseV)) {
+        return { deltaTxt: '--', badge: '無資料', cls: 'bg-slate-100 text-slate-500 border-slate-200', gain: 0 };
+      }
+      const d = curV - baseV;
+      const sign = d > 0 ? '+' : '';
+      const deltaTxt = `${sign}${d.toFixed(dec)}${unit}`;
+      if (Math.abs(d) <= tolNeutral) {
+        return { deltaTxt, badge: '符合個人同速常態', cls: 'bg-sky-50 text-sky-700 border-sky-200', gain: 0 };
+      }
+      const improved = lowerIsBetter ? d < 0 : d > 0;
+      return improved
+        ? { deltaTxt, badge: '優於個人同速基準', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200', gain: 1 }
+        : { deltaTxt, badge: '遜於個人同速基準', cls: 'bg-amber-50 text-amber-800 border-amber-200', gain: -1 };
+    };
+
+    const items = [
+      {
+        label: '同速步頻',
+        curTxt: cm.cad !== null ? `${Math.round(cm.cad)} spm` : '--',
+        baseTxt: baseCad !== null ? `${Math.round(baseCad)} spm` : '--',
+        ev: evalPeerDelta(cm.cad, baseCad, 2.0, false, ' spm', 1),
+      },
+      {
+        label: '同速觸地時間',
+        curTxt: cm.gct !== null ? `${cm.gct.toFixed(1)} ms` : '--',
+        baseTxt: baseGct !== null ? `${baseGct.toFixed(1)} ms` : '--',
+        ev: evalPeerDelta(cm.gct, baseGct, 3.0, true, ' ms', 1),
+      },
+      {
+        label: '同速垂直振幅',
+        curTxt: curVoCm !== null ? `${curVoCm.toFixed(2)} cm` : '--',
+        baseTxt: baseVoCm !== null ? `${baseVoCm.toFixed(2)} cm` : '--',
+        ev: evalPeerDelta(curVoCm, baseVoCm, 0.20, true, ' cm', 2),
+      },
+      {
+        label: '同速垂直移動比',
+        curTxt: cm.vrPct !== null ? `${cm.vrPct.toFixed(2)}%` : '--',
+        baseTxt: baseVr !== null ? `${baseVr.toFixed(2)}%` : '--',
+        ev: evalPeerDelta(cm.vrPct, baseVr, 0.22, true, '%', 2),
+      },
+      {
+        label: '同速平均心率成本',
+        curTxt: Number.isFinite(current.avgHr) ? `${Math.round(current.avgHr)} bpm` : '--',
+        baseTxt: baseHr !== null ? `${Math.round(baseHr)} bpm` : '--',
+        ev: evalPeerDelta(current.avgHr, baseHr, 2.0, true, ' bpm', 1),
+      },
+    ];
+
+    const gains = items.reduce((s, x) => s + x.ev.gain, 0);
+    const stabNote = fatigue ? `｜本場後半段抗疲勞穩定度 ${fatigue.stabilityScore} 分 (${fatigue.stabilityGrade.grade})` : '';
+    let summaryBadge = '發揮符合個人同速水準', summaryCls = 'bg-sky-50 text-sky-700 border-sky-200';
+    if (gains >= 2) {
+      summaryBadge = '本場同速效率優於個人常態';
+      summaryCls = 'bg-emerald-50 text-emerald-700 border-emerald-200';
+    } else if (gains <= -2) {
+      summaryBadge = '本場同速成本略高於個人常態';
+      summaryCls = 'bg-amber-50 text-amber-800 border-amber-200';
+    }
+
+    rdUi.matchedPacePersonalBox.innerHTML = `
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div class="space-y-0.5">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h3 class="text-sm sm:text-base font-bold text-slate-900">B 軌：個人同配速歷史效率對照（選定場次 ${escapeHtml(current.date)} · ${escapeHtml(formatPaceRd(current.paceSec))}/km）</h3>
+            <span data-glossary="rd_personal_pace" class="inline-flex items-center"></span>
+            <span class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold border ${summaryCls}">${summaryBadge}</span>
+          </div>
+          <p class="text-xs text-slate-500">僅取與本場配速相差 ±${winSec} 秒/km 內之個人歷史 ${peers.length} 場中位數比對，排除「慢跑 vs 間歇跑」不同速度天生步幅與觸地差異${stabNote}</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+        ${items.map((it) => `
+          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3 space-y-1">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[11px] font-semibold text-slate-600">${it.label}</span>
+              <span class="text-[11px] font-bold tabular-nums text-slate-900">${it.ev.deltaTxt}</span>
+            </div>
+            <div class="text-sm font-extrabold text-slate-900 tabular-nums">${it.curTxt}</div>
+            <div class="text-[10px] text-slate-500 tabular-nums">同速中位：${it.baseTxt}</div>
+            <div><span class="inline-flex px-1.5 py-0.5 rounded text-[10px] font-bold border ${it.ev.cls}">${it.ev.badge}</span></div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+    rdUi.matchedPacePersonalBox.classList.remove('hidden');
   }
 
   function renderRadarSvg(avgProf, curProf) {
@@ -22731,6 +23515,7 @@ matcha_sacred: {
 },
   };
 
+  const HK_MODEL_VERSION = 'hk-v59.1';
   const DEFAULT_PREFS = {
 customHrThreshold: null,     // null 代表自動依個人爬坡 P83 錨定
 excludedIds: [],             // 使用者手動排除之健行 activityId
@@ -22740,7 +23525,10 @@ tempC: 20,                   // 預估山區氣溫
 startTimeStr: '06:30',       // 預計起登時間
 plannedRestMinPerHr: 8,      // 每小時主動大休／拍照補給分鐘
 calibSpeedFactor: 1.0,       // 完登回測個人速度微調倍率 (0.75 ~ 1.25)
-calibRestFactor: 1.0,        // 完登回測被迫喘息微調倍率 (0.50 ~ 1.60)
+calibRestFactor: 1.0,        // 完登回測高負荷停頓微調倍率 (0.50 ~ 1.60)
+calibratedActIds: [],        // 曾參與微調校準之活動 ID（避免測試集洩漏）
+lastCalibratedAt: '',        // 最近一次微調校準時間
+calibModelVersion: HK_MODEL_VERSION,
 routeSourceMode: 'builtin',  // 'gpx' | 'builtin' | 'backtest'
 builtinRouteId: 'jiali_lusang',
 backtestActId: '',
@@ -22780,6 +23568,7 @@ try {
   const parsed = JSON.parse(raw);
   return Object.assign({}, DEFAULT_PREFS, parsed, {
     excludedIds: Array.isArray(parsed && parsed.excludedIds) ? parsed.excludedIds : [],
+    calibratedActIds: Array.isArray(parsed && parsed.calibratedActIds) ? parsed.calibratedActIds : [],
   });
 } catch (e) {
   return Object.assign({}, DEFAULT_PREFS);
@@ -23158,12 +23947,24 @@ return {
 
   function detectHrForcedRestsInHike(hikeObj, hrThreshold) {
 const events = [];
+const taxonomy = {
+  hrStopCount: 0,
+  hrStopSec: 0,
+  hrSlowdownCount: 0,
+  hrSlowdownSec: 0,
+  nonHrStopCount: 0,
+  nonHrStopSec: 0,
+  ambiguousStopCount: 0,
+  ambiguousStopSec: 0,
+};
 const samples = hikeObj.samples;
 const pts = hikeObj.pts;
-if (!samples || samples.length < 40) return { events, redZoneSec: 0, redZoneAscentM: 0 };
+if (!samples || samples.length < 40) return { events, taxonomy, redZoneSec: 0, redZoneAscentM: 0 };
 
 let redZoneSec = 0;
 let redZoneAscentM = 0;
+let curSlowSec = 0;
+let graceSec = 0;
 for (let i = 0; i < samples.length; i++) {
   const s = samples[i];
   if (s.wallSec < 900) continue;
@@ -23171,6 +23972,24 @@ for (let i = 0; i < samples.length; i++) {
     redZoneSec += s.dt;
     if (s.dAlt > 0) redZoneAscentM += s.dAlt;
   }
+  const inHighLoadCreep = s.isMoving && s.gradePct >= 6.0 && s.hr !== null && s.hr >= (hrThreshold - 2) && s.spdKmh <= 1.55;
+  if (inHighLoadCreep) {
+    curSlowSec += s.dt;
+    graceSec = 0;
+  } else if (curSlowSec > 0 && s.isMoving && graceSec + s.dt <= 5) {
+    graceSec += s.dt;
+  } else {
+    if (curSlowSec >= 20) {
+      taxonomy.hrSlowdownCount++;
+      taxonomy.hrSlowdownSec += Math.round(curSlowSec);
+    }
+    curSlowSec = 0;
+    graceSec = 0;
+  }
+}
+if (curSlowSec >= 20) {
+  taxonomy.hrSlowdownCount++;
+  taxonomy.hrSlowdownSec += Math.round(curSlowSec);
 }
 
 let i = 0;
@@ -23214,8 +24033,11 @@ while (i < samples.length) {
         preAvgHr >= hrThreshold - 3 &&
         hrDrop >= 10
       ) {
+        taxonomy.hrStopCount++;
+        taxonomy.hrStopSec += Math.round(stopSec);
         events.push({
           type: 'low_speed',
+          category: 'hr_stop',
           atKm: Number((samples[startIdx].distM / 1000).toFixed(2)),
           wallMin: Math.round(startWall / 60),
           restSec: Math.round(stopSec),
@@ -23223,6 +24045,12 @@ while (i < samples.length) {
           hrDrop: Math.round(hrDrop),
           preGrade: Number(preGrade.toFixed(1)),
         });
+      } else if (prePeakHr > 0 && prePeakHr < hrThreshold - 4) {
+        taxonomy.nonHrStopCount++;
+        taxonomy.nonHrStopSec += Math.round(stopSec);
+      } else {
+        taxonomy.ambiguousStopCount++;
+        taxonomy.ambiguousStopSec += Math.round(stopSec);
       }
     }
   } else {
@@ -23264,8 +24092,11 @@ for (let g = 0; g < gaps.length; g++) {
     preAvgHr >= hrThreshold - 3 &&
     hrDrop >= 10
   ) {
+    taxonomy.hrStopCount++;
+    taxonomy.hrStopSec += Math.round(gap.gapSec);
     events.push({
       type: 'paused_gap',
+      category: 'hr_stop',
       atKm: Number((pts[gap.idxBefore].distM / 1000).toFixed(2)),
       wallMin: Math.round(gap.wallStartSec / 60),
       restSec: Math.round(gap.gapSec),
@@ -23273,11 +24104,17 @@ for (let g = 0; g < gaps.length; g++) {
       hrDrop: Math.round(hrDrop),
       preGrade: Number(preGrade.toFixed(1)),
     });
+  } else if (prePeakHr > 0 && prePeakHr < hrThreshold - 4) {
+    taxonomy.nonHrStopCount++;
+    taxonomy.nonHrStopSec += Math.round(gap.gapSec);
+  } else {
+    taxonomy.ambiguousStopCount++;
+    taxonomy.ambiguousStopSec += Math.round(gap.gapSec);
   }
 }
 
 events.sort((a, b) => a.wallMin - b.wallMin);
-return { events, redZoneSec, redZoneAscentM };
+return { events, taxonomy, redZoneSec, redZoneAscentM };
   }
 
   function buildPersonalFingerprint(hikeList, excludeActIdForBacktest) {
@@ -23410,6 +24247,16 @@ let totalForcedEvents = 0;
 let totalForcedRestSec = 0;
 let totalRedZoneSec = 0;
 let totalRedZoneAscentM = 0;
+const aggTaxonomy = {
+  hrStopCount: 0,
+  hrStopSec: 0,
+  hrSlowdownCount: 0,
+  hrSlowdownSec: 0,
+  nonHrStopCount: 0,
+  nonHrStopSec: 0,
+  ambiguousStopCount: 0,
+  ambiguousStopSec: 0,
+};
 const perHikeForcedMap = new Map();
 
 hikeList.forEach((h) => {
@@ -23420,6 +24267,16 @@ hikeList.forEach((h) => {
     totalForcedRestSec += det.events.reduce((s, e) => s + e.restSec, 0);
     totalRedZoneSec += det.redZoneSec;
     totalRedZoneAscentM += det.redZoneAscentM;
+    if (det.taxonomy) {
+      aggTaxonomy.hrStopCount += det.taxonomy.hrStopCount;
+      aggTaxonomy.hrStopSec += det.taxonomy.hrStopSec;
+      aggTaxonomy.hrSlowdownCount += det.taxonomy.hrSlowdownCount;
+      aggTaxonomy.hrSlowdownSec += det.taxonomy.hrSlowdownSec;
+      aggTaxonomy.nonHrStopCount += det.taxonomy.nonHrStopCount;
+      aggTaxonomy.nonHrStopSec += det.taxonomy.nonHrStopSec;
+      aggTaxonomy.ambiguousStopCount += det.taxonomy.ambiguousStopCount;
+      aggTaxonomy.ambiguousStopSec += det.taxonomy.ambiguousStopSec;
+    }
   }
 });
 
@@ -23431,8 +24288,9 @@ const restMinPer10mRedTime = totalRedZoneSec >= 180 && totalForcedRestSec > 0
   ? Number(clamp(((totalForcedRestSec / 60) / (totalRedZoneSec / 600)), 0.6, 5.0).toFixed(2))
   : 1.5;
 
-let uphillFatiguePerHr = 0.045; // 超過 3 小時後每小時降速 4.5%
-if (earlyUpSec >= 600 && lateUpSec >= 600) {
+let uphillFatiguePerHr = 0.045; // 超過 2.5 小時後每小時降速 4.5%
+const upFatigueMeasured = earlyUpSec >= 600 && lateUpSec >= 600;
+if (upFatigueMeasured) {
   const vEarly = earlyUpDist / earlyUpSec;
   const vLate = lateUpDist / lateUpSec;
   if (vEarly > 0 && vLate < vEarly) {
@@ -23441,7 +24299,8 @@ if (earlyUpSec >= 600 && lateUpSec >= 600) {
 }
 
 let downhillEccPer500m = 0.065; // 累計下降超過 500m 後，每多降 500m 下坡時間乘數增加 6.5%
-if (earlyDnSec >= 400 && lateDnSec >= 400) {
+const dnFatigueMeasured = earlyDnSec >= 400 && lateDnSec >= 400;
+if (dnFatigueMeasured) {
   const vDnEarly = earlyDnDist / earlyDnSec;
   const vDnLate = lateDnDist / lateDnSec;
   if (vDnEarly > 0 && vDnLate < vDnEarly) {
@@ -23450,19 +24309,37 @@ if (earlyDnSec >= 400 && lateDnSec >= 400) {
 }
 
 const totalAscentSampled = usedHikes.reduce((s, h) => s + h.totalAscent, 0);
-const confidence = usedHikes.length >= 6 && totalAscentSampled >= 3000
+const totalMovingMinSampled = Math.round(bucketAgg.reduce((s, b) => s + b.rawSec, 0) / 60);
+const measuredBucketCnt = gradeCurve.filter((g) => g.isMeasured).length;
+
+const curveConf = (usedHikes.length >= 5 && measuredBucketCnt >= 5 && totalMovingMinSampled >= 180)
+  ? '高'
+  : ((usedHikes.length >= 2 && measuredBucketCnt >= 3 && totalMovingMinSampled >= 60) ? '中' : '低（部分坡度採參考內插）');
+const downConf = (dnFatigueMeasured && earlyDnSec >= 1200 && lateDnSec >= 1200)
+  ? '高'
+  : (dnFatigueMeasured ? '中' : '低（採文獻預設斜率）');
+const restConf = (totalRedZoneAscentM >= 350 && totalForcedEvents >= 5)
+  ? '高'
+  : ((totalRedZoneAscentM >= 100 && totalForcedEvents >= 2) ? '中' : '低（樣本少，僅供保守緩衝）');
+
+const confidence = usedHikes.length >= 6 && totalAscentSampled >= 3000 && measuredBucketCnt >= 5
   ? '高（實測樣本充足）'
-  : (usedHikes.length >= 2 ? '中（已建立個人基準）' : '初階（混合生理預設錨點）');
+  : (usedHikes.length >= 2 && measuredBucketCnt >= 3 ? '中（已建立個人基準）' : '低（樣本不足，混合參考推估）');
 
 return {
+  modelVersion: HK_MODEL_VERSION,
   hrMax,
   autoHrThreshold,
   hrThreshold,
   usedCount: usedHikes.length,
   totalCount: hikeList.length,
   totalAscentSampled,
+  totalMovingMinSampled,
+  measuredBucketCnt,
   confidence,
+  componentConf: { curveConf, downConf, restConf },
   gradeCurve,
+  taxonomy: aggTaxonomy,
   totalForcedEvents,
   totalForcedRestSec,
   avgForcedStopSec: totalForcedEvents > 0 ? Math.round(totalForcedRestSec / totalForcedEvents) : 55,
@@ -23609,15 +24486,18 @@ return {
 };
   }
 
-  function simulateRoute(routeObj, fp) {
+  function simulateRoute(routeObj, fp, simOpts) {
 if (!routeObj || !fp || !Array.isArray(routeObj.segments) || routeObj.segments.length === 0) return null;
+const opts = simOpts || {};
+const isNeutralLoocv = Boolean(opts.neutralConditions);
+const ignoreCalib = Boolean(opts.ignoreCalibration || isNeutralLoocv);
 
-const packDeltaKg = Number(prefs.packWeightDeltaKg) || 0;
-const surfaceMult = clamp(parseFloat(prefs.surfaceFactor) || 1.12, 0.95, 1.45);
-const tempC = Number.isFinite(Number(prefs.tempC)) ? Number(prefs.tempC) : 20;
-const plannedMinPerHr = clamp(Number(prefs.plannedRestMinPerHr) || 0, 0, 30);
-const calibSpd = clamp(Number(prefs.calibSpeedFactor) || 1.0, 0.75, 1.25);
-const calibRest = clamp(Number(prefs.calibRestFactor) || 1.0, 0.50, 1.60);
+const packDeltaKg = isNeutralLoocv ? 0 : (Number(prefs.packWeightDeltaKg) || 0);
+const surfaceMult = isNeutralLoocv ? 1.12 : clamp(parseFloat(prefs.surfaceFactor) || 1.12, 0.95, 1.45);
+const tempC = isNeutralLoocv ? 20 : (Number.isFinite(Number(prefs.tempC)) ? Number(prefs.tempC) : 20);
+const plannedMinPerHr = isNeutralLoocv ? 0 : clamp(Number(prefs.plannedRestMinPerHr) || 0, 0, 30);
+const calibSpd = ignoreCalib ? 1.0 : clamp(Number(prefs.calibSpeedFactor) || 1.0, 0.75, 1.25);
+const calibRest = ignoreCalib ? 1.0 : clamp(Number(prefs.calibRestFactor) || 1.0, 0.50, 1.60);
 
 const heatTimeMult = tempC > 23 ? (1 + (tempC - 23) * 0.012) : 1.0;
 const heatHrAdd = tempC > 23 ? (tempC - 23) * 0.85 : 0;
@@ -23792,8 +24672,13 @@ const meaningfulRedZones = redZones
 const moveAndForcedHr = (cumMoveSec + totalForcedRestSec) / 3600;
 const plannedRestSec = moveAndForcedHr >= 0.8 ? moveAndForcedHr * plannedMinPerHr * 60 : 0;
 const baselineTotalSec = cumMoveSec + totalForcedRestSec + plannedRestSec;
-const optimisticTotalSec = cumMoveSec * 0.93 + totalForcedRestSec * 0.55 + plannedRestSec * 0.80;
-const conservativeTotalSec = cumMoveSec * 1.10 + totalForcedRestSec * 1.40 + plannedRestSec * 1.20 + 600;
+const empSpread = (opts.loocvSpread && Number.isFinite(opts.loocvSpread))
+  ? clamp(opts.loocvSpread, 0.06, 0.24)
+  : (fp.usedCount >= 5 ? 0.09 : (fp.usedCount >= 2 ? 0.13 : 0.18));
+const optMoveMult = clamp(1 - empSpread * 0.85, 0.82, 0.95);
+const consMoveMult = clamp(1 + empSpread * 1.15, 1.08, 1.28);
+const optimisticTotalSec = cumMoveSec * optMoveMult + totalForcedRestSec * 0.55 + plannedRestSec * 0.80;
+const conservativeTotalSec = cumMoveSec * consMoveMult + totalForcedRestSec * 1.38 + plannedRestSec * 1.20 + (fp.usedCount < 2 ? 900 : 600);
 
 let peakSegIdx = 0;
 let peakEle = -Infinity;
@@ -23839,6 +24724,52 @@ return {
   shangheBaseSec: shangheBaseMin * 60,
   shangheRatio,
   itraKm,
+  intervalBasisNote: opts.loocvCount >= 3
+    ? `區間幅度依你本機 ${opts.loocvCount} 場獨立留一法回測平均誤差 (±${(empSpread * 100).toFixed(1)}%) 動態校準`
+    : `目前合格健行樣本較少 (${fp.usedCount} 場)，系統已自動放寬保守安全緩衝 (±${Math.round(empSpread * 100)}%)`,
+};
+  }
+
+  function computeAllHikesLoocvSummary(hikeList) {
+const excludedSet = new Set(prefs.excludedIds || []);
+const candidates = (hikeList || []).filter((h) => !excludedSet.has(h.actId) && h.autoQualified && h.movingSec >= 1800);
+if (candidates.length < 2) {
+  return { hasEnough: false, count: candidates.length, maePct: null, medianErrPct: null, spread: null };
+}
+const absErrs = [];
+const signedErrs = [];
+for (let i = 0; i < candidates.length; i++) {
+  const target = candidates[i];
+  const looFp = buildPersonalFingerprint(hikeList, target.actId);
+  const route = buildBacktestRouteFromHike(target);
+  if (!route) continue;
+  const simPure = simulateRoute(route, looFp, { neutralConditions: true, ignoreCalibration: true });
+  if (!simPure) continue;
+  const det = detectHrForcedRestsInHike(target, looFp.hrThreshold);
+  const actWork = target.movingSec + det.events.reduce((s, e) => s + e.restSec, 0);
+  const predWork = simPure.moveSec + simPure.forcedRestSec;
+  if (actWork > 600) {
+    const pct = ((predWork - actWork) / actWork) * 100;
+    signedErrs.push(pct);
+    absErrs.push(Math.abs(pct));
+  }
+}
+if (absErrs.length < 2) {
+  return { hasEnough: false, count: absErrs.length, maePct: null, medianErrPct: null, spread: null };
+}
+absErrs.sort((a, b) => a - b);
+signedErrs.sort((a, b) => a - b);
+const maePct = absErrs.reduce((s, v) => s + v, 0) / absErrs.length;
+const mid = Math.floor(signedErrs.length / 2);
+const medianErrPct = signedErrs.length % 2 === 1 ? signedErrs[mid] : (signedErrs[mid - 1] + signedErrs[mid]) / 2;
+const p80Abs = absErrs[Math.min(absErrs.length - 1, Math.floor(absErrs.length * 0.8))];
+return {
+  hasEnough: true,
+  count: absErrs.length,
+  maePct: Number(maePct.toFixed(1)),
+  p80AbsPct: Number(p80Abs.toFixed(1)),
+  medianErrPct: Number(medianErrPct.toFixed(1)),
+  spread: clamp(Math.max(maePct, p80Abs * 0.78) / 100, 0.06, 0.24),
 };
   }
 
@@ -24017,10 +24948,19 @@ if (hkState.hikeActivities.length === 0) {
 }
 
 const { route, fp, actualBacktest } = resolveActiveRouteAndFingerprint();
+const loocvStats = hkState.loocvStats || computeAllHikesLoocvSummary(hkState.hikeActivities);
+hkState.loocvStats = loocvStats;
 hkState.fingerprint = fp;
 hkState.activeBacktestActual = actualBacktest;
-const sim = route ? simulateRoute(route, fp) : null;
+const simOpts = loocvStats && loocvStats.hasEnough
+  ? { loocvSpread: loocvStats.spread, loocvCount: loocvStats.count }
+  : {};
+const sim = route ? simulateRoute(route, fp, simOpts) : null;
+const pureBlindSim = (route && actualBacktest)
+  ? simulateRoute(route, fp, Object.assign({}, simOpts, { ignoreCalibration: true }))
+  : null;
 hkState.activeSimulation = sim;
+hkState.pureBlindSim = pureBlindSim;
 
 if (sim && prefs.selectedRedZoneIdx >= sim.redZones.length) {
   prefs.selectedRedZoneIdx = 0;
@@ -24029,48 +24969,65 @@ const selRz = sim && sim.redZones.length > 0 ? sim.redZones[prefs.selectedRedZon
 const excludedSet = new Set(prefs.excludedIds || []);
 
 let backtestComparisonHtml = '';
-if (sim && actualBacktest) {
-  const predWorkSec = sim.moveSec + sim.forcedRestSec;
+if (sim && pureBlindSim && actualBacktest) {
+  const blindWorkSec = pureBlindSim.moveSec + pureBlindSim.forcedRestSec;
+  const calibWorkSec = sim.moveSec + sim.forcedRestSec;
   const actWorkSec = actualBacktest.movingSec + actualBacktest.forcedRestSec;
-  const errSec = predWorkSec - actWorkSec;
-  const errPct = actWorkSec > 0 ? (errSec / actWorkSec) * 100 : 0;
-  const absPct = Math.abs(errPct);
-  const badgeCls = absPct <= 8
+  const blindErrSec = blindWorkSec - actWorkSec;
+  const blindErrPct = actWorkSec > 0 ? (blindErrSec / actWorkSec) * 100 : 0;
+  const calibErrSec = calibWorkSec - actWorkSec;
+  const calibErrPct = actWorkSec > 0 ? (calibErrSec / actWorkSec) * 100 : 0;
+  const hasCalibApplied = Math.abs(prefs.calibSpeedFactor - 1) > 0.002 || Math.abs(prefs.calibRestFactor - 1) > 0.002;
+  const usedInCalib = Array.isArray(prefs.calibratedActIds) && prefs.calibratedActIds.includes(actualBacktest.hike.actId);
+
+  const absBlind = Math.abs(blindErrPct);
+  const badgeCls = absBlind <= 8
     ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
-    : (absPct <= 16 ? 'bg-amber-100 text-amber-900 border-amber-300' : 'bg-rose-100 text-rose-800 border-rose-300');
+    : (absBlind <= 16 ? 'bg-amber-100 text-amber-900 border-amber-300' : 'bg-rose-100 text-rose-800 border-rose-300');
 
   backtestComparisonHtml = `
     <div class="rounded-2xl border border-indigo-200 bg-indigo-50/65 p-4 sm:p-5 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h4 class="text-sm font-bold text-indigo-950">完登回測誤差驗證（留一法：排除本場後推估 vs 當日實測）</h4>
-          <p class="text-[11px] text-indigo-800/90 mt-0.5">比對「純移動＋紅線喘息」核心行進時間，排除山頂泡茶吃飯等非體能停留干擾</p>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h4 class="text-sm font-bold text-indigo-950">獨立測試集驗證（純留一法盲測 Out-of-Sample vs 個人校準）</h4>
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-white text-indigo-700 border border-indigo-200">模型版本 ${HK_MODEL_VERSION}</span>
+          </div>
+          <p class="text-[11px] text-indigo-800/90 mt-0.5">
+            已自動將本場從訓練指紋排除且<strong>左側盲測誤差強制固定校準倍率 = 1.00</strong>，確保驗證獨立不受本場微調污染。
+            ${loocvStats.hasEnough ? `（全庫 ${loocvStats.count} 場獨立留一法平均絕對誤差 MAE <strong>±${loocvStats.maePct}%</strong>、P80 誤差 ±${loocvStats.p80AbsPct}%）` : ''}
+          </p>
         </div>
         <span class="inline-flex px-2.5 py-1 rounded-full text-xs font-bold border ${badgeCls}">
-          模型誤差 ${errPct >= 0 ? '+' : ''}${errPct.toFixed(1)}%（${errSec >= 0 ? '慢估 ' : '快估 '}${fmtHmDuration(Math.abs(errSec))}）
+          純盲測誤差 ${blindErrPct >= 0 ? '+' : ''}${blindErrPct.toFixed(1)}%（${blindErrSec >= 0 ? '慢估 ' : '快估 '}${fmtHmDuration(Math.abs(blindErrSec))}）
         </span>
       </div>
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+      ${usedInCalib ? `
+        <div class="rounded-lg bg-amber-50 border border-amber-300 px-3 py-1.5 text-[11px] text-amber-900">
+          ⚠️ <strong>樣本隔離提醒</strong>：本場（ID: ${escapeHtml(actualBacktest.hike.actId)}）曾於 ${escapeHtml(prefs.lastCalibratedAt || '先前')} 參與微調個人倍率；請以左方「純留一法獨立盲測」評估模型泛化預測力，勿以微調後擬合誤差當作未知山徑準確度。
+        </div>
+      ` : ''}
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
         <div class="rounded-xl bg-white border border-indigo-100 p-3">
-          <div class="text-[11px] text-slate-500">預估行進（移動+紅線休）</div>
-          <div class="text-base font-extrabold text-indigo-900 tabular-nums mt-0.5">${fmtHmDuration(predWorkSec)}</div>
-          <div class="text-[10px] text-slate-500">移動 ${fmtHmDuration(sim.moveSec)} + 喘息 ${Math.round(sim.forcedRestSec / 60)}分</div>
+          <div class="text-[11px] font-semibold text-indigo-700">① 純留一法獨立盲測（未微調）</div>
+          <div class="text-base font-extrabold text-indigo-950 tabular-nums mt-0.5">${fmtHmDuration(blindWorkSec)}</div>
+          <div class="text-[10px] text-slate-500">移動 ${fmtHmDuration(pureBlindSim.moveSec)} + 高心率停頓 ${Math.round(pureBlindSim.forcedRestSec / 60)}分</div>
         </div>
         <div class="rounded-xl bg-white border border-indigo-100 p-3">
-          <div class="text-[11px] text-slate-500">當日實測（移動+紅線休）</div>
+          <div class="text-[11px] text-slate-500">② 當日手錶實測核心行進</div>
           <div class="text-base font-extrabold text-slate-900 tabular-nums mt-0.5">${fmtHmDuration(actWorkSec)}</div>
-          <div class="text-[10px] text-slate-500">實測移動 ${fmtHmDuration(actualBacktest.movingSec)} + 偵測喘息 ${Math.round(actualBacktest.forcedRestSec / 60)}分 (${actualBacktest.forcedCount}次)</div>
+          <div class="text-[10px] text-slate-500">實測移動 ${fmtHmDuration(actualBacktest.movingSec)} + 高心率停頓 ${Math.round(actualBacktest.forcedRestSec / 60)}分 (${actualBacktest.forcedCount}次)</div>
         </div>
         <div class="rounded-xl bg-white border border-indigo-100 p-3">
-          <div class="text-[11px] text-slate-500">當日手錶總經過時間</div>
-          <div class="text-base font-extrabold text-slate-800 tabular-nums mt-0.5">${fmtHmDuration(actualBacktest.totalElapsedSec)}</div>
-          <div class="text-[10px] text-slate-500">計時器 ${fmtHmDuration(actualBacktest.timerSec)}（含主動大休拍照）</div>
+          <div class="text-[11px] text-slate-500">③ 套用個人校準後預估</div>
+          <div class="text-base font-extrabold text-slate-800 tabular-nums mt-0.5">${fmtHmDuration(calibWorkSec)} <span class="text-xs font-semibold ${hasCalibApplied ? 'text-brand-700' : 'text-slate-400'}">(${calibErrPct >= 0 ? '+' : ''}${calibErrPct.toFixed(1)}%)</span></div>
+          <div class="text-[10px] text-slate-500">當日總經過 ${fmtHmDuration(actualBacktest.totalElapsedSec)}（含大休拍照）</div>
         </div>
         <div class="rounded-xl bg-white border border-indigo-100 p-3 flex flex-col justify-between gap-1.5">
-          <div class="text-[11px] text-slate-500">個人校準倍率：速度 ×${prefs.calibSpeedFactor.toFixed(2)}</div>
-          <div class="flex items-center gap-1.5">
-            <button type="button" id="hkBtnAutoCalibrate" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold transition-colors cursor-pointer">一鍵依本場微調模型</button>
-            ${(prefs.calibSpeedFactor !== 1 || prefs.calibRestFactor !== 1) ? `<button type="button" id="hkBtnResetCalib" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-[11px] font-semibold cursor-pointer">重設</button>` : ''}
+          <div class="text-[11px] text-slate-600 tabular-nums">訓練集微調：速度 ×${prefs.calibSpeedFactor.toFixed(2)} · 停頓 ×${prefs.calibRestFactor.toFixed(2)}${prefs.calibratedActIds.length > 0 ? ` (${prefs.calibratedActIds.length}場)` : ''}</div>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button type="button" id="hkBtnAutoCalibrate" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold transition-colors cursor-pointer">納入訓練集微調</button>
+            ${hasCalibApplied ? `<button type="button" id="hkBtnResetCalib" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-[11px] font-semibold cursor-pointer">重設 1.00x</button>` : ''}
           </div>
         </div>
       </div>
@@ -24085,13 +25042,19 @@ root.innerHTML = `
       <div class="flex flex-wrap items-start justify-between gap-3">
         <div>
           <div class="flex items-center gap-2 flex-wrap">
-            <span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-600 text-white">個人化登山生理模型</span>
-            <span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white text-emerald-800 border border-emerald-200">可信度：${escapeHtml(fp.confidence)}</span>
+            <span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-600 text-white">高負荷停頓偵測與時間預估模型</span>
+            <span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white text-emerald-800 border border-emerald-200">整體可信度：${escapeHtml(fp.confidence)}</span>
+            <span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">坡度曲線:${escapeHtml(fp.componentConf.curveConf)} · 下坡衰減:${escapeHtml(fp.componentConf.downConf)} · 高心率停頓:${escapeHtml(fp.componentConf.restConf)}</span>
           </div>
-          <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1.5">未知 GPX 路線完登預估 ＆ 爆心率被迫喘息預警</h3>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1.5">未知 GPX 路線完登區間預估 ＆ 高負荷陡坡配速預警</h3>
           <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">
-            萃取自你本機 <span class="font-bold text-emerald-800">${fp.usedCount} / ${fp.totalCount} 場</span>代表性健行（累計爬升 +${fp.totalAscentSampled.toLocaleString('zh-TW')} m，近 90 天加權 1.5x），結合「上坡心肺紅線喘息懲罰」與「長下坡股四頭肌離心衰減」逐 50m 微段推演。
+            萃取自本機 <span class="font-bold text-emerald-800">${fp.usedCount} / ${fp.totalCount} 場</span>健行實測（淨移動取樣 ${fp.totalMovingMinSampled} 分鐘・${fp.measuredBucketCnt}/7 級坡度具實測・累計爬升 +${fp.totalAscentSampled.toLocaleString('zh-TW')} m${loocvStats.hasEnough ? `・留一法盲測 MAE ±${loocvStats.maePct}%` : ''}）。停頓事件採時間序列觀測分類，反映高心率與停步之共現頻率而非單一絕對因果。
           </p>
+          ${fp.usedCount < 3 || fp.measuredBucketCnt < 4 ? `
+            <div class="mt-2 rounded-lg bg-amber-50 border border-amber-200 px-3 py-1.5 text-[11px] text-amber-900">
+              ⚠️ <strong>樣本數不足提醒</strong>：目前有效健行僅 ${fp.usedCount} 場（${fp.measuredBucketCnt}/7 個坡度區間達實測門檻，其餘由平路基準內插推估）。規劃陌生長程山徑時請優先採用下方「保守安全緩衝」時間！
+            </div>
+          ` : ''}
         </div>
         <button type="button" id="hkBtnToggleSampleDrawer" class="px-3 py-1.5 rounded-lg border border-emerald-300 bg-white hover:bg-emerald-50 text-emerald-800 text-xs font-bold transition-colors cursor-pointer">
           ${prefs.sampleDrawerOpen ? '收合樣本與喘息事件明細' : `檢視樣本篩選 (${fp.usedCount}場) 與喘息明細`}
@@ -24115,11 +25078,11 @@ root.innerHTML = `
 
         <div class="rounded-xl bg-white border border-slate-200/90 p-3.5 space-y-1">
           <div class="flex items-center justify-between gap-1">
-            <span class="text-[11px] font-semibold text-slate-500" data-glossary-key="hr_forced_rest">紅線被迫休息懲罰</span>
-            <span class="text-[10px] font-semibold text-amber-800 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200">實測抓出 ${fp.totalForcedEvents} 次</span>
+            <span class="text-[11px] font-semibold text-slate-500" data-glossary-key="hr_forced_rest">高心率伴隨停頓係數</span>
+            <span class="text-[10px] font-semibold text-amber-800 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200">高心率停 ${fp.taxonomy.hrStopCount} 次</span>
           </div>
           <div class="text-xl font-extrabold text-slate-900 tabular-nums">+${fp.restMinPer100mRed} <span class="text-xs font-semibold text-slate-500">分 / 100m 紅區爬升</span></div>
-          <div class="text-[10px] text-slate-500">已過濾前 15 分暖身與 &gt;4 分鐘拍照大休（均停 ${fp.avgForcedStopSec} 秒）</div>
+          <div class="text-[10px] text-slate-500">另觀測到高心率降速 ${fp.taxonomy.hrSlowdownCount} 段・非高心率停 ${fp.taxonomy.nonHrStopCount} 次・未定短停 ${fp.taxonomy.ambiguousStopCount} 次</div>
         </div>
 
         <div class="rounded-xl bg-white border border-slate-200/90 p-3.5 space-y-1">
@@ -24316,33 +25279,33 @@ root.innerHTML = `
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
           <div class="rounded-xl border border-emerald-200 bg-emerald-50/45 p-4 space-y-1">
             <div class="flex items-center justify-between text-xs">
-              <span class="font-bold text-emerald-800">樂觀順暢預估（狀態佳）</span>
+              <span class="font-bold text-emerald-800">理想順暢狀況</span>
               <span class="font-semibold text-emerald-700 tabular-nums">預計完登 ${sim.etaOptimistic}</span>
             </div>
             <div class="text-2xl font-extrabold text-emerald-950 tabular-nums">${fmtHmDuration(sim.optimisticTotalSec)}</div>
-            <p class="text-[11px] text-emerald-800/80">紅區提前控速少停喘、補給緊湊之理想時間</p>
+            <p class="text-[11px] text-emerald-800/80">紅區提前控速少停頓、無塞車且補給緊湊</p>
           </div>
 
           <div class="rounded-xl border-2 border-brand-500 bg-brand-50/40 p-4 space-y-1 shadow-sm">
             <div class="flex items-center justify-between text-xs">
-              <span class="font-extrabold text-brand-900">個人基準預估（最貼近體能）</span>
+              <span class="font-extrabold text-brand-900">一般基準預估</span>
               <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-brand-600 text-white tabular-nums">預計完登 ${sim.etaBaseline}</span>
             </div>
             <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 tabular-nums">${fmtHmDuration(sim.baselineTotalSec)}</div>
             <p class="text-[11px] text-slate-700 tabular-nums">
               純移動 <strong>${fmtHmDuration(sim.moveSec)}</strong> ＋
-              紅線被迫喘息 <strong class="text-rose-700">${Math.round(sim.forcedRestSec / 60)}分</strong> ＋
+              高心率停頓 <strong class="text-rose-700">${Math.round(sim.forcedRestSec / 60)}分</strong> ＋
               主動休息 <strong>${Math.round(sim.plannedRestSec / 60)}分</strong>
             </p>
           </div>
 
           <div class="rounded-xl border border-amber-200 bg-amber-50/50 p-4 space-y-1">
             <div class="flex items-center justify-between text-xs">
-              <span class="font-bold text-amber-900">保守安全緩衝（濕滑／疲勞）</span>
+              <span class="font-bold text-amber-900">保守安全狀況（建議留守標準）</span>
               <span class="font-semibold text-amber-800 tabular-nums">最晚下山 ${sim.etaConservative}</span>
             </div>
             <div class="text-2xl font-extrabold text-amber-950 tabular-nums">${fmtHmDuration(sim.conservativeTotalSec)}</div>
-            <p class="text-[11px] text-amber-900/80">建議以此時間評估頭燈備用電量與留守人回報</p>
+            <p class="text-[11px] text-amber-900/80">${escapeHtml(sim.intervalBasisNote)}</p>
           </div>
         </div>
 
@@ -24457,6 +25420,7 @@ root.querySelectorAll('input[data-hk-toggle-sample]').forEach((cb) => {
     if (cb.checked) set.delete(id);
     else set.add(id);
     prefs.excludedIds = Array.from(set);
+    hkState.loocvStats = computeAllHikesLoocvSummary(hkState.hikeActivities);
     savePrefs();
     renderPanel();
   });
@@ -24541,22 +25505,28 @@ root.querySelectorAll('[data-hk-rz-idx]').forEach((node) => {
 });
 
 const btnCalib = root.querySelector('#hkBtnAutoCalibrate');
-if (btnCalib && hkState.activeSimulation && hkState.activeBacktestActual) {
+if (btnCalib && hkState.pureBlindSim && hkState.activeBacktestActual) {
   btnCalib.addEventListener('click', () => {
-    const sim = hkState.activeSimulation;
+    const blind = hkState.pureBlindSim;
     const act = hkState.activeBacktestActual;
-    if (act.movingSec > 300 && sim.moveSec > 300) {
-      const ratio = sim.moveSec / act.movingSec;
-      prefs.calibSpeedFactor = Number(clamp(prefs.calibSpeedFactor * (1 + (ratio - 1) * 0.65), 0.78, 1.25).toFixed(3));
+    if (act.movingSec > 300 && blind.moveSec > 300) {
+      const ratio = blind.moveSec / act.movingSec;
+      prefs.calibSpeedFactor = Number(clamp(1 + (ratio - 1) * 0.60, 0.78, 1.25).toFixed(3));
     }
-    if (sim.forcedRestSec > 60 && act.forcedRestSec >= 0) {
-      const rRatio = (act.forcedRestSec + 30) / (sim.forcedRestSec + 30);
-      prefs.calibRestFactor = Number(clamp(prefs.calibRestFactor * (1 + (rRatio - 1) * 0.5), 0.55, 1.55).toFixed(3));
+    if (blind.forcedRestSec > 60 && act.forcedRestSec >= 0) {
+      const rRatio = (act.forcedRestSec + 30) / (blind.forcedRestSec + 30);
+      prefs.calibRestFactor = Number(clamp(1 + (rRatio - 1) * 0.50, 0.55, 1.55).toFixed(3));
     }
+    const actIdStr = String(act.hike.actId || '');
+    const idSet = new Set(prefs.calibratedActIds || []);
+    if (actIdStr) idSet.add(actIdStr);
+    prefs.calibratedActIds = Array.from(idSet);
+    prefs.lastCalibratedAt = new Date().toISOString().slice(0, 16).replace('T', ' ');
+    prefs.calibModelVersion = HK_MODEL_VERSION;
     savePrefs();
     renderPanel();
     if (typeof showToast === 'function') {
-      showToast(`已依實測表現微調個人速度係數 (×${prefs.calibSpeedFactor.toFixed(2)})！`, 'success');
+      showToast(`已納入訓練集微調倍率（速度 ×${prefs.calibSpeedFactor.toFixed(2)}）；左側獨立盲測仍保持隔離！`, 'success');
     }
   });
 }
@@ -24566,6 +25536,8 @@ if (btnResetCalib) {
   btnResetCalib.addEventListener('click', () => {
     prefs.calibSpeedFactor = 1.0;
     prefs.calibRestFactor = 1.0;
+    prefs.calibratedActIds = [];
+    prefs.lastCalibratedAt = '';
     savePrefs();
     renderPanel();
   });
@@ -24679,6 +25651,7 @@ try {
 
   results.sort((a, b) => String(b.date).localeCompare(String(a.date)));
   hkState.hikeActivities = results;
+  hkState.loocvStats = computeAllHikesLoocvSummary(results);
   hkState.dirty = false;
   hkState.initialized = true;
 } catch (err) {
@@ -26836,6 +27809,7 @@ getSummarySnapshot: () => {
     heroDoneBadge: document.getElementById('ovHeroDoneBadge'),
     heroDate: document.getElementById('ovHeroDate'),
     heroTitle: document.getElementById('ovHeroTitle'),
+    heroFourDimStrip: document.getElementById('ovHeroFourDimStrip'),
     heroTags: document.getElementById('ovHeroTags'),
     heroDesc: document.getElementById('ovHeroDesc'),
     heroBreakdown: document.getElementById('ovHeroBreakdown'),
@@ -26893,6 +27867,7 @@ getSummarySnapshot: () => {
     fitBodyTags: document.getElementById('ovFitBodyTags'),
     fatigueBadge: document.getElementById('ovFatigueBadge'),
     fatigueMetersGrid: document.getElementById('ovFatigueMetersGrid'),
+    bodyPartLoadBox: document.getElementById('ovBodyPartLoadBox'),
     fatigueChartTitle: document.getElementById('ovFatigueChartTitle'),
     fatigueChartSub: document.getElementById('ovFatigueChartSub'),
     fatigueChartWrap: document.getElementById('ovFatigueChartWrap'),
@@ -26902,6 +27877,7 @@ getSummarySnapshot: () => {
     adaptBadge: document.getElementById('ovAdaptBadge'),
     adaptChartWrap: document.getElementById('ovAdaptChartWrap'),
     adaptScorecardGrid: document.getElementById('ovAdaptScorecardGrid'),
+    aeroEfficiencyDbBox: document.getElementById('ovAeroEfficiencyDbBox'),
     adaptNarrativeBox: document.getElementById('ovAdaptNarrativeBox'),
     adaptNarrativeTitle: document.getElementById('ovAdaptNarrativeTitle'),
     adaptNarrativeText: document.getElementById('ovAdaptNarrativeText'),
@@ -28558,7 +29534,8 @@ getSummarySnapshot: () => {
     const progressPct = clampNum(Math.round((1 - rRaw) * 100), 1, 99);
     const muscPenalty = Math.round(22 * rRaw);
     const heroPenalty = Math.round(5 * rRaw);
-    const label = `肌力修復中・約 ${progressPct}%`;
+    const stageName = progressPct < 40 ? '修復初段' : (progressPct < 75 ? '修復中段' : '修復尾段');
+    const label = `肌力${stageName}（已過 ${Math.round(elapsedHours)}h／推估窗 ${Math.round(tRecHours)}h）`;
 
     return {
       active: true,
@@ -29211,22 +30188,25 @@ getSummarySnapshot: () => {
       </div>
     `;
 
+    const swimHrCompNow = (window.GarminShared && typeof window.GarminShared.getSwimHrCompBpm === 'function')
+      ? window.GarminShared.getSwimHrCompBpm()
+      : 0;
     const swimCardHtml = showSwimPlan ? `
       <div class="rounded-xl bg-white/95 text-slate-800 border border-slate-200/90 p-4 shadow-sm flex flex-col justify-between space-y-3">
         <div class="space-y-2.5">
           <div class="flex items-center justify-between gap-2 flex-wrap">
-            <span class="text-sm font-bold text-slate-900">游泳無衝擊交叉課表</span>
-            <span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold border bg-cyan-50 text-cyan-800 border-cyan-200">${heroTier === 'rest' ? '水感放鬆排酸' : (highLegLoad ? '首選替代下肢衝擊' : '有氧水感續航')}</span>
+            <span class="text-sm font-bold text-slate-900">游泳低衝擊交叉課表</span>
+            <span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold border bg-cyan-50 text-cyan-800 border-cyan-200">${heroTier === 'rest' ? '水感放鬆回流' : (highLegLoad ? '替代落地衝擊' : '有氧水感續航')}</span>
           </div>
           <div class="space-y-2">
             <div class="rounded-lg bg-slate-50/90 border border-slate-100 px-3 py-2.5 space-y-0.5">
-              <div class="text-xs font-bold text-slate-900">${heroTier === 'rest' ? '輕鬆水感漂浮與長划距放鬆' : '有氧定速巡航 (CSS / Z2)'}</div>
-              <div class="text-xs font-semibold text-cyan-700">水中實測心率比陸地目標低約 12 bpm</div>
-              <p class="text-[11px] text-slate-600 leading-relaxed">${heroTier === 'rest' ? '20–30 分鐘輕鬆自由式／蛙式交替，利用靜水壓促進下肢靜脈回流排酸。' : '熱身 200m ＋ 主課表 6–8 × 100m 穩定配速（休 20 秒）＋ 緩和 200m，零落地衝擊強化心肺。'}</p>
+              <div class="text-xs font-bold text-slate-900">${heroTier === 'rest' ? '輕鬆水感漂浮與長划距自由式放鬆' : '有氧定速巡航 (CSS / Z2)'}</div>
+              <div class="text-xs font-semibold text-cyan-700">水中目標心率通常比陸地同體感低約 8–13 bpm（建議搭配每百米配速控強）</div>
+              <p class="text-[11px] text-slate-600 leading-relaxed">${heroTier === 'rest' ? '20–30 分鐘輕鬆自由式為主，利用靜水壓促進下肢回流（若膝內側敏感請減少蛙式劇烈蹬夾）。' : '熱身 200m ＋ 主課表 6–8 × 100m 穩定配速（休 20 秒）＋ 緩和 200m，零垂直落地衝擊強化心肺。'}</p>
             </div>
           </div>
         </div>
-        <div class="text-[10px] text-slate-400 pt-1 border-t border-slate-100">系統已自動補償水中心率 +12 bpm 並標記下肢零衝擊</div>
+        <div class="text-[10px] text-slate-400 pt-1 border-t border-slate-100">${swimHrCompNow > 0 ? `目前啟用個人水中心率補償 +${swimHrCompNow} bpm 並搭配游泳配速負荷保底` : '預設保留原始水中心率（+0 bpm），搭配配速負荷保底（可於訓練負荷自訂補償）'}</div>
       </div>
     ` : '';
 
@@ -29968,13 +30948,27 @@ getSummarySnapshot: () => {
 
     const lowDimCount = fourDimsList.filter((d) => d.level === 'low').length;
     const cautionDimCount = fourDimsList.filter((d) => d.level === 'caution').length;
+    const activeScoredDims = fourDimsList.filter((d) => Number.isFinite(d.pct));
+    const bottleneckDim = activeScoredDims.length > 0
+      ? [...activeScoredDims].sort((a, b) => a.pct - b.pct)[0]
+      : null;
+    const bottleneckName = bottleneckDim ? bottleneckDim.title.replace(/^\d+\.\s*/, '') : '';
+    const isMuscOnlyBottleneck = Boolean(
+      (dMusc.level === 'low' || dMusc.level === 'caution') &&
+      dCardio.level === 'good' &&
+      dNeuro.level === 'good'
+    );
+    const isAutonomicOnlyBottleneck = Boolean(
+      (dNeuro.level === 'low' || dEnergy.level === 'low' || dCardio.level === 'low') &&
+      dMusc.level === 'good'
+    );
 
     let hBadge, hTitle, hDesc, hAction, hBoxCls, hBadgeCls, hStroke, hTrack, tabPillCls, heroTier;
     if (lowDimCount >= 2 || heroScore < 48) {
       heroTier = 'rest';
       hBadge = '建議休息日';
-      hTitle = '多項恢復指標偏低，今天優先休息回血';
-      hDesc = '高強度刺激在此時吸收率低、受傷風險高，先把睡眠與能量補齊最划算。';
+      hTitle = '多項恢復維度同時受限，今天優先休息回血';
+      hDesc = '四維採「短板不互補原則」評估：高強度刺激在此時吸收率低、受傷風險高，先把睡眠與自主神經補齊最划算。';
       hAction = '今日處方：完全休息或 20 分鐘輕鬆散步／伸展，今晚提早 30–60 分鐘就寢。';
       hBoxCls = 'bg-rose-50/85 border-rose-200 text-rose-950';
       hBadgeCls = 'bg-rose-100 text-rose-800 border-rose-300';
@@ -29982,12 +30976,22 @@ getSummarySnapshot: () => {
       tabPillCls = 'bg-rose-50 text-rose-700 border border-rose-200';
     } else if (lowDimCount === 1 || heroScore < 68 || cautionDimCount >= 2) {
       heroTier = 'easy';
-      hBadge = '建議恢復日';
-      hTitle = '身體帶有部分疲勞，今天降強當作恢復日';
-      hDesc = '輕鬆活動有助促進循環、不會疊加壓力，待關鍵指標回穩再上強度。';
-      hAction = latestTolUtil !== null && latestTolUtil > 100
-        ? '今日處方：下肢衝擊已超載，優先改為輕鬆騎車、快走或伸展，先休跑一天。'
-        : '今日處方：最多 30 分鐘可輕鬆聊天的慢跑，或改做核心與伸展。';
+      hBadge = isMuscOnlyBottleneck ? '下肢短板受限' : '建議恢復日';
+      if (isMuscOnlyBottleneck) {
+        hTitle = '心肺與神經充沛，但肌肉骨骼仍在修復期（短板優先）';
+        hDesc = '晨間 HRV 與心肺恢復正常，但無法抵銷近期跑山／衝擊留下的下肢局部肌腱負荷，此時硬跑容易累積微損傷。';
+        hAction = '今日處方：改為無落地衝擊的輕鬆單車、游泳或平路散步伸展，讓心肺活動但給下肢肌腱休跑緩衝。';
+      } else if (isAutonomicOnlyBottleneck) {
+        hTitle = '雙腿雖無機械疲勞，但神經／能量尚未回充（短板優先）';
+        hDesc = '下肢肌群雖然輕鬆，但睡眠或自主神經（HRV／靜止心率）偏低，切勿因「雙腿不痠」而強上間歇強度。';
+        hAction = '今日處方：最多 25–30 分鐘極輕鬆慢跑（Z1–Z2 下緣）或伸展呼吸練習，今晚優先補眠。';
+      } else {
+        hTitle = '身體帶有部分疲勞，今天降強當作恢復日';
+        hDesc = '輕鬆活動有助促進循環、不會疊加壓力，待受限短板維度回穩再上強度。';
+        hAction = latestTolUtil !== null && latestTolUtil > 100
+          ? '今日處方：下肢衝擊已超載，優先改為輕鬆騎車、快走或伸展，先休跑一天。'
+          : '今日處方：最多 30 分鐘可輕鬆聊天的慢跑，或改做核心與伸展。';
+      }
       hBoxCls = 'bg-amber-50/85 border-amber-200 text-amber-950';
       hBadgeCls = 'bg-amber-100 text-amber-900 border-amber-300';
       hStroke = '#d97706'; hTrack = '#fde68a';
@@ -29995,11 +30999,15 @@ getSummarySnapshot: () => {
     } else if (cautionDimCount === 1 || heroScore < 82) {
       heroTier = 'steady';
       hBadge = '適合穩定練';
-      hTitle = '整體狀態穩健，適合按步調累積有氧量';
+      hTitle = isMuscOnlyBottleneck
+        ? '心肺精神佳・下肢略帶餘震，適合平順有氧或低衝擊交叉'
+        : '整體狀態穩健，適合按步調累積有氧量';
       hDesc = heroWarns.length > 0
-        ? '多數維度表現穩定，僅有單一項目需稍作留意，維持平順節奏即可。'
+        ? `三項維度表現良好，僅「${bottleneckName || '單一維度'}」需稍作留意（四維不互抵），維持平順節奏最穩妥。`
         : '心肺、神經與下肢負擔都處於平衡區間，適合穩定打底。';
-      hAction = '今日處方：照常進行平順有氧慢跑或一般騎乘，維持微喘可控節奏。';
+      hAction = isMuscOnlyBottleneck
+        ? '今日處方：可平路順跑（避開陡下坡與衝刺間歇）或改騎單車維持有氧刺激。'
+        : '今日處方：照常進行平順有氧慢跑或一般騎乘，維持微喘可控節奏。';
       hBoxCls = 'bg-sky-50/80 border-sky-200 text-sky-950';
       hBadgeCls = 'bg-sky-100 text-sky-800 border-sky-300';
       hStroke = '#0284c7'; hTrack = '#bae6fd';
@@ -30007,10 +31015,10 @@ getSummarySnapshot: () => {
     } else {
       heroTier = 'peak';
       hBadge = '狀態絕佳';
-      hTitle = '四維恢復到位，今天可安排品質課表';
+      hTitle = '四維恢復全數到位，今天可安排品質課表';
       hDesc = recSnap.hasData
-        ? `${plainRec.goodText}，近期負荷也在身體能穩定吸收的範圍內。`
-        : '近期訓練節奏與體力餘裕都在理想區間，可承接較高品質訓練。';
+        ? `${plainRec.goodText}，且心肺、神經、肌肉骨骼與能量皆無短板限制。`
+        : '近期訓練節奏與四維餘裕都在理想區間，可承接較高品質訓練。';
       hAction = '今日處方：適合安排節奏跑、間歇、爬坡訓練或長距離練習，練後記得補水早睡。';
       hBoxCls = 'bg-emerald-50/80 border-emerald-200 text-emerald-950';
       hBadgeCls = 'bg-emerald-100 text-emerald-800 border-emerald-300';
@@ -30079,14 +31087,14 @@ getSummarySnapshot: () => {
     }
 
     const scoreScopeNote = isTodayWorkoutDone
-      ? '此分數評估今日起跑前戰備度；今日剛完成的運動對身體真實消耗將於今晚睡眠與明晨 HRV 反映'
-      : '綜合晨間生理與近期負荷計算，故可能低於下方 21 天圖的純生理活力線';
-    const breakdownLine = `分數拆解：${scoreSteps.join(' → ')}（${scoreScopeNote}）`;
+      ? '採四維短板優先制評估起跑前準備度；今日剛完成的運動消耗將於今晚睡眠與明晨 HRV 反映'
+      : '採四維不互補短板優先制（HRV 良好不抵銷下肢肌腱疲勞），故可能低於下方 21 天圖的純生理活力線';
+    const breakdownLine = `決策依據：${scoreSteps.join(' → ')}（${scoreScopeNote}）`;
 
     ovUi.statusBadge.textContent = isTodayWorkoutDone ? '今日已練完' : hBadge;
     ovUi.statusBadge.className = `inline-flex items-center px-1.5 py-0.5 rounded-full text-[11px] font-semibold tabular-nums ${tabPillCls}`;
     ovUi.heroBanner.className = `rounded-2xl border p-5 sm:p-6 shadow-sm space-y-4 ${hBoxCls}`;
-    ovUi.heroRingWrap.innerHTML = renderHeroRingSvg(heroScore, hStroke, hTrack, isTodayWorkoutDone ? '戰備分數' : '狀態分數');
+    ovUi.heroRingWrap.innerHTML = renderHeroRingSvg(heroScore, hStroke, hTrack, isTodayWorkoutDone ? '起跑前準備' : '短板受限指數');
     ovUi.heroBadge.textContent = isTodayWorkoutDone ? `起跑前：${hBadgePre}` : hBadge;
     ovUi.heroBadge.className = `inline-flex px-3 py-1 rounded-full text-xs font-bold border ${hBadgeCls}`;
     if (ovUi.heroDoneBadge) {
@@ -30099,6 +31107,25 @@ getSummarySnapshot: () => {
     }
     ovUi.heroDate.textContent = `依據最新紀錄：${refNowDate || latestHealthDate || latestActDate || '--'}`;
     ovUi.heroTitle.textContent = hTitle;
+    if (ovUi.heroFourDimStrip) {
+      ovUi.heroFourDimStrip.innerHTML = fourDimsList.map((d) => {
+        const shortLbl = d.title.replace(/^\d+\.\s*/, '').replace(/恢復$/, '');
+        const isLimiting = bottleneckDim && d.title === bottleneckDim.title && (d.level === 'low' || d.level === 'caution');
+        const cardTone = d.level === 'low'
+          ? 'bg-rose-100/90 border-rose-300 text-rose-950'
+          : (d.level === 'caution'
+            ? 'bg-amber-100/85 border-amber-300 text-amber-950'
+            : (d.level === 'good'
+              ? 'bg-white/80 border-emerald-300/80 text-slate-800'
+              : 'bg-white/60 border-slate-200 text-slate-500'));
+        const ringCls = isLimiting ? 'ring-2 ring-current/35 shadow-xs' : '';
+        const pctStr = Number.isFinite(d.pct) ? `${Math.round(d.pct)}%` : '--';
+        return `<div class="rounded-lg border px-2.5 py-1.5 flex items-center justify-between gap-1.5 text-[11px] ${cardTone} ${ringCls}">
+          <span class="font-bold truncate">${escapeHtml(shortLbl)}${isLimiting ? '・短板' : ''}</span>
+          <span class="font-extrabold tabular-nums shrink-0">${escapeHtml(d.state)} ${pctStr}</span>
+        </div>`;
+      }).join('');
+    }
     if (ovUi.heroTags) {
       ovUi.heroTags.innerHTML = heroPillItems.slice(0, 5).map((p) =>
         `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${p.cls}">${escapeHtml(p.text)}</span>`
@@ -30540,6 +31567,51 @@ getSummarySnapshot: () => {
       buildMeterHtml(dMusc.title, dMusc.state, dMusc.pct, dMusc.tone, dMusc.sub) +
       buildMeterHtml(dEnergy.title, dEnergy.state, dEnergy.pct, dEnergy.tone, dEnergy.sub);
 
+    if (ovUi.bodyPartLoadBox) {
+      const refEpochForMap = resolveReferenceNowEpochMs(summaries, dailyList, Number.isFinite(refNowMs) ? refNowMs : latestActMs);
+      const bpMap = (window.GarminShared && typeof window.GarminShared.computeBodyPartLoadMap === 'function')
+        ? window.GarminShared.computeBodyPartLoadMap(summaries, refEpochForMap)
+        : { hasData: false, regions: [] };
+      if (bpMap.hasData && bpMap.regions.length > 0) {
+        const toneStyles = {
+          rose:    { bar: 'bg-rose-500',    pill: 'bg-rose-50 text-rose-700 border-rose-200' },
+          amber:   { bar: 'bg-amber-500',   pill: 'bg-amber-50 text-amber-800 border-amber-200' },
+          sky:     { bar: 'bg-sky-500',     pill: 'bg-sky-50 text-sky-700 border-sky-200' },
+          emerald: { bar: 'bg-emerald-500', pill: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+        };
+        const topRegion = [...bpMap.regions].sort((a, b) => b.loadPct - a.loadPct)[0];
+        const reliefRegion = [...bpMap.regions].sort((a, b) => a.loadPct - b.loadPct)[0];
+        ovUi.bodyPartLoadBox.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h4 class="text-xs sm:text-sm font-bold text-slate-900">人體 7 部位近期局部負荷分布</h4>
+              <span data-glossary="body_part_load" class="inline-flex items-center"></span>
+              <span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">近 7 天機械與代謝負荷推估（半衰期 3.2d・非醫療組織檢測）</span>
+            </div>
+            <span class="text-[11px] text-slate-500">目前最高負荷：<strong class="text-slate-800">${escapeHtml(topRegion.label)} (${topRegion.loadPct}%)</strong>｜最輕鬆：<strong class="text-emerald-700">${escapeHtml(reliefRegion.label)}</strong></span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+            ${bpMap.regions.map((r) => {
+              const st = toneStyles[r.tone] || toneStyles.sky;
+              return `<div class="rounded-lg border border-slate-200 bg-white p-2.5 space-y-1.5">
+                <div class="flex items-center justify-between gap-1.5">
+                  <span class="text-xs font-bold text-slate-800 truncate">${escapeHtml(r.label)}</span>
+                  <span class="inline-flex px-1.5 py-0.5 rounded text-[10px] font-bold border shrink-0 tabular-nums ${st.pill}">${escapeHtml(r.status)} ${r.loadPct}%</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                  <div class="h-full rounded-full ${st.bar}" style="width:${Math.max(4, r.loadPct)}%"></div>
+                </div>
+                <div class="text-[10px] text-slate-500 truncate" title="${escapeHtml(r.sub)}">主要來源：${escapeHtml(r.topSourcesText)}</div>
+              </div>`;
+            }).join('')}
+          </div>
+        `;
+        ovUi.bodyPartLoadBox.classList.remove('hidden');
+      } else {
+        ovUi.bodyPartLoadBox.classList.add('hidden');
+      }
+    }
+
     const loadByDate = new Map();
     const tsbByDate = new Map();
     if (tlSnap && Array.isArray(tlSnap.timeline)) {
@@ -30726,6 +31798,195 @@ getSummarySnapshot: () => {
       )
       .join('');
 
+    if (ovUi.aeroEfficiencyDbBox) {
+      const fmtPaceMmSs = (secPerKm) => {
+        if (!Number.isFinite(secPerKm) || secPerKm <= 0) return '--';
+        const r = Math.round(secPerKm);
+        return `${Math.floor(r / 60)}:${String(r % 60).padStart(2, '0')}/km`;
+      };
+      const avgArr = (arr) => arr.length > 0 ? arr.reduce((a, b) => a + b, 0) / arr.length : null;
+      const medArr = (arr) => {
+        if (!arr.length) return null;
+        const s = [...arr].sort((a, b) => a - b);
+        const m = Math.floor(s.length / 2);
+        return s.length % 2 === 1 ? s[m] : (s[m - 1] + s[m]) / 2;
+      };
+
+      const cleanFlatRuns = summaries
+        .filter((s) => {
+          if (classifySportCategory(s) !== 'running') return false;
+          const dk = parseFloat(s.distance_km) || 0;
+          const ts = parseFloat(s.timer_time_sec) || 0;
+          const hr = parseFloat(s.avg_hr_bpm) || 0;
+          const asc = parseFloat(s.total_ascent_m) || 0;
+          if (dk < 2.5 || ts < 900 || hr < 105 || hr > 205) return false;
+          if (asc / dk >= 18) return false; // 排除山徑／陡坡跑，鎖定平緩路線 (<18 m/km)
+          const paceSec = ts / dk;
+          return paceSec >= 210 && paceSec <= 540;
+        })
+        .map((s) => {
+          const dk = parseFloat(s.distance_km);
+          const ts = parseFloat(s.timer_time_sec);
+          const hr = parseFloat(s.avg_hr_bpm);
+          const pwr = parseFloat(s.avg_power_w);
+          const tmp = parseFloat(s.avg_temp_c);
+          const dt = s.date_local || String(s.start_time_local || '').slice(0, 10);
+          const paceSec = ts / dk;
+          return {
+            date: dt,
+            paceSec,
+            hr,
+            beatsPerKm: (hr * paceSec) / 60,
+            pwr: Number.isFinite(pwr) && pwr >= 80 && pwr <= 550 ? pwr : null,
+            tempC: Number.isFinite(tmp) && tmp >= -10 && tmp <= 48 ? tmp : null,
+          };
+        })
+        .sort((a, b) => a.date.localeCompare(b.date));
+
+      if (cleanFlatRuns.length >= 6) {
+        const splitIdx = Math.floor(cleanFlatRuns.length / 2);
+        const earlyRuns = cleanFlatRuns.slice(0, splitIdx);
+        const recentRuns = cleanFlatRuns.slice(splitIdx);
+        const earlySpan = `${earlyRuns[0].date.slice(5)}~${earlyRuns[earlyRuns.length - 1].date.slice(5)}`;
+        const recentSpan = `${recentRuns[0].date.slice(5)}~${recentRuns[recentRuns.length - 1].date.slice(5)}`;
+
+        const allPaces = cleanFlatRuns.map((r) => r.paceSec);
+        const medPace = medArr(allPaces);
+        const pBandCenter = Math.round(medPace / 10) * 10; // 取最接近 10 秒整數配速中心
+        const pWin = 22; // ±22 秒/km 同配速窗
+        const eSamePace = earlyRuns.filter((r) => Math.abs(r.paceSec - pBandCenter) <= pWin);
+        const rSamePace = recentRuns.filter((r) => Math.abs(r.paceSec - pBandCenter) <= pWin);
+
+        const allHrs = cleanFlatRuns.map((r) => r.hr);
+        const medHr = Math.round(medArr(allHrs));
+        const hrWin = 6; // ±6 bpm 同心率窗
+        const eSameHr = earlyRuns.filter((r) => Math.abs(r.hr - medHr) <= hrWin);
+        const rSameHr = recentRuns.filter((r) => Math.abs(r.hr - medHr) <= hrWin);
+
+        const pwrRuns = cleanFlatRuns.filter((r) => r.pwr !== null);
+        const medPwr = pwrRuns.length >= 6 ? Math.round(medArr(pwrRuns.map((r) => r.pwr)) / 5) * 5 : null;
+        const eSamePwr = medPwr !== null ? earlyRuns.filter((r) => r.pwr !== null && Math.abs(r.pwr - medPwr) <= 18) : [];
+        const rSamePwr = medPwr !== null ? recentRuns.filter((r) => r.pwr !== null && Math.abs(r.pwr - medPwr) <= 18) : [];
+
+        const eTemps = earlyRuns.map((r) => r.tempC).filter((v) => v !== null);
+        const rTemps = recentRuns.map((r) => r.tempC).filter((v) => v !== null);
+        const eTempAvg = avgArr(eTemps);
+        const rTempAvg = avgArr(rTemps);
+        const tempDelta = (eTempAvg !== null && rTempAvg !== null) ? (rTempAvg - eTempAvg) : null;
+
+        const compCards = [];
+
+        if (eSamePace.length >= 2 && rSamePace.length >= 2) {
+          const eHr = avgArr(eSamePace.map((r) => r.hr));
+          const rHr = avgArr(rSamePace.map((r) => r.hr));
+          const dHr = rHr - eHr;
+          const eBpKm = avgArr(eSamePace.map((r) => r.beatsPerKm));
+          const rBpKm = avgArr(rSamePace.map((r) => r.beatsPerKm));
+          const badgeCls = dHr <= -2 ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+            : (dHr >= 2.5 ? 'bg-amber-50 text-amber-800 border-amber-200' : 'bg-sky-50 text-sky-700 border-sky-200');
+          const dStr = `${dHr > 0 ? '+' : ''}${dHr.toFixed(1)} bpm`;
+          compCards.push(`
+            <div class="rounded-lg border border-slate-200 bg-white p-3 space-y-1">
+              <div class="flex items-center justify-between gap-1.5">
+                <span class="text-xs font-bold text-slate-800">固定配速帶（${fmtPaceMmSs(pBandCenter)} ±22s）</span>
+                <span class="inline-flex px-1.5 py-0.5 rounded text-[10px] font-bold border tabular-nums ${badgeCls}">${dStr}</span>
+              </div>
+              <div class="text-xs text-slate-700 tabular-nums">早期均心率 <strong>${eHr.toFixed(1)}</strong>（n=${eSamePace.length}）→ 近期 <strong>${rHr.toFixed(1)} bpm</strong>（n=${rSamePace.length}）</div>
+              <div class="text-[10px] text-slate-500 tabular-nums">每公里心跳成本：${Math.round(eBpKm)} → ${Math.round(rBpKm)} 下/km</div>
+            </div>
+          `);
+        }
+
+        if (eSameHr.length >= 2 && rSameHr.length >= 2) {
+          const ePc = avgArr(eSameHr.map((r) => r.paceSec));
+          const rPc = avgArr(rSameHr.map((r) => r.paceSec));
+          const dPc = rPc - ePc; // 負數代表變快
+          const badgeCls = dPc <= -6 ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+            : (dPc >= 8 ? 'bg-amber-50 text-amber-800 border-amber-200' : 'bg-sky-50 text-sky-700 border-sky-200');
+          const dStr = dPc <= 0 ? `快 ${Math.abs(Math.round(dPc))} 秒/km` : `慢 ${Math.round(dPc)} 秒/km`;
+          compCards.push(`
+            <div class="rounded-lg border border-slate-200 bg-white p-3 space-y-1">
+              <div class="flex items-center justify-between gap-1.5">
+                <span class="text-xs font-bold text-slate-800">固定心率帶（${medHr} ±6 bpm）</span>
+                <span class="inline-flex px-1.5 py-0.5 rounded text-[10px] font-bold border tabular-nums ${badgeCls}">${dStr}</span>
+              </div>
+              <div class="text-xs text-slate-700 tabular-nums">早期配速 <strong>${fmtPaceMmSs(ePc)}</strong>（n=${eSameHr.length}）→ 近期 <strong>${fmtPaceMmSs(rPc)}</strong>（n=${rSameHr.length}）</div>
+              <div class="text-[10px] text-slate-500">相同心臟負荷下可維持之平路巡航配速</div>
+            </div>
+          `);
+        }
+
+        if (eSamePwr.length >= 2 && rSamePwr.length >= 2) {
+          const ePc = avgArr(eSamePwr.map((r) => r.paceSec));
+          const rPc = avgArr(rSamePwr.map((r) => r.paceSec));
+          const dPc = rPc - ePc;
+          const badgeCls = dPc <= -5 ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+            : (dPc >= 6 ? 'bg-amber-50 text-amber-800 border-amber-200' : 'bg-sky-50 text-sky-700 border-sky-200');
+          const dStr = dPc <= 0 ? `快 ${Math.abs(Math.round(dPc))} 秒/km` : `慢 ${Math.round(dPc)} 秒/km`;
+          compCards.push(`
+            <div class="rounded-lg border border-slate-200 bg-white p-3 space-y-1">
+              <div class="flex items-center justify-between gap-1.5">
+                <span class="text-xs font-bold text-slate-800">固定功率帶（${medPwr} ±18 W）</span>
+                <span class="inline-flex px-1.5 py-0.5 rounded text-[10px] font-bold border tabular-nums ${badgeCls}">${dStr}</span>
+              </div>
+              <div class="text-xs text-slate-700 tabular-nums">早期配速 <strong>${fmtPaceMmSs(ePc)}</strong>（n=${eSamePwr.length}）→ 近期 <strong>${fmtPaceMmSs(rPc)}</strong>（n=${rSamePwr.length}）</div>
+              <div class="text-[10px] text-slate-500">相同機械瓦數輸出轉換為前進速度之經濟性</div>
+            </div>
+          `);
+        } else {
+          const eAllBpKm = avgArr(earlyRuns.map((r) => r.beatsPerKm));
+          const rAllBpKm = avgArr(recentRuns.map((r) => r.beatsPerKm));
+          const dBp = rAllBpKm - eAllBpKm;
+          const badgeCls = dBp <= -15 ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+            : (dBp >= 18 ? 'bg-amber-50 text-amber-800 border-amber-200' : 'bg-sky-50 text-sky-700 border-sky-200');
+          compCards.push(`
+            <div class="rounded-lg border border-slate-200 bg-white p-3 space-y-1">
+              <div class="flex items-center justify-between gap-1.5">
+                <span class="text-xs font-bold text-slate-800">平路每公里心跳總成本</span>
+                <span class="inline-flex px-1.5 py-0.5 rounded text-[10px] font-bold border tabular-nums ${badgeCls}">${dBp > 0 ? '+' : ''}${Math.round(dBp)} 下/km</span>
+              </div>
+              <div class="text-xs text-slate-700 tabular-nums">早期 <strong>${Math.round(eAllBpKm)}</strong> → 近期 <strong>${Math.round(rAllBpKm)} 下/km</strong></div>
+              <div class="text-[10px] text-slate-500">綜合心率與配速之單位距離有氧代價（越低越省力）</div>
+            </div>
+          `);
+        }
+
+        let tempNoteHtml = '';
+        if (tempDelta !== null) {
+          const estThermalBpm = tempDelta * 1.2;
+          let thermalExplain = `早期手錶均溫 ${eTempAvg.toFixed(1)}°C vs 近期 ${rTempAvg.toFixed(1)}°C（溫差 ${tempDelta > 0 ? '+' : ''}${tempDelta.toFixed(1)}°C）：氣溫相近，心率／配速變化主要反映真實有氧適應。`;
+          if (tempDelta <= -2.5) {
+            thermalExplain = `環境氣溫提醒：近期均溫較早期涼爽 ${Math.abs(tempDelta).toFixed(1)}°C（${eTempAvg.toFixed(1)}°C → ${rTempAvg.toFixed(1)}°C），涼爽天氣本身約可帶來 ${Math.abs(estThermalBpm).toFixed(1)} bpm 的散熱降心率紅利，判讀進步幅度時已為你標出氣溫貢獻。`;
+          } else if (tempDelta >= 2.5) {
+            thermalExplain = `環境氣溫提醒：近期均溫較早期升高 +${tempDelta.toFixed(1)}°C（${eTempAvg.toFixed(1)}°C → ${rTempAvg.toFixed(1)}°C），高溫散熱約會額外推升 +${estThermalBpm.toFixed(1)} bpm 心率；若同配速心率仍能持平或下降，代表實際體能進步比帳面更大！`;
+          }
+          tempNoteHtml = `<div class="rounded-lg bg-white/80 border border-slate-200 px-3 py-2 text-[11px] text-slate-600 leading-relaxed">${escapeHtml(thermalExplain)}</div>`;
+        }
+
+        if (compCards.length > 0) {
+          ovUi.aeroEfficiencyDbBox.innerHTML = `
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h4 class="text-xs sm:text-sm font-bold text-slate-900">個人有氧效率對照庫（控坡度平緩路跑 n=${cleanFlatRuns.length}）</h4>
+                <span data-glossary="aero_eff_db" class="inline-flex items-center"></span>
+                <span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">已排除爬坡 ≥18m/km 路線干擾</span>
+              </div>
+              <span class="text-[11px] text-slate-500 tabular-nums">早期（${earlySpan}, n=${earlyRuns.length}）vs 近期（${recentSpan}, n=${recentRuns.length}）</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+              ${compCards.join('')}
+            </div>
+            ${tempNoteHtml}
+          `;
+          ovUi.aeroEfficiencyDbBox.classList.remove('hidden');
+        } else {
+          ovUi.aeroEfficiencyDbBox.classList.add('hidden');
+        }
+      } else {
+        ovUi.aeroEfficiencyDbBox.classList.add('hidden');
+      }
+    }
+
     const ctlTrend = weeklyBuckets.length >= 2 && weeklyBuckets[0].ctl !== null && weeklyBuckets[weeklyBuckets.length - 1].ctl !== null
       ? weeklyBuckets[weeklyBuckets.length - 1].ctl - weeklyBuckets[0].ctl
       : null;
@@ -30803,7 +32064,7 @@ getSummarySnapshot: () => {
         walking: '健走步行',
         hiking: '登山健行',
         cycling: '單車騎乘',
-        swimming: '游泳（含水中心率補償）',
+        swimming: '游泳（水中心率雙軌）',
         water_paddle: '划船水上',
       };
       let mixLow = null, mixMid = null, mixHigh = null, mixSourceNote = '';
@@ -31454,10 +32715,12 @@ getSummarySnapshot: () => {
   'use strict';
 
   const ICU_PREFS_KEY = 'garmin_intervals_icu_sync_prefs_v1';
+  const ICU_SESSION_KEY = 'garmin_intervals_icu_session_apikey_v1';
   const ICU_API_BASE = 'https://intervals.icu/api/v1';
 
   const icuPrefs = {
     apiKey: '',
+    sessionOnlyKey: false,
     athleteId: '',
     days: 30,
     syncDetails: true,
@@ -31470,11 +32733,23 @@ getSummarySnapshot: () => {
   try {
     const raw = localStorage.getItem(ICU_PREFS_KEY);
     if (raw) Object.assign(icuPrefs, JSON.parse(raw));
+    if (icuPrefs.sessionOnlyKey) {
+      const sKey = sessionStorage.getItem(ICU_SESSION_KEY);
+      icuPrefs.apiKey = sKey || '';
+    }
   } catch (e) {}
 
   function saveIcuPrefs() {
     try {
-      localStorage.setItem(ICU_PREFS_KEY, JSON.stringify(icuPrefs));
+      if (icuPrefs.sessionOnlyKey) {
+        if (icuPrefs.apiKey) sessionStorage.setItem(ICU_SESSION_KEY, icuPrefs.apiKey);
+        else sessionStorage.removeItem(ICU_SESSION_KEY);
+        const safeCopy = Object.assign({}, icuPrefs, { apiKey: '' });
+        localStorage.setItem(ICU_PREFS_KEY, JSON.stringify(safeCopy));
+      } else {
+        sessionStorage.removeItem(ICU_SESSION_KEY);
+        localStorage.setItem(ICU_PREFS_KEY, JSON.stringify(icuPrefs));
+      }
     } catch (e) {}
   }
 
@@ -31492,6 +32767,7 @@ getSummarySnapshot: () => {
     daysRange: document.getElementById('icuDaysRange'),
     syncDetails: document.getElementById('icuSyncDetails'),
     syncWellness: document.getElementById('icuSyncWellness'),
+    sessionOnlyKey: document.getElementById('icuSessionOnlyKey'),
     btnTest: document.getElementById('icuBtnTest'),
     btnSyncNow: document.getElementById('icuBtnSyncNow'),
     btnClearKey: document.getElementById('icuBtnClearKey'),
@@ -31816,6 +33092,7 @@ getSummarySnapshot: () => {
     }
     if (icuUi.syncDetails) icuUi.syncDetails.checked = icuPrefs.syncDetails !== false;
     if (icuUi.syncWellness) icuUi.syncWellness.checked = icuPrefs.syncWellness !== false;
+    if (icuUi.sessionOnlyKey) icuUi.sessionOnlyKey.checked = Boolean(icuPrefs.sessionOnlyKey);
 
     if (icuUi.statusPill) {
       if (icuSyncRunning) {
@@ -31823,10 +33100,11 @@ getSummarySnapshot: () => {
         icuUi.statusPill.removeAttribute('title');
         icuUi.statusPill.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-900 border border-amber-300';
       } else if (hasKey) {
+        const modeNote = icuPrefs.sessionOnlyKey ? '（單次工作階段保護中）' : '';
         const detailTip = icuPrefs.athleteName
-          ? `已連線帳號：${icuPrefs.athleteName}${icuPrefs.resolvedAthleteId ? ` (${icuPrefs.resolvedAthleteId})` : ''}`
-          : '已儲存 API Key';
-        icuUi.statusPill.textContent = '已連線';
+          ? `已連線帳號：${icuPrefs.athleteName}${icuPrefs.resolvedAthleteId ? ` (${icuPrefs.resolvedAthleteId})` : ''}${modeNote}`
+          : `已設定 API Key${modeNote}`;
+        icuUi.statusPill.textContent = icuPrefs.sessionOnlyKey ? '已連線 (單次)' : '已連線';
         icuUi.statusPill.title = detailTip;
         icuUi.statusPill.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 border border-emerald-300';
       } else {
@@ -31854,6 +33132,7 @@ getSummarySnapshot: () => {
     if (icuUi.daysRange) icuPrefs.days = Number(icuUi.daysRange.value) || 30;
     if (icuUi.syncDetails) icuPrefs.syncDetails = Boolean(icuUi.syncDetails.checked);
     if (icuUi.syncWellness) icuPrefs.syncWellness = Boolean(icuUi.syncWellness.checked);
+    if (icuUi.sessionOnlyKey) icuPrefs.sessionOnlyKey = Boolean(icuUi.sessionOnlyKey.checked);
     saveIcuPrefs();
   }
 
@@ -32113,7 +33392,7 @@ getSummarySnapshot: () => {
         icuUi.btnToggleKey.textContent = isPwd ? '隱藏' : '顯示';
       });
     }
-    [icuUi.apiKey, icuUi.athleteId, icuUi.daysRange, icuUi.syncDetails, icuUi.syncWellness].forEach((el) => {
+    [icuUi.apiKey, icuUi.athleteId, icuUi.daysRange, icuUi.syncDetails, icuUi.syncWellness, icuUi.sessionOnlyKey].forEach((el) => {
       if (!el) return;
       el.addEventListener('change', () => {
         readInputsIntoPrefs();
@@ -32129,6 +33408,7 @@ getSummarySnapshot: () => {
         icuPrefs.athleteName = '';
         icuPrefs.resolvedAthleteId = '';
         icuPrefs.lastSyncAt = '';
+        try { sessionStorage.removeItem(ICU_SESSION_KEY); } catch (e) {}
         saveIcuPrefs();
         if (icuUi.apiKey) icuUi.apiKey.value = '';
         if (icuUi.athleteId) icuUi.athleteId.value = '';
@@ -32199,6 +33479,7 @@ getSummarySnapshot: () => {
     workerUrl: '',
     proxySecret: '',
     apiKey: '',
+    sessionOnlyKey: false,
     region: 'global',
     days: 30,
     syncFit: true,
@@ -32206,15 +33487,32 @@ getSummarySnapshot: () => {
     serverKeyDetected: false,
     lastSyncAt: '',
   };
+  const GAPI_SESSION_KEY = 'garmin_personal_api_session_secrets_v1';
 
   try {
     const raw = localStorage.getItem(GAPI_PREFS_KEY);
     if (raw) Object.assign(gapiPrefs, JSON.parse(raw));
+    if (gapiPrefs.sessionOnlyKey) {
+      const sRaw = sessionStorage.getItem(GAPI_SESSION_KEY);
+      const sObj = sRaw ? JSON.parse(sRaw) : {};
+      gapiPrefs.proxySecret = sObj.proxySecret || '';
+      gapiPrefs.apiKey = sObj.apiKey || '';
+    }
   } catch (e) {}
 
   function saveGapiPrefs() {
     try {
-      localStorage.setItem(GAPI_PREFS_KEY, JSON.stringify(gapiPrefs));
+      if (gapiPrefs.sessionOnlyKey) {
+        sessionStorage.setItem(GAPI_SESSION_KEY, JSON.stringify({
+          proxySecret: gapiPrefs.proxySecret || '',
+          apiKey: gapiPrefs.apiKey || '',
+        }));
+        const safeCopy = Object.assign({}, gapiPrefs, { proxySecret: '', apiKey: '' });
+        localStorage.setItem(GAPI_PREFS_KEY, JSON.stringify(safeCopy));
+      } else {
+        sessionStorage.removeItem(GAPI_SESSION_KEY);
+        localStorage.setItem(GAPI_PREFS_KEY, JSON.stringify(gapiPrefs));
+      }
     } catch (e) {}
   }
 
@@ -32238,6 +33536,7 @@ getSummarySnapshot: () => {
     daysRange: document.getElementById('gapiDaysRange'),
     syncFit: document.getElementById('gapiSyncFit'),
     syncHealth: document.getElementById('gapiSyncHealth'),
+    sessionOnlyKey: document.getElementById('gapiSessionOnlyKey'),
     btnTest: document.getElementById('gapiBtnTest'),
     btnSyncNow: document.getElementById('gapiBtnSyncNow'),
     btnClear: document.getElementById('gapiBtnClear'),
@@ -32487,6 +33786,7 @@ getSummarySnapshot: () => {
     if (gapiUi.daysRange) gapiPrefs.days = Number(gapiUi.daysRange.value) || 30;
     if (gapiUi.syncFit) gapiPrefs.syncFit = Boolean(gapiUi.syncFit.checked);
     if (gapiUi.syncHealth) gapiPrefs.syncHealth = Boolean(gapiUi.syncHealth.checked);
+    if (gapiUi.sessionOnlyKey) gapiPrefs.sessionOnlyKey = Boolean(gapiUi.sessionOnlyKey.checked);
     saveGapiPrefs();
   }
 
@@ -32502,6 +33802,7 @@ getSummarySnapshot: () => {
     }
     if (gapiUi.syncFit) gapiUi.syncFit.checked = gapiPrefs.syncFit !== false;
     if (gapiUi.syncHealth) gapiUi.syncHealth.checked = gapiPrefs.syncHealth !== false;
+    if (gapiUi.sessionOnlyKey) gapiUi.sessionOnlyKey.checked = Boolean(gapiPrefs.sessionOnlyKey);
 
     if (gapiUi.statusPill) {
       if (gapiSyncRunning) {
@@ -32899,7 +34200,7 @@ getSummarySnapshot: () => {
         gapiUi.btnToggleKey.textContent = isPwd ? '隱藏' : '顯示';
       });
     }
-    [gapiUi.workerUrl, gapiUi.proxySecret, gapiUi.apiKey, gapiUi.region, gapiUi.daysRange, gapiUi.syncFit, gapiUi.syncHealth].forEach((el) => {
+    [gapiUi.workerUrl, gapiUi.proxySecret, gapiUi.apiKey, gapiUi.region, gapiUi.daysRange, gapiUi.syncFit, gapiUi.syncHealth, gapiUi.sessionOnlyKey].forEach((el) => {
       if (!el) return;
       el.addEventListener('change', () => {
         readGapiInputsIntoPrefs();
@@ -32915,6 +34216,7 @@ getSummarySnapshot: () => {
         gapiPrefs.apiKey = '';
         gapiPrefs.serverKeyDetected = false;
         gapiPrefs.lastSyncAt = '';
+        try { sessionStorage.removeItem(GAPI_SESSION_KEY); } catch (e) {}
         saveGapiPrefs();
         if (gapiUi.workerUrl) gapiUi.workerUrl.value = '';
         if (gapiUi.proxySecret) gapiUi.proxySecret.value = '';
@@ -34145,12 +35447,12 @@ getSummarySnapshot: () => {
 
   const GLOSSARY_DICT = {
 hero_readiness: {
-  title: '今日狀態／準備度分數',
-  explain: '就像幫今天的身體打一個「出門運動安全總分」，綜合睡眠、自律神經、近期疲勞與雙腿酸軟度算出今天適不適合用力訓練。',
-  good: '75–100 分：綠燈滿電，適合跑品質課表或挑戰長距離',
-  caution: '55–74 分：黃燈微累，適合輕鬆慢跑或騎車維持習慣',
-  alert: '< 55 分：紅燈透支，建議改散步、伸展或直接休息回血',
-  tip: '不用天天拿高分，綠燈再出力、紅燈懂得踩煞車，就是最不容易受傷的聰明練法。',
+  title: '今日準備度與四維短板優先決策制',
+  explain: '採「心肺、神經、肌肉骨骼、能量」四維獨立並列評估，並執行「最弱短板優先制」：HRV 與心肺良好無法抵銷爬山或長跑留下的下肢肌腱疲勞，任何一項短板受限都會主動保護你調整課表！',
+  good: '82–100 分（四維全數綠燈）：適合跑品質課表或挑戰長距離',
+  caution: '48–81 分（單一維度受限）：例如心肺好但下肢受限時，宜改無衝擊單車／游泳交叉訓練',
+  alert: '< 48 分（多維度同時偏低）：建議完全休息、散步伸展並提早補眠',
+  tip: '先看四格獨立燈號找出「哪個維度是短板」，比只看單一總分更能精準避開運動傷害。',
 },
 cardio_rec: {
   title: '心肺恢復度',
@@ -34339,12 +35641,12 @@ tsb: {
   tip: '為什麼平時訓練 TSB 是負的？因為要先有一點疲勞刺激身體才會變強，賽前減量轉正就會爆發！',
 },
 acwr: {
-  title: 'ACWR 急慢性負荷比 (7d / 28d EWMA)',
-  explain: '看「這 1 週運動量」除以「過去 4 週平均運動量」是幾倍；這是運動醫學界公認最能提早抓出「突然練太猛受傷」的警報器。',
-  good: '0.80 – 1.30：安全進步甜蜜區（受傷率最低）',
-  caution: '1.31 – 1.49（加量偏快需留意）或 < 0.80（減量休養期）',
-  alert: '≥ 1.50：高受傷風險紅區！代表本週運動量比前陣子暴衝超過 50%',
-  tip: '感冒或出差停練兩週後剛回來跑，分母變小 ACWR 很容易破 1.5，首週先跑平時一半的量最安全！',
+  title: 'ACWR 急慢性負荷比與基期可信度 (7d / 28d EWMA)',
+  explain: '看「近 7 天短期負荷」除以「過去 28 天慢性基準」的變化倍數，並同步標示「慢性基期可信度（高／中／低）」：剛開始運動或停練剛回歸時分母偏小，比值容易自然放大，系統會分開標示避免誤嚇你。',
+  good: '0.80 – 1.30：常見平穩推進觀察範圍（搭配中高基期可信度最具參考性）',
+  caution: '1.31 – 1.49（加量稍快需留意恢復）或 < 0.80（減量休養期）',
+  alert: '≥ 1.50（且慢性基期充足）：短期負荷明顯跳升，建議穿插輕鬆恢復日消化疲勞',
+  tip: '若標示「基期偏低易放大」，代表前陣子練得少分母小，只要循序漸進控制單場時間即可安心運動！',
 },
 ewma: {
   title: 'EWMA 指數加權移動平均',
@@ -34379,12 +35681,12 @@ monotony_strain: {
   tip: '記住「難的日子夠難、簡單的日子夠簡單」，穿插休息日能大幅降低單調度風險！',
 },
 impact_tolerance: {
-  title: '下肢衝擊負荷與每週跑步耐受度',
-  explain: '心肺撐得住不代表膝蓋腳踝撐得住！這個指標專門計算每一步落地對雙腿骨骼肌腱的「敲擊總量」，並算出你目前雙腿每週能安全承受幾公里上限。',
-  good: '耐受使用率 60%–95%：穩定給予骨骼良性刺激又在保護傘內',
-  caution: '使用率 96%–110%：接近雙腿本週承受臨界點，留意小腿與足底緊繃',
-  alert: '超載（> 110%）：本週跑量或下坡衝擊超過雙腿習慣上限，應改騎車或休跑緩衝',
-  tip: '就算手錶沒有內建 Garmin 新版耐受度功能，系統也會自動幫你用配速與坡度推導出來！',
+  title: '三軸下肢機械負荷代理值與個人近期參考上限',
+  explain: '穿戴裝置無法直接測量骨頭與肌腱微損傷，因此系統將外在機械負荷拆解為「① 跑步垂直落地衝擊、② 下坡離心煞車（股四頭肌）、③ 小腿／阿基里斯腱張力」三軸代理值，並支援與 Garmin 原生耐受度並列比對。',
+  good: '使用率 60%–95%：落在個人近期習慣的機械負荷參考範圍內',
+  caution: '使用率 96%–110%：接近近期習慣上限，留意股四頭肌或阿基里斯腱緊繃感',
+  alert: '> 110%：本週跑量或陡下坡離心負荷高於近期習慣，建議改單車／游泳緩衝',
+  tip: '同時匯入 Garmin 原生耐受度 CSV 時，上方會自動顯示「原生 vs 三軸推導」差異解讀！',
 },
 impact_factor: {
   title: '平均衝擊係數（衝擊負荷 ÷ 實際距離）',
@@ -34920,12 +36222,12 @@ sustained_climb_hr: {
   tip: '遇到超陡階梯或拉繩段，縮小步幅到原本的一半，心率就能神奇地守在紅線下！',
 },
 hr_forced_rest: {
-  title: '心率紅線被迫休息懲罰（因果演算法）',
-  explain: '系統自動排除前 15 分鐘暖身與超過 4 分鐘的吃飯拍照大休，專門抓出「因陡坡心率衝破紅線 → 被迫原地停下 15 秒至 3 分半鐘大喘氣 → 心率回落後繼續走」的真實體能停頓。',
-  good: '< 1.5 分 / 100m 紅區爬升：爬坡配速沉穩，極少因爆心率被迫停步',
-  caution: '1.5 – 3.5 分 / 100m 紅區爬升：遇到連續陡上偶爾需停步回氣',
-  alert: '> 3.5 分 / 100m 紅區爬升：起登或見坡衝太猛，建議參考下方紅區 VAM 處方主動降速',
-  tip: '登山高手的秘訣不是走得快，而是「從登山口到三角點幾乎不用停下來喘」！',
+  title: '高心率伴隨停頓／降速偵測與 LOOCV 盲測模型',
+  explain: '手錶沒有攝影機，因此系統以嚴謹觀察分類將山徑變化拆成 4 類：「高心率伴隨停頓、高心率伴隨降速、非高心率停頓（拍照看路）、未定短停」，並透過留一法交叉驗證（LOOCV 純盲測）實測預估誤差。',
+  good: '< 1.5 分 / 100m 高心率爬升：爬坡配速沉穩，極少因高負荷停步喘息',
+  caution: '1.5 – 3.5 分 / 100m 高心率爬升：連續陡上偶爾需停步或明顯降速回氣',
+  alert: '> 3.5 分 / 100m 高心率爬升：見坡起速偏快，建議參考紅區 VAM 處方主動降速',
+  tip: '驗證區塊嚴格隔離「純留一法盲測」與「樣本內校準係數」，絕不把事後微調當成事前準確度！',
 },
 downhill_eccentric: {
   title: '下坡肌力離心衰減（股四頭肌煞車效應）',
@@ -34944,12 +36246,44 @@ shanghe_itra: {
   tip: '出發前把你的「個人基準預估時間」截圖傳給留守人，登山安全更有保障。',
 },
 swim_hr_comp: {
-  title: '游泳水中心率補償 (+12 bpm) 與零落地衝擊',
-  explain: '泡在水裡時因為水壓幫血液流回心臟、身體平躺加上水溫散熱，同樣用力程度下「水中心跳會比陸地跑步少跳約 10–13 下」！本系統已自動補償計算真實心肺負荷。',
-  good: '下肢關節零落地衝擊，是跑量大或膝踝緊繃時最完美的交叉訓練',
-  caution: '水中光學心率需將錶帶比平時再扣緊一格，避免水流沖刷造成訊號飄移',
-  alert: '別在泳池硬追陸地跑步的心率數字（例如陸地 Z2 145 bpm，水中約 133 bpm 就已經達標了！）',
-  tip: '長跑或爬山隔天去輕鬆游 1,000 公尺，水壓按摩能讓雙腿排酸恢復超有感！',
+  title: '游泳雙軌水中心率與配速負荷保底',
+  explain: '受靜水壓回流、平躺姿勢與水溫影響，水中心率常比陸地同體感低約 6–13 bpm，但因泳姿、水溫與光學／胸帶感測差異大，系統預設保留原始水中心率 (+0 bpm) 並以每百米配速／時長保底，亦支援自訂補償。',
+  good: '自由式／仰式具零垂直落地衝擊優勢，適合跑量大時做有氧交叉恢復',
+  caution: '蛙式蹬夾對膝關節內側（鵝足肌腱／內側副韌帶）仍有剪切負荷，膝內側敏感者宜留意',
+  alert: '水中光學心率若未扣緊易受水流干擾，系統已加入游泳配速負荷保底防低估',
+  tip: '若你有實測過個人陸地與泳池閾值心率差，可於「訓練負荷」上方切換 +6 / +10 / +13 bpm 補償！',
+},
+body_part_load: {
+  title: '人體 7 部位近期局部負荷分布（推估）',
+  explain: '依近 7 天各項運動的時間、距離、爬升、下降與強度（採 3.2 天半衰期衰減），推估心肺、股四頭肌、小腿跟腱、臀肌後側鏈、足底筋膜、上肢肩背與核心神經的相對累積負荷。',
+  good: '25%–55%（良性刺激～中度累積）：各肌群輪流受力、負荷分布均衡',
+  caution: '56%–74%：局部肌群累積較高，隔天可換用動不同部位的運動（如腿累改游泳或上半身重訓）',
+  alert: '≥ 75%（負荷滿載）：例如長陡下山後股四頭肌滿載，應避免立刻排間歇跑或跳躍課表',
+  tip: '此圖為運動生物力學外部負荷推估，並非醫療影像檢測；若有局部刺痛請優先休息就醫。',
+},
+aero_eff_db: {
+  title: '個人有氧效率對照庫（控坡度＋氣溫干擾校正）',
+  explain: '自動篩出爬升率 < 18 m/km 的乾淨平緩路跑，切分為早期與近期兩階段，在「固定配速、固定心率、固定功率」三種同條件下檢驗真實進步，並同步計算手錶環境溫度差（Δ°C）排除天氣假象！',
+  good: '同氣溫下固定配速心率下降 ≥ 2 bpm，或固定心率配速推進 ≥ 6 秒/km：實質有氧升級',
+  caution: '秋冬轉涼降溫 5°C 本身約可讓心率自然少跳 5–6 bpm，系統會自動標出天氣紅利',
+  alert: '夏季升溫 +5°C 時若同配速心率仍能持平不升，代表你的抗熱與心肺底子其實大幅進步了！',
+  tip: '把坡度跟溫度干擾都剝除後剩下的改善，就是最純粹的心臟每搏輸出量與跑步經濟性成長。',
+},
+lag_24_72h: {
+  title: '跨運動 24h / 48h / 72h 生理恢復實證曲線',
+  explain: '直接拿你自己的歷史運動配對後三天（D+1、D+2、D+3）的晨間靜止心率與夜間 HRV（對照個人前 28 天滾動中位基線），實測不同運動在你身上真正的自主神經消退速度！',
+  good: 'D+1 微幅反應、D+2 回到基線、D+3 出現 HRV 正向超補償回彈',
+  caution: '登山健行常在 D+2 心率／HRV 已回穩，但下坡股四頭肌延遲痠痛仍需至 48–72h 才消退',
+  alert: '若某項運動連到 D+3 靜止心率仍偏高 ≥ +2.5 bpm，代表單次負荷偏大需拉長恢復間距',
+  tip: '當單一運動累積 ≥ 5 場配對樣本後，系統會用你的實證反應微調個人恢復時間窗！',
+},
+rd_personal_pace: {
+  title: 'B 軌：個人同配速歷史跑姿基準（±20 秒/km）',
+  explain: '慢跑（6:30/km）天生步幅較短、觸地較長，拿去跟間歇快跑（4:30/km）或菁英跑者常模比並不公平！「B 軌」只抓你過去速度相近（±20 秒/km）的場次取中位數，自己跟同速度的自己比最準確。',
+  good: '同配速下觸地時間縮短、垂直移動比降低且心率下降：代表動作與心肺同步變省力',
+  caution: '指標落在個人同速中位數附近：動作穩定發揮平時水準',
+  alert: '同配速下觸地變長且垂直振幅變大：留意近期下肢疲勞或跑鞋中底彈性衰退',
+  tip: 'A 軌看你在大群體中的結構強弱項，B 軌看你在相同配速下有沒有比過去的自己更俐落！',
 },
 perf_condition: {
   title: '體能狀況指數 (Performance Condition, -20 ～ +20)',
@@ -34987,10 +36321,14 @@ env_altitude: {
 
   const AUTO_MATCH_RULES = [
 { key: 'sustained_climb_hr', rx: /永續爬坡上限心率/ },
-{ key: 'hr_forced_rest', rx: /紅線被迫休息懲罰/ },
-{ key: 'downhill_eccentric', rx: /下坡肌力離心衰減/ },
+{ key: 'hr_forced_rest', rx: /紅線被迫休息懲罰|高心率伴隨停頓|留一法盲測/ },
+{ key: 'downhill_eccentric', rx: /下坡肌力離心衰減|下坡離心煞車/ },
 { key: 'shanghe_itra', rx: /台灣上河步程倍數|ITRA 等效平路體能距離/ },
-{ key: 'swim_hr_comp', rx: /水中實測均心率|游泳無衝擊交叉/ },
+{ key: 'swim_hr_comp', rx: /水中實測均心率|游泳低衝擊交叉|水中心率補償/ },
+{ key: 'body_part_load', rx: /人體 7 部位近期局部負荷/ },
+{ key: 'aero_eff_db', rx: /個人有氧效率對照庫/ },
+{ key: 'lag_24_72h', rx: /24h\s*\/\s*48h\s*\/\s*72h.*恢復反應/ },
+{ key: 'rd_personal_pace', rx: /個人同配速歷史(效率|基準)對照/ },
 { key: 'perf_condition', rx: /體能狀況指數|Performance Condition/i },
 { key: 'intensity_minutes', rx: /每週熱血時間|熱血時間/ },
 { key: 'stress_rest_ratio', rx: /全天壓力結構|休息放鬆佔比/ },
@@ -38150,7 +39488,7 @@ isReady: () => ssState.initialized,
         format: SNAPSHOT_FORMAT,
         version: SNAPSHOT_VERSION,
         app: 'Garmin運動數據分析',
-        appVersion: 'v58',
+        appVersion: 'v59',
         exportedAt: new Date().toISOString(),
         includeDetails,
         recent90dOnly,
