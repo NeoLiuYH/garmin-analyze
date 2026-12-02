@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Garmin運動數據分析 V60</title>
+  <title>Garmin運動數據分析 V61</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:wght@600;700;800;900&family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Oswald:wght@600;700&family=Roboto:wght@500;700;900&display=swap" rel="stylesheet" />
@@ -87,6 +87,7 @@
       section[id$="PanelDecoupling"],
       section[id$="PanelLoad"],
       section[id$="PanelDynamics"],
+      section[id$="PanelCycling"],
       section[id$="PanelElevation"],
       section[id$="PanelQuality"],
       #ssPanelShare {
@@ -105,6 +106,7 @@
     #adCountBadge,
     #tlStatusBadge,
     #rdCountBadge,
+    #cyCountBadge,
     #elCountBadge,
     #dqStatusBadge {
       display: none !important;
@@ -122,9 +124,10 @@
     .g-badge-alert { background-color: #fff1f2; color: #be123c; border-color: #fecdd3; }
     .g-badge-neutral { background-color: #f1f5f9; color: #475569; border-color: #e2e8f0; }
 
-    /* V57：預設為「精簡模式」，開啟「專業模式 (body.g-pro-mode)」後才顯示四個進階技術分頁 */
+    /* V57–V61：預設為「精簡模式」，開啟「專業模式 (body.g-pro-mode)」後才顯示進階技術分頁（單車專項另須具備單車紀錄才解鎖） */
     body:not(.g-pro-mode) #adTabDecoupling,
     body:not(.g-pro-mode) #rdTabDynamics,
+    body:not(.g-pro-mode) #cyTabCycling,
     body:not(.g-pro-mode) #elTabElevation,
     body:not(.g-pro-mode) #dqTabQuality,
     body:not(.g-pro-mode) .g-pro-only {
@@ -207,7 +210,7 @@
             title="點擊查看歷來版本更新說明"
             class="inline-flex items-center gap-0.5 sm:gap-1 px-1.5 sm:px-2 py-0.5 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 text-[11px] sm:text-sm font-bold tracking-tight transition-colors shrink-0 cursor-pointer"
           >
-            <span>V60</span>
+            <span>V61</span>
             <svg id="versionChangelogChevron" class="w-3 h-3 sm:w-3.5 sm:h-3.5 transition-transform duration-150" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
             </svg>
@@ -260,10 +263,14 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
           <div class="rounded-xl bg-white border border-brand-200 p-3 space-y-1 shadow-sm">
             <div class="flex items-center justify-between gap-2">
-              <span class="font-bold text-brand-700">V60（目前版本）</span>
+              <span class="font-bold text-brand-700">V61（目前版本）</span>
               <span class="px-1.5 py-0.5 rounded bg-brand-50 text-brand-700 text-[10px] font-bold">最新</span>
             </div>
-            <p class="text-slate-600 leading-relaxed">確立「單一權威計算引擎與模型可重現性」架構：統一首頁與訓練負荷分頁之 CTL／ATL／ACWR 單一權威來源（區分逐秒精算 vs 快速摘要估算）；徹底清除舊版游泳補償殘留文案，統一為「原始水中心率／個人校準等效心率／配速時間估算」三態；修正人體 7 部位負荷圖為精確 3.2 天數學半衰期（ln2/3.2）、改稱「局部負荷指數」並將電輔車心肺負荷與下肢機械負荷拆算；24/48/72h 恢復實證新增「後續運動與高海拔干擾過濾（純恢復觀察 vs 混合負荷）」與分級樣本門檻；健行 GPX 新增「路線群組留出驗證 (Grouped CV)」、「MAE 分鐘＋MAPE＋Bias＋P80/P90」並阻斷手動心率紅線洩漏；有氧效率資料庫升級為雙層架構（n≥5 樣本門檻、中位數／IQR、實測功率來源檢核與環境模型試算分離）；內建模型版本註冊表、輸入快取與 10 項自動化一致性自檢。</p>
+            <p class="text-slate-600 leading-relaxed">完成跨運動專業化第一階段「單車專項深度化」：新增資料驅動漸進式解鎖之「單車專項」分頁（精簡模式隱藏，專業模式下具備單車紀錄時自動解鎖），涵蓋 5 秒至 20 分鐘峰值功率曲線（MMP）、Coggan 30 秒滾動四次方根 NP／IF／VI／功率六區間、無功率計一般單車專屬「心率儲備五區間＋陡坡（≥4%）物理重力位能瓦數試算」、五級坡度×踏頻護膝診斷矩陣（自動標記 &lt;65 rpm 爬坡重齒硬踩風險與 75–92 rpm 省力甜蜜帶），以及「一般單車 vs 電輔單車」雙軌生理刺激與隔晨純恢復反應實證對照（嚴格分離無輔助 FTP 與電輔 ANT+ 騎士自踩瓦數）；同步將「解耦分析」升級為跑步＋單車雙棲引擎（支援單車 Pw:Hr、無功率計淨踩踏時速比 Spd:Hr、自動剔除零踩踏滑行段與室內訓練台判斷，絕不誤套跑步 Minetti GAP）。</p>
+          </div>
+          <div class="rounded-xl bg-white border border-slate-200 p-3 space-y-1">
+            <div class="font-bold text-slate-800">V60</div>
+            <p class="text-slate-600 leading-relaxed">確立「單一權威計算引擎與模型可重現性」架構：統一首頁與訓練負荷分頁之 CTL／ATL／ACWR 單一權威來源（區分逐秒精算 vs 快速摘要估算）；徹底清除舊版游泳補償殘留文案，統一為「原始水中心率／個人校準等效心率／配速時間估算」三態；修正人體 7 部位負荷圖為精確 3.2 天數學半衰期（ln2/3.2）、改稱「局部負荷指數」並將電輔車心肺負荷與下肢機械負荷拆算；24/48/72h 恢復實證新增「後續運動與高海拔干擾過濾（純恢復觀察 vs 混合負荷）」與分級樣本門檻；健行 GPX 新增「路線群組留出驗證 (Grouped CV)」、「MAE 分鐘＋MAPE＋Bias＋P80/P90」並阻斷手動心率紅線洩漏；有氧效率資料庫升級為雙層架構（n≥5 樣本門檻、中位數／IQR、實測功率來源檢核與環境模型試算分離）；內建模型版本註冊表、輸入快取與自動化一致性自檢。</p>
           </div>
           <div class="rounded-xl bg-white border border-slate-200 p-3 space-y-1">
             <div class="font-bold text-slate-800">V59</div>
@@ -384,6 +391,14 @@
       >
         <span>跑姿分析</span>
         <span id="rdCountBadge" class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 tabular-nums">0 筆</span>
+      </button>
+      <button
+        id="cyTabCycling"
+        type="button"
+        class="hidden py-3 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap transition-colors flex items-center gap-1.5"
+      >
+        <span>單車專項</span>
+        <span id="cyCountBadge" class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 tabular-nums">0 筆</span>
       </button>
       <button
         id="elTabElevation"
@@ -2545,8 +2560,9 @@
             <h2 class="text-base sm:text-lg font-bold text-slate-900">有氧續航與心率穩定度</h2>
             <span class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">心率漂移・解耦分析</span>
           </div>
-          <p class="text-xs sm:text-sm text-slate-500">比較跑步前半與後半的心肺效率，自動排除上下坡、紅綠燈與高溫干擾，看懂後半段心率上升是不是耐力不足</p>
+          <p id="adSubtitleText" class="text-xs sm:text-sm text-slate-500">比較運動前半與後半的心肺效率，自動排除上下坡、紅綠燈停等、滑行與高溫干擾，看懂後半段心率上升是不是耐力不足</p>
           <div id="adSettingsSummary" class="text-[11px] text-slate-400 tabular-nums pt-0.5">目前套用：功率優先 (Pw:Hr) · 排除前 5 分鐘 · 排除 &gt;2.5% 坡度 · 排除停等緩衝 · 全部跑步</div>
+          <div id="adSportSwitchBar" class="hidden pt-1.5 flex flex-wrap items-center gap-1.5"></div>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0 self-start lg:self-center">
           <button
@@ -2707,12 +2723,12 @@
     <div id="adSingleCard" class="scroll-mt-16 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-100 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 bg-slate-50/70">
         <div>
-          <h3 class="text-sm sm:text-base font-bold text-slate-900">單次跑步剖析：這趟後半段心率上升，是耐力不足嗎？</h3>
-          <p class="text-xs text-slate-500 mt-0.5">選擇任一場跑步，由上而下快速查看結論、干擾原因與前後半段走勢</p>
+          <h3 id="adSingleCardTitle" class="text-sm sm:text-base font-bold text-slate-900">單次跑步剖析：這趟後半段心率上升，是耐力不足嗎？</h3>
+          <p id="adSingleCardSub" class="text-xs text-slate-500 mt-0.5">選擇任一場活動，由上而下快速查看結論、干擾原因與前後半段走勢</p>
         </div>
         <div class="w-full lg:w-[440px]">
           <select id="adActivitySelect" class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-lg bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
-            <option value="">尚無可分析的跑步紀錄</option>
+            <option value="">尚無可分析的紀錄</option>
           </select>
         </div>
       </div>
@@ -2819,7 +2835,7 @@
 
               <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-1">
                 <div class="flex items-center justify-between gap-1">
-                  <span class="text-[11px] font-semibold text-slate-500">跑速心率比（Pa:Hr）</span>
+                  <span id="adPaCardTitle" class="text-[11px] font-semibold text-slate-500">跑速心率比（Pa:Hr）</span>
                   <span id="adSinglePaGradeBadge" class="inline-flex px-1.5 py-0.5 rounded text-[10px] font-bold border bg-slate-100 text-slate-500 border-slate-200">--</span>
                 </div>
                 <div id="adSinglePaHrVal" class="text-xl font-bold text-slate-900 tabular-nums">--</div>
@@ -2829,12 +2845,12 @@
 
               <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-1">
                 <div class="flex items-center justify-between gap-1">
-                  <span class="text-[11px] font-semibold text-slate-500">坡度等效配速比（GAP:Hr）</span>
+                  <span id="adGapCardTitle" class="text-[11px] font-semibold text-slate-500">坡度等效配速比（GAP:Hr）</span>
                   <span id="adSingleGapGradeBadge" class="inline-flex px-1.5 py-0.5 rounded text-[10px] font-bold border bg-slate-100 text-slate-500 border-slate-200">--</span>
                 </div>
                 <div id="adSingleGapHrVal" class="text-xl font-bold text-slate-900 tabular-nums">--</div>
                 <div id="adSingleGapEfDetail" class="text-[11px] text-slate-600 tabular-nums">--</div>
-                <div class="text-[10px] text-slate-400">依 Minetti 坡度耗能換算等效平路</div>
+                <div id="adGapCardFoot" class="text-[10px] text-slate-400">依 Minetti 坡度耗能換算等效平路</div>
               </div>
 
               <div class="rounded-xl border border-brand-200 bg-brand-50/60 p-3.5 space-y-1">
@@ -2914,7 +2930,7 @@
       <div class="px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
         <div>
           <div class="flex items-center gap-2 flex-wrap">
-            <h3 class="text-sm sm:text-base font-bold text-slate-900">歷次跑步心率穩定度明細表</h3>
+            <h3 id="adHistoryTitle" class="text-sm sm:text-base font-bold text-slate-900">歷次跑步心率穩定度明細表</h3>
             <span id="adTableCount" class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 tabular-nums">0 筆</span>
           </div>
           <p class="text-xs text-slate-500 mt-0.5">展開後點擊任一列即可切換上方單場剖析</p>
@@ -2928,7 +2944,7 @@
               <tr>
                 <th class="px-3.5 py-3 text-left whitespace-nowrap">日期</th>
                 <th class="px-3.5 py-3 text-right whitespace-nowrap">距離 / 淨化比</th>
-                <th class="px-3.5 py-3 text-right whitespace-nowrap">前 / 後半配速</th>
+                <th id="adHistorySpeedHeader" class="px-3.5 py-3 text-right whitespace-nowrap">前 / 後半配速</th>
                 <th class="px-3.5 py-3 text-right whitespace-nowrap">前 / 後半心率</th>
                 <th class="px-3.5 py-3 text-right whitespace-nowrap">主要漂移率 (淨/原)</th>
                 <th class="px-3.5 py-3 text-right whitespace-nowrap">同輸出多跳</th>
@@ -4024,6 +4040,320 @@
                 </tr>
               </thead>
               <tbody id="rdHistoryBody" class="divide-y divide-slate-100 bg-white tabular-nums"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="cyPanelCycling" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="px-5 py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="space-y-1.5 min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">單車功率曲線與踩踏力學專項分析</h2>
+            <span class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-50 text-sky-700 border border-sky-200">MMP · NP / IF / VI · 踏頻坡度力學 · 雙車款對照</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-500">結合逐秒功率、踏頻、坡度與隔晨生理恢復，診斷輸出續航、爬坡重齒硬踩風險，並嚴格區分一般單車與電輔單車負荷</p>
+          <div id="cyMetaSummary" class="text-[11px] text-slate-500 tabular-nums">等待載入單車騎乘紀錄...</div>
+          <div id="cyScopeTabs" class="pt-1 flex flex-wrap items-center gap-1.5">
+            <span class="text-[11px] font-semibold text-slate-500 mr-0.5">車款視角：</span>
+            <button type="button" data-cy-scope="all" class="px-2.5 py-1 rounded-full text-xs font-semibold border bg-brand-600 text-white border-brand-600 shadow-sm cursor-pointer">🚴 全部騎乘</button>
+            <button type="button" data-cy-scope="regular" class="px-2.5 py-1 rounded-full text-xs font-semibold border bg-white text-slate-700 border-slate-200 hover:bg-slate-50 cursor-pointer">🚲 一般單車</button>
+            <button type="button" data-cy-scope="ebike" class="px-2.5 py-1 rounded-full text-xs font-semibold border bg-white text-slate-700 border-slate-200 hover:bg-slate-50 cursor-pointer">⚡ 電輔單車</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0 self-start lg:self-center">
+          <button
+            type="button"
+            data-collapse-target="cyFormulaDrawer"
+            data-collapse-open="模型說明"
+            data-collapse-close="收合說明"
+            aria-expanded="false"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold transition-colors cursor-pointer"
+          >
+            <span class="collapse-label">模型說明</span>
+            <svg class="collapse-chevron w-3.5 h-3.5 transition-transform duration-150" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            data-collapse-target="cySettingsDrawer"
+            data-collapse-open="FTP / 車重設定"
+            data-collapse-close="收合設定"
+            aria-expanded="false"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-brand-50 text-slate-700 hover:text-brand-700 border border-slate-300 text-xs font-semibold transition-colors cursor-pointer"
+          >
+            <span class="collapse-label">FTP / 車重設定</span>
+            <svg class="collapse-chevron w-3.5 h-3.5 transition-transform duration-150" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="cySettingsDrawer" class="hidden border-t border-slate-100 bg-slate-50/70 px-5 py-4 space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div>
+            <label for="cyInputFtpW" class="block text-xs font-semibold text-slate-600 mb-1">一般單車 FTP 閾值功率 (W)</label>
+            <input id="cyInputFtpW" type="number" min="50" max="550" step="1" placeholder="自動讀取 Garmin FTP" class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-lg bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            <p class="mt-1 text-[11px] text-slate-400">留空時自動採用 Garmin 同步之最新 FTP 歷史紀錄</p>
+          </div>
+          <div>
+            <label for="cyInputRiderKg" class="block text-xs font-semibold text-slate-600 mb-1">騎士體重 (kg，計算 W/kg 推重比)</label>
+            <input id="cyInputRiderKg" type="number" min="30" max="180" step="0.1" placeholder="自動讀取最新體重紀錄" class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-lg bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            <p class="mt-1 text-[11px] text-slate-400">留空時自動連動健康資料庫最新體重</p>
+          </div>
+          <div>
+            <label for="cyInputBikeKg" class="block text-xs font-semibold text-slate-600 mb-1">單車＋裝備重量 (kg，無功率爬坡試算用)</label>
+            <input id="cyInputBikeKg" type="number" min="5" max="35" step="0.5" value="9.5" class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-lg bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            <p class="mt-1 text-[11px] text-slate-400">僅用於無功率計一般單車之陡坡 (&ge;4%) 重力位能瓦數試算</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/70">
+          <span class="text-[11px] text-slate-500">電輔單車瓦數為 ANT+ LEV 回傳之「騎士自踩踏板瓦數」，系統自動與無輔助 FTP 分離標示，絕不混算污染推重比。</span>
+          <div class="flex items-center gap-2">
+            <button id="cyBtnResetPrefs" type="button" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 text-xs font-semibold cursor-pointer">恢復自動同步值</button>
+            <button id="cyBtnSavePrefs" type="button" class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold shadow-sm cursor-pointer">套用設定</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="cyFormulaDrawer" class="hidden border-t border-slate-100 bg-slate-50/70 px-5 py-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-600 leading-relaxed">
+          <div class="rounded-xl bg-white border border-slate-200 p-4 space-y-1.5">
+            <div class="font-bold text-slate-800">1. NP 標準化功率、VI 變異指數與 MMP 曲線</div>
+            <div>• <span class="font-semibold text-slate-800">NP (Normalized Power)</span>：以 30 秒滾動平均功率取四次方均值再開四次方根，真實反映間歇抽車與坡度起伏的生理代謝成本（數學恆有 NP &ge; 均瓦）。</div>
+            <div>• <span class="font-semibold text-slate-800">VI (Variability Index = NP / 均瓦)</span>：1.00–1.05 代表平路定瓦穩定輸出；&gt; 1.12 代表走停、丘陵變速或頻繁滑行。</div>
+            <div>• <span class="font-semibold text-slate-800">無功率計爬坡重力試算</span>：無功率計之一般單車於坡度 &ge; 4% 爬坡段，以 <code>W_grav = (體重+車重)×9.81×VAM/3600</code> 估算克服重力最低瓦數，並明確標註［物理重力位能試算］。</div>
+          </div>
+          <div class="rounded-xl bg-white border border-slate-200 p-4 space-y-1.5">
+            <div class="font-bold text-slate-800">2. 踏頻護膝力學與「一般車 vs 電輔車」雙軌分離</div>
+            <div>• <span class="font-semibold text-slate-800">爬坡重齒硬踩 (Grinding &lt; 65 rpm)</span>：相同瓦數下轉速過低會迫使踏板扭力倍增，顯著提高髕骨股骨關節剪力與股四頭肌早衰；爬坡建議退輕齒維持 70–85 rpm，平路維持 78–92 rpm。</div>
+            <div>• <span class="font-semibold text-slate-800">電輔單車自踩瓦數分離</span>：電輔車馬達分擔爬坡扭矩後，騎士自踩瓦數通常落在 30–80W（Z1–Z2 低壓有氧區），系統獨立建立電輔個人 P95 參考值，不與一般公路車 FTP 混為一談。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="cyNoDataBanner" class="hidden bg-amber-50/80 border border-amber-200 rounded-xl p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div class="space-y-1">
+        <h3 class="text-sm font-bold text-amber-900">尚無符合此篩選範圍的單車逐秒紀錄</h3>
+        <p id="cyNoDataText" class="text-xs sm:text-sm text-amber-800 leading-relaxed">匯入包含單車或電輔車的 Garmin FIT / ZIP 後，此處將自動繪製功率曲線、踏頻坡度矩陣與雙車款恢復對照。</p>
+      </div>
+      <button id="cyBtnGoImport" type="button" class="shrink-0 px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm cursor-pointer">前往匯入資料</button>
+    </div>
+
+    <div id="cyMainContent" class="space-y-6">
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span id="cyKpiFtpTitle" class="text-xs font-semibold text-slate-500">基準閾值功率 (FTP)</span>
+            <span id="cyKpiFtpBadge" class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold border bg-slate-100 text-slate-600 border-slate-200">--</span>
+          </div>
+          <div id="cyKpiFtpVal" class="text-2xl font-extrabold text-slate-900 tabular-nums">--</div>
+          <p id="cyKpiFtpSub" class="text-xs text-slate-500 tabular-nums">--</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span id="cyKpiMmpTitle" class="text-xs font-semibold text-slate-500">代表峰值輸出 (5m / 20m)</span>
+            <span id="cyKpiMmpBadge" class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold border bg-slate-100 text-slate-600 border-slate-200">--</span>
+          </div>
+          <div id="cyKpiMmpVal" class="text-2xl font-extrabold text-sky-700 tabular-nums">--</div>
+          <p id="cyKpiMmpSub" class="text-xs text-slate-500 tabular-nums">--</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span id="cyKpiCadTitle" class="text-xs font-semibold text-slate-500">有效踏頻與爬坡硬踩比</span>
+            <span id="cyKpiCadBadge" class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold border bg-slate-100 text-slate-600 border-slate-200">--</span>
+          </div>
+          <div id="cyKpiCadVal" class="text-2xl font-extrabold text-slate-900 tabular-nums">--</div>
+          <p id="cyKpiCadSub" class="text-xs text-slate-500 tabular-nums">--</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-slate-500">有氧續航漂移與滑行比</span>
+            <span id="cyKpiEndurBadge" class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold border bg-slate-100 text-slate-600 border-slate-200">--</span>
+          </div>
+          <div id="cyKpiEndurVal" class="text-2xl font-extrabold text-emerald-700 tabular-nums">--</div>
+          <div class="flex items-center justify-between gap-2 pt-0.5">
+            <p id="cyKpiEndurSub" class="text-xs text-slate-500 tabular-nums truncate">--</p>
+            <button id="cyBtnGotoBikeDecouple" type="button" class="text-[11px] font-semibold text-brand-700 hover:text-brand-800 hover:underline shrink-0 cursor-pointer">單車解耦 &rarr;</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="cySingleCard" class="scroll-mt-16 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-100 bg-slate-50/70 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div>
+            <h3 id="cySingleSectionTitle" class="text-sm sm:text-base font-bold text-slate-900">功率能力曲線 (MMP) 與單場騎乘輸出剖析</h3>
+            <p id="cySingleSectionSub" class="text-xs text-slate-500 mt-0.5">對照歷史最佳、近 90 天與選定單場之各時長峰值輸出，並檢視 NP / IF / VI 與區間結構</p>
+          </div>
+          <div class="w-full lg:w-[440px]">
+            <select id="cyActivitySelect" class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-lg bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
+              <option value="">載入單車紀錄中...</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="p-5 space-y-5">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+            <div class="lg:col-span-7 rounded-xl border border-slate-200 p-4 space-y-3 flex flex-col justify-between">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
+                <div>
+                  <h4 id="cyMmpChartTitle" class="text-xs sm:text-sm font-bold text-slate-900">峰值功率持續時間曲線 (5 秒 – 20 分鐘 MMP)</h4>
+                  <p id="cyMmpChartSub" class="text-[11px] text-slate-500">橫軸為持續時間（對數尺度），縱軸為最高平均瓦數 (W)</p>
+                </div>
+                <div id="cyMmpLegend" class="flex flex-wrap items-center gap-2.5 text-[11px] font-medium text-slate-600"></div>
+              </div>
+              <div id="cyMmpSvgWrap" class="chart-scroll-wrap w-full overflow-x-auto"></div>
+              <div id="cyMmpFootNote" class="text-[11px] text-slate-500 bg-slate-50 rounded-lg px-3 py-2 border border-slate-100"></div>
+            </div>
+
+            <div class="lg:col-span-5 rounded-xl border border-slate-200 p-4 space-y-3.5 flex flex-col justify-between">
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <span id="cySingleRideBadges" class="flex flex-wrap items-center gap-1.5"></span>
+                  <button id="cyBtnFocusRideDecouple" type="button" class="text-xs font-semibold text-brand-700 hover:text-brand-800 hover:underline cursor-pointer">看本場前後半解耦 &rarr;</button>
+                </div>
+                <div id="cySingleMetricsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+                <div id="cySingleVerdictBox" class="rounded-xl border p-3 text-xs leading-relaxed"></div>
+              </div>
+
+              <div class="space-y-2 pt-2 border-t border-slate-100">
+                <div class="flex items-center justify-between">
+                  <h4 id="cyZonesTitle" class="text-xs font-bold text-slate-800">本場強度區間分布</h4>
+                  <span id="cyZonesBasisBadge" class="text-[10px] font-semibold text-slate-500">--</span>
+                </div>
+                <div id="cyZonesWrap" class="space-y-1.5"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-100 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">踏頻 × 坡度 × 功率 踩踏力學矩陣</h3>
+              <span id="cyCadStatusBadge" class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-bold border bg-slate-100 text-slate-600 border-slate-200">--</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">檢視平路省力轉速帶 (75–92 rpm)、爬坡低轉速重齒硬踩 (&lt;65 rpm 膝關節剪力警示) 與下坡零踩踏滑行比例</p>
+          </div>
+          <div id="cyCadModeTabs" class="inline-flex rounded-lg border border-slate-300 bg-white p-0.5 text-xs self-start sm:self-center shrink-0">
+            <button type="button" data-cy-cadmode="aggregate" class="px-2.5 py-1 rounded-md font-semibold bg-brand-600 text-white shadow-sm cursor-pointer">近期車款彙整</button>
+            <button type="button" data-cy-cadmode="single" class="px-2.5 py-1 rounded-md font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer">目前選定單場</button>
+          </div>
+        </div>
+
+        <div class="p-5 space-y-4">
+          <div id="cyCadAdviceBox" class="rounded-xl border p-4 text-xs sm:text-sm leading-relaxed"></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <div class="lg:col-span-6 rounded-xl border border-slate-200 p-4 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <h4 id="cyCadSvgTitle" class="text-xs sm:text-sm font-bold text-slate-900">五級坡度帶 × 踩踏轉速與硬踩比例圖</h4>
+                <span class="text-[10px] text-slate-400">綠底 75–92 rpm 甜蜜帶｜紅虛線 65 rpm 硬踩警戒</span>
+              </div>
+              <div id="cyCadGradeSvgWrap" class="chart-scroll-wrap w-full overflow-x-auto"></div>
+            </div>
+
+            <div class="lg:col-span-6 overflow-x-auto rounded-xl border border-slate-200">
+              <table class="min-w-full divide-y divide-slate-200 text-xs">
+                <thead class="bg-slate-50 text-slate-600 font-semibold">
+                  <tr>
+                    <th class="px-3 py-2.5 text-left whitespace-nowrap">坡度區間</th>
+                    <th class="px-3 py-2.5 text-right whitespace-nowrap">時間佔比</th>
+                    <th class="px-3 py-2.5 text-right whitespace-nowrap">均速 / VAM</th>
+                    <th class="px-3 py-2.5 text-right whitespace-nowrap">有效踏頻</th>
+                    <th class="px-3 py-2.5 text-right whitespace-nowrap">硬踩 (&lt;65) / 滑行</th>
+                    <th class="px-3 py-2.5 text-right whitespace-nowrap">均瓦 / 心率</th>
+                  </tr>
+                </thead>
+                <tbody id="cyCadGradeBody" class="divide-y divide-slate-100 bg-white tabular-nums"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="cyDualBikeCard" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-100 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">一般單車 vs 電輔單車：雙軌生理刺激與隔晨恢復實證對照</h3>
+              <span id="cyDualBadge" class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-semibold bg-violet-50 text-violet-700 border border-violet-200">--</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">對比兩種騎乘型態的速度、爬坡密度、有氧心率結構與「純單車日隔晨 ΔRHR / ΔHRV 恢復反應」</p>
+          </div>
+        </div>
+        <div class="p-5 space-y-4">
+          <div id="cyDualVerdictBox" class="rounded-xl border p-4 text-xs sm:text-sm leading-relaxed"></div>
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="min-w-full divide-y divide-slate-200 text-xs sm:text-sm">
+              <thead class="bg-slate-50 text-slate-600 text-xs font-semibold">
+                <tr>
+                  <th class="px-4 py-2.5 text-left whitespace-nowrap">生理與騎乘比較維度</th>
+                  <th class="px-4 py-2.5 text-right whitespace-nowrap">🚲 一般單車（無電力輔助）</th>
+                  <th class="px-4 py-2.5 text-right whitespace-nowrap">⚡ 電輔單車（ANT+ 自踩瓦數）</th>
+                  <th class="px-4 py-2.5 text-left">訓練角色與排課定位</th>
+                </tr>
+              </thead>
+              <tbody id="cyDualCompareBody" class="divide-y divide-slate-100 bg-white tabular-nums"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">歷次單車騎乘功率與踩踏力學總表</h3>
+              <span id="cyHistoryCount" class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 tabular-nums">0 筆</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">展開後點擊任一列即可載入上方 MMP 曲線與單場深度剖析</p>
+          </div>
+          <button
+            type="button"
+            data-collapse-target="cyHistoryDrawer"
+            data-collapse-open="展開騎乘總表"
+            data-collapse-close="收合騎乘總表"
+            aria-expanded="false"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-brand-50 text-slate-700 hover:text-brand-700 border border-slate-200 text-xs font-semibold transition-colors self-start sm:self-center shrink-0 cursor-pointer"
+          >
+            <span class="collapse-label">展開騎乘總表</span>
+            <svg class="collapse-chevron w-3.5 h-3.5 transition-transform duration-150" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </button>
+        </div>
+        <div id="cyHistoryDrawer" class="hidden border-t border-slate-200">
+          <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-slate-200 text-xs sm:text-sm">
+              <thead class="bg-slate-50 text-slate-600 text-xs font-semibold">
+                <tr>
+                  <th class="px-3.5 py-3 text-left whitespace-nowrap">日期 / 車款</th>
+                  <th class="px-3.5 py-3 text-right whitespace-nowrap">距離 / 爬升</th>
+                  <th class="px-3.5 py-3 text-right whitespace-nowrap">均速 / 移動時長</th>
+                  <th class="px-3.5 py-3 text-right whitespace-nowrap">NP / 均瓦 (VI)</th>
+                  <th class="px-3.5 py-3 text-right whitespace-nowrap">有效踏頻 / 硬踩比</th>
+                  <th class="px-3.5 py-3 text-right whitespace-nowrap">均心率 / 區間主軸</th>
+                  <th class="px-3.5 py-3 text-right whitespace-nowrap">滑行佔比</th>
+                </tr>
+              </thead>
+              <tbody id="cyHistoryBody" class="divide-y divide-slate-100 bg-white tabular-nums"></tbody>
             </table>
           </div>
         </div>
@@ -5129,6 +5459,7 @@
         <button type="button" data-mob-goto="load" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-semibold"><span>📈 訓練負荷</span><span>&rarr;</span></button>
         <button type="button" data-mob-goto="decoupling" class="g-pro-only flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-semibold"><span>🫀 解耦分析</span><span class="text-[10px] text-indigo-600">專業</span></button>
         <button type="button" data-mob-goto="dynamics" class="g-pro-only flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-semibold"><span>👟 跑姿分析</span><span class="text-[10px] text-indigo-600">專業</span></button>
+        <button id="mobGotoCycling" type="button" data-mob-goto="cycling" class="g-pro-only hidden flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-semibold"><span>🚴 單車專項</span><span class="text-[10px] text-indigo-600">專業</span></button>
         <button type="button" data-mob-goto="elevation" class="g-pro-only flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-semibold"><span>⛰️ 地形爬升</span><span class="text-[10px] text-indigo-600">專業</span></button>
         <button type="button" data-mob-goto="quality" class="g-pro-only flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-semibold"><span>🛡️ 數據品質</span><span class="text-[10px] text-indigo-600">專業</span></button>
       </div>
@@ -5904,7 +6235,7 @@ return sum / arr.length;
   }
 
   const MODEL_VERSIONS = Object.freeze({
-appVersion: 'v60',
+appVersion: 'v61',
 trainingLoadEngine: 'tl-authoritative-v60.1',
 acwrConfidence: 'acwr-ewma-v60.1',
 lowerLimbThreeAxis: 'limb-proxy-v60.1',
@@ -5913,6 +6244,8 @@ empiricalRecoveryLag: 'rec-lag-unconfounded-v60.1',
 hikingGpxPredictor: 'hk-gpx-groupedcv-v60.1',
 aerobicEfficiencyDb: 'aero-db-2layer-v60.1',
 fourDimReadiness: 'readiness-rule-v60.1',
+cyclingAnalytics: 'cy-mmp-cadence-v61.1',
+aerobicDecoupling: 'ad-multisport-v61.1',
 runningDynamicsDual: 'rd-dual-v60.1',
   });
 
@@ -6544,6 +6877,25 @@ pushCheck(
   hasAuthTl,
   hasAuthTl ? `已掛載 ${MODEL_VERSIONS.trainingLoadEngine}` : '尚未掛載 TrainingLoadModule'
 );
+
+const cyMod = window.CyclingAnalyticsModule;
+let cyMathOk = false;
+let cyDetail = '尚未掛載 CyclingAnalyticsModule';
+if (cyMod && typeof cyMod._testComputeNP === 'function' && typeof cyMod._testComputeMMP === 'function') {
+  const steady150 = new Array(120).fill(150);
+  const varStream = [];
+  for (let i = 0; i < 120; i++) varStream.push(i % 60 < 30 ? 60 : 240);
+  const rSteady = cyMod._testComputeNP(steady150);
+  const rVar = cyMod._testComputeNP(varStream);
+  const mmpVar = cyMod._testComputeMMP(varStream);
+  cyMathOk = Boolean(
+    rSteady && Math.abs(rSteady.np - 150) < 0.01 && Math.abs(rSteady.vi - 1.0) < 0.005 &&
+    rVar && rVar.np > rVar.avgP + 15 && rVar.vi > 1.10 &&
+    mmpVar[5] >= mmpVar[60]
+  );
+  cyDetail = `定瓦 150W→NP ${rSteady.np.toFixed(1)}W (VI ${rSteady.vi.toFixed(2)})｜間歇均150W→NP ${rVar.np.toFixed(1)}W (VI ${rVar.vi.toFixed(2)})`;
+}
+pushCheck('cycling_np_mmp_invariants', '單車專項 NP 四次方根與 MMP 數學不變量', cyMathOk, cyDetail);
 
 const passed = checks.filter((c) => c.ok).length;
 return {
@@ -8912,6 +9264,7 @@ function bindEvents() {
         { key: 'decoupling', label: '解耦分析', mod: window.AerobicDecouplingModule },
         { key: 'load', label: '訓練負荷', mod: window.TrainingLoadModule },
         { key: 'dynamics', label: '跑姿分析', mod: window.RunningDynamicsModule },
+        { key: 'cycling', label: '單車專項', mod: window.CyclingAnalyticsModule },
         { key: 'elevation', label: '地形爬升', mod: window.ElevationTerrainModule },
         { key: 'quality', label: '數據品質', mod: window.DataQualityModule },
       ];
@@ -8944,7 +9297,7 @@ function bindEvents() {
       setGlobalAsyncProgress('global', true, failedTabs.length > 0 ? '同步完成（部分分頁異常）' : '全部同步完成', 100);
       if (!silent) {
         if (failedTabs.length === 0) {
-          showToast(`已分批同步全部 6 個專業分頁並更新綜合儀表板（共 ${state.summaries.length} 筆活動）。`, 'success');
+          showToast(`已分批同步全部專業分頁並更新綜合儀表板（共 ${state.summaries.length} 筆活動）。`, 'success');
         } else {
           showToast(`同步已完成，但部分分頁異常：${failedTabs.join('；')}`, 'warn');
         }
@@ -8967,11 +9320,12 @@ function bindEvents() {
       decoupling: window.AerobicDecouplingModule,
       load: window.TrainingLoadModule,
       dynamics: window.RunningDynamicsModule,
+      cycling: window.CyclingAnalyticsModule,
       elevation: window.ElevationTerrainModule,
       quality: window.DataQualityModule,
     };
 
-    const keys = scope === 'all' ? ['dashboard', 'analysis', 'decoupling', 'load', 'dynamics', 'elevation', 'quality'] : [scope];
+    const keys = scope === 'all' ? ['dashboard', 'analysis', 'decoupling', 'load', 'dynamics', 'cycling', 'elevation', 'quality'] : [scope];
     const missingKeys = keys.filter((k) => {
       const m = modMap[k];
       return m && typeof m.isReady === 'function' && !m.isReady();
@@ -12027,11 +12381,12 @@ function bindEvents() {
     const isDecoupling = target === 'decoupling';
     const isLoad = target === 'load';
     const isDynamics = target === 'dynamics';
+    const isCycling = target === 'cycling';
     const isElevation = target === 'elevation';
     const isQuality = target === 'quality';
     const isShare = target === 'share';
 
-    if ((isDecoupling || isDynamics || isElevation || isQuality) && window.GarminGlossaryMode && typeof window.GarminGlossaryMode.isProMode === 'function' && !window.GarminGlossaryMode.isProMode()) {
+    if ((isDecoupling || isDynamics || isCycling || isElevation || isQuality) && window.GarminGlossaryMode && typeof window.GarminGlossaryMode.isProMode === 'function' && !window.GarminGlossaryMode.isProMode()) {
       window.GarminGlossaryMode.setProMode(true, false);
     }
 
@@ -12043,6 +12398,8 @@ function bindEvents() {
     const tlTab = document.getElementById('tlTabLoad');
     const rdPanel = document.getElementById('rdPanelDynamics');
     const rdTab = document.getElementById('rdTabDynamics');
+    const cyPanel = document.getElementById('cyPanelCycling');
+    const cyTab = document.getElementById('cyTabCycling');
     const elPanel = document.getElementById('elPanelElevation');
     const elTab = document.getElementById('elTabElevation');
     const dqPanel = document.getElementById('dqPanelQuality');
@@ -12056,6 +12413,7 @@ function bindEvents() {
     if (adPanel) adPanel.classList.toggle('hidden', !isDecoupling);
     if (tlPanel) tlPanel.classList.toggle('hidden', !isLoad);
     if (rdPanel) rdPanel.classList.toggle('hidden', !isDynamics);
+    if (cyPanel) cyPanel.classList.toggle('hidden', !isCycling);
     if (elPanel) elPanel.classList.toggle('hidden', !isElevation);
     if (dqPanel) dqPanel.classList.toggle('hidden', !isQuality);
     if (ssPanel) ssPanel.classList.toggle('hidden', !isShare);
@@ -12072,6 +12430,12 @@ function bindEvents() {
     if (adTab) adTab.className = (isDecoupling ? activeBase : idleBase) + ' flex items-center gap-1.5';
     if (tlTab) tlTab.className = (isLoad ? activeBase : idleBase) + ' flex items-center gap-1.5';
     if (rdTab) rdTab.className = (isDynamics ? activeBase : idleBase) + ' flex items-center gap-1.5';
+    if (cyTab) {
+      const cyUnlocked = window.CyclingAnalyticsModule && typeof window.CyclingAnalyticsModule.updateUnlockVisibility === 'function'
+        ? window.CyclingAnalyticsModule.updateUnlockVisibility()
+        : !cyTab.classList.contains('hidden');
+      cyTab.className = (isCycling ? activeBase : idleBase) + ' flex items-center gap-1.5' + (!cyUnlocked && !isCycling ? ' hidden' : '');
+    }
     if (elTab) elTab.className = (isElevation ? activeBase : idleBase) + ' flex items-center gap-1.5';
     if (dqTab) dqTab.className = (isQuality ? activeBase : idleBase) + ' flex items-center gap-1.5';
     if (ssTab) ssTab.className = (isShare ? activeBase : idleBase) + ' flex items-center gap-1.5';
@@ -12110,6 +12474,8 @@ function bindEvents() {
       safeTabExec('訓練負荷', () => window.TrainingLoadModule.syncIfNeeded());
     } else if (isDynamics && window.RunningDynamicsModule && typeof window.RunningDynamicsModule.syncIfNeeded === 'function') {
       safeTabExec('跑姿分析', () => window.RunningDynamicsModule.syncIfNeeded());
+    } else if (isCycling && window.CyclingAnalyticsModule && typeof window.CyclingAnalyticsModule.syncIfNeeded === 'function') {
+      safeTabExec('單車專項', () => window.CyclingAnalyticsModule.syncIfNeeded());
     } else if (isElevation && window.ElevationTerrainModule && typeof window.ElevationTerrainModule.syncIfNeeded === 'function') {
       safeTabExec('地形爬升', () => window.ElevationTerrainModule.syncIfNeeded());
     } else if (isQuality && window.DataQualityModule && typeof window.DataQualityModule.syncIfNeeded === 'function') {
@@ -12626,6 +12992,7 @@ function bindEvents() {
 
   const PREF_KEY = 'garmin_fit_aerobic_decoupling_prefs_v2';
   const DEFAULT_AD_PREFS = {
+    sportScope: 'running',  // running | cycling_all | cycling_reg | cycling_ebike
     metricMode: 'auto',     // auto | pwhr | pahr | gaphr
     warmupMin: 5,           // 0 | 3 | 5 | 10
     gradeThresh: 2.5,       // 2.0 | 2.5 | 4.0 (%)
@@ -12637,6 +13004,10 @@ function bindEvents() {
 
   const adPrefs = loadAdPrefs();
   let computedRuns = [];
+  let computedRides = [];
+  let lastTotalSummaryCnt = 0;
+  let lastRunSummaryCnt = 0;
+  let lastBikeSummaryCnt = 0;
   let filteredRuns = [];
   let adRunId = 0;
   let adDirty = true;
@@ -12705,6 +13076,15 @@ function bindEvents() {
     recGroupVerdict: document.getElementById('adRecGroupVerdict'),
     recGroupBody: document.getElementById('adRecGroupBody'),
     settingsSummary: document.getElementById('adSettingsSummary'),
+    sportSwitchBar: document.getElementById('adSportSwitchBar'),
+    subtitleText: document.getElementById('adSubtitleText'),
+    singleCardTitle: document.getElementById('adSingleCardTitle'),
+    singleCardSub: document.getElementById('adSingleCardSub'),
+    paCardTitle: document.getElementById('adPaCardTitle'),
+    gapCardTitle: document.getElementById('adGapCardTitle'),
+    gapCardFoot: document.getElementById('adGapCardFoot'),
+    historyTitle: document.getElementById('adHistoryTitle'),
+    historySpeedHeader: document.getElementById('adHistorySpeedHeader'),
     heroMetricLabel: document.getElementById('adHeroMetricLabel'),
     heroGradeBadge: document.getElementById('adHeroGradeBadge'),
     heroMetricVal: document.getElementById('adHeroMetricVal'),
@@ -12721,18 +13101,102 @@ function bindEvents() {
     lastSingleItem: null,
   };
 
+  function isCyclingScope() {
+    return String(adPrefs.sportScope || 'running').startsWith('cycling');
+  }
+
+  function getActiveSourceItems() {
+    const sc = adPrefs.sportScope || 'running';
+    if (sc === 'cycling_all') return computedRides;
+    if (sc === 'cycling_reg') return computedRides.filter((x) => !x.isEbike);
+    if (sc === 'cycling_ebike') return computedRides.filter((x) => x.isEbike);
+    return computedRuns;
+  }
+
   function updateAdSettingsSummary() {
     if (!adUi.settingsSummary) return;
-    const modeMap = { auto: '功率優先 (Pw:Hr)', pwhr: '功率心率比 (Pw:Hr)', pahr: '跑速心率比 (Pa:Hr)', gaphr: '坡度等效配速 (GAP:Hr)' };
-    const scopeMap = { all: '全部跑步', long20: '耐力跑 (>=20分)', long30: '標準長跑 (>=30分)', clean_only: '僅可信平路' };
+    const bikeMode = isCyclingScope();
+    const modeMap = bikeMode
+      ? { auto: '功率優先 (Pw:Hr / Spd:Hr)', pwhr: '踏板功率心率比 (Pw:Hr)', pahr: '淨踩踏時速比 (Spd:Hr)', gaphr: '自動轉功率/時速比 (單車不套GAP)' }
+      : { auto: '功率優先 (Pw:Hr)', pwhr: '功率心率比 (Pw:Hr)', pahr: '跑速心率比 (Pa:Hr)', gaphr: '坡度等效配速 (GAP:Hr)' };
+    const scopeMap = bikeMode
+      ? { all: '全部可分析騎乘', long20: '耐力騎乘 (>=20分)', long30: '標準長騎 (>=30分)', clean_only: '僅低干擾場次' }
+      : { all: '全部跑步', long20: '耐力跑 (>=20分)', long30: '標準長跑 (>=30分)', clean_only: '僅可信平路' };
+    const sportLblMap = {
+      running: '跑步模式',
+      cycling_all: '單車全部',
+      cycling_reg: '一般單車',
+      cycling_ebike: '電輔單車',
+    };
     const parts = [
+      sportLblMap[adPrefs.sportScope] || '跑步模式',
       modeMap[adPrefs.metricMode] || '功率優先',
       adPrefs.warmupMin > 0 ? `略過前 ${adPrefs.warmupMin} 分鐘` : '含暖身全段',
-      adPrefs.excludeHills ? `排除 >${adPrefs.gradeThresh}% 坡度` : '保留坡段',
+      bikeMode ? `自動排除滑行零踩踏${adPrefs.excludeHills ? `與陡坡(>${adPrefs.gradeThresh}%)` : ''}` : (adPrefs.excludeHills ? `排除 >${adPrefs.gradeThresh}% 坡度` : '保留坡段'),
       adPrefs.excludeStopBuffer ? '排除停等緩衝' : '保留停等',
-      scopeMap[adPrefs.filterScope] || '全部跑步',
+      scopeMap[adPrefs.filterScope] || '全部',
     ];
     adUi.settingsSummary.textContent = `目前套用：${parts.join(' · ')}`;
+  }
+
+  function renderSportSwitchBar() {
+    if (!adUi.sportSwitchBar) return;
+    const hasBikes = computedRides.length > 0 || lastBikeSummaryCnt > 0;
+    adUi.sportSwitchBar.classList.toggle('hidden', !hasBikes);
+    if (!hasBikes) {
+      adUi.sportSwitchBar.innerHTML = '';
+      return;
+    }
+    const regCnt = computedRides.filter((x) => !x.isEbike).length;
+    const ebCnt = computedRides.filter((x) => x.isEbike).length;
+    const tabs = [
+      { key: 'running', label: `🏃 跑步 (${computedRuns.length})` },
+      { key: 'cycling_all', label: `🚴 單車全部 (${computedRides.length})` },
+    ];
+    if (regCnt > 0) tabs.push({ key: 'cycling_reg', label: `🚲 一般單車 (${regCnt})` });
+    if (ebCnt > 0) tabs.push({ key: 'cycling_ebike', label: `⚡ 電輔單車 (${ebCnt})` });
+
+    adUi.sportSwitchBar.innerHTML = `
+      <span class="text-[11px] font-semibold text-slate-500 mr-0.5">運動模式：</span>
+      ${tabs.map((t) => {
+        const active = (adPrefs.sportScope || 'running') === t.key;
+        const cls = active
+          ? 'bg-brand-600 text-white border-brand-600 shadow-sm'
+          : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50';
+        return `<button type="button" data-ad-sport="${t.key}" class="px-2.5 py-1 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${cls}">${t.label}</button>`;
+      }).join('')}
+    `;
+  }
+
+  function syncSportLabels() {
+    const bike = isCyclingScope();
+    if (adUi.singleCardTitle) {
+      adUi.singleCardTitle.textContent = bike
+        ? '單次騎乘剖析：這趟後半段心率上升，是有氧續航下滑嗎？'
+        : '單次跑步剖析：這趟後半段心率上升，是耐力不足嗎？';
+    }
+    if (adUi.singleCardSub) {
+      adUi.singleCardSub.textContent = bike
+        ? '自動排除下坡滑行零踩踏、紅綠燈停等與陡坡干擾，檢驗真實踩踏輸出下的心肺穩定度'
+        : '選擇任一場跑步，由上而下快速查看結論、干擾原因與前後半段走勢';
+    }
+    if (adUi.paCardTitle) {
+      adUi.paCardTitle.textContent = bike ? '淨踩踏時速比（Spd:Hr）' : '跑速心率比（Pa:Hr）';
+    }
+    if (adUi.gapCardTitle) {
+      adUi.gapCardTitle.textContent = bike ? '淨踩踏有效比例（排除滑行）' : '坡度等效配速比（GAP:Hr）';
+    }
+    if (adUi.gapCardFoot) {
+      adUi.gapCardFoot.textContent = bike
+        ? '單車受風阻平方律支配，不套用跑步 Minetti GAP'
+        : '依 Minetti 坡度耗能換算等效平路';
+    }
+    if (adUi.historyTitle) {
+      adUi.historyTitle.textContent = bike ? '歷次單車騎乘心率穩定度明細表' : '歷次跑步心率穩定度明細表';
+    }
+    if (adUi.historySpeedHeader) {
+      adUi.historySpeedHeader.textContent = bike ? '前 / 後半時速' : '前 / 後半配速';
+    }
   }
 
   function loadAdPrefs() {
@@ -12753,10 +13217,31 @@ function bindEvents() {
   }
 
   function isRunningActivity(row) {
+    if (window.GarminShared && typeof window.GarminShared.classifySport === 'function') {
+      return window.GarminShared.classifySport(row) === 'running';
+    }
     const sp = String(row.sport || '').toLowerCase().trim();
     const sub = String(row.sub_sport || '').toLowerCase().trim();
     const prof = String(row.sport_profile_name || '').toLowerCase().trim();
     return sp === 'running' || sp === '1' || /run|跑|馬拉松|jog|treadmill/.test(`${sp} ${sub} ${prof}`);
+  }
+
+  function isCyclingActivity(row) {
+    if (window.GarminShared && typeof window.GarminShared.classifySport === 'function') {
+      return window.GarminShared.classifySport(row) === 'cycling';
+    }
+    const sp = String(row.sport || '').toLowerCase().trim();
+    const sub = String(row.sub_sport || '').toLowerCase().trim();
+    const prof = String(row.sport_profile_name || '').toLowerCase().trim();
+    return sp === 'cycling' || sp === '2' || /cycl|bike|biking|騎|單車|自行車/.test(`${sp} ${sub} ${prof}`);
+  }
+
+  function isEbikeRow(row) {
+    if (window.GarminShared && typeof window.GarminShared.isEbikeActivity === 'function') {
+      return window.GarminShared.isEbikeActivity(row);
+    }
+    const raw = `${row.sport || ''} ${row.sub_sport || ''} ${row.sport_profile_name || ''}`.toLowerCase();
+    return /e_bike|ebike|e-bike|電動自行車|電輔/.test(raw);
   }
 
   function formatPaceFromKmh(kmh) {
@@ -12852,7 +13337,7 @@ function bindEvents() {
     };
   }
 
-  function computeHalfComparison(arr) {
+  function computeHalfComparison(arr, isBike) {
     if (!Array.isArray(arr) || arr.length < 100) return null;
     const mid = Math.floor(arr.length / 2);
     const h1 = arr.slice(0, mid);
@@ -12896,27 +13381,31 @@ function bindEvents() {
     const hrDriftPct = hr1 > 0 && hr2 !== null ? ((hr2 - hr1) / hr1) * 100 : null;
     const hrDriftBpm = hr1 !== null && hr2 !== null ? hr2 - hr1 : null;
 
-    const spd1Kmh = wAvg(h1, (p) => p.spdKmh);
-    const spd2Kmh = wAvg(h2, (p) => p.spdKmh);
+    const spd1Kmh = wAvg(h1, (p) => (p.spdKmh !== null && p.spdKmh > 0.5 ? p.spdKmh : null));
+    const spd2Kmh = wAvg(h2, (p) => (p.spdKmh !== null && p.spdKmh > 0.5 ? p.spdKmh : null));
     const spd1Mpm = spd1Kmh !== null ? spd1Kmh * (1000 / 60) : null;
     const spd2Mpm = spd2Kmh !== null ? spd2Kmh * (1000 / 60) : null;
-    const spdChangePct = spd1Kmh > 0 && spd2Kmh !== null ? ((spd2Kmh - spd1Kmh) / spd1Kmh) * 100 : null;
+    const spdChangePct = spd1Kmh > 0.5 && spd2Kmh !== null ? ((spd2Kmh - spd1Kmh) / spd1Kmh) * 100 : null;
     const pace1Sec = spd1Kmh > 0.5 ? 3600 / spd1Kmh : null;
     const pace2Sec = spd2Kmh > 0.5 ? 3600 / spd2Kmh : null;
     const paceDeltaSec = pace1Sec !== null && pace2Sec !== null ? pace2Sec - pace1Sec : null;
 
-    const gap1Kmh = wAvg(h1, (p) => p.gapKmh);
-    const gap2Kmh = wAvg(h2, (p) => p.gapKmh);
+    const gap1Kmh = isBike ? null : wAvg(h1, (p) => p.gapKmh);
+    const gap2Kmh = isBike ? null : wAvg(h2, (p) => p.gapKmh);
     const gap1Mpm = gap1Kmh !== null ? gap1Kmh * (1000 / 60) : null;
     const gap2Mpm = gap2Kmh !== null ? gap2Kmh * (1000 / 60) : null;
     const gapChangePct = gap1Kmh > 0 && gap2Kmh !== null ? ((gap2Kmh - gap1Kmh) / gap1Kmh) * 100 : null;
 
     const hrAllAvg = wAvg(arr, (p) => p.hr);
-    const spdAllMpm = wAvg(arr, (p) => p.spdKmh * (1000 / 60));
-    const gapAllMpm = wAvg(arr, (p) => p.gapKmh * (1000 / 60));
+    const spdAllKmh = wAvg(arr, (p) => (p.spdKmh !== null && p.spdKmh > 0.5 ? p.spdKmh : null));
+    const spdAllMpm = spdAllKmh !== null ? spdAllKmh * (1000 / 60) : null;
+    const gapAllMpm = isBike ? null : wAvg(arr, (p) => (p.gapKmh !== null ? p.gapKmh * (1000 / 60) : null));
 
     const efPa1 = hr1 > 0 && spd1Mpm !== null ? spd1Mpm / hr1 : null;
     const efPa2 = hr2 > 0 && spd2Mpm !== null ? spd2Mpm / hr2 : null;
+    const efSpdKmh1 = hr1 > 0 && spd1Kmh !== null ? spd1Kmh / hr1 : null;
+    const efSpdKmh2 = hr2 > 0 && spd2Kmh !== null ? spd2Kmh / hr2 : null;
+    const efSpdKmhOverall = hrAllAvg > 0 && spdAllKmh !== null ? spdAllKmh / hrAllAvg : null;
     const paHrPct = efPa1 > 0 && efPa2 !== null ? ((efPa1 - efPa2) / efPa1) * 100 : null;
     const efPaOverall = hrAllAvg > 0 && spdAllMpm !== null ? spdAllMpm / hrAllAvg : null;
 
@@ -12925,9 +13414,10 @@ function bindEvents() {
     const gapHrPct = efGap1 > 0 && efGap2 !== null ? ((efGap1 - efGap2) / efGap1) * 100 : null;
     const efGapOverall = hrAllAvg > 0 && gapAllMpm !== null ? gapAllMpm / hrAllAvg : null;
 
-    const h1Pw = h1.filter((p) => p.pwr !== null);
-    const h2Pw = h2.filter((p) => p.pwr !== null);
-    const hasPower = h1Pw.length >= h1.length * 0.6 && h2Pw.length >= h2.length * 0.6;
+    const minValidPwr = isBike ? 12 : 1;
+    const h1Pw = h1.filter((p) => p.pwr !== null && p.pwr >= minValidPwr);
+    const h2Pw = h2.filter((p) => p.pwr !== null && p.pwr >= minValidPwr);
+    const hasPower = h1Pw.length >= h1.length * 0.55 && h2Pw.length >= h2.length * 0.55;
     let pwr1 = null, pwr2 = null, pwrChangePct = null;
     let efPw1 = null, efPw2 = null, pwHrPct = null, efPwOverall = null;
     let hrPer100W1 = null, hrPer100W2 = null;
@@ -12944,22 +13434,26 @@ function bindEvents() {
       pwHrPct = efPw1 > 0 && efPw2 !== null ? ((efPw1 - efPw2) / efPw1) * 100 : null;
       hrPer100W1 = pwr1 > 0 ? (hr1Pw / pwr1) * 100 : null;
       hrPer100W2 = pwr2 > 0 ? (hr2Pw / pwr2) * 100 : null;
-      const allPw = arr.filter((p) => p.pwr !== null);
+      const allPw = arr.filter((p) => p.pwr !== null && p.pwr >= minValidPwr);
       const allPwAvg = wAvg(allPw, (p) => p.pwr);
       const allPwHr = wAvg(allPw, (p) => p.hr);
       efPwOverall = allPwHr > 0 && allPwAvg !== null ? allPwAvg / allPwHr : null;
       isoExtraHrPw = pwr1 > 0 && hr1Pw !== null && hr2Pw !== null && pwr2 !== null ? hr2Pw - hr1Pw * (pwr2 / pwr1) : null;
     }
 
-    const isoExtraHrPa = spd1Kmh > 0 ? hr2 - hr1 * (spd2Kmh / spd1Kmh) : null;
-    const isoExtraHrGap = gap1Kmh > 0 ? hr2 - hr1 * (gap2Kmh / gap1Kmh) : null;
+    const cad1 = wAvg(h1, (p) => (p.cad !== null && p.cad >= 20 ? p.cad : null));
+    const cad2 = wAvg(h2, (p) => (p.cad !== null && p.cad >= 20 ? p.cad : null));
+    const cadAvg = wAvg(arr, (p) => (p.cad !== null && p.cad >= 20 ? p.cad : null));
+
+    const isoExtraHrPa = spd1Kmh > 0.5 && spd2Kmh !== null ? hr2 - hr1 * (spd2Kmh / spd1Kmh) : null;
+    const isoExtraHrGap = gap1Kmh > 0 && gap2Kmh !== null ? hr2 - hr1 * (gap2Kmh / gap1Kmh) : null;
 
     const calcMatchedBinDelta = (usePwr) => {
       const b1 = new Map();
       const b2 = new Map();
-      const binStep = usePwr ? 10 : 0.5;
+      const binStep = usePwr ? (isBike ? 8 : 10) : (isBike ? 1.0 : 0.5);
       for (let i = 0; i < h1.length; i++) {
-        const v = usePwr ? h1[i].pwr : h1[i].spdKmh;
+        const v = usePwr ? (h1[i].pwr >= minValidPwr ? h1[i].pwr : null) : (h1[i].spdKmh > 0.5 ? h1[i].spdKmh : null);
         if (v === null || !Number.isFinite(v)) continue;
         const k = Math.round(v / binStep) * binStep;
         const e = b1.get(k) || { sum: 0, cnt: 0 };
@@ -12967,7 +13461,7 @@ function bindEvents() {
         b1.set(k, e);
       }
       for (let i = 0; i < h2.length; i++) {
-        const v = usePwr ? h2[i].pwr : h2[i].spdKmh;
+        const v = usePwr ? (h2[i].pwr >= minValidPwr ? h2[i].pwr : null) : (h2[i].spdKmh > 0.5 ? h2[i].spdKmh : null);
         if (v === null || !Number.isFinite(v)) continue;
         const k = Math.round(v / binStep) * binStep;
         const e = b2.get(k) || { sum: 0, cnt: 0 };
@@ -12984,19 +13478,20 @@ function bindEvents() {
           binsUsed++;
         }
       });
-      return wSum >= 25 ? { deltaBpm: dSum / wSum, overlapSec: wSum, binsUsed, basis: usePwr ? '相近功率(±10W)' : '相近速度(±0.5km/h)' } : null;
+      return wSum >= 25 ? { deltaBpm: dSum / wSum, overlapSec: wSum, binsUsed, basis: usePwr ? `相近功率(±${binStep}W)` : `相近速度(±${binStep}km/h)` } : null;
     };
 
     const matchedPw = hasPower ? calcMatchedBinDelta(true) : null;
     const matchedSpd = calcMatchedBinDelta(false);
 
-    const meanSpd = wAvg(arr, (p) => p.spdKmh);
+    const spdValid = arr.filter((p) => p.spdKmh !== null && p.spdKmh > 0.5);
+    const meanSpd = spdValid.length > 0 ? wAvg(spdValid, (p) => p.spdKmh) : null;
     let varSum = 0;
-    for (let i = 0; i < arr.length; i++) {
-      const d = arr[i].spdKmh - meanSpd;
+    for (let i = 0; i < spdValid.length; i++) {
+      const d = spdValid[i].spdKmh - meanSpd;
       varSum += d * d;
     }
-    const spdCvPct = meanSpd > 0 ? (Math.sqrt(varSum / arr.length) / meanSpd) * 100 : 0;
+    const spdCvPct = meanSpd > 0.5 && spdValid.length > 0 ? (Math.sqrt(varSum / spdValid.length) / meanSpd) * 100 : 0;
 
     const elev1 = calcElev(h1);
     const elev2 = calcElev(h2);
@@ -13008,13 +13503,16 @@ function bindEvents() {
       totalSec,
       dur1Sec,
       dur2Sec,
+      half1Sec: dur1Sec,
+      half2Sec: dur2Sec,
       midpointElapsed: arr[mid].elapsed,
       hr1, hr2, hrDriftPct, hrDriftBpm,
-      spd1Kmh, spd2Kmh, spdChangePct, pace1Sec, pace2Sec, paceDeltaSec,
+      spd1Kmh, spd2Kmh, spdAllKmh, spdChangePct, pace1Sec, pace2Sec, paceDeltaSec,
       gap1Kmh, gap2Kmh, gapChangePct,
       hasPower, pwr1, pwr2, pwrChangePct,
+      cad1, cad2, cadAvg,
       efPw1, efPw2, efPwOverall, pwHrPct, hrPer100W1, hrPer100W2,
-      efPa1, efPa2, efPaOverall, paHrPct,
+      efPa1, efPa2, efPaOverall, efSpdKmh1, efSpdKmh2, efSpdKmhOverall, paHrPct,
       efGap1, efGap2, efGapOverall, gapHrPct,
       isoExtraHrPw, isoExtraHrPa, isoExtraHrGap,
       matchedPw, matchedSpd,
@@ -13029,13 +13527,26 @@ function bindEvents() {
   function analyzeActivityDecoupling(summary, detailRows, options) {
     if (!Array.isArray(detailRows) || detailRows.length < 60) return null;
 
+    const isBike = Boolean(options && options.isBike) || isCyclingActivity(summary);
+    const isEbike = isBike && isEbikeRow(summary);
+    const rawSportTag = `${summary.sport || ''} ${summary.sub_sport || ''} ${summary.sport_profile_name || ''}`.toLowerCase();
+    const sumDistKm = parseFloat(summary.distance_km);
+    const isIndoorBike = isBike && (
+      /indoor|virtual|trainer|室內|訓練台/.test(rawSportTag) ||
+      ((!Number.isFinite(sumDistKm) || sumDistKm < 0.2) && detailRows.some((r) => parseFloat(r.cadence) >= 25 || parseFloat(r.power_w) >= 15))
+    );
+
     const reqSkipSec = Math.max(0, Number(options.warmupMin) || 0) * 60;
     const gradeThresh = Number(options.gradeThresh) || 2.5;
     const excludeHills = Boolean(options.excludeHills);
     const excludeStopBuffer = Boolean(options.excludeStopBuffer);
     const STOP_BUFFER_SEC = 30;
+    const maxSpdLimit = isBike ? 95 : 38;
+    const minMoveSpd = isBike ? 4.0 : 2.0;
 
     const rawPts = [];
+    let pwrActiveSamples = 0;
+    let cadActiveSamples = 0;
     for (let i = 0; i < detailRows.length; i++) {
       const r = detailRows[i];
       const el = parseFloat(r.elapsed_sec);
@@ -13043,15 +13554,24 @@ function bindEvents() {
       const hr = parseFloat(r.heart_rate_bpm);
       const spdKmh = parseFloat(r.speed_kmh);
       const pwr = parseFloat(r.power_w);
+      const cad = parseFloat(r.cadence);
       const alt = parseFloat(r.altitude_m);
       const temp = parseFloat(r.temperature_c);
+
+      const validPwr = isBike
+        ? (Number.isFinite(pwr) && pwr >= 0 && pwr < 2200 ? pwr : null)
+        : (Number.isFinite(pwr) && pwr > 0 && pwr < 1500 ? pwr : null);
+      const validCad = Number.isFinite(cad) && cad >= 0 && cad <= 240 ? cad : null;
+      if (validPwr !== null && validPwr >= 12) pwrActiveSamples++;
+      if (validCad !== null && validCad >= 25) cadActiveSamples++;
 
       rawPts.push({
         elapsed: Number.isFinite(el) ? el : i,
         distM: Number.isFinite(distM) ? distM : null,
         hr: Number.isFinite(hr) && hr >= 50 && hr <= 230 ? hr : null,
-        spdKmh: Number.isFinite(spdKmh) && spdKmh >= 0 && spdKmh <= 38 ? spdKmh : null,
-        pwr: Number.isFinite(pwr) && pwr > 0 && pwr < 1500 ? pwr : null,
+        spdKmh: Number.isFinite(spdKmh) && spdKmh >= 0 && spdKmh <= maxSpdLimit ? spdKmh : null,
+        pwr: validPwr,
+        cad: validCad,
         alt: Number.isFinite(alt) ? alt : null,
         temp: Number.isFinite(temp) && temp > -20 && temp < 65 ? temp : null,
         dt: 1,
@@ -13060,10 +13580,14 @@ function bindEvents() {
         gapKmh: null,
         isStop: false,
         isStopBuffer: false,
+        isCoasting: false,
         isHill: false,
         isWarmup: false,
       });
     }
+
+    const hasRidePwrStream = isBike && pwrActiveSamples >= 40;
+    const hasRideCadStream = isBike && cadActiveSamples >= 40;
 
     rawPts.sort((a, b) => a.elapsed - b.elapsed);
     const n = rawPts.length;
@@ -13094,7 +13618,9 @@ function bindEvents() {
       }
       p.dt = dt;
 
-      const lowSpeedStop = p.spdKmh !== null && p.spdKmh < 2.0;
+      const lowSpeedStop = isIndoorBike
+        ? ((p.cad === null || p.cad < 20) && (p.pwr === null || p.pwr < 12) && (p.spdKmh === null || p.spdKmh < 2.0))
+        : (p.spdKmh !== null && p.spdKmh < minMoveSpd);
       if (lowSpeedStop) {
         p.isStop = true;
         stopTotalSec += dt;
@@ -13133,8 +13659,17 @@ function bindEvents() {
         }
       }
       p.isHill = Math.abs(p.gradePct) > gradeThresh;
-      if (p.spdKmh !== null && p.spdKmh >= 2.0) {
+      if (!isBike && p.spdKmh !== null && p.spdKmh >= 2.0) {
         p.gapKmh = p.spdKmh * gapSpeedMultiplier(p.gradePct / 100);
+      }
+      if (isBike && !p.isStop) {
+        if (hasRidePwrStream) {
+          p.isCoasting = (p.pwr !== null && p.pwr < 12) || (p.cad !== null && p.cad < 25);
+        } else if (hasRideCadStream) {
+          p.isCoasting = p.cad !== null && p.cad < 25;
+        } else if (!isIndoorBike) {
+          p.isCoasting = p.gradePct < -2.0;
+        }
       }
     }
 
@@ -13148,7 +13683,7 @@ function bindEvents() {
 
     const rawActive = [];
     const cleanActive = [];
-    let uphillPts = 0, downhillPts = 0, stopBufferPts = 0;
+    let uphillPts = 0, downhillPts = 0, stopBufferPts = 0, coastingPts = 0;
     let validMovingAfterWarmup = 0;
 
     for (let i = 0; i < n; i++) {
@@ -13157,7 +13692,8 @@ function bindEvents() {
         p.isWarmup = true;
         continue;
       }
-      if (p.hr === null || p.spdKmh === null || p.spdKmh < 2.0 || p.isStop) continue;
+      if (p.hr === null || p.isStop) continue;
+      if (!isIndoorBike && (p.spdKmh === null || p.spdKmh < minMoveSpd)) continue;
 
       validMovingAfterWarmup++;
       rawActive.push(p);
@@ -13165,28 +13701,31 @@ function bindEvents() {
       if (p.gradePct > gradeThresh) uphillPts++;
       else if (p.gradePct < -gradeThresh) downhillPts++;
       if (p.isStopBuffer) stopBufferPts++;
+      if (p.isCoasting) coastingPts++;
 
-      const dropForHill = excludeHills && p.isHill;
+      const dropForHill = excludeHills && (isBike && hasRidePwrStream ? p.gradePct < -Math.max(3.5, gradeThresh) : p.isHill);
       const dropForBuf = excludeStopBuffer && p.isStopBuffer;
-      if (!dropForHill && !dropForBuf) {
+      const dropForCoast = isBike && p.isCoasting;
+      if (!dropForHill && !dropForBuf && !dropForCoast) {
         cleanActive.push(p);
       }
     }
 
     if (rawActive.length < 100) return null;
 
-    const rawStats = computeHalfComparison(rawActive);
+    const rawStats = computeHalfComparison(rawActive, isBike);
     if (!rawStats) return null;
 
     const retainedPct = (cleanActive.length / Math.max(1, validMovingAfterWarmup)) * 100;
+    const coastingPct = isBike ? (coastingPts / Math.max(1, validMovingAfterWarmup)) * 100 : 0;
     let cleanStats = null;
     let cleanFallbackToRaw = false;
-    if (cleanActive.length >= 100 && retainedPct >= 35) {
-      cleanStats = computeHalfComparison(cleanActive);
+    if (cleanActive.length >= 100 && retainedPct >= 30) {
+      cleanStats = computeHalfComparison(cleanActive, isBike);
     }
     if (!cleanStats) {
       cleanStats = rawStats;
-      cleanFallbackToRaw = excludeHills || excludeStopBuffer;
+      cleanFallbackToRaw = excludeHills || excludeStopBuffer || isBike;
     }
 
     const uphillPct = (uphillPts / Math.max(1, validMovingAfterWarmup)) * 100;
@@ -13303,11 +13842,11 @@ function bindEvents() {
       const b = Math.min(binCount - 1, Math.max(0, Math.floor(((p.elapsed - tStart) / totalSpanSec) * binCount)));
       const a = acc[b];
       a.totCnt++;
-      if (p.isStop || p.isStopBuffer) a.stopCnt++;
+      if (p.isStop || p.isStopBuffer || p.isCoasting) a.stopCnt++;
       else if (p.isHill) a.hillCnt++;
       if (p.hr !== null && !p.isStop) { a.sumHr += p.hr; a.cntHr++; }
-      if (p.spdKmh !== null && p.spdKmh >= 2.0) { a.sumSpd += p.spdKmh; a.cntSpd++; }
-      if (p.pwr !== null && !p.isStop) { a.sumPwr += p.pwr; a.cntPwr++; }
+      if (p.spdKmh !== null && p.spdKmh >= (isBike ? 3.0 : 2.0)) { a.sumSpd += p.spdKmh; a.cntSpd++; }
+      if (p.pwr !== null && p.pwr >= (isBike ? 12 : 1) && !p.isStop) { a.sumPwr += p.pwr; a.cntPwr++; }
     }
     const bins = new Array(binCount);
     for (let b = 0; b < binCount; b++) {
@@ -13322,7 +13861,7 @@ function bindEvents() {
         pwr: a.cntPwr > 0 ? a.sumPwr / a.cntPwr : null,
         spdKmh: a.cntSpd > 0 ? a.sumSpd / a.cntSpd : null,
         excludedHill: excludeHills && a.totCnt > 0 && a.hillCnt / a.totCnt >= 0.45,
-        excludedStop: excludeStopBuffer && a.totCnt > 0 && a.stopCnt / a.totCnt >= 0.35,
+        excludedStop: (excludeStopBuffer || isBike) && a.totCnt > 0 && a.stopCnt / a.totCnt >= 0.35,
       };
     }
 
@@ -13332,6 +13871,10 @@ function bindEvents() {
 
     return {
       activityId: String(summary.activity_id),
+      isBike,
+      isEbike,
+      isIndoorBike,
+      coastingPct,
       treadmillCal: detailRows && detailRows._treadmillCalibrated ? detailRows._treadmillCalibrated : null,
       date: summary.date_local || (summary.start_time_local ? String(summary.start_time_local).slice(0, 10) : ''),
       startTime: summary.start_time_local || '',
@@ -13432,21 +13975,26 @@ function bindEvents() {
 
   function pickPrimaryMetric(item, useRaw) {
     const s = useRaw ? item.raw : item.clean;
+    const bike = Boolean(item && item.isBike);
+    const spdType = bike ? 'Spd:Hr' : 'Pa:Hr';
+    const spdUnit = bike ? 'km/h/bpm' : 'm/min/bpm';
+    const spdEf = bike ? s.efSpdKmhOverall : s.efPaOverall;
+
     if (adPrefs.metricMode === 'pwhr') {
       return s.hasPower
         ? { type: 'Pw:Hr', val: s.pwHrPct, ef: s.efPwOverall, efUnit: 'W/bpm', isoHr: s.isoExtraHrPw, matched: s.matchedPw }
         : { type: 'Pw:Hr', val: null, ef: null, efUnit: 'W/bpm', isoHr: null, matched: null };
     }
     if (adPrefs.metricMode === 'pahr') {
-      return { type: 'Pa:Hr', val: s.paHrPct, ef: s.efPaOverall, efUnit: 'm/min/bpm', isoHr: s.isoExtraHrPa, matched: s.matchedSpd };
+      return { type: spdType, val: s.paHrPct, ef: spdEf, efUnit: spdUnit, isoHr: s.isoExtraHrPa, matched: s.matchedSpd };
     }
-    if (adPrefs.metricMode === 'gaphr') {
+    if (adPrefs.metricMode === 'gaphr' && !bike) {
       return { type: 'GAP:Hr', val: s.gapHrPct, ef: s.efGapOverall, efUnit: 'm/min/bpm', isoHr: s.isoExtraHrGap, matched: s.matchedSpd };
     }
     if (s.hasPower && Number.isFinite(s.pwHrPct)) {
       return { type: 'Pw:Hr', val: s.pwHrPct, ef: s.efPwOverall, efUnit: 'W/bpm', isoHr: s.isoExtraHrPw, matched: s.matchedPw };
     }
-    return { type: 'Pa:Hr', val: s.paHrPct, ef: s.efPaOverall, efUnit: 'm/min/bpm', isoHr: s.isoExtraHrPa, matched: s.matchedSpd };
+    return { type: spdType, val: s.paHrPct, ef: spdEf, efUnit: spdUnit, isoHr: s.isoExtraHrPa, matched: s.matchedSpd };
   }
 
   async function getSummariesList() {
@@ -13484,7 +14032,16 @@ function bindEvents() {
       const summaries = Array.isArray(providedSummaries) ? providedSummaries : await getSummariesList();
       if (myRunId !== adRunId) return;
       const runSummaries = summaries.filter(isRunningActivity);
-      const total = runSummaries.length;
+      const bikeSummaries = summaries.filter(isCyclingActivity);
+      lastTotalSummaryCnt = summaries.length;
+      lastRunSummaryCnt = runSummaries.length;
+      lastBikeSummaryCnt = bikeSummaries.length;
+
+      const combinedList = [
+        ...runSummaries.map((s) => ({ s, isBike: false })),
+        ...bikeSummaries.map((s) => ({ s, isBike: true })),
+      ];
+      const total = combinedList.length;
 
       if (showProg && total >= 2) {
         setGlobalAsyncProgress('decoupling', true, `分批計算「解耦分析」：0 / ${total} 筆`, 5);
@@ -13492,16 +14049,17 @@ function bindEvents() {
         if (myRunId !== adRunId) return;
       }
 
-      const opts = {
+      const baseOpts = {
         warmupMin: adPrefs.warmupMin,
         gradeThresh: adPrefs.gradeThresh,
         excludeHills: adPrefs.excludeHills,
         excludeStopBuffer: adPrefs.excludeStopBuffer,
       };
 
-      const results = [];
+      const runResults = [];
+      const bikeResults = [];
       for (let i = 0; i < total; i++) {
-        const s = runSummaries[i];
+        const { s, isBike } = combinedList[i];
         const actId = String(s.activity_id || '');
         if (!actId) continue;
         const storedCnt =
@@ -13514,25 +14072,38 @@ function bindEvents() {
         if (myRunId !== adRunId) return;
         if (!detailRows || detailRows.length < 60) continue;
 
-        const analyzed = analyzeActivityDecoupling(s, detailRows, opts);
+        const analyzed = analyzeActivityDecoupling(s, detailRows, Object.assign({}, baseOpts, { isBike }));
         if (analyzed) {
           attachHealthRecoveryToItem(analyzed);
-          results.push(analyzed);
+          if (isBike) bikeResults.push(analyzed);
+          else runResults.push(analyzed);
         }
 
-        if (showProg && total >= 2) {
+        if (showProg && total >= 2 && (i % 3 === 0 || i === total - 1)) {
           const pct = Math.round(((i + 1) / total) * 90) + 5;
           setGlobalAsyncProgress('decoupling', true, `分批計算「解耦分析」：${i + 1} / ${total} 筆`, pct);
         }
-        await maybeYield(i % 2 === 1);
+        await maybeYield(i % 3 === 2);
         if (myRunId !== adRunId) return;
       }
 
-      results.sort((a, b) => (a.startTime < b.startTime ? 1 : a.startTime > b.startTime ? -1 : 0));
-      computedRuns = results;
+      runResults.sort((a, b) => (a.startTime < b.startTime ? 1 : a.startTime > b.startTime ? -1 : 0));
+      bikeResults.sort((a, b) => (a.startTime < b.startTime ? 1 : a.startTime > b.startTime ? -1 : 0));
+      computedRuns = runResults;
+      computedRides = bikeResults;
 
-      adUi.countBadge.textContent = `${results.length} 筆`;
-      applyScopeAndRender(summaries.length, runSummaries.length);
+      if (adPrefs.sportScope === 'running' && computedRuns.length === 0 && computedRides.length > 0) {
+        adPrefs.sportScope = 'cycling_all';
+        saveAdPrefs();
+      } else if (isCyclingScope() && computedRides.length === 0 && computedRuns.length > 0) {
+        adPrefs.sportScope = 'running';
+        saveAdPrefs();
+      }
+
+      adUi.countBadge.textContent = `${runResults.length + bikeResults.length} 筆`;
+      renderSportSwitchBar();
+      syncSportLabels();
+      applyScopeAndRender(summaries.length, isCyclingScope() ? bikeSummaries.length : runSummaries.length);
       adDirty = false;
       adSyncedOnce = true;
     } finally {
@@ -13542,9 +14113,15 @@ function bindEvents() {
     }
   }
 
-  function applyScopeAndRender(totalAllCount, totalRunCount) {
+  function applyScopeAndRender(totalAllCount, totalSportCount) {
+    renderSportSwitchBar();
+    syncSportLabels();
     const scope = adPrefs.filterScope;
-    filteredRuns = computedRuns.filter((item) => {
+    const sourceItems = getActiveSourceItems();
+    const bikeMode = isCyclingScope();
+    const sportWord = bikeMode ? '單車騎乘' : '跑步';
+
+    filteredRuns = sourceItems.filter((item) => {
       if (scope === 'long20' && item.totalDurationMin < 20) return false;
       if (scope === 'long30' && item.totalDurationMin < 30) return false;
       if (scope === 'clean_only' && item.trustLevel === 'low') return false;
@@ -13556,14 +14133,16 @@ function bindEvents() {
     adUi.noDataBanner.classList.toggle('hidden', hasAny);
 
     if (!hasAny) {
-      if (computedRuns.length > 0) {
-        adUi.noDataText.textContent = `目前本機共有 ${computedRuns.length} 筆可分析跑步，但皆不符合目前的篩選條件（指標模式、時間門檻或低干擾過濾）。請調整上方下拉選單以檢視。`;
-      } else if (totalRunCount > 0) {
-        adUi.noDataText.textContent = `已偵測到 ${totalRunCount} 筆跑步總覽，但尚未載入對應的「逐秒明細」資料（可能僅匯入了總覽 CSV）。請匯入原始 Garmin ZIP / FIT 或逐秒明細 CSV（Detail）。`;
-      } else if (totalAllCount > 0) {
-        adUi.noDataText.textContent = `目前本機已匯入 ${totalAllCount} 筆活動，但尚無跑步類型的逐秒明細資料。`;
+      const totAll = Number.isFinite(totalAllCount) ? totalAllCount : lastTotalSummaryCnt;
+      const totSp = Number.isFinite(totalSportCount) ? totalSportCount : (bikeMode ? lastBikeSummaryCnt : lastRunSummaryCnt);
+      if (sourceItems.length > 0) {
+        adUi.noDataText.textContent = `目前此分類共有 ${sourceItems.length} 筆可分析${sportWord}，但皆不符合目前的篩選條件（例如指定功率計模式但該車無功率計，或時間門檻過高）。請點右上角「分析設定」改為「功率優先」或放寬場次範圍。`;
+      } else if (totSp > 0) {
+        adUi.noDataText.textContent = `已偵測到 ${totSp} 筆${sportWord}總覽，但尚未載入對應的「逐秒明細」資料（或活動短於 3 分鐘）。請匯入原始 Garmin ZIP / FIT。`;
+      } else if (totAll > 0) {
+        adUi.noDataText.textContent = `目前本機已匯入 ${totAll} 筆活動，但此運動分類尚無可分析的逐秒明細資料。`;
       } else {
-        adUi.noDataText.textContent = '心率漂移與去混淆有氧解耦分析需要活動的「逐秒明細（含心率、速度、海拔、溫度或跑步功率）」來切分前後半段並排除干擾段。請先至「資料匯入」匯入 Garmin ZIP / FIT 檔案，或載入先前匯出的逐秒明細 CSV（Detail）。';
+        adUi.noDataText.textContent = '心率漂移與去混淆有氧解耦分析需要活動的「逐秒明細（含心率、速度、海拔、溫度或功率）」來切分前後半段並排除干擾段。請先至「資料匯入」匯入 Garmin ZIP / FIT 檔案。';
       }
     }
 
@@ -13640,9 +14219,12 @@ function bindEvents() {
       .map((item) => {
         const m = pickPrimaryMetric(item, false);
         const decTxt = Number.isFinite(m.val) ? `${m.type} ${formatSignedPct(m.val, 1)}` : '無資料';
-        const distTxt = Number.isFinite(item.distKm) ? `${item.distKm.toFixed(2)} km` : '--';
+        const distTxt = item.isIndoorBike && (!Number.isFinite(item.distKm) || item.distKm < 0.2)
+          ? '室內訓練台'
+          : Number.isFinite(item.distKm) ? `${item.distKm.toFixed(2)} km` : '--';
+        const bikeTag = item.isBike ? (item.isEbike ? '⚡電輔 ' : '🚲一般 ') : '';
         const trustShort = item.trustLevel === 'high' ? '高可信' : item.trustLevel === 'medium' ? '中可信' : '干擾高';
-        const label = `${item.date} | ${distTxt} | ${formatHms(item.totalSpanSec)} | ${decTxt} [${trustShort}]`;
+        const label = `${item.date} | ${bikeTag}${distTxt} | ${formatHms(item.totalSpanSec)} | ${decTxt} [${trustShort}]`;
         return `<option value="${escapeHtml(item.activityId)}">${escapeHtml(label)}</option>`;
       })
       .join('');
@@ -13784,15 +14366,31 @@ function bindEvents() {
     const isoHr = primary.isoHr;
     const matched = primary.matched || c.matchedSpd;
 
-    const badges = [
-      `<span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${item.trustBadgeCls}">${item.trustLabel}</span>`,
-      item.durationTier === 'standard'
+    const bikeBadge = item.isBike
+      ? item.isEbike
+        ? '<span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-violet-50 text-violet-700 border border-violet-200">⚡ 電輔單車（騎士自踩瓦數）</span>'
+        : `<span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sky-50 text-sky-700 border border-sky-200">🚲 一般單車${item.isIndoorBike ? '・室內台' : ''}</span>`
+      : '';
+    const durBadge = item.isBike
+      ? item.durationTier === 'standard'
+        ? '<span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/80 text-emerald-700 border border-emerald-200">標準耐力騎乘 (&ge;30分)</span>'
+        : item.durationTier === 'medium'
+          ? '<span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/80 text-sky-700 border border-sky-200">中程騎乘 (15–29分)</span>'
+          : '<span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/80 text-amber-800 border border-amber-200">短程樣本 (&lt;15分)</span>'
+      : item.durationTier === 'standard'
         ? '<span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/80 text-emerald-700 border border-emerald-200">標準長跑 (&ge;30分)</span>'
         : item.durationTier === 'medium'
           ? '<span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/80 text-sky-700 border border-sky-200">中程跑步 (15–29分)</span>'
-          : '<span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/80 text-amber-800 border border-amber-200">短程樣本 (&lt;15分)</span>',
-      `<span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/80 text-slate-600 border border-slate-200">平路保留率 ${item.retainedPct.toFixed(0)}%${item.cleanFallbackToRaw ? ' (退回全段)' : ''}</span>`,
-    ];
+          : '<span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/80 text-amber-800 border border-amber-200">短程樣本 (&lt;15分)</span>';
+    const retainBadge = item.isBike
+      ? `<span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/80 text-slate-600 border border-slate-200">淨踩踏保留 ${item.retainedPct.toFixed(0)}%｜滑行排除 ${item.coastingPct.toFixed(0)}%${item.cleanFallbackToRaw ? ' (退回全段)' : ''}</span>`
+      : `<span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/80 text-slate-600 border border-slate-200">平路保留率 ${item.retainedPct.toFixed(0)}%${item.cleanFallbackToRaw ? ' (退回全段)' : ''}</span>`;
+    const badges = [
+      bikeBadge,
+      `<span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${item.trustBadgeCls}">${item.trustLabel}</span>`,
+      durBadge,
+      retainBadge,
+    ].filter(Boolean);
     adUi.singleBadges.innerHTML = badges.join('');
 
     const skipMinDisplay = (item.effectiveSkipSec / 60).toFixed(1).replace(/\.0$/, '');
@@ -13896,17 +14494,36 @@ function bindEvents() {
     if (adUi.quickSplitGrid) {
       const paceDiffCls = c.spdChangePct < -3 ? 'text-rose-700' : c.spdChangePct > 2 ? 'text-emerald-700' : 'text-slate-600';
       const hrDiffCls = c.hrDriftPct > 5 ? 'text-rose-700' : 'text-emerald-700';
-      const outTitle = c.hasPower ? '平均功率' : '等效平路配速 (GAP)';
-      const outMain = c.hasPower ? `${Math.round(c.pwr1)} → ${Math.round(c.pwr2)} W` : `${formatPaceFromKmh(c.gap1Kmh)} → ${formatPaceFromKmh(c.gap2Kmh)}`;
-      const outSub = c.hasPower ? `輸出變化 ${formatSignedPct(c.pwrChangePct, 1)}` : `GAP 變化 ${formatSignedPct(c.gapChangePct, 1)}`;
+      const isBk = Boolean(item.isBike);
+      const spdTitle = isBk ? '前半 → 後半時速' : '前半 → 後半配速';
+      const spdVal = isBk
+        ? (c.spd1Kmh > 0.5 && c.spd2Kmh > 0.5 ? `${c.spd1Kmh.toFixed(1)} → ${c.spd2Kmh.toFixed(1)} km/h` : '室內無車速')
+        : `${formatPaceFromKmh(c.spd1Kmh)} → ${formatPaceFromKmh(c.spd2Kmh)}`;
+      const spdSub = isBk
+        ? (c.spdChangePct !== null ? `時速變化 ${formatSignedPct(c.spdChangePct, 1)}` : '依功率/踏頻評估')
+        : (c.paceDeltaSec !== null ? `${c.paceDeltaSec > 0 ? '慢 ' : '快 '}${Math.abs(Math.round(c.paceDeltaSec))} 秒/km (${formatSignedPct(c.spdChangePct, 1)})` : '--');
+
+      const outTitle = c.hasPower
+        ? (item.isEbike ? '自踩功率' : '平均功率')
+        : (isBk ? (c.cad1 && c.cad2 ? '平均踏頻' : '淨踩踏比例') : '等效平路配速 (GAP)');
+      const outMain = c.hasPower
+        ? `${Math.round(c.pwr1)} → ${Math.round(c.pwr2)} W`
+        : isBk
+          ? (c.cad1 && c.cad2 ? `${Math.round(c.cad1)} → ${Math.round(c.cad2)} rpm` : `有效 ${(100 - item.coastingPct).toFixed(0)}%`)
+          : `${formatPaceFromKmh(c.gap1Kmh)} → ${formatPaceFromKmh(c.gap2Kmh)}`;
+      const outSub = c.hasPower
+        ? `輸出變化 ${formatSignedPct(c.pwrChangePct, 1)}${c.cadAvg ? ` · 均踏頻 ${Math.round(c.cadAvg)} rpm` : ''}`
+        : isBk
+          ? `已排除滑行零踩踏 ${item.coastingPct.toFixed(0)}%`
+          : `GAP 變化 ${formatSignedPct(c.gapChangePct, 1)}`;
       const effVal = Number.isFinite(primary.val) ? formatSignedPct(primary.val, 1) : '--';
       const effCls = Number.isFinite(primary.val) && primary.val > 5 ? 'text-rose-700' : 'text-emerald-700';
 
       adUi.quickSplitGrid.innerHTML = [
         {
-          lbl: '前半 → 後半配速',
-          val: `${formatPaceFromKmh(c.spd1Kmh)} → ${formatPaceFromKmh(c.spd2Kmh)}`,
-          sub: c.paceDeltaSec !== null ? `${c.paceDeltaSec > 0 ? '慢 ' : '快 '}${Math.abs(Math.round(c.paceDeltaSec))} 秒/km (${formatSignedPct(c.spdChangePct, 1)})` : '--',
+          lbl: spdTitle,
+          val: spdVal,
+          sub: spdSub,
           subCls: paceDiffCls,
         },
         {
@@ -13948,26 +14565,44 @@ function bindEvents() {
       adUi.singlePwGradeBadge.textContent = `${pwG.grade} 級`;
       adUi.singlePwGradeBadge.className = `inline-flex px-1.5 py-0.5 rounded text-[10px] font-bold border ${pwG.badgeCls}`;
       adUi.singlePwHrVal.textContent = formatSignedPct(c.pwHrPct, 2);
-      adUi.singlePwEfDetail.textContent = `EF(Pw): ${c.efPw1.toFixed(2)} -> ${c.efPw2.toFixed(2)} W/bpm`;
+      adUi.singlePwEfDetail.textContent = `EF(Pw): ${c.efPw1.toFixed(2)} -> ${c.efPw2.toFixed(2)} W/bpm${item.isEbike ? ' (騎士自踩)' : ''}`;
       adUi.singlePwRawDiff.textContent = `未排除干擾前：${formatSignedPct(r.pwHrPct, 2)}`;
     } else {
       adUi.singlePwGradeBadge.textContent = '--';
       adUi.singlePwGradeBadge.className = 'inline-flex px-1.5 py-0.5 rounded text-[10px] font-bold border bg-slate-100 text-slate-500 border-slate-200';
       adUi.singlePwHrVal.textContent = '無功率資料';
-      adUi.singlePwEfDetail.textContent = '此紀錄未含跑步功率欄位';
-      adUi.singlePwRawDiff.textContent = '改由 Pa:Hr 與 GAP:Hr 評估';
+      adUi.singlePwEfDetail.textContent = item.isBike ? '此車未配功率計欄位' : '此紀錄未含跑步功率欄位';
+      adUi.singlePwRawDiff.textContent = item.isBike ? '自動改由淨踩踏 Spd:Hr 評估' : '改由 Pa:Hr 與 GAP:Hr 評估';
     }
 
-    adUi.singlePaGradeBadge.textContent = `${paG.grade} 級`;
-    adUi.singlePaGradeBadge.className = `inline-flex px-1.5 py-0.5 rounded text-[10px] font-bold border ${paG.badgeCls}`;
-    adUi.singlePaHrVal.textContent = formatSignedPct(c.paHrPct, 2);
-    adUi.singlePaEfDetail.textContent = `EF(Pa): ${c.efPa1.toFixed(2)} -> ${c.efPa2.toFixed(2)} m/min/bpm`;
-    adUi.singlePaRawDiff.textContent = `未排除干擾前：${formatSignedPct(r.paHrPct, 2)}`;
+    if (Number.isFinite(c.paHrPct)) {
+      adUi.singlePaGradeBadge.textContent = `${paG.grade} 級`;
+      adUi.singlePaGradeBadge.className = `inline-flex px-1.5 py-0.5 rounded text-[10px] font-bold border ${paG.badgeCls}`;
+      adUi.singlePaHrVal.textContent = formatSignedPct(c.paHrPct, 2);
+      adUi.singlePaEfDetail.textContent = item.isBike
+        ? `EF(Spd): ${c.efSpdKmh1.toFixed(2)} -> ${c.efSpdKmh2.toFixed(2)} km/h/bpm`
+        : `EF(Pa): ${c.efPa1.toFixed(2)} -> ${c.efPa2.toFixed(2)} m/min/bpm`;
+      adUi.singlePaRawDiff.textContent = `未排除干擾前：${formatSignedPct(r.paHrPct, 2)}`;
+    } else {
+      adUi.singlePaGradeBadge.textContent = '--';
+      adUi.singlePaGradeBadge.className = 'inline-flex px-1.5 py-0.5 rounded text-[10px] font-bold border bg-slate-100 text-slate-500 border-slate-200';
+      adUi.singlePaHrVal.textContent = '室內無車速';
+      adUi.singlePaEfDetail.textContent = '室內定點訓練無 GPS 速度';
+      adUi.singlePaRawDiff.textContent = '請配功率計評估 Pw:Hr';
+    }
 
-    adUi.singleGapGradeBadge.textContent = `${gapG.grade} 級`;
-    adUi.singleGapGradeBadge.className = `inline-flex px-1.5 py-0.5 rounded text-[10px] font-bold border ${gapG.badgeCls}`;
-    adUi.singleGapHrVal.textContent = formatSignedPct(c.gapHrPct, 2);
-    adUi.singleGapEfDetail.textContent = `GAP: ${formatPaceFromKmh(c.gap1Kmh)} -> ${formatPaceFromKmh(c.gap2Kmh)} /km`;
+    if (item.isBike) {
+      const activePct = Math.max(0, 100 - item.coastingPct);
+      adUi.singleGapGradeBadge.textContent = activePct >= 80 ? '高踩踏率' : activePct >= 60 ? '含滑行段' : '滑行偏多';
+      adUi.singleGapGradeBadge.className = `inline-flex px-1.5 py-0.5 rounded text-[10px] font-bold border ${activePct >= 80 ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-800 border-amber-200'}`;
+      adUi.singleGapHrVal.textContent = `${activePct.toFixed(0)}%`;
+      adUi.singleGapEfDetail.textContent = `零踩踏滑行 ${item.coastingPct.toFixed(1)}%${c.cadAvg ? ` · 均踏頻 ${Math.round(c.cadAvg)} rpm` : ''}`;
+    } else if (Number.isFinite(c.gapHrPct)) {
+      adUi.singleGapGradeBadge.textContent = `${gapG.grade} 級`;
+      adUi.singleGapGradeBadge.className = `inline-flex px-1.5 py-0.5 rounded text-[10px] font-bold border ${gapG.badgeCls}`;
+      adUi.singleGapHrVal.textContent = formatSignedPct(c.gapHrPct, 2);
+      adUi.singleGapEfDetail.textContent = `GAP: ${formatPaceFromKmh(c.gap1Kmh)} -> ${formatPaceFromKmh(c.gap2Kmh)} /km`;
+    }
 
     adUi.singleExtraHrVal.textContent = Number.isFinite(isoHr) ? formatSignedBpm(isoHr, 1) : '--';
     if (Number.isFinite(isoHr)) {
@@ -13987,22 +14622,40 @@ function bindEvents() {
         : '--';
 
     const splitRows = [
-      {
-        name: '平均配速（與跑速）',
-        h1: `${formatPaceFromKmh(c.spd1Kmh)} /km (${c.spd1Kmh.toFixed(2)} km/h)`,
-        h2: `${formatPaceFromKmh(c.spd2Kmh)} /km (${c.spd2Kmh.toFixed(2)} km/h)`,
-        delta: paceDeltaTxt,
-        cls: c.spdChangePct < -3 ? 'text-rose-700 font-semibold' : c.spdChangePct > 2 ? 'text-emerald-700 font-semibold' : 'text-slate-700 font-semibold',
-        note: Math.abs(c.spdChangePct) <= 2.5 ? '配速高度穩定，適合檢驗心率漂移' : c.spdChangePct > 2.5 ? '後半段提速（負配速）' : '後半段配速放慢',
-      },
-      {
-        name: '坡度等效配速 (GAP)',
-        h1: `${formatPaceFromKmh(c.gap1Kmh)} /km`,
-        h2: `${formatPaceFromKmh(c.gap2Kmh)} /km`,
-        delta: formatSignedPct(c.gapChangePct, 1),
-        cls: 'text-slate-700 font-semibold',
-        note: `GAP:Hr 漂移 ${formatSignedPct(c.gapHrPct, 2)}（已換算上下坡耗能）`,
-      },
+      item.isBike
+        ? {
+            name: '平均騎乘時速 (km/h)',
+            h1: c.spd1Kmh > 0.5 ? `${c.spd1Kmh.toFixed(2)} km/h` : '室內無車速',
+            h2: c.spd2Kmh > 0.5 ? `${c.spd2Kmh.toFixed(2)} km/h` : '室內無車速',
+            delta: c.spdChangePct !== null ? formatSignedPct(c.spdChangePct, 1) : '--',
+            cls: c.spdChangePct < -4 ? 'text-rose-700 font-semibold' : c.spdChangePct > 3 ? 'text-emerald-700 font-semibold' : 'text-slate-700 font-semibold',
+            note: c.spdChangePct === null ? '室內定點騎乘' : Math.abs(c.spdChangePct) <= 3.5 ? '時速穩定，已排除滑行段' : c.spdChangePct > 3.5 ? '後半段時速提升（順風、緩下或加力）' : '後半段時速下降（逆風、緩上或疲勞）',
+          }
+        : {
+            name: '平均配速（與跑速）',
+            h1: `${formatPaceFromKmh(c.spd1Kmh)} /km (${c.spd1Kmh.toFixed(2)} km/h)`,
+            h2: `${formatPaceFromKmh(c.spd2Kmh)} /km (${c.spd2Kmh.toFixed(2)} km/h)`,
+            delta: paceDeltaTxt,
+            cls: c.spdChangePct < -3 ? 'text-rose-700 font-semibold' : c.spdChangePct > 2 ? 'text-emerald-700 font-semibold' : 'text-slate-700 font-semibold',
+            note: Math.abs(c.spdChangePct) <= 2.5 ? '配速高度穩定，適合檢驗心率漂移' : c.spdChangePct > 2.5 ? '後半段提速（負配速）' : '後半段配速放慢',
+          },
+      item.isBike
+        ? {
+            name: '平均踏頻與滑行排除',
+            h1: c.cad1 ? `${c.cad1.toFixed(0)} rpm` : '--',
+            h2: c.cad2 ? `${c.cad2.toFixed(0)} rpm` : '--',
+            delta: `滑行排除 ${item.coastingPct.toFixed(1)}%`,
+            cls: 'text-slate-700 font-semibold',
+            note: '單車不套用跑步 Minetti GAP，改剔除零踩踏滑行段確保真實心肺比對',
+          }
+        : {
+            name: '坡度等效配速 (GAP)',
+            h1: `${formatPaceFromKmh(c.gap1Kmh)} /km`,
+            h2: `${formatPaceFromKmh(c.gap2Kmh)} /km`,
+            delta: formatSignedPct(c.gapChangePct, 1),
+            cls: 'text-slate-700 font-semibold',
+            note: `GAP:Hr 漂移 ${formatSignedPct(c.gapHrPct, 2)}（已換算上下坡耗能）`,
+          },
       {
         name: '平均心率 (bpm)',
         h1: `${c.hr1.toFixed(1)} bpm`,
@@ -14012,12 +14665,12 @@ function bindEvents() {
         note: c.hrDriftPct <= 3 ? '心率曲線相當平穩' : c.hrDriftPct <= 6 ? '後半段心率輕微上升' : '後半段心率明顯升高（須對照輸出與干擾）',
       },
       {
-        name: '平均跑步功率 (W)',
+        name: item.isBike ? (item.isEbike ? '騎士自踩功率 (W)' : '平均踏板功率 (W)') : '平均跑步功率 (W)',
         h1: c.hasPower ? `${c.pwr1.toFixed(1)} W` : '--',
         h2: c.hasPower ? `${c.pwr2.toFixed(1)} W` : '--',
         delta: c.hasPower ? formatSignedPct(c.pwrChangePct, 1) : '--',
         cls: 'text-slate-700 font-semibold',
-        note: !c.hasPower ? '此紀錄無跑步功率欄位' : Math.abs(c.pwrChangePct) <= 3 ? '前後半段出力一致' : c.pwrChangePct > 3 ? '後半段出力提高（加速或逆風）' : '後半段出力略降',
+        note: !c.hasPower ? '此紀錄無功率欄位' : Math.abs(c.pwrChangePct) <= 3 ? '前後半段出力一致' : c.pwrChangePct > 3 ? '後半段出力提高' : '後半段出力略降',
       },
       {
         name: '功率心率效率 EF(Pw)',
@@ -14028,12 +14681,12 @@ function bindEvents() {
         note: !c.hasPower ? '--' : `每 100W 需心率：${c.hrPer100W1.toFixed(1)} -> ${c.hrPer100W2.toFixed(1)} bpm（同輸出 ${formatSignedBpm(c.isoExtraHrPw, 1)}）`,
       },
       {
-        name: '跑速心率效率 EF(Pa)',
-        h1: `${c.efPa1.toFixed(3)} m/min/bpm`,
-        h2: `${c.efPa2.toFixed(3)} m/min/bpm`,
-        delta: `Pa:Hr ${formatSignedPct(c.paHrPct, 2)}`,
-        cls: c.paHrPct > 5 ? 'text-rose-700 font-bold' : 'text-emerald-700 font-bold',
-        note: `同速推算多跳 ${formatSignedBpm(c.isoExtraHrPa, 1)}（越高代表維持同速越費力）`,
+        name: item.isBike ? '淨踩踏時速效率 EF(Spd)' : '跑速心率效率 EF(Pa)',
+        h1: item.isBike ? (c.efSpdKmh1 !== null ? `${c.efSpdKmh1.toFixed(3)} km/h/bpm` : '--') : `${c.efPa1.toFixed(3)} m/min/bpm`,
+        h2: item.isBike ? (c.efSpdKmh2 !== null ? `${c.efSpdKmh2.toFixed(3)} km/h/bpm` : '--') : `${c.efPa2.toFixed(3)} m/min/bpm`,
+        delta: Number.isFinite(c.paHrPct) ? `${item.isBike ? 'Spd:Hr' : 'Pa:Hr'} ${formatSignedPct(c.paHrPct, 2)}` : '--',
+        cls: Number.isFinite(c.paHrPct) && c.paHrPct > 5 ? 'text-rose-700 font-bold' : 'text-emerald-700 font-bold',
+        note: Number.isFinite(c.isoExtraHrPa) ? `同速推算多跳 ${formatSignedBpm(c.isoExtraHrPa, 1)}（越高代表維持同速越費力）` : '室內無車速',
       },
       {
         name: '爬升 / 下降（原始全段）',
@@ -14071,9 +14724,12 @@ function bindEvents() {
   }
 
   function renderTimelineSvg(item) {
-    const usePower = (adPrefs.metricMode === 'auto' || adPrefs.metricMode === 'pwhr') && item.clean.hasPower;
-    adUi.chartTitle.textContent = `${item.date} 逐時段走勢與干擾排除遮罩：心率 vs ${usePower ? '跑步功率 (W)' : '跑速 (km/h)'}`;
-    adUi.chartSecondaryLegend.textContent = usePower ? '功率 (W)' : '跑速 (km/h)';
+    const usePower = (adPrefs.metricMode === 'auto' || adPrefs.metricMode === 'pwhr' || (item.isBike && adPrefs.metricMode === 'gaphr')) && item.clean.hasPower;
+    const secLabel = usePower
+      ? (item.isBike ? (item.isEbike ? '騎士自踩功率 (W)' : '踏板功率 (W)') : '跑步功率 (W)')
+      : (item.isBike ? '騎乘時速 (km/h)' : '跑速 (km/h)');
+    adUi.chartTitle.textContent = `${item.date} 逐時段走勢與干擾排除遮罩：心率 vs ${secLabel}`;
+    adUi.chartSecondaryLegend.textContent = usePower ? '功率 (W)' : (item.isBike ? '時速 (km/h)' : '跑速 (km/h)');
 
     const bins = item.bins || [];
     if (bins.length < 4) {
@@ -14400,14 +15056,21 @@ function bindEvents() {
         const rawPrimary = pickPrimaryMetric(item, true);
         const pValTxt = Number.isFinite(primary.val) ? formatSignedPct(primary.val, 1) : '-';
         const rValTxt = Number.isFinite(rawPrimary.val) ? formatSignedPct(rawPrimary.val, 1) : '';
+        const distMain = item.isIndoorBike && (!Number.isFinite(item.distKm) || item.distKm < 0.2)
+          ? '室內台'
+          : Number.isFinite(item.distKm) ? `${item.distKm.toFixed(2)} km` : '-';
+        const spdCell = item.isBike
+          ? (c.spd1Kmh > 0.5 && c.spd2Kmh > 0.5 ? `${c.spd1Kmh.toFixed(1)} / ${c.spd2Kmh.toFixed(1)} km/h` : (c.hasPower ? `${Math.round(c.pwr1)} / ${Math.round(c.pwr2)} W` : '室內台'))
+          : `${formatPaceFromKmh(c.spd1Kmh)} / ${formatPaceFromKmh(c.spd2Kmh)}`;
+        const typeTag = item.isBike ? (item.isEbike ? '⚡' : '🚲') : '';
         return `
           <tr data-ad-row="${escapeHtml(item.activityId)}" class="cursor-pointer transition-colors ${isSelected ? 'bg-brand-50/70' : 'hover:bg-slate-50'}">
-            <td class="px-3.5 py-2.5 whitespace-nowrap font-medium text-slate-900">${escapeHtml(item.date)}</td>
+            <td class="px-3.5 py-2.5 whitespace-nowrap font-medium text-slate-900">${typeTag ? `<span class="mr-1">${typeTag}</span>` : ''}${escapeHtml(item.date)}</td>
             <td class="px-3.5 py-2.5 text-right whitespace-nowrap">
-              <div class="font-semibold text-slate-900">${Number.isFinite(item.distKm) ? item.distKm.toFixed(2) + ' km' : '-'}</div>
-              <div class="text-[10px] text-slate-500">保留 ${item.retainedPct.toFixed(0)}%</div>
+              <div class="font-semibold text-slate-900">${distMain}</div>
+              <div class="text-[10px] text-slate-500">保留 ${item.retainedPct.toFixed(0)}%${item.isBike ? ` · 滑行 ${item.coastingPct.toFixed(0)}%` : ''}</div>
             </td>
-            <td class="px-3.5 py-2.5 text-right whitespace-nowrap text-slate-700">${formatPaceFromKmh(c.spd1Kmh)} / ${formatPaceFromKmh(c.spd2Kmh)}</td>
+            <td class="px-3.5 py-2.5 text-right whitespace-nowrap text-slate-700">${spdCell}</td>
             <td class="px-3.5 py-2.5 text-right whitespace-nowrap text-slate-700">${Math.round(c.hr1)} / ${Math.round(c.hr2)} <span class="text-[10px] ${c.hrDriftPct > 5 ? 'text-rose-600' : 'text-slate-500'}">(${formatSignedPct(c.hrDriftPct, 1)})</span></td>
             <td class="px-3.5 py-2.5 text-right whitespace-nowrap">
               <span class="font-bold ${Number.isFinite(primary.val) && primary.val > 5 ? 'text-rose-700' : 'text-emerald-700'}">${pValTxt}</span>
@@ -14431,16 +15094,20 @@ function bindEvents() {
 
     const lines = [
       '=== 心率漂移與去混淆有氧解耦分析報告 ===',
-      `活動：${item.date}（${Number.isFinite(item.distKm) ? item.distKm.toFixed(2) : '--'} km｜淨化比對 ${formatHms(c.totalSec)}｜保留率 ${item.retainedPct.toFixed(0)}%）`,
+      `活動：${item.date} [${item.isBike ? (item.isEbike ? '電輔單車' : '一般單車') : '跑步'}]（${Number.isFinite(item.distKm) ? item.distKm.toFixed(2) : '--'} km｜淨化比對 ${formatHms(c.totalSec)}｜保留率 ${item.retainedPct.toFixed(0)}%${item.isBike ? `｜滑行排除 ${item.coastingPct.toFixed(1)}%` : ''}）`,
       `去混淆設定：排除暖身前 ${adPrefs.warmupMin} 分鐘｜坡度排除 ${adPrefs.excludeHills ? `|g| > ${adPrefs.gradeThresh}%` : '關閉'}｜停等緩衝 ${adPrefs.excludeStopBuffer ? '排除+30s' : '關閉'}`,
       `耐力歸因可信度：${item.trustLabel}`,
       '',
       '[前半段 vs 後半段核心變化（淨化後）]',
-      `平均配速：${formatPaceFromKmh(c.spd1Kmh)} -> ${formatPaceFromKmh(c.spd2Kmh)} /km (${formatSignedPct(c.spdChangePct, 1)})`,
+      item.isBike
+        ? `平均時速：${c.spd1Kmh > 0.5 ? `${c.spd1Kmh.toFixed(1)} -> ${c.spd2Kmh.toFixed(1)} km/h (${formatSignedPct(c.spdChangePct, 1)})` : '室內無車速'}`
+        : `平均配速：${formatPaceFromKmh(c.spd1Kmh)} -> ${formatPaceFromKmh(c.spd2Kmh)} /km (${formatSignedPct(c.spdChangePct, 1)})`,
       `平均心率：${c.hr1.toFixed(1)} -> ${c.hr2.toFixed(1)} bpm (${formatSignedBpm(c.hrDriftBpm, 1)} / ${formatSignedPct(c.hrDriftPct, 1)})`,
       `平均功率：${c.hasPower ? `${c.pwr1.toFixed(1)} -> ${c.pwr2.toFixed(1)} W (${formatSignedPct(c.pwrChangePct, 1)})` : '無功率資料'}`,
       `Pw:Hr 功率解耦：${c.hasPower ? `${formatSignedPct(c.pwHrPct, 2)}（原始 ${formatSignedPct(r.pwHrPct, 2)}）` : '無功率資料'}`,
-      `Pa:Hr 速度耦合：${formatSignedPct(c.paHrPct, 2)}（原始 ${formatSignedPct(r.paHrPct, 2)}）｜GAP:Hr：${formatSignedPct(c.gapHrPct, 2)}`,
+      item.isBike
+        ? `Spd:Hr 淨踩踏時速比：${formatSignedPct(c.paHrPct, 2)}（原始 ${formatSignedPct(r.paHrPct, 2)}）｜單車不套用跑步 Minetti GAP`
+        : `Pa:Hr 速度耦合：${formatSignedPct(c.paHrPct, 2)}（原始 ${formatSignedPct(r.paHrPct, 2)}）｜GAP:Hr：${formatSignedPct(c.gapHrPct, 2)}`,
       `相近輸出額外心臟負荷：${formatSignedBpm(primary.isoHr, 1)}${primary.matched ? `｜同區間實測(${primary.matched.basis})：${formatSignedBpm(primary.matched.deltaBpm, 1)}` : ''}`,
       '',
       '[五維干擾因子檢核]',
@@ -14476,14 +15143,27 @@ function bindEvents() {
     adUi.metricMode.addEventListener('change', () => {
       adPrefs.metricMode = adUi.metricMode.value;
       saveAdPrefs();
-      applyScopeAndRender(computedRuns.length, computedRuns.length);
+      applyScopeAndRender();
     });
 
     adUi.filterScope.addEventListener('change', () => {
       adPrefs.filterScope = adUi.filterScope.value;
       saveAdPrefs();
-      applyScopeAndRender(computedRuns.length, computedRuns.length);
+      applyScopeAndRender();
     });
+
+    if (adUi.sportSwitchBar) {
+      adUi.sportSwitchBar.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-ad-sport]');
+        if (!btn) return;
+        const nextSport = btn.getAttribute('data-ad-sport') || 'running';
+        if (nextSport === adPrefs.sportScope) return;
+        adPrefs.sportScope = nextSport;
+        adPrefs.selectedActivityId = '';
+        saveAdPrefs();
+        applyScopeAndRender();
+      });
+    }
 
     [
       [adUi.warmupMin, 'warmupMin', true],
@@ -14573,12 +15253,15 @@ function bindEvents() {
     });
 
     window.addEventListener('garmin:health-updated', () => {
-      if (computedRuns.length > 0) {
+      if (computedRuns.length > 0 || computedRides.length > 0) {
         for (let i = 0; i < computedRuns.length; i++) {
           attachHealthRecoveryToItem(computedRuns[i]);
         }
+        for (let i = 0; i < computedRides.length; i++) {
+          attachHealthRecoveryToItem(computedRides[i]);
+        }
         if (window.GarminApp && window.GarminApp.activeTab === 'decoupling') {
-          applyScopeAndRender(computedRuns.length, computedRuns.length);
+          applyScopeAndRender();
         } else {
           adDirty = true;
         }
@@ -14600,9 +15283,9 @@ function bindEvents() {
     await syncDecouplingData(list);
   }
 
-  function getAdSummarySnapshot() {
-    if (!adSyncedOnce || filteredRuns.length === 0) return null;
-    const valid = filteredRuns
+  function buildSnapshotFromItems(sourceArr) {
+    if (!adSyncedOnce || !Array.isArray(sourceArr) || sourceArr.length === 0) return null;
+    const valid = sourceArr
       .map((item) => ({ item, m: pickPrimaryMetric(item, false) }))
       .filter((x) => Number.isFinite(x.m.val));
     if (valid.length === 0) return null;
@@ -14627,17 +15310,41 @@ function bindEvents() {
     };
   }
 
-  async function focusActivityAd(actId) {
+  function getAdSummarySnapshot() {
+    return buildSnapshotFromItems(computedRuns);
+  }
+
+  function getAdCyclingSummarySnapshot(subScope) {
+    if (subScope === 'regular') return buildSnapshotFromItems(computedRides.filter((x) => !x.isEbike));
+    if (subScope === 'ebike') return buildSnapshotFromItems(computedRides.filter((x) => x.isEbike));
+    return buildSnapshotFromItems(computedRides);
+  }
+
+  async function focusActivityAd(actId, sportHint) {
     await syncIfNeededAd();
     const targetId = String(actId || '');
     if (targetId) {
+      const inRuns = computedRuns.some((r) => String(r.activityId) === targetId);
+      const inRides = computedRides.some((r) => String(r.activityId) === targetId);
+      if (inRides && !isCyclingScope()) {
+        adPrefs.sportScope = 'cycling_all';
+      } else if (inRuns && isCyclingScope()) {
+        adPrefs.sportScope = 'running';
+      } else if (sportHint === 'cycling' && computedRides.length > 0) {
+        adPrefs.sportScope = 'cycling_all';
+      }
+      applyScopeAndRender();
       let picked = filteredRuns.find((r) => String(r.activityId) === targetId);
-      if (!picked && computedRuns.some((r) => String(r.activityId) === targetId)) {
+      if (!picked && (inRuns || inRides)) {
         adPrefs.filterScope = 'all';
         if (adUi.filterScope) adUi.filterScope.value = 'all';
+        if (adPrefs.metricMode === 'pwhr') {
+          adPrefs.metricMode = 'auto';
+          if (adUi.metricMode) adUi.metricMode.value = 'auto';
+        }
         adPrefs.selectedActivityId = targetId;
         saveAdPrefs();
-        applyScopeAndRender(computedRuns.length, computedRuns.length);
+        applyScopeAndRender();
         picked = filteredRuns.find((r) => String(r.activityId) === targetId);
       }
       if (picked) {
@@ -14648,6 +15355,10 @@ function bindEvents() {
         renderTrendChart();
         renderHistoryTable();
       }
+    } else if (sportHint === 'cycling' && computedRides.length > 0) {
+      adPrefs.sportScope = 'cycling_all';
+      saveAdPrefs();
+      applyScopeAndRender();
     }
     const card = document.getElementById('adSingleCard');
     if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -14662,6 +15373,7 @@ function bindEvents() {
     isReady: () => !adDirty && adSyncedOnce,
     getReportText: getDecouplingReportText,
     getSummarySnapshot: getAdSummarySnapshot,
+    getCyclingSummarySnapshot: getAdCyclingSummarySnapshot,
   };
 })();
   </script>
@@ -20260,6 +20972,1756 @@ function bindEvents() {
     isReady: () => !rdDirty && rdSyncedOnce,
     getReportText: getDynamicsReportText,
     getSummarySnapshot: getRdSummarySnapshot,
+  };
+})();
+  </script>
+
+  <script>
+/**
+ * CyclingAnalyticsModule — V61 單車功率曲線、踩踏力學與雙車款實證對照專項分析引擎
+ * 漸進式解鎖：精簡模式隱藏；專業模式下僅當偵測到 >= 1 筆單車／電輔車紀錄時自動解鎖顯示。
+ * 嚴格遵守科學誠實契約：
+ *   1. 一般無輔助單車 FTP 與電輔車 ANT+ 騎士自踩瓦數嚴格分離標示，絕不混算污染推重比。
+ *   2. 無功率計之一般單車自動啟用「心率五區間 ＋ 坡度速度力學 ＋ 陡坡重力位能瓦數試算［物理重力位能試算］」。
+ *   3. 隔晨純單車恢復反應統一讀取 GarminShared.computeEmpiricalRecoveryResponse 單一真相來源。
+ */
+(function initCyclingAnalyticsModule() {
+  'use strict';
+
+  const CY_PREF_KEY = 'garmin_fit_cycling_analytics_prefs_v1';
+  const DEFAULT_CY_PREFS = {
+bikeScope: 'all',       // all | regular | ebike
+cadMode: 'aggregate',   // aggregate | single
+manualFtpW: '',
+manualRiderKg: '',
+bikeMassKg: 9.5,
+selectedActivityId: '',
+  };
+
+  const MMP_DURATIONS = [
+{ sec: 5, label: '5秒' },
+{ sec: 15, label: '15秒' },
+{ sec: 30, label: '30秒' },
+{ sec: 60, label: '1分' },
+{ sec: 180, label: '3分' },
+{ sec: 300, label: '5分' },
+{ sec: 600, label: '10分' },
+{ sec: 1200, label: '20分' },
+  ];
+
+  const GRADE_BANDS = [
+{ key: 'down', label: '下坡 (< -3%)', short: '下坡', min: -99, max: -3.0 },
+{ key: 'flat', label: '平路 (-3% ~ +2%)', short: '平路', min: -3.0, max: 2.0 },
+{ key: 'gentle', label: '緩上 (+2% ~ +5%)', short: '緩上', min: 2.0, max: 5.0 },
+{ key: 'mod', label: '中陡 (+5% ~ +9%)', short: '中陡', min: 5.0, max: 9.0 },
+{ key: 'steep', label: '陡坡 (> +9%)', short: '陡坡', min: 9.0, max: 99 },
+  ];
+
+  const COGGAN_ZONES = [
+{ key: 'Z1', name: 'Z1 主動恢復 (<55%)', min: 0, max: 0.55, color: '#94a3b8' },
+{ key: 'Z2', name: 'Z2 有氧耐力 (55–75%)', min: 0.55, max: 0.75, color: '#0ea5e9' },
+{ key: 'Z3', name: 'Z3 節奏 Tempo (76–90%)', min: 0.75, max: 0.90, color: '#10b981' },
+{ key: 'Z4', name: 'Z4 乳酸閾值 (91–105%)', min: 0.90, max: 1.05, color: '#f59e0b' },
+{ key: 'Z5', name: 'Z5 最大攝氧 VO2 (106–120%)', min: 1.05, max: 1.20, color: '#f97316' },
+{ key: 'Z6', name: 'Z6 無氧衝刺 (>120%)', min: 1.20, max: 99, color: '#e11d48' },
+  ];
+
+  const HR_ZONES_SPEC = [
+{ key: 'Z1', name: 'Z1 輕鬆暖身 (<60% HRR)', min: 0, max: 0.60, color: '#94a3b8' },
+{ key: 'Z2', name: 'Z2 有氧燃脂耐力 (60–70%)', min: 0.60, max: 0.70, color: '#0ea5e9' },
+{ key: 'Z3', name: 'Z3 有氧節奏推進 (70–80%)', min: 0.70, max: 0.80, color: '#10b981' },
+{ key: 'Z4', name: 'Z4 乳酸閾值爬坡 (80–90%)', min: 0.80, max: 0.90, color: '#f59e0b' },
+{ key: 'Z5', name: 'Z5 高強度紅線 (>90%)', min: 0.90, max: 9.9, color: '#e11d48' },
+  ];
+
+  let cyPrefs = loadCyPrefs();
+  let allBikeRides = [];
+  let cachedAllSummaries = [];
+  let cyRunId = 0;
+  let cyDirty = true;
+  let cySyncedOnce = false;
+  let hasCyclingUnlocked = false;
+
+  const cyUi = {
+tabBtn: document.getElementById('cyTabCycling'),
+mobBtn: document.getElementById('mobGotoCycling'),
+countBadge: document.getElementById('cyCountBadge'),
+panel: document.getElementById('cyPanelCycling'),
+metaSummary: document.getElementById('cyMetaSummary'),
+scopeTabs: document.getElementById('cyScopeTabs'),
+inputFtpW: document.getElementById('cyInputFtpW'),
+inputRiderKg: document.getElementById('cyInputRiderKg'),
+inputBikeKg: document.getElementById('cyInputBikeKg'),
+btnSavePrefs: document.getElementById('cyBtnSavePrefs'),
+btnResetPrefs: document.getElementById('cyBtnResetPrefs'),
+noDataBanner: document.getElementById('cyNoDataBanner'),
+noDataText: document.getElementById('cyNoDataText'),
+btnGoImport: document.getElementById('cyBtnGoImport'),
+mainContent: document.getElementById('cyMainContent'),
+
+kpiFtpTitle: document.getElementById('cyKpiFtpTitle'),
+kpiFtpBadge: document.getElementById('cyKpiFtpBadge'),
+kpiFtpVal: document.getElementById('cyKpiFtpVal'),
+kpiFtpSub: document.getElementById('cyKpiFtpSub'),
+kpiMmpTitle: document.getElementById('cyKpiMmpTitle'),
+kpiMmpBadge: document.getElementById('cyKpiMmpBadge'),
+kpiMmpVal: document.getElementById('cyKpiMmpVal'),
+kpiMmpSub: document.getElementById('cyKpiMmpSub'),
+kpiCadTitle: document.getElementById('cyKpiCadTitle'),
+kpiCadBadge: document.getElementById('cyKpiCadBadge'),
+kpiCadVal: document.getElementById('cyKpiCadVal'),
+kpiCadSub: document.getElementById('cyKpiCadSub'),
+kpiEndurBadge: document.getElementById('cyKpiEndurBadge'),
+kpiEndurVal: document.getElementById('cyKpiEndurVal'),
+kpiEndurSub: document.getElementById('cyKpiEndurSub'),
+btnGotoBikeDecouple: document.getElementById('cyBtnGotoBikeDecouple'),
+
+activitySelect: document.getElementById('cyActivitySelect'),
+mmpChartTitle: document.getElementById('cyMmpChartTitle'),
+mmpChartSub: document.getElementById('cyMmpChartSub'),
+mmpLegend: document.getElementById('cyMmpLegend'),
+mmpSvgWrap: document.getElementById('cyMmpSvgWrap'),
+mmpFootNote: document.getElementById('cyMmpFootNote'),
+singleRideBadges: document.getElementById('cySingleRideBadges'),
+btnFocusRideDecouple: document.getElementById('cyBtnFocusRideDecouple'),
+singleMetricsGrid: document.getElementById('cySingleMetricsGrid'),
+singleVerdictBox: document.getElementById('cySingleVerdictBox'),
+zonesTitle: document.getElementById('cyZonesTitle'),
+zonesBasisBadge: document.getElementById('cyZonesBasisBadge'),
+zonesWrap: document.getElementById('cyZonesWrap'),
+
+cadStatusBadge: document.getElementById('cyCadStatusBadge'),
+cadModeTabs: document.getElementById('cyCadModeTabs'),
+cadAdviceBox: document.getElementById('cyCadAdviceBox'),
+cadSvgTitle: document.getElementById('cyCadSvgTitle'),
+cadGradeSvgWrap: document.getElementById('cyCadGradeSvgWrap'),
+cadGradeBody: document.getElementById('cyCadGradeBody'),
+
+dualBikeCard: document.getElementById('cyDualBikeCard'),
+dualBadge: document.getElementById('cyDualBadge'),
+dualVerdictBox: document.getElementById('cyDualVerdictBox'),
+dualCompareBody: document.getElementById('cyDualCompareBody'),
+
+historyCount: document.getElementById('cyHistoryCount'),
+historyBody: document.getElementById('cyHistoryBody'),
+  };
+
+  function loadCyPrefs() {
+try {
+  const raw = localStorage.getItem(CY_PREF_KEY);
+  if (!raw) return Object.assign({}, DEFAULT_CY_PREFS);
+  return Object.assign({}, DEFAULT_CY_PREFS, JSON.parse(raw));
+} catch (e) {
+  return Object.assign({}, DEFAULT_CY_PREFS);
+}
+  }
+
+  function saveCyPrefs() {
+try {
+  localStorage.setItem(CY_PREF_KEY, JSON.stringify(cyPrefs));
+} catch (e) {
+}
+  }
+
+  function esc(str) {
+if (typeof escapeHtml === 'function') return escapeHtml(str);
+return String(str == null ? '' : str)
+  .replace(/&/g, '&amp;')
+  .replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;');
+  }
+
+  function fmtDurHms(sec) {
+if (typeof formatHms === 'function') return formatHms(sec);
+if (!Number.isFinite(sec) || sec <= 0) return '--';
+const s = Math.round(sec);
+const h = Math.floor(s / 3600);
+const m = Math.floor((s % 3600) / 60);
+const r = s % 60;
+return h > 0 ? `${h}:${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}` : `${m}:${String(r).padStart(2, '0')}`;
+  }
+
+  function isCyclingSummary(row) {
+if (!row) return false;
+if (window.GarminShared && typeof window.GarminShared.classifySport === 'function') {
+  return window.GarminShared.classifySport(row) === 'cycling';
+}
+const raw = `${row.sport || ''} ${row.sub_sport || ''} ${row.sport_profile_name || ''}`.toLowerCase();
+return /cycling|cycl|bike|biking|騎|單車|自行車/.test(raw);
+  }
+
+  function isEbikeSummary(row) {
+if (!row) return false;
+if (window.GarminShared && typeof window.GarminShared.isEbikeActivity === 'function') {
+  return window.GarminShared.isEbikeActivity(row);
+}
+const raw = `${row.sport || ''} ${row.sub_sport || ''} ${row.sport_profile_name || ''}`.toLowerCase();
+return /e_bike|ebike|e-bike|電動自行車|電輔/.test(raw);
+  }
+
+  function updateUnlockVisibility(summaries) {
+const list = Array.isArray(summaries) ? summaries : cachedAllSummaries;
+const bikeCnt = Array.isArray(list) ? list.filter(isCyclingSummary).length : 0;
+hasCyclingUnlocked = bikeCnt > 0;
+if (cyUi.tabBtn) cyUi.tabBtn.classList.toggle('hidden', !hasCyclingUnlocked);
+if (cyUi.mobBtn) cyUi.mobBtn.classList.toggle('hidden', !hasCyclingUnlocked);
+if (cyUi.countBadge) cyUi.countBadge.textContent = `${bikeCnt} 筆`;
+return hasCyclingUnlocked;
+  }
+
+  function computeNormalizedPower30s(movingPowerArr) {
+if (!Array.isArray(movingPowerArr) || movingPowerArr.length === 0) return null;
+const clean = movingPowerArr.map((v) => (Number.isFinite(v) && v >= 0 ? v : 0));
+const avgP = clean.reduce((s, v) => s + v, 0) / clean.length;
+if (clean.length < 30) {
+  return { np: avgP, avgP, vi: avgP > 0 ? 1.0 : null };
+}
+let winSum = 0;
+for (let i = 0; i < 30; i++) winSum += clean[i];
+let sum4 = Math.pow(winSum / 30, 4);
+let cnt4 = 1;
+for (let i = 30; i < clean.length; i++) {
+  winSum += clean[i] - clean[i - 30];
+  const r30 = winSum / 30;
+  sum4 += r30 * r30 * r30 * r30;
+  cnt4++;
+}
+const rawNp = Math.pow(sum4 / cnt4, 0.25);
+const np = Math.max(avgP, rawNp); // 防止浮點誤差低於均瓦
+return {
+  np,
+  avgP,
+  vi: avgP > 0 ? np / avgP : null,
+};
+  }
+
+  function computeMmpFromPower1Hz(contigPowerArr) {
+const res = {};
+if (!Array.isArray(contigPowerArr) || contigPowerArr.length < 5) return res;
+const n = contigPowerArr.length;
+const pref = new Float64Array(n + 1);
+for (let i = 0; i < n; i++) {
+  const v = Number.isFinite(contigPowerArr[i]) && contigPowerArr[i] >= 0 ? contigPowerArr[i] : 0;
+  pref[i + 1] = pref[i] + v;
+}
+for (let d = 0; d < MMP_DURATIONS.length; d++) {
+  const w = MMP_DURATIONS[d].sec;
+  if (n < w) {
+    res[w] = null;
+    continue;
+  }
+  let best = 0;
+  for (let i = 0; i <= n - w; i++) {
+    const avg = (pref[i + w] - pref[i]) / w;
+    if (avg > best) best = avg;
+  }
+  res[w] = best > 0 ? best : null;
+}
+return res;
+  }
+
+  function resolvePhysioProfile(allSummaries) {
+let ftpW = null;
+let ftpSource = '未設定';
+let ftpHistory = [];
+
+const manualFtp = parseFloat(cyPrefs.manualFtpW);
+if (window.GarminHealth && typeof window.GarminHealth.getFtpList === 'function') {
+  ftpHistory = window.GarminHealth.getFtpList() || [];
+}
+if (Number.isFinite(manualFtp) && manualFtp >= 50 && manualFtp <= 550) {
+  ftpW = manualFtp;
+  ftpSource = '手動設定';
+} else if (window.GarminHealth && typeof window.GarminHealth.getLatestFtp === 'function') {
+  const rec = window.GarminHealth.getLatestFtp();
+  const fw = rec ? parseFloat(rec.cycling_ftp_w ?? rec.ftp_w ?? rec.ftp ?? rec.value) : NaN;
+  if (Number.isFinite(fw) && fw >= 50) {
+    ftpW = fw;
+    ftpSource = `Garmin 同步 (${rec.date || '最新'})`;
+  }
+}
+
+let riderKg = 65.0;
+let weightSource = '預設 65kg';
+const manualKg = parseFloat(cyPrefs.manualRiderKg);
+if (Number.isFinite(manualKg) && manualKg >= 30 && manualKg <= 180) {
+  riderKg = manualKg;
+  weightSource = '手動設定';
+} else if (window.GarminHealth && typeof window.GarminHealth.getLatestWeight === 'function') {
+  const wRec = window.GarminHealth.getLatestWeight();
+  if (wRec && Number.isFinite(wRec.weight_kg)) {
+    riderKg = wRec.weight_kg;
+    weightSource = `健康紀錄 (${wRec.date || '最新'})`;
+  }
+}
+
+const bikeKg = Number.isFinite(Number(cyPrefs.bikeMassKg)) && Number(cyPrefs.bikeMassKg) >= 5
+  ? Number(cyPrefs.bikeMassKg)
+  : 9.5;
+
+let restHr = 56;
+if (window.GarminHealth && typeof window.GarminHealth.getRestingHrSummary === 'function') {
+  const rs = window.GarminHealth.getRestingHrSummary();
+  if (rs && Number.isFinite(rs.median28d)) restHr = rs.median28d;
+}
+let maxHr = 185;
+if (Array.isArray(allSummaries)) {
+  for (let i = 0; i < allSummaries.length; i++) {
+    const mh = parseFloat(allSummaries[i].max_hr_bpm);
+    if (Number.isFinite(mh) && mh > maxHr && mh <= 220) maxHr = mh;
+  }
+}
+
+return { ftpW, ftpSource, ftpHistory, riderKg, weightSource, bikeKg, restHr, maxHr };
+  }
+
+  function percentileOf(arr, p) {
+if (!arr || arr.length === 0) return null;
+const s = [...arr].sort((a, b) => a - b);
+const idx = Math.min(s.length - 1, Math.max(0, Math.floor((s.length - 1) * p)));
+return s[idx];
+  }
+
+  function analyzeSingleRide(summary, detailRows, physio) {
+const isEbike = isEbikeSummary(summary);
+const rawTag = `${summary.sport || ''} ${summary.sub_sport || ''} ${summary.sport_profile_name || ''}`.toLowerCase();
+const sumDistKm = parseFloat(summary.distance_km);
+const sumAscM = parseFloat(summary.total_ascent_m);
+const sumTimerSec = parseFloat(summary.timer_time_sec) || parseFloat(summary.elapsed_time_sec) || 0;
+const sumAvgHr = parseFloat(summary.avg_hr_bpm);
+const sumMaxHr = parseFloat(summary.max_hr_bpm);
+const sumAvgPwr = parseFloat(summary.avg_power_w);
+const sumNpPwr = parseFloat(summary.normalized_power_w);
+const sumAvgCad = parseFloat(summary.avg_cadence);
+
+const hasDetails = Array.isArray(detailRows) && detailRows.length >= 30;
+const isIndoor = /indoor|virtual|trainer|室內|訓練台/.test(rawTag) ||
+  ((!Number.isFinite(sumDistKm) || sumDistKm < 0.2) && (!hasDetails || detailRows.some((r) => parseFloat(r.cadence) >= 25 || parseFloat(r.power_w) >= 15)));
+
+const totalMassKg = (physio.riderKg || 65) + (physio.bikeKg || 9.5);
+const hrrSpan = Math.max(45, physio.maxHr - physio.restHr);
+
+const bandAcc = GRADE_BANDS.map((b) => ({
+  spec: b,
+  sec: 0,
+  spdSum: 0, spdSec: 0,
+  vamSum: 0, vamSec: 0,
+  cadList: [],
+  grindSec: 0, sweetSec: 0, highCadSec: 0, pedalSec: 0,
+  coastSec: 0,
+  pwrSum: 0, pwrSec: 0,
+  gravPwrSum: 0, gravPwrSec: 0,
+  hrSum: 0, hrSec: 0,
+}));
+
+const hrZoneSec = [0, 0, 0, 0, 0];
+let hrTotalValidSec = 0;
+let movingSec = 0;
+let coastingSec = 0;
+let activePedalSec = 0;
+let climbGrindSec = 0;
+let climbPedalSec = 0;
+let flatSweetSec = 0;
+let flatPedalSec = 0;
+const activeCadList = [];
+const movingPower1Hz = [];
+const contigPower1Hz = [];
+let activePwrSum = 0;
+let activePwrSec = 0;
+let gravClimbPwrSum = 0;
+let gravClimbSec = 0;
+let maxClimbGravPwr5m = null;
+const gravStream1Hz = [];
+let trimpScore = 0;
+
+if (hasDetails) {
+  const pts = [];
+  let pwrValidCnt = 0;
+  let cadValidCnt = 0;
+  for (let i = 0; i < detailRows.length; i++) {
+    const r = detailRows[i];
+    const el = parseFloat(r.elapsed_sec);
+    const distM = parseFloat(r.distance_m);
+    const spd = parseFloat(r.speed_kmh);
+    const hr = parseFloat(r.heart_rate_bpm);
+    const pwr = parseFloat(r.power_w);
+    const cad = parseFloat(r.cadence);
+    const alt = parseFloat(r.altitude_m);
+
+    const vPwr = Number.isFinite(pwr) && pwr >= 0 && pwr < 2200 ? pwr : null;
+    const vCad = Number.isFinite(cad) && cad >= 0 && cad <= 240 ? cad : null;
+    if (vPwr !== null && vPwr >= 10) pwrValidCnt++;
+    if (vCad !== null && vCad >= 25) cadValidCnt++;
+
+    pts.push({
+      elapsed: Number.isFinite(el) ? el : i,
+      distM: Number.isFinite(distM) ? distM : null,
+      spd: Number.isFinite(spd) && spd >= 0 && spd <= 95 ? spd : null,
+      hr: Number.isFinite(hr) && hr >= 45 && hr <= 225 ? hr : null,
+      pwr: vPwr,
+      cad: vCad,
+      alt: Number.isFinite(alt) ? alt : null,
+      smAlt: null,
+      gradePct: 0,
+      dt: 1,
+    });
+  }
+  pts.sort((a, b) => a.elapsed - b.elapsed);
+  const n = pts.length;
+  const hasPwrStream = pwrValidCnt >= 25;
+  const hasCadStream = cadValidCnt >= 25;
+
+  for (let i = 0; i < n; i++) {
+    if (i > 0) {
+      const d = pts[i].elapsed - pts[i - 1].elapsed;
+      pts[i].dt = d > 0 && d <= 8 ? d : 1;
+    }
+    let sA = 0, cA = 0;
+    for (let k = Math.max(0, i - 3); k <= Math.min(n - 1, i + 3); k++) {
+      if (pts[k].alt !== null) { sA += pts[k].alt; cA++; }
+    }
+    pts[i].smAlt = cA > 0 ? sA / cA : null;
+  }
+
+  for (let i = 0; i < n; i++) {
+    const p = pts[i];
+    const lo = Math.max(0, i - 7);
+    const hi = Math.min(n - 1, i + 7);
+    if (pts[lo].smAlt !== null && pts[hi].smAlt !== null && pts[lo].distM !== null && pts[hi].distM !== null) {
+      const dd = pts[hi].distM - pts[lo].distM;
+      if (dd >= 15) {
+        p.gradePct = Math.max(-25, Math.min(25, ((pts[hi].smAlt - pts[lo].smAlt) / dd) * 100));
+      }
+    }
+  }
+
+  for (let i = 0; i < n; i++) {
+    const p = pts[i];
+    const dt = p.dt || 1;
+    const isStop = isIndoor
+      ? ((p.cad === null || p.cad < 20) && (p.pwr === null || p.pwr < 10) && (p.spd === null || p.spd < 2.0))
+      : (p.spd !== null ? p.spd < 3.5 : false);
+
+    if (hasPwrStream) {
+      const secSteps = Math.min(5, Math.max(1, Math.round(dt)));
+      const pwVal = isStop ? 0 : (p.pwr !== null ? p.pwr : 0);
+      for (let s = 0; s < secSteps; s++) contigPower1Hz.push(pwVal);
+    }
+
+    if (isStop) continue;
+    movingSec += dt;
+
+    if (hasPwrStream) {
+      const secSteps = Math.min(5, Math.max(1, Math.round(dt)));
+      const pwVal = p.pwr !== null ? p.pwr : 0;
+      for (let s = 0; s < secSteps; s++) movingPower1Hz.push(pwVal);
+    }
+
+    const isCoast = hasPwrStream
+      ? ((p.pwr !== null && p.pwr < 12) || (p.cad !== null && p.cad < 25))
+      : hasCadStream
+        ? (p.cad !== null && p.cad < 25)
+        : (!isIndoor && p.gradePct < -2.0);
+
+    if (isCoast) coastingSec += dt;
+    else activePedalSec += dt;
+
+    if (p.hr !== null) {
+      hrTotalValidSec += dt;
+      const hrr = Math.max(0, (p.hr - physio.restHr) / hrrSpan);
+      trimpScore += (dt / 60) * hrr * 0.64 * Math.exp(1.92 * hrr);
+      for (let z = 0; z < HR_ZONES_SPEC.length; z++) {
+        if (hrr < HR_ZONES_SPEC[z].max || z === HR_ZONES_SPEC.length - 1) {
+          hrZoneSec[z] += dt;
+          break;
+        }
+      }
+    }
+
+    let bIdx = 1;
+    for (let b = 0; b < GRADE_BANDS.length; b++) {
+      if (p.gradePct >= GRADE_BANDS[b].min && p.gradePct < GRADE_BANDS[b].max) {
+        bIdx = b;
+        break;
+      }
+    }
+    const ba = bandAcc[bIdx];
+    ba.sec += dt;
+    if (p.spd !== null && p.spd >= 3.5) {
+      ba.spdSum += p.spd * dt;
+      ba.spdSec += dt;
+      if (p.gradePct >= 2.0) {
+        const vamMh = p.spd * 1000 * (p.gradePct / 100);
+        ba.vamSum += vamMh * dt;
+        ba.vamSec += dt;
+      }
+    }
+    if (p.hr !== null) {
+      ba.hrSum += p.hr * dt;
+      ba.hrSec += dt;
+    }
+    if (isCoast) {
+      ba.coastSec += dt;
+    }
+    if (p.pwr !== null && p.pwr >= 12) {
+      ba.pwrSum += p.pwr * dt;
+      ba.pwrSec += dt;
+      activePwrSum += p.pwr * dt;
+      activePwrSec += dt;
+    }
+
+    if (!isEbike && !hasPwrStream && p.gradePct >= 4.0 && p.spd !== null && p.spd >= 4.0) {
+      const vamMh = p.spd * 1000 * (p.gradePct / 100);
+      const wGrav = totalMassKg * 9.80665 * (vamMh / 3600);
+      if (wGrav > 20 && wGrav < 900) {
+        gravClimbPwrSum += wGrav * dt;
+        gravClimbSec += dt;
+        ba.gravPwrSum += wGrav * dt;
+        ba.gravPwrSec += dt;
+        gravStream1Hz.push(wGrav);
+      } else {
+        gravStream1Hz.push(0);
+      }
+    } else if (!isEbike && !hasPwrStream) {
+      gravStream1Hz.push(0);
+    }
+
+    if (p.cad !== null && p.cad >= 25 && !isCoast) {
+      activeCadList.push(p.cad);
+      ba.cadList.push(p.cad);
+      ba.pedalSec += dt;
+      if (p.cad < 65) ba.grindSec += dt;
+      if (p.cad >= 75 && p.cad <= 92) ba.sweetSec += dt;
+      if (p.cad > 100) ba.highCadSec += dt;
+
+      if (p.gradePct >= 3.0) {
+        climbPedalSec += dt;
+        if (p.cad < 65) climbGrindSec += dt;
+      } else if (p.gradePct >= -2.5 && p.gradePct <= 2.5) {
+        flatPedalSec += dt;
+        if (p.cad >= 75 && p.cad <= 92) flatSweetSec += dt;
+      }
+    }
+  }
+
+  if (!isEbike && !hasPwrStream && gravStream1Hz.length >= 180) {
+    const gmmp = computeMmpFromPower1Hz(gravStream1Hz);
+    maxClimbGravPwr5m = gmmp[300] || gmmp[180] || null;
+  }
+}
+
+const hasPower = movingPower1Hz.length >= 30 || (Number.isFinite(sumAvgPwr) && sumAvgPwr > 5);
+const npCalc = movingPower1Hz.length >= 30 ? computeNormalizedPower30s(movingPower1Hz) : null;
+const avgPowerMovingW = npCalc ? npCalc.avgP : (Number.isFinite(sumAvgPwr) && sumAvgPwr > 0 ? sumAvgPwr : null);
+const activePedalPowerW = activePwrSec > 0 ? activePwrSum / activePwrSec : avgPowerMovingW;
+const npW = npCalc
+  ? npCalc.np
+  : (Number.isFinite(sumNpPwr) && sumNpPwr > 0 ? Math.max(sumNpPwr, avgPowerMovingW || 0) : avgPowerMovingW);
+const vi = npW > 0 && avgPowerMovingW > 0 ? Math.max(1.0, npW / avgPowerMovingW) : null;
+const mmp = contigPower1Hz.length >= 5 ? computeMmpFromPower1Hz(contigPower1Hz) : {};
+
+const hasCadence = activeCadList.length >= 20 || (Number.isFinite(sumAvgCad) && sumAvgCad >= 20);
+const medianCad = activeCadList.length >= 10
+  ? percentileOf(activeCadList, 0.5)
+  : (Number.isFinite(sumAvgCad) && sumAvgCad > 0 ? sumAvgCad : null);
+
+const effDurSec = movingSec > 0 ? movingSec : sumTimerSec;
+const avgSpdKmh = Number.isFinite(parseFloat(summary.avg_speed_kmh)) && parseFloat(summary.avg_speed_kmh) > 0
+  ? parseFloat(summary.avg_speed_kmh)
+  : (Number.isFinite(sumDistKm) && effDurSec > 60 ? (sumDistKm / (effDurSec / 3600)) : null);
+
+if (trimpScore === 0 && Number.isFinite(sumAvgHr) && sumAvgHr > physio.restHr && effDurSec > 60) {
+  const hrr = Math.max(0, (sumAvgHr - physio.restHr) / hrrSpan);
+  trimpScore = (effDurSec / 60) * hrr * 0.64 * Math.exp(1.92 * hrr);
+}
+
+const coastingPct = movingSec > 0 ? (coastingSec / movingSec) * 100 : 0;
+const climbGrindPct = climbPedalSec >= 20 ? (climbGrindSec / climbPedalSec) * 100 : null;
+const overallGrindPct = activeCadList.length >= 20
+  ? (activeCadList.filter((c) => c < 65).length / activeCadList.length) * 100
+  : null;
+const flatSweetPct = flatPedalSec >= 20 ? (flatSweetSec / flatPedalSec) * 100 : null;
+const avgClimbGravW = gravClimbSec >= 45 ? gravClimbPwrSum / gravClimbSec : null;
+
+const hrZonePcts = hrTotalValidSec > 0
+  ? hrZoneSec.map((s) => (s / hrTotalValidSec) * 100)
+  : null;
+const z1z2HrPct = hrZonePcts ? hrZonePcts[0] + hrZonePcts[1] : null;
+
+const gradeStats = bandAcc.map((ba) => ({
+  key: ba.spec.key,
+  label: ba.spec.label,
+  short: ba.spec.short,
+  sec: ba.sec,
+  sharePct: movingSec > 0 ? (ba.sec / movingSec) * 100 : 0,
+  avgSpdKmh: ba.spdSec > 0 ? ba.spdSum / ba.spdSec : null,
+  avgVamMh: ba.vamSec >= 15 ? ba.vamSum / ba.vamSec : null,
+  medCad: ba.cadList.length >= 8 ? percentileOf(ba.cadList, 0.5) : null,
+  grindPct: ba.pedalSec >= 10 ? (ba.grindSec / ba.pedalSec) * 100 : null,
+  sweetPct: ba.pedalSec >= 10 ? (ba.sweetSec / ba.pedalSec) * 100 : null,
+  coastPct: ba.sec >= 10 ? (ba.coastSec / ba.sec) * 100 : null,
+  avgPwrW: ba.pwrSec >= 8 ? ba.pwrSum / ba.pwrSec : null,
+  avgGravW: ba.gravPwrSec >= 15 ? ba.gravPwrSum / ba.gravPwrSec : null,
+  avgHr: ba.hrSec >= 8 ? ba.hrSum / ba.hrSec : null,
+}));
+
+return {
+  activityId: String(summary.activity_id || ''),
+  date: summary.date_local || String(summary.start_time_local || '').slice(0, 10),
+  startTime: summary.start_time_local || '',
+  isEbike,
+  isIndoor,
+  distKm: Number.isFinite(sumDistKm) ? sumDistKm : 0,
+  ascentM: Number.isFinite(sumAscM) ? sumAscM : 0,
+  movingSec: effDurSec,
+  avgSpdKmh,
+  avgHr: Number.isFinite(sumAvgHr) ? sumAvgHr : null,
+  maxHr: Number.isFinite(sumMaxHr) ? sumMaxHr : null,
+  hasPower,
+  hasCadence,
+  avgPowerMovingW,
+  activePedalPowerW,
+  npW,
+  vi,
+  mmp,
+  movingPower1Hz,
+  avgClimbGravW,
+  maxClimbGravPwr5m,
+  gravClimbSec,
+  medianCad,
+  coastingPct,
+  climbGrindPct,
+  overallGrindPct,
+  flatSweetPct,
+  trimpScore,
+  trimpPerHr: effDurSec >= 600 ? trimpScore / (effDurSec / 3600) : null,
+  hrZonePcts,
+  z1z2HrPct,
+  gradeStats,
+  bandRaw: bandAcc,
+};
+  }
+
+  function computeCogganZonePcts(movingPower1Hz, refFtpW) {
+if (!Array.isArray(movingPower1Hz) || movingPower1Hz.length < 30 || !(refFtpW > 20)) return null;
+const sec = new Array(COGGAN_ZONES.length).fill(0);
+let tot = 0;
+for (let i = 0; i < movingPower1Hz.length; i++) {
+  const p = movingPower1Hz[i];
+  if (!Number.isFinite(p) || p < 0) continue;
+  tot++;
+  const ratio = p / refFtpW;
+  for (let z = 0; z < COGGAN_ZONES.length; z++) {
+    if (ratio < COGGAN_ZONES[z].max || z === COGGAN_ZONES.length - 1) {
+      sec[z]++;
+      break;
+    }
+  }
+}
+return tot > 0 ? sec.map((s) => (s / tot) * 100) : null;
+  }
+
+  async function getSummariesList() {
+if (typeof state !== 'undefined' && Array.isArray(state.summaries) && state.summaries.length > 0) {
+  return state.summaries;
+}
+if (typeof dbGetAllSummaries === 'function') {
+  try {
+    const rows = await dbGetAllSummaries();
+    if (Array.isArray(rows)) return rows;
+  } catch (e) {
+  }
+}
+return [];
+  }
+
+  async function getDetailCached(actId, expectedCnt) {
+if (typeof getSharedActivityDetail === 'function') {
+  return getSharedActivityDetail(actId, expectedCnt);
+}
+if (typeof dbGetActivityDetail === 'function') {
+  try {
+    const rows = await dbGetActivityDetail(actId);
+    return Array.isArray(rows) ? rows : [];
+  } catch (e) {
+    return [];
+  }
+}
+return [];
+  }
+
+  async function syncCyclingData(providedSummaries) {
+const myId = ++cyRunId;
+const maybeYield = typeof createYielder === 'function' ? createYielder(14) : async () => {};
+const showProg = typeof setGlobalAsyncProgress === 'function';
+try {
+  const summaries = Array.isArray(providedSummaries) ? providedSummaries : await getSummariesList();
+  if (myId !== cyRunId) return;
+  cachedAllSummaries = summaries;
+  updateUnlockVisibility(summaries);
+
+  const bikeSummaries = summaries.filter(isCyclingSummary);
+  const total = bikeSummaries.length;
+
+  if (showProg && total >= 3) {
+    setGlobalAsyncProgress('cycling', true, `分批計算「單車專項」：0 / ${total} 筆`, 5);
+    await maybeYield(true);
+    if (myId !== cyRunId) return;
+  }
+
+  const physio = resolvePhysioProfile(summaries);
+  const rides = [];
+
+  for (let i = 0; i < total; i++) {
+    const s = bikeSummaries[i];
+    const actId = String(s.activity_id || '');
+    if (!actId) continue;
+    const storedCnt = typeof state !== 'undefined' && state.detailCountMap && state.detailCountMap.has(actId)
+      ? state.detailCountMap.get(actId)
+      : Number(s.record_count || 0);
+    const detailRows = storedCnt === 0 ? [] : await getDetailCached(actId, storedCnt);
+    if (myId !== cyRunId) return;
+
+    rides.push(analyzeSingleRide(s, detailRows, physio));
+
+    if (showProg && total >= 3 && (i % 4 === 0 || i === total - 1)) {
+      const pct = Math.round(((i + 1) / total) * 90) + 5;
+      setGlobalAsyncProgress('cycling', true, `分批計算「單車專項」：${i + 1} / ${total} 筆`, pct);
+    }
+    await maybeYield(i % 4 === 3);
+    if (myId !== cyRunId) return;
+  }
+
+  rides.sort((a, b) => (a.startTime < b.startTime ? 1 : a.startTime > b.startTime ? -1 : 0));
+  allBikeRides = rides;
+
+  const scoped = getScopedRides();
+  if (scoped.length === 0 && allBikeRides.length > 0) {
+    cyPrefs.bikeScope = 'all';
+    saveCyPrefs();
+  }
+
+  renderAll(physio);
+  cyDirty = false;
+  cySyncedOnce = true;
+} finally {
+  if (myId === cyRunId && showProg) {
+    setGlobalAsyncProgress('cycling', false);
+  }
+}
+  }
+
+  function getScopedRides() {
+if (cyPrefs.bikeScope === 'regular') return allBikeRides.filter((r) => !r.isEbike);
+if (cyPrefs.bikeScope === 'ebike') return allBikeRides.filter((r) => r.isEbike);
+return allBikeRides;
+  }
+
+  function computeEbikeRefW() {
+const ebNps = allBikeRides.filter((r) => r.isEbike && Number.isFinite(r.npW) && r.npW > 10).map((r) => r.npW);
+const p95 = percentileOf(ebNps, 0.92);
+return p95 && p95 >= 25 ? Math.round(p95) : 65;
+  }
+
+  function renderScopeTabs() {
+if (!cyUi.scopeTabs) return;
+const regCnt = allBikeRides.filter((r) => !r.isEbike).length;
+const ebCnt = allBikeRides.filter((r) => r.isEbike).length;
+const btns = cyUi.scopeTabs.querySelectorAll('button[data-cy-scope]');
+btns.forEach((b) => {
+  const sc = b.getAttribute('data-cy-scope');
+  const active = cyPrefs.bikeScope === sc;
+  if (sc === 'all') b.textContent = `🚴 全部騎乘 (${allBikeRides.length})`;
+  if (sc === 'regular') b.textContent = `🚲 一般單車 (${regCnt})`;
+  if (sc === 'ebike') b.textContent = `⚡ 電輔單車 (${ebCnt})`;
+  b.className = `px-2.5 py-1 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+    active ? 'bg-brand-600 text-white border-brand-600 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+  }`;
+});
+  }
+
+  function renderAll(providedPhysio) {
+const physio = providedPhysio || resolvePhysioProfile(cachedAllSummaries);
+renderScopeTabs();
+
+if (cyUi.inputFtpW && document.activeElement !== cyUi.inputFtpW) {
+  cyUi.inputFtpW.value = cyPrefs.manualFtpW || '';
+  if (physio.ftpW) cyUi.inputFtpW.placeholder = `自動同步：${Math.round(physio.ftpW)} W`;
+}
+if (cyUi.inputRiderKg && document.activeElement !== cyUi.inputRiderKg) {
+  cyUi.inputRiderKg.value = cyPrefs.manualRiderKg || '';
+  cyUi.inputRiderKg.placeholder = `自動同步：${physio.riderKg.toFixed(1)} kg`;
+}
+if (cyUi.inputBikeKg && document.activeElement !== cyUi.inputBikeKg) {
+  cyUi.inputBikeKg.value = String(physio.bikeKg);
+}
+
+const rides = getScopedRides();
+const hasAny = rides.length > 0;
+if (cyUi.noDataBanner) cyUi.noDataBanner.classList.toggle('hidden', hasAny);
+if (cyUi.mainContent) cyUi.mainContent.classList.toggle('hidden', !hasAny);
+
+const regCnt = allBikeRides.filter((r) => !r.isEbike).length;
+const ebCnt = allBikeRides.filter((r) => r.isEbike).length;
+const ftpTxt = physio.ftpW
+  ? `一般單車 FTP ${Math.round(physio.ftpW)} W (${(physio.ftpW / physio.riderKg).toFixed(2)} W/kg · ${physio.ftpSource})`
+  : '尚未同步 FTP（將以 20m 峰值 ×0.95 或爬坡重力模型輔助）';
+if (cyUi.metaSummary) {
+  cyUi.metaSummary.textContent = `${ftpTxt} ｜ 體重 ${physio.riderKg.toFixed(1)} kg ｜ 總計 ${allBikeRides.length} 場（一般車 ${regCnt} · 電輔車 ${ebCnt}）`;
+}
+
+if (!hasAny) {
+  if (cyUi.noDataText) {
+    cyUi.noDataText.textContent = allBikeRides.length > 0
+      ? '目前所選車款分類尚無紀錄，請點擊上方「車款視角」切換檢視。'
+      : '匯入包含單車或電輔單車的 Garmin FIT / ZIP 檔案後，此處將自動解鎖完整功率曲線與踩踏力學診斷。';
+  }
+  return;
+}
+
+const ebikeRefW = computeEbikeRefW();
+renderKpis(rides, physio, ebikeRefW);
+populateSelectAndRenderSingle(rides, physio, ebikeRefW);
+renderCadenceMatrix(rides);
+renderDualBikeComparison(physio);
+renderHistoryTable(rides, physio, ebikeRefW);
+  }
+
+  function renderKpis(rides, physio, ebikeRefW) {
+const scope = cyPrefs.bikeScope;
+const regPowerRides = allBikeRides.filter((r) => !r.isEbike && r.hasPower);
+let bestReg20m = null;
+regPowerRides.forEach((r) => {
+  if (r.mmp[1200] && (!bestReg20m || r.mmp[1200] > bestReg20m)) bestReg20m = r.mmp[1200];
+});
+
+if (scope === 'ebike') {
+  cyUi.kpiFtpTitle.textContent = '電輔自踩個人 P95 基準';
+  cyUi.kpiFtpVal.textContent = `${ebikeRefW} W`;
+  cyUi.kpiFtpBadge.textContent = '騎士自踩瓦數';
+  cyUi.kpiFtpBadge.className = 'inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold border bg-violet-50 text-violet-700 border-violet-200';
+  cyUi.kpiFtpSub.textContent = physio.ftpW
+    ? `獨立於無輔助單車 FTP ${Math.round(physio.ftpW)} W（不混算）`
+    : '依電輔騎乘 NP 第 92 百分位建立自踩強度帶';
+} else {
+  cyUi.kpiFtpTitle.textContent = '一般單車閾值功率 (FTP)';
+  const effFtp = physio.ftpW || (bestReg20m && bestReg20m >= 65 ? bestReg20m * 0.95 : null);
+  if (effFtp) {
+    const wkg = effFtp / physio.riderKg;
+    cyUi.kpiFtpVal.textContent = `${Math.round(effFtp)} W · ${wkg.toFixed(2)} W/kg`;
+    cyUi.kpiFtpBadge.textContent = physio.ftpW ? 'Garmin 同步' : '20m×0.95 推估';
+    cyUi.kpiFtpBadge.className = 'inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-50 text-emerald-700 border-emerald-200';
+    if (physio.ftpHistory && physio.ftpHistory.length >= 2) {
+      const oldest = physio.ftpHistory[physio.ftpHistory.length - 1];
+      const newest = physio.ftpHistory[0];
+      const oW = parseFloat(oldest.cycling_ftp_w ?? oldest.ftp_w ?? oldest.ftp);
+      const nW = parseFloat(newest.cycling_ftp_w ?? newest.ftp_w ?? newest.ftp);
+      cyUi.kpiFtpSub.textContent = Number.isFinite(oW) && Number.isFinite(nW)
+        ? `FTP 演進：${Math.round(oW)} W (${oldest.date}) → ${Math.round(nW)} W`
+        : `${physio.ftpSource} · 體重 ${physio.riderKg.toFixed(1)} kg`;
+    } else {
+      cyUi.kpiFtpSub.textContent = `${physio.ftpSource} · 體重 ${physio.riderKg.toFixed(1)} kg`;
+    }
+  } else {
+    cyUi.kpiFtpVal.textContent = '未設定 FTP';
+    cyUi.kpiFtpBadge.textContent = '可手動輸入';
+    cyUi.kpiFtpBadge.className = 'inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold border bg-slate-100 text-slate-600 border-slate-200';
+    cyUi.kpiFtpSub.textContent = '點右上角「FTP / 車重設定」可自訂閾值瓦數';
+  }
+}
+
+const pwrRides = rides.filter((r) => r.hasPower && (r.isEbike || (r.npW && r.npW >= 55) || (r.mmp[300] && r.mmp[300] >= 60)));
+if (pwrRides.length >= Math.max(1, Math.ceil(rides.length * 0.2))) {
+  let best5m = null, best20m = null;
+  pwrRides.forEach((r) => {
+    if (r.mmp[300] && (!best5m || r.mmp[300] > best5m)) best5m = r.mmp[300];
+    if (r.mmp[1200] && (!best20m || r.mmp[1200] > best20m)) best20m = r.mmp[1200];
+  });
+  const allEbike = pwrRides.every((r) => r.isEbike);
+  cyUi.kpiMmpTitle.textContent = allEbike ? '電輔自踩峰值 (5m / 20m)' : '代表峰值瓦數 (5m / 20m)';
+  cyUi.kpiMmpVal.textContent = `${best5m ? Math.round(best5m) + 'W' : '--'} / ${best20m ? Math.round(best20m) + 'W' : '--'}`;
+  cyUi.kpiMmpBadge.textContent = allEbike ? `電輔實測 ${pwrRides.length} 場` : `功率實測 ${pwrRides.length} 場`;
+  cyUi.kpiMmpBadge.className = 'inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold border bg-sky-50 text-sky-700 border-sky-200';
+  cyUi.kpiMmpSub.textContent = best20m
+    ? `20m×0.95 = ${Math.round(best20m * 0.95)} W（${(best20m * 0.95 / physio.riderKg).toFixed(2)} W/kg）`
+    : '活動未滿 20 分鐘，顯示 5 分鐘最高平均瓦數';
+} else {
+  const gravRides = rides.filter((r) => Number.isFinite(r.avgClimbGravW));
+  const bestGrav = gravRides.length > 0 ? Math.max(...gravRides.map((r) => r.maxClimbGravPwr5m || r.avgClimbGravW)) : null;
+  cyUi.kpiMmpTitle.textContent = '爬坡重力位能瓦數（無功率計）';
+  cyUi.kpiMmpVal.textContent = bestGrav ? `≈ ${Math.round(bestGrav)} W` : '--';
+  cyUi.kpiMmpBadge.textContent = '物理重力位能試算';
+  cyUi.kpiMmpBadge.className = 'inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold border bg-amber-50 text-amber-800 border-amber-200';
+  cyUi.kpiMmpSub.textContent = bestGrav
+    ? `依 ≥4% 爬坡 VAM × 總重 ${(physio.riderKg + physio.bikeKg).toFixed(1)}kg 估算最低克服重力功`
+    : '此車款未配功率計，平路段改由心率五區間評估';
+}
+
+const cadRides = rides.filter((r) => Number.isFinite(r.medianCad));
+if (cadRides.length > 0) {
+  const avgMedCad = cadRides.reduce((s, r) => s + r.medianCad, 0) / cadRides.length;
+  const climbGrindRides = cadRides.filter((r) => Number.isFinite(r.climbGrindPct));
+  const avgClimbGrind = climbGrindRides.length > 0
+    ? climbGrindRides.reduce((s, r) => s + r.climbGrindPct, 0) / climbGrindRides.length
+    : null;
+  cyUi.kpiCadTitle.textContent = '中位有效踏頻與爬坡硬踩';
+  cyUi.kpiCadVal.textContent = `${Math.round(avgMedCad)} rpm`;
+  const warn = avgClimbGrind !== null && avgClimbGrind >= 35;
+  cyUi.kpiCadBadge.textContent = warn ? '留意重齒硬踩' : '轉速結構受控';
+  cyUi.kpiCadBadge.className = `inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold border ${
+    warn ? 'bg-amber-50 text-amber-800 border-amber-200' : 'bg-emerald-50 text-emerald-700 border-emerald-200'
+  }`;
+  cyUi.kpiCadSub.textContent = avgClimbGrind !== null
+    ? `爬坡 <65rpm 硬踩佔 ${avgClimbGrind.toFixed(0)}%（建議退輕齒至 ≥70rpm 護膝）`
+    : `統計 ${cadRides.length} 場含踏頻感測騎乘`;
+} else {
+  const avgSpd = rides.filter((r) => Number.isFinite(r.avgSpdKmh));
+  const meanSpd = avgSpd.length > 0 ? avgSpd.reduce((s, r) => s + r.avgSpdKmh, 0) / avgSpd.length : null;
+  cyUi.kpiCadTitle.textContent = '平均巡航時速（無踏頻計）';
+  cyUi.kpiCadVal.textContent = meanSpd ? `${meanSpd.toFixed(1)} km/h` : '--';
+  cyUi.kpiCadBadge.textContent = '無踏頻感測器';
+  cyUi.kpiCadBadge.className = 'inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold border bg-slate-100 text-slate-600 border-slate-200';
+  cyUi.kpiCadSub.textContent = '加裝 ANT+/BLE 踏頻器即可解鎖爬坡硬踩護膝監測';
+}
+
+const avgCoast = rides.reduce((s, r) => s + (r.coastingPct || 0), 0) / rides.length;
+const adSnap = window.AerobicDecouplingModule && typeof window.AerobicDecouplingModule.getCyclingSummarySnapshot === 'function'
+  ? window.AerobicDecouplingModule.getCyclingSummarySnapshot(scope)
+  : null;
+if (adSnap && Number.isFinite(adSnap.avgCleanPct)) {
+  const sign = adSnap.avgCleanPct > 0 ? '+' : '';
+  cyUi.kpiEndurVal.textContent = `${sign}${adSnap.avgCleanPct.toFixed(1)}%`;
+  cyUi.kpiEndurBadge.textContent = `${adSnap.gradeLabel} (${adSnap.grade})`;
+  cyUi.kpiEndurBadge.className = `inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold border ${
+    adSnap.avgCleanPct <= 5 ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-800 border-amber-200'
+  }`;
+  cyUi.kpiEndurSub.textContent = `合格率 ${adSnap.passRatePct}% ｜ 平均滑行排除 ${avgCoast.toFixed(0)}%`;
+} else {
+  const z12Rides = rides.filter((r) => Number.isFinite(r.z1z2HrPct));
+  const meanZ12 = z12Rides.length > 0 ? z12Rides.reduce((s, r) => s + r.z1z2HrPct, 0) / z12Rides.length : null;
+  cyUi.kpiEndurVal.textContent = meanZ12 !== null ? `Z1–2 ${meanZ12.toFixed(0)}%` : `滑行 ${avgCoast.toFixed(0)}%`;
+  cyUi.kpiEndurBadge.textContent = '有氧結構';
+  cyUi.kpiEndurBadge.className = 'inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-50 text-emerald-700 border-emerald-200';
+  cyUi.kpiEndurSub.textContent = `平均零踩踏滑行佔比 ${avgCoast.toFixed(1)}%`;
+}
+  }
+
+  function populateSelectAndRenderSingle(rides, physio, ebikeRefW) {
+if (!cyUi.activitySelect) return;
+cyUi.activitySelect.innerHTML = rides
+  .map((r) => {
+    const tag = r.isEbike ? '⚡電輔' : (r.isIndoor ? '🏠室內車' : '🚲一般車');
+    const distTxt = r.isIndoor && r.distKm < 0.2 ? '室內定點' : `${r.distKm.toFixed(1)} km`;
+    const pwrTxt = r.hasPower && r.npW ? `NP ${Math.round(r.npW)}W` : (r.avgHr ? `均HR ${Math.round(r.avgHr)}bpm` : '');
+    return `<option value="${esc(r.activityId)}">${esc(`${r.date} | ${tag} | ${distTxt} (+${Math.round(r.ascentM)}m) | ${fmtDurHms(r.movingSec)} ${pwrTxt ? '| ' + pwrTxt : ''}`)}</option>`;
+  })
+  .join('');
+
+if (!rides.some((r) => r.activityId === cyPrefs.selectedActivityId)) {
+  cyPrefs.selectedActivityId = rides[0].activityId;
+  saveCyPrefs();
+}
+cyUi.activitySelect.value = cyPrefs.selectedActivityId;
+const current = rides.find((r) => r.activityId === cyPrefs.selectedActivityId) || rides[0];
+renderSingleAndMmp(rides, current, physio, ebikeRefW);
+  }
+
+  function renderSingleAndMmp(rides, ride, physio, ebikeRefW) {
+if (!ride) return;
+const pwrPool = rides.filter((r) => r.hasPower && Object.keys(r.mmp).length > 0);
+const meaningfulPool = pwrPool.filter((r) => r.isEbike || (r.npW && r.npW >= 55) || (r.mmp[300] && r.mmp[300] >= 60));
+if ((ride.hasPower && pwrPool.length > 0) || meaningfulPool.length >= Math.max(2, Math.ceil(rides.length * 0.2))) {
+  renderMmpSvg(meaningfulPool.length > 0 ? meaningfulPool : pwrPool, ride, physio);
+} else {
+  renderNonPowerSlopeSpeedSvg(rides, ride, physio);
+}
+
+const badges = [
+  ride.isEbike
+    ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-violet-50 text-violet-700 border border-violet-200">⚡ 電輔單車（騎士自踩瓦數）</span>'
+    : `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-sky-50 text-sky-700 border border-sky-200">🚲 一般單車${ride.isIndoor ? '・室內訓練台' : ''}</span>`,
+  ride.hasPower
+    ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">含逐秒功率</span>'
+    : '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">無功率計・心率與坡度力學模式</span>',
+];
+cyUi.singleRideBadges.innerHTML = badges.join('');
+
+const refW = ride.isEbike
+  ? ebikeRefW
+  : (physio.ftpW || (ride.mmp[1200] ? ride.mmp[1200] * 0.95 : 132));
+const ifVal = ride.hasPower && ride.npW && refW > 0 ? ride.npW / refW : null;
+const tssVal = ifVal !== null && ride.movingSec > 0
+  ? ((ride.movingSec * ride.npW * ifVal) / (refW * 3600)) * 100
+  : null;
+
+const cards = ride.hasPower
+  ? [
+      {
+        lbl: ride.isEbike ? 'NP 自踩標準化功率' : 'NP 標準化功率',
+        val: ride.npW ? `${Math.round(ride.npW)} W` : '--',
+        sub: ride.avgPowerMovingW ? `移動均瓦 ${Math.round(ride.avgPowerMovingW)} W` : '--',
+      },
+      {
+        lbl: 'VI 輸出變異指數',
+        val: ride.vi ? ride.vi.toFixed(2) : '--',
+        sub: ride.vi <= 1.06 ? '定瓦穩定巡航' : ride.vi <= 1.15 ? '中度丘陵起伏' : '間歇／頻繁滑行起停',
+      },
+      {
+        lbl: ride.isEbike ? '相對強度 / 負荷' : 'IF 強度係數 / TSS',
+        val: ifVal !== null ? `IF ${ifVal.toFixed(2)}` : '--',
+        sub: tssVal !== null
+          ? `${ride.isEbike ? '電輔自踩' : '功率'} TSS ${Math.round(tssVal)}`
+          : '--',
+      },
+      {
+        lbl: '中位有效踏頻',
+        val: ride.medianCad ? `${Math.round(ride.medianCad)} rpm` : '--',
+        sub: ride.climbGrindPct !== null ? `爬坡硬踩 ${ride.climbGrindPct.toFixed(0)}%` : `滑行排除 ${ride.coastingPct.toFixed(0)}%`,
+      },
+      {
+        lbl: '平均 / 最高心率',
+        val: ride.avgHr ? `${Math.round(ride.avgHr)} bpm` : '--',
+        sub: ride.maxHr ? `最高 ${Math.round(ride.maxHr)} bpm` : '--',
+      },
+      {
+        lbl: '均速 / 總爬升',
+        val: ride.avgSpdKmh ? `${ride.avgSpdKmh.toFixed(1)} km/h` : '室內台',
+        sub: `+${Math.round(ride.ascentM)} m · ${fmtDurHms(ride.movingSec)}`,
+      },
+    ]
+  : [
+      {
+        lbl: '平均巡航時速',
+        val: ride.avgSpdKmh ? `${ride.avgSpdKmh.toFixed(1)} km/h` : '室內台',
+        sub: `${ride.distKm.toFixed(2)} km · ${fmtDurHms(ride.movingSec)}`,
+      },
+      {
+        lbl: '平均 / 最高心率',
+        val: ride.avgHr ? `${Math.round(ride.avgHr)} bpm` : '--',
+        sub: ride.maxHr ? `最高 ${Math.round(ride.maxHr)} bpm` : '--',
+      },
+      {
+        lbl: '心肺負荷 (TRIMP)',
+        val: ride.trimpScore > 0 ? `${Math.round(ride.trimpScore)}` : '--',
+        sub: ride.trimpPerHr ? `每小時 ${ride.trimpPerHr.toFixed(0)} TRIMP/h` : '--',
+      },
+      {
+        lbl: '爬坡重力瓦數試算',
+        val: ride.avgClimbGravW ? `≈ ${Math.round(ride.avgClimbGravW)} W` : '平路為主',
+        sub: ride.avgClimbGravW ? '［物理重力位能試算］' : '≥4% 爬坡不足 45 秒',
+      },
+      {
+        lbl: '有氧 Z1–Z2 佔比',
+        val: ride.z1z2HrPct !== null ? `${ride.z1z2HrPct.toFixed(0)}%` : '--',
+        sub: '低壓力基礎耐力時數比',
+      },
+      {
+        lbl: '總爬升 / 下坡滑行估計',
+        val: `+${Math.round(ride.ascentM)} m`,
+        sub: `下坡滑行約 ${ride.coastingPct.toFixed(0)}%`,
+      },
+    ];
+
+cyUi.singleMetricsGrid.innerHTML = cards
+  .map(
+    (c) => `
+    <div class="rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2.5 space-y-0.5">
+      <div class="text-[10px] font-semibold text-slate-500">${esc(c.lbl)}</div>
+      <div class="text-sm font-extrabold text-slate-900 tabular-nums">${esc(c.val)}</div>
+      <div class="text-[10px] text-slate-500 tabular-nums truncate">${esc(c.sub)}</div>
+    </div>
+  `
+  )
+  .join('');
+
+if (ride.hasPower) {
+  if (ride.isEbike) {
+    const pctRoad = physio.ftpW && ride.npW ? `（僅相當於無輔助單車 FTP ${Math.round(physio.ftpW)}W 的 ${Math.round((ride.npW / physio.ftpW) * 100)}%）` : '';
+    cyUi.singleVerdictBox.className = 'rounded-xl border border-violet-200 bg-violet-50/60 text-violet-950 p-3 text-xs leading-relaxed';
+    cyUi.singleVerdictBox.innerHTML = `<strong>電輔主動恢復／有氧巡航診斷：</strong>本場騎士自踩 NP 為 <strong>${Math.round(ride.npW)} W</strong>${pctRoad}，馬達有效削平陡坡扭矩峰值，使心率穩定維持在低壓燃脂耐力帶（Z1–Z2 佔 ${ride.z1z2HrPct !== null ? ride.z1z2HrPct.toFixed(0) + '%' : '--'}），非常適合跑休日促進下肢血液循環而不累積神經肌肉疲勞。`;
+  } else {
+    cyUi.singleVerdictBox.className = 'rounded-xl border border-sky-200 bg-sky-50/60 text-sky-950 p-3 text-xs leading-relaxed';
+    cyUi.singleVerdictBox.innerHTML = `<strong>一般單車功率診斷：</strong>本場 NP <strong>${Math.round(ride.npW)} W</strong>（IF ${ifVal ? ifVal.toFixed(2) : '--'}，VI ${ride.vi ? ride.vi.toFixed(2) : '--'}）。${ride.vi > 1.12 ? '輸出波動偏大，平路與緩坡段可練習穩定踩踏縮小均瓦與 NP 落差。' : '踩踏輸出相當平順，能量損耗低。'}`;
+  }
+} else {
+  cyUi.singleVerdictBox.className = 'rounded-xl border border-emerald-200 bg-emerald-50/60 text-emerald-950 p-3 text-xs leading-relaxed';
+  cyUi.singleVerdictBox.innerHTML = `<strong>無功率計心率與坡度力學診斷：</strong>本場透過心率儲備區間與 GPS 坡度剖面剖析，有氧 Z1–Z2 佔 <strong>${ride.z1z2HrPct !== null ? ride.z1z2HrPct.toFixed(0) + '%' : '--'}</strong>${ride.avgClimbGravW ? `；於 ≥4% 爬坡段克服重力之最低物理功率約 <strong>${Math.round(ride.avgClimbGravW)} W</strong>［物理重力位能試算］` : ''}。`;
+}
+
+const cogganPcts = ride.hasPower ? computeCogganZonePcts(ride.movingPower1Hz, refW) : null;
+if (cogganPcts) {
+  cyUi.zonesTitle.textContent = ride.isEbike ? '本場電輔自踩功率區間分布' : '本場 Coggan 功率六區間分布';
+  cyUi.zonesBasisBadge.textContent = ride.isEbike ? `依電輔個人 P95 (${refW}W)` : `依 FTP ${Math.round(refW)}W`;
+  cyUi.zonesWrap.innerHTML = COGGAN_ZONES.map((z, idx) => {
+    const pct = cogganPcts[idx] || 0;
+    return `
+      <div class="flex items-center gap-2 text-[11px]">
+        <span class="w-36 shrink-0 text-slate-600 truncate">${esc(z.name)}</span>
+        <div class="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
+          <div class="h-full rounded-full" style="width:${Math.min(100, pct).toFixed(1)}%;background:${z.color}"></div>
+        </div>
+        <span class="w-10 text-right font-bold text-slate-700 tabular-nums">${pct.toFixed(0)}%</span>
+      </div>
+    `;
+  }).join('');
+} else if (ride.hrZonePcts) {
+  cyUi.zonesTitle.textContent = '本場單車心率儲備五區間分布';
+  cyUi.zonesBasisBadge.textContent = `依 HRR (${physio.restHr}–${physio.maxHr} bpm)`;
+  cyUi.zonesWrap.innerHTML = HR_ZONES_SPEC.map((z, idx) => {
+    const pct = ride.hrZonePcts[idx] || 0;
+    return `
+      <div class="flex items-center gap-2 text-[11px]">
+        <span class="w-36 shrink-0 text-slate-600 truncate">${esc(z.name)}</span>
+        <div class="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
+          <div class="h-full rounded-full" style="width:${Math.min(100, pct).toFixed(1)}%;background:${z.color}"></div>
+        </div>
+        <span class="w-10 text-right font-bold text-slate-700 tabular-nums">${pct.toFixed(0)}%</span>
+      </div>
+    `;
+  }).join('');
+} else {
+  cyUi.zonesTitle.textContent = '本場強度區間';
+  cyUi.zonesBasisBadge.textContent = '無逐秒心率／功率';
+  cyUi.zonesWrap.innerHTML = '<div class="text-xs text-slate-400 py-2">此場紀錄未包含逐秒心率或功率串流。</div>';
+}
+  }
+
+  function renderMmpSvg(pwrPool, selectedRide, physio) {
+const allEbike = pwrPool.every((r) => r.isEbike);
+cyUi.mmpChartTitle.textContent = allEbike
+  ? '騎士自踩峰值功率曲線 (MMP 5 秒 – 20 分鐘｜電輔協力下)'
+  : '峰值功率持續時間曲線 (MMP 5 秒 – 20 分鐘)';
+cyUi.mmpChartSub.textContent = '比較歷史最佳、近 90 天最佳與目前選定單場在各時間長度的最高平均瓦數';
+
+const latestDate = pwrPool[0] ? pwrPool[0].date : '';
+const latestMs = latestDate ? Date.parse(latestDate + 'T00:00:00Z') : Date.now();
+const cutoff90Iso = new Date(latestMs - 90 * 86400000).toISOString().slice(0, 10);
+
+const bestAll = {};
+const best90 = {};
+MMP_DURATIONS.forEach((d) => {
+  bestAll[d.sec] = null;
+  best90[d.sec] = null;
+});
+
+pwrPool.forEach((r) => {
+  MMP_DURATIONS.forEach((d) => {
+    const v = r.mmp[d.sec];
+    if (Number.isFinite(v) && v > 0) {
+      if (bestAll[d.sec] === null || v > bestAll[d.sec]) bestAll[d.sec] = v;
+      if (r.date >= cutoff90Iso && (best90[d.sec] === null || v > best90[d.sec])) best90[d.sec] = v;
+    }
+  });
+});
+
+cyUi.mmpLegend.innerHTML = `
+  <span class="inline-flex items-center gap-1"><span class="w-3 h-0.5 bg-slate-800 inline-block"></span>歷史最佳</span>
+  <span class="inline-flex items-center gap-1"><span class="w-3 h-0.5 bg-sky-600 inline-block"></span>近 90 天</span>
+  <span class="inline-flex items-center gap-1"><span class="w-3 h-0.5 bg-amber-500 inline-block"></span>選定單場 (${esc(selectedRide.date)})</span>
+`;
+
+const W = 560, H = 230, padL = 44, padR = 20, padT = 22, padB = 34;
+const plotW = W - padL - padR;
+const plotH = H - padT - padB;
+const vals = [];
+MMP_DURATIONS.forEach((d) => {
+  if (bestAll[d.sec]) vals.push(bestAll[d.sec]);
+  if (selectedRide.mmp && selectedRide.mmp[d.sec]) vals.push(selectedRide.mmp[d.sec]);
+});
+const yMax = Math.max(60, Math.ceil((vals.length > 0 ? Math.max(...vals) : 150) * 1.12 / 10) * 10);
+const xIdx = (i) => padL + (i / (MMP_DURATIONS.length - 1)) * plotW;
+const yScale = (v) => padT + plotH - (Math.max(0, v) / yMax) * plotH;
+
+const buildLine = (obj, color, dash, width) => {
+  const pts = [];
+  const dots = [];
+  MMP_DURATIONS.forEach((d, i) => {
+    const v = obj ? obj[d.sec] : null;
+    if (!Number.isFinite(v) || v <= 0) return;
+    const x = xIdx(i), y = yScale(v);
+    pts.push(`${pts.length === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`);
+    dots.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" fill="${color}"><title>${d.label}: ${Math.round(v)} W (${(v / physio.riderKg).toFixed(2)} W/kg)</title></circle>`);
+  });
+  if (pts.length === 0) return '';
+  return `<path d="${pts.join(' ')}" fill="none" stroke="${color}" stroke-width="${width}" ${dash ? `stroke-dasharray="${dash}"` : ''} stroke-linecap="round" stroke-linejoin="round" />${dots.join('')}`;
+};
+
+const grids = [0, 0.25, 0.5, 0.75, 1].map((f) => {
+  const y = padT + plotH * (1 - f);
+  const wTick = Math.round(yMax * f);
+  return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#e2e8f0" stroke-width="1" />
+          <text x="${padL - 6}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" font-size="10" fill="#64748b">${wTick}W</text>`;
+}).join('');
+
+const xLabels = MMP_DURATIONS.map((d, i) => {
+  const x = xIdx(i);
+  const topV = bestAll[d.sec];
+  return `
+    <text x="${x.toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">${d.label}</text>
+    ${topV ? `<text x="${x.toFixed(1)}" y="${(yScale(topV) - 6).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">${Math.round(topV)}</text>` : ''}
+  `;
+}).join('');
+
+cyUi.mmpSvgWrap.innerHTML = `
+  <svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[440px] h-auto select-none" role="img" aria-label="單車峰值功率曲線 MMP">
+    ${grids}
+    ${buildLine(bestAll, '#1e293b', '', 2.3)}
+    ${buildLine(best90, '#0284c7', '5 3', 1.9)}
+    ${selectedRide.hasPower ? buildLine(selectedRide.mmp, '#f59e0b', '', 2.1) : ''}
+    ${xLabels}
+  </svg>
+`;
+
+const p5s = bestAll[5] ? `${Math.round(bestAll[5])}W` : '--';
+const p1m = bestAll[60] ? `${Math.round(bestAll[60])}W` : '--';
+const p20m = bestAll[1200] ? `${Math.round(bestAll[1200])}W` : '--';
+cyUi.mmpFootNote.textContent = allEbike
+  ? `電輔自踩峰值摘要：5秒瞬間 ${p5s} · 1分鐘爬坡補力 ${p1m} · 20分鐘巡航自踩 ${p20m}（此為騎士踏板出力，馬達輔助瓦數已由電控系統額外承擔）。`
+  : `歷史峰值摘要：5秒衝刺 ${p5s} · 1分鐘無氧 ${p1m} · 20分鐘耐力 ${p20m}${bestAll[1200] ? `（×0.95 推估 eFTP ≈ ${Math.round(bestAll[1200] * 0.95)} W）` : ''}。`;
+  }
+
+  function renderNonPowerSlopeSpeedSvg(rides, selectedRide, physio) {
+cyUi.mmpChartTitle.textContent = '無功率計模式：五級坡度帶巡航時速與爬坡重力瓦數剖面';
+cyUi.mmpChartSub.textContent = '此車款未安裝功率計，自動以各坡度區間時速 (km/h) 與 ≥4% 爬坡重力位能功率［物理重力位能試算］呈現';
+cyUi.mmpLegend.innerHTML = `
+  <span class="inline-flex items-center gap-1"><span class="w-3 h-2.5 bg-sky-500 inline-block rounded-sm"></span>車款均速 (km/h)</span>
+  <span class="inline-flex items-center gap-1"><span class="w-3 h-0.5 bg-amber-600 inline-block"></span>選定單場 (${esc(selectedRide.date)})</span>
+`;
+
+const aggSpd = GRADE_BANDS.map((_, idx) => {
+  let s = 0, t = 0;
+  rides.forEach((r) => {
+    const b = r.bandRaw[idx];
+    if (b && b.spdSec > 0) { s += b.spdSum; t += b.spdSec; }
+  });
+  return t >= 15 ? s / t : null;
+});
+
+const W = 560, H = 230, padL = 44, padR = 24, padT = 24, padB = 36;
+const plotW = W - padL - padR, plotH = H - padT - padB;
+const maxS = Math.max(30, ...aggSpd.filter(Boolean), ...selectedRide.gradeStats.map((g) => g.avgSpdKmh || 0)) * 1.15;
+const yScale = (v) => padT + plotH - (Math.max(0, v) / maxS) * plotH;
+const stepX = plotW / GRADE_BANDS.length;
+
+const bars = GRADE_BANDS.map((b, i) => {
+  const cx = padL + stepX * (i + 0.5);
+  const v = aggSpd[i];
+  const sv = selectedRide.gradeStats[i] ? selectedRide.gradeStats[i].avgSpdKmh : null;
+  const bw = 36;
+  const y = v ? yScale(v) : padT + plotH;
+  const bh = v ? Math.max(2, padT + plotH - y) : 0;
+  return `
+    <rect x="${(cx - bw / 2).toFixed(1)}" y="${y.toFixed(1)}" width="${bw}" height="${bh.toFixed(1)}" rx="4" fill="#0ea5e9" opacity="0.82" />
+    ${v ? `<text x="${cx.toFixed(1)}" y="${(y - 5).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">${v.toFixed(1)} km/h</text>` : ''}
+    ${sv ? `<circle cx="${cx.toFixed(1)}" cy="${yScale(sv).toFixed(1)}" r="4" fill="#d97706" stroke="#fff" stroke-width="1.5"><title>本場 ${b.label}: ${sv.toFixed(1)} km/h</title></circle>` : ''}
+    <text x="${cx.toFixed(1)}" y="${H - 11}" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">${b.short}</text>
+  `;
+}).join('');
+
+cyUi.mmpSvgWrap.innerHTML = `
+  <svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[440px] h-auto select-none" role="img" aria-label="一般單車坡度時速曲線">
+    <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#cbd5e1" stroke-width="1.2" />
+    ${bars}
+  </svg>
+`;
+cyUi.mmpFootNote.textContent = `［物理重力位能試算說明］依騎士體重 ${physio.riderKg.toFixed(1)}kg ＋ 車重 ${physio.bikeKg.toFixed(1)}kg，於坡度 ≥4% 路段計算克服地心引力之垂直功率，未包含平路空氣阻力與滾動阻力。`;
+  }
+
+  function renderCadenceMatrix(rides) {
+const selectedRide = rides.find((r) => r.activityId === cyPrefs.selectedActivityId) || rides[0];
+const targetList = cyPrefs.cadMode === 'single' && selectedRide ? [selectedRide] : rides.slice(0, 30);
+
+if (cyUi.cadModeTabs) {
+  cyUi.cadModeTabs.querySelectorAll('button[data-cy-cadmode]').forEach((btn) => {
+    const active = btn.getAttribute('data-cy-cadmode') === cyPrefs.cadMode;
+    btn.className = `px-2.5 py-1 rounded-md font-semibold transition-colors cursor-pointer ${
+      active ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-50'
+    }`;
+  });
+}
+
+let totSec = 0;
+const rows = GRADE_BANDS.map((spec, idx) => {
+  let sec = 0, spdSum = 0, spdSec = 0, vamSum = 0, vamSec = 0;
+  let grindSec = 0, sweetSec = 0, pedalSec = 0, coastSec = 0;
+  let pwrSum = 0, pwrSec = 0, gravSum = 0, gravSec = 0, hrSum = 0, hrSec = 0;
+  const cads = [];
+  targetList.forEach((r) => {
+    const b = r.bandRaw[idx];
+    if (!b) return;
+    sec += b.sec;
+    spdSum += b.spdSum; spdSec += b.spdSec;
+    vamSum += b.vamSum; vamSec += b.vamSec;
+    grindSec += b.grindSec; sweetSec += b.sweetSec; pedalSec += b.pedalSec;
+    coastSec += b.coastSec;
+    pwrSum += b.pwrSum; pwrSec += b.pwrSec;
+    gravSum += b.gravPwrSum; gravSec += b.gravPwrSec;
+    hrSum += b.hrSum; hrSec += b.hrSec;
+    for (let k = 0; k < b.cadList.length; k += Math.max(1, Math.floor(b.cadList.length / 120))) {
+      cads.push(b.cadList[k]);
+    }
+  });
+  totSec += sec;
+  return {
+    spec,
+    sec,
+    spd: spdSec > 0 ? spdSum / spdSec : null,
+    vam: vamSec >= 15 ? vamSum / vamSec : null,
+    medCad: cads.length >= 6 ? percentileOf(cads, 0.5) : null,
+    grindPct: pedalSec >= 10 ? (grindSec / pedalSec) * 100 : null,
+    sweetPct: pedalSec >= 10 ? (sweetSec / pedalSec) * 100 : null,
+    coastPct: sec >= 10 ? (coastSec / sec) * 100 : null,
+    pwr: pwrSec >= 8 ? pwrSum / pwrSec : null,
+    gravW: gravSec >= 15 ? gravSum / gravSec : null,
+    hr: hrSec >= 8 ? hrSum / hrSec : null,
+  };
+});
+
+const hasAnyCad = rows.some((r) => r.medCad !== null);
+const climbPedalRows = rows.slice(2).filter((r) => r.grindPct !== null && r.sec >= 30);
+const climbGrindAvg = climbPedalRows.length > 0
+  ? climbPedalRows.reduce((s, r) => s + r.grindPct, 0) / climbPedalRows.length
+  : null;
+
+if (!hasAnyCad) {
+  cyUi.cadStatusBadge.textContent = '坡度速度力學模式（無踏頻計）';
+  cyUi.cadStatusBadge.className = 'inline-flex px-2 py-0.5 rounded-full text-[11px] font-bold border bg-slate-100 text-slate-600 border-slate-200';
+  cyUi.cadAdviceBox.className = 'rounded-xl border border-slate-200 bg-slate-50 text-slate-700 p-4 text-xs sm:text-sm leading-relaxed';
+  cyUi.cadAdviceBox.innerHTML = '目前檢視的騎乘未配備踏頻感測器，系統已自動切換呈現各坡度帶之<strong>巡航時速、爬升速率 (VAM)、陡坡重力功率試算與心率反應</strong>。若未來在一般單車安裝百元級雙模踏頻器，即可自動開啟爬坡 &lt;65 rpm 重齒護膝預警。';
+} else if (climbGrindAvg !== null && climbGrindAvg >= 40) {
+  cyUi.cadStatusBadge.textContent = `爬坡重齒偏高 (${climbGrindAvg.toFixed(0)}%)`;
+  cyUi.cadStatusBadge.className = 'inline-flex px-2 py-0.5 rounded-full text-[11px] font-bold border bg-amber-50 text-amber-800 border-amber-200';
+  cyUi.cadAdviceBox.className = 'rounded-xl border border-amber-200 bg-amber-50/70 text-amber-950 p-4 text-xs sm:text-sm leading-relaxed';
+  cyUi.cadAdviceBox.innerHTML = `<strong>護膝齒比建議：</strong>在上坡路段（&ge;+2%）有 <strong>${climbGrindAvg.toFixed(0)}%</strong> 的踩踏時間轉速低於 <strong>65 rpm</strong>（平路中位轉速 ${rows[1].medCad ? Math.round(rows[1].medCad) + ' rpm' : '--'}）。低轉速重齒會提高髕骨股骨關節剪力與股四頭肌局部疲勞，若同時有跑步習慣，建議進坡前提前退 1–2 檔輕齒（或電輔車調升一格輔助），將爬坡轉速拉回 <strong>70–82 rpm</strong>，把負荷轉交心肺分擔、保留雙腿跑力。`;
+} else {
+  cyUi.cadStatusBadge.textContent = '踩踏轉速優良';
+  cyUi.cadStatusBadge.className = 'inline-flex px-2 py-0.5 rounded-full text-[11px] font-bold border bg-emerald-50 text-emerald-700 border-emerald-200';
+  cyUi.cadAdviceBox.className = 'rounded-xl border border-emerald-200 bg-emerald-50/70 text-emerald-950 p-4 text-xs sm:text-sm leading-relaxed';
+  cyUi.cadAdviceBox.innerHTML = `<strong>踩踏力學診斷：</strong>平路中位踏頻 <strong>${rows[1].medCad ? Math.round(rows[1].medCad) + ' rpm' : '--'}</strong>，上坡低轉速硬踩比例受控${climbGrindAvg !== null ? `（${climbGrindAvg.toFixed(0)}%）` : ''}，關節扭矩負擔溫和。`;
+}
+
+const W = 500, H = 215, padL = 42, padR = 20, padT = 20, padB = 34;
+const plotW = W - padL - padR, plotH = H - padT - padB;
+const stepX = plotW / rows.length;
+
+if (hasAnyCad) {
+  cyUi.cadSvgTitle.textContent = '五級坡度帶 × 有效踏頻 (rpm) 與重齒硬踩比';
+  const yMin = 35, yMax = 110;
+  const yCad = (v) => padT + plotH - ((Math.max(yMin, Math.min(yMax, v)) - yMin) / (yMax - yMin)) * plotH;
+  const y75 = yCad(75), y92 = yCad(92), y65 = yCad(65);
+  const elems = rows.map((r, i) => {
+    const cx = padL + stepX * (i + 0.5);
+    const bw = 34;
+    if (r.medCad === null) {
+      return `<text x="${cx.toFixed(1)}" y="${H - 11}" text-anchor="middle" font-size="10" fill="#64748b">${r.spec.short}</text>`;
+    }
+    const y = yCad(r.medCad);
+    const bh = Math.max(3, padT + plotH - y);
+    const col = r.medCad < 65 ? '#f59e0b' : (r.medCad >= 75 && r.medCad <= 92 ? '#10b981' : '#0ea5e9');
+    return `
+      <rect x="${(cx - bw / 2).toFixed(1)}" y="${y.toFixed(1)}" width="${bw}" height="${bh.toFixed(1)}" rx="4" fill="${col}" opacity="0.85">
+        <title>${r.spec.label}: 中位踏頻 ${Math.round(r.medCad)} rpm｜硬踩(<65rpm) ${r.grindPct !== null ? r.grindPct.toFixed(0) + '%' : '--'}</title>
+      </rect>
+      <text x="${cx.toFixed(1)}" y="${(y - 5).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="#1e293b">${Math.round(r.medCad)}</text>
+      <text x="${cx.toFixed(1)}" y="${H - 11}" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">${r.spec.short}</text>
+    `;
+  }).join('');
+
+  cyUi.cadGradeSvgWrap.innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[380px] h-auto select-none" role="img" aria-label="踏頻與坡度力學圖">
+      <rect x="${padL}" y="${y92.toFixed(1)}" width="${plotW}" height="${(y75 - y92).toFixed(1)}" fill="#dcfce7" opacity="0.65" />
+      <line x1="${padL}" y1="${y65.toFixed(1)}" x2="${W - padR}" y2="${y65.toFixed(1)}" stroke="#e11d48" stroke-width="1.3" stroke-dasharray="4 3" />
+      <text x="${padL - 5}" y="${(y92 + 4).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#15803d">92</text>
+      <text x="${padL - 5}" y="${(y75 + 4).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#15803d">75</text>
+      <text x="${padL - 5}" y="${(y65 + 4).toFixed(1)}" text-anchor="end" font-size="9.5" font-weight="700" fill="#be123c">65</text>
+      <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#cbd5e1" stroke-width="1.2" />
+      ${elems}
+    </svg>
+  `;
+} else {
+  cyUi.cadSvgTitle.textContent = '五級坡度帶 × 平均心率 (bpm) 反應圖';
+  const yMin = 85, yMax = 185;
+  const yHr = (v) => padT + plotH - ((Math.max(yMin, Math.min(yMax, v)) - yMin) / (yMax - yMin)) * plotH;
+  const elems = rows.map((r, i) => {
+    const cx = padL + stepX * (i + 0.5);
+    if (!r.hr) return `<text x="${cx.toFixed(1)}" y="${H - 11}" text-anchor="middle" font-size="10" fill="#64748b">${r.spec.short}</text>`;
+    const y = yHr(r.hr);
+    const bh = Math.max(3, padT + plotH - y);
+    return `
+      <rect x="${(cx - 17).toFixed(1)}" y="${y.toFixed(1)}" width="34" height="${bh.toFixed(1)}" rx="4" fill="#fb7185" opacity="0.85" />
+      <text x="${cx.toFixed(1)}" y="${(y - 5).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="#9f1239">${Math.round(r.hr)} bpm</text>
+      <text x="${cx.toFixed(1)}" y="${H - 11}" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">${r.spec.short}</text>
+    `;
+  }).join('');
+  cyUi.cadGradeSvgWrap.innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[380px] h-auto select-none" role="img" aria-label="坡度心率反應圖">
+      <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#cbd5e1" stroke-width="1.2" />
+      ${elems}
+    </svg>
+  `;
+}
+
+cyUi.cadGradeBody.innerHTML = rows
+  .map((r) => {
+    const share = totSec > 0 ? (r.sec / totSec) * 100 : 0;
+    const spdTxt = r.spd ? `${r.spd.toFixed(1)} km/h${r.vam ? ` · VAM ${Math.round(r.vam)}` : ''}` : '--';
+    const cadTxt = r.medCad !== null ? `${Math.round(r.medCad)} rpm` : '無踏頻';
+    const grindCoastTxt = r.grindPct !== null
+      ? `<span class="${r.grindPct >= 40 ? 'text-amber-700 font-bold' : 'text-slate-700'}">${r.grindPct.toFixed(0)}%</span> / 滑 ${r.coastPct !== null ? r.coastPct.toFixed(0) + '%' : '--'}`
+      : (r.coastPct !== null ? `-- / 滑 ${r.coastPct.toFixed(0)}%` : '--');
+    const pwrHrTxt = r.pwr
+      ? `${Math.round(r.pwr)}W / ${r.hr ? Math.round(r.hr) + 'bpm' : '--'}`
+      : r.gravW
+        ? `≈${Math.round(r.gravW)}W(重) / ${r.hr ? Math.round(r.hr) + 'bpm' : '--'}`
+        : (r.hr ? `-- / ${Math.round(r.hr)}bpm` : '--');
+    return `
+      <tr class="hover:bg-slate-50">
+        <td class="px-3 py-2 font-semibold text-slate-800 whitespace-nowrap">${esc(r.spec.label)}</td>
+        <td class="px-3 py-2 text-right text-slate-600 whitespace-nowrap">${share.toFixed(0)}% (${fmtDurHms(r.sec)})</td>
+        <td class="px-3 py-2 text-right text-slate-700 whitespace-nowrap">${spdTxt}</td>
+        <td class="px-3 py-2 text-right font-semibold text-slate-800 whitespace-nowrap">${cadTxt}</td>
+        <td class="px-3 py-2 text-right whitespace-nowrap">${grindCoastTxt}</td>
+        <td class="px-3 py-2 text-right text-slate-700 whitespace-nowrap">${pwrHrTxt}</td>
+      </tr>
+    `;
+  })
+  .join('');
+  }
+
+  function renderDualBikeComparison(physio) {
+if (!cyUi.dualBikeCard) return;
+const regList = allBikeRides.filter((r) => !r.isEbike);
+const ebList = allBikeRides.filter((r) => r.isEbike);
+
+cyUi.dualBadge.textContent = `一般車 ${regList.length} 場 vs 電輔車 ${ebList.length} 場`;
+
+const summarizeGroup = (arr) => {
+  if (arr.length === 0) return null;
+  const mean = (fn) => {
+    const vs = arr.map(fn).filter((v) => Number.isFinite(v));
+    return vs.length > 0 ? vs.reduce((s, v) => s + v, 0) / vs.length : null;
+  };
+  const totDist = arr.reduce((s, r) => s + (r.distKm || 0), 0);
+  const totAsc = arr.reduce((s, r) => s + (r.ascentM || 0), 0);
+  return {
+    n: arr.length,
+    avgDist: mean((r) => (r.distKm > 0.2 ? r.distKm : null)),
+    avgMin: mean((r) => r.movingSec / 60),
+    ascPer10k: totDist >= 5 ? (totAsc / totDist) * 10 : null,
+    avgSpd: mean((r) => r.avgSpdKmh),
+    avgHr: mean((r) => r.avgHr),
+    z1z2Pct: mean((r) => r.z1z2HrPct),
+    trimpHr: mean((r) => r.trimpPerHr),
+    avgNp: mean((r) => (r.hasPower ? r.npW : null)),
+  };
+};
+
+const gReg = summarizeGroup(regList);
+const gEb = summarizeGroup(ebList);
+
+const dailyList = window.GarminHealth && typeof window.GarminHealth.getDailyList === 'function'
+  ? window.GarminHealth.getDailyList()
+  : [];
+const emp = window.GarminShared && typeof window.GarminShared.computeEmpiricalRecoveryResponse === 'function' && dailyList.length >= 7
+  ? window.GarminShared.computeEmpiricalRecoveryResponse(cachedAllSummaries, dailyList)
+  : null;
+const empReg = emp && emp.byKey ? emp.byKey.cycling : null;
+const empEb = emp && emp.byKey ? emp.byKey.ebike : null;
+
+const fmtEmp = (e) => {
+  if (!e || !(e.nPure >= 1)) return '無純單日配對樣本';
+  const rhr = Number.isFinite(e.medD1Rhr) ? `${e.medD1Rhr > 0 ? '+' : ''}${e.medD1Rhr.toFixed(1)} bpm` : '--';
+  const hrv = Number.isFinite(e.medD1HrvPct) ? `${e.medD1HrvPct > 0 ? '+' : ''}${e.medD1HrvPct.toFixed(1)}%` : '--';
+  return `ΔRHR ${rhr} · ΔHRV ${hrv} (純樣本 n=${e.nPure})`;
+};
+
+if (gReg && gEb) {
+  cyUi.dualVerdictBox.className = 'rounded-xl border border-violet-200 bg-violet-50/60 text-violet-950 p-4 text-xs sm:text-sm leading-relaxed';
+  cyUi.dualVerdictBox.innerHTML = `<strong>個人雙車款實證發現：</strong>你的電輔單車（${gEb.n} 場）每 10 公里爬升達 <strong>${gEb.ascPer10k ? Math.round(gEb.ascPer10k) + ' m' : '--'}</strong>、巡航均速 <strong>${gEb.avgSpd ? gEb.avgSpd.toFixed(1) + ' km/h' : '--'}</strong>，但平均心率僅 <strong>${gEb.avgHr ? Math.round(gEb.avgHr) + ' bpm' : '--'}</strong>（Z1–Z2 低壓有氧高達 ${gEb.z1z2Pct !== null ? gEb.z1z2Pct.toFixed(0) + '%' : '--'}）；一般單車（${gReg.n} 場）則提供更紮實的無輔助肌耐力與心肺刺激（均心率 ${gReg.avgHr ? Math.round(gReg.avgHr) + ' bpm' : '--'}，每小時負荷 ${gReg.trimpHr ? gReg.trimpHr.toFixed(0) : '--'} TRIMP/h）。排課上可將<strong>電輔車定位為「高爬升風景探索＋跑後主動恢復排酸」</strong>，<strong>一般單車定位為「無衝擊有氧耐力與股四頭肌強化課表」</strong>。`;
+} else {
+  cyUi.dualVerdictBox.className = 'rounded-xl border border-slate-200 bg-slate-50 text-slate-700 p-4 text-xs sm:text-sm leading-relaxed';
+  cyUi.dualVerdictBox.textContent = '目前僅累積單一車款紀錄；若未來同時匯入一般單車與電輔單車活動，此處將自動量化兩者的心肺刺激與隔晨 HRV/RHR 恢復差異。';
+}
+
+const cmpRows = [
+  {
+    dim: '累積場次與單趟平均規模',
+    reg: gReg ? `${gReg.n} 場 · 均 ${gReg.avgDist ? gReg.avgDist.toFixed(1) + ' km' : '--'} (${Math.round(gReg.avgMin || 0)} 分)` : '0 場',
+    eb: gEb ? `${gEb.n} 場 · 均 ${gEb.avgDist ? gEb.avgDist.toFixed(1) + ' km' : '--'} (${Math.round(gEb.avgMin || 0)} 分)` : '0 場',
+    role: '電輔車單趟騎乘距離與路線半徑通常可延伸更遠',
+  },
+  {
+    dim: '平均巡航時速與爬坡密度',
+    reg: gReg ? `${gReg.avgSpd ? gReg.avgSpd.toFixed(1) + ' km/h' : '--'} · 每10k +${gReg.ascPer10k ? Math.round(gReg.ascPer10k) : 0}m` : '--',
+    eb: gEb ? `${gEb.avgSpd ? gEb.avgSpd.toFixed(1) + ' km/h' : '--'} · 每10k +${gEb.ascPer10k ? Math.round(gEb.ascPer10k) : 0}m` : '--',
+    role: '電輔馬達吸收陡坡重力負荷，高爬升路線仍維持高巡航均速',
+  },
+  {
+    dim: '平均心率與 Z1–Z2 低壓有氧佔比',
+    reg: gReg ? `${gReg.avgHr ? Math.round(gReg.avgHr) + ' bpm' : '--'}（Z1–2 佔 ${gReg.z1z2Pct !== null ? gReg.z1z2Pct.toFixed(0) + '%' : '--'}）` : '--',
+    eb: gEb ? `${gEb.avgHr ? Math.round(gEb.avgHr) + ' bpm' : '--'}（Z1–2 佔 ${gEb.z1z2Pct !== null ? gEb.z1z2Pct.toFixed(0) + '%' : '--'}）` : '--',
+    role: '電輔車適合嚴格控制 Zone 1–2 恢復日；一般車適合提升心肺閾值',
+  },
+  {
+    dim: '單位時間心肺負荷率 (TRIMP / 小時)',
+    reg: gReg && gReg.trimpHr ? `${gReg.trimpHr.toFixed(1)} TRIMP / h` : '--',
+    eb: gEb && gEb.trimpHr ? `${gEb.trimpHr.toFixed(1)} TRIMP / h${gEb.avgNp ? ` (自踩 NP ${Math.round(gEb.avgNp)}W)` : ''}` : '--',
+    role: '量化相同 1 小時騎乘對自律神經與心肺造成的真實訓練刺激比',
+  },
+  {
+    dim: '隔晨純單車日生理恢復實證 (D+1)',
+    reg: fmtEmp(empReg),
+    eb: fmtEmp(empEb),
+    role: '已自動剔除同日有跑步／重訓之混雜日，對齊全站單一實證恢復模型',
+  },
+];
+
+cyUi.dualCompareBody.innerHTML = cmpRows
+  .map(
+    (r) => `
+    <tr class="hover:bg-slate-50">
+      <td class="px-4 py-2.5 font-semibold text-slate-800 whitespace-nowrap">${esc(r.dim)}</td>
+      <td class="px-4 py-2.5 text-right text-slate-700 whitespace-nowrap">${esc(r.reg)}</td>
+      <td class="px-4 py-2.5 text-right text-violet-800 font-medium whitespace-nowrap">${esc(r.eb)}</td>
+      <td class="px-4 py-2.5 text-xs text-slate-600">${esc(r.role)}</td>
+    </tr>
+  `
+  )
+  .join('');
+  }
+
+  function renderHistoryTable(rides, physio, ebikeRefW) {
+cyUi.historyCount.textContent = `${rides.length} 筆`;
+cyUi.historyBody.innerHTML = rides
+  .map((r) => {
+    const sel = r.activityId === cyPrefs.selectedActivityId;
+    const tag = r.isEbike
+      ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-violet-50 text-violet-700 border border-violet-200">⚡電輔</span>'
+      : `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-sky-50 text-sky-700 border border-sky-200">${r.isIndoor ? '🏠室內' : '🚲一般'}</span>`;
+    const distTxt = r.isIndoor && r.distKm < 0.2 ? '室內訓練台' : `${r.distKm.toFixed(2)} km`;
+    const pwrCol = r.hasPower && r.npW
+      ? `<span class="font-bold text-slate-900">${Math.round(r.npW)}W</span> / ${r.avgPowerMovingW ? Math.round(r.avgPowerMovingW) + 'W' : '--'} <span class="text-[10px] text-slate-400">(${r.vi ? r.vi.toFixed(2) : '--'})</span>`
+      : (r.avgClimbGravW ? `<span class="text-amber-700 text-xs">爬坡≈${Math.round(r.avgClimbGravW)}W[重]</span>` : '<span class="text-slate-400 text-xs">無功率計</span>');
+    const cadCol = r.medianCad !== null
+      ? `${Math.round(r.medianCad)} rpm${r.climbGrindPct !== null ? ` <span class="text-[10px] ${r.climbGrindPct >= 40 ? 'text-amber-700 font-semibold' : 'text-slate-400'}">(硬踩${r.climbGrindPct.toFixed(0)}%)</span>` : ''}`
+      : '<span class="text-slate-400 text-xs">--</span>';
+    const hrCol = r.avgHr
+      ? `${Math.round(r.avgHr)} bpm${r.z1z2HrPct !== null ? ` <span class="text-[10px] text-emerald-700">(Z1–2 ${r.z1z2HrPct.toFixed(0)}%)</span>` : ''}`
+      : '--';
+    return `
+      <tr data-cy-row="${esc(r.activityId)}" class="cursor-pointer transition-colors ${sel ? 'bg-brand-50/70' : 'hover:bg-slate-50'}">
+        <td class="px-3.5 py-2.5 whitespace-nowrap font-medium text-slate-900">${esc(r.date)} ${tag}</td>
+        <td class="px-3.5 py-2.5 text-right whitespace-nowrap text-slate-700">${distTxt} <span class="text-[11px] text-slate-400">+${Math.round(r.ascentM)}m</span></td>
+        <td class="px-3.5 py-2.5 text-right whitespace-nowrap text-slate-700">${r.avgSpdKmh ? r.avgSpdKmh.toFixed(1) + ' km/h' : '--'} <span class="text-[11px] text-slate-400">(${fmtDurHms(r.movingSec)})</span></td>
+        <td class="px-3.5 py-2.5 text-right whitespace-nowrap">${pwrCol}</td>
+        <td class="px-3.5 py-2.5 text-right whitespace-nowrap text-slate-700">${cadCol}</td>
+        <td class="px-3.5 py-2.5 text-right whitespace-nowrap text-slate-700">${hrCol}</td>
+        <td class="px-3.5 py-2.5 text-right whitespace-nowrap text-slate-600">${r.coastingPct.toFixed(0)}%</td>
+      </tr>
+    `;
+  })
+  .join('');
+  }
+
+  function getCyclingSummarySnapshot() {
+if (!cySyncedOnce || allBikeRides.length === 0) return null;
+const physio = resolvePhysioProfile(cachedAllSummaries);
+const regCnt = allBikeRides.filter((r) => !r.isEbike).length;
+const ebCnt = allBikeRides.filter((r) => r.isEbike).length;
+return {
+  ready: !cyDirty && cySyncedOnce,
+  totalRides: allBikeRides.length,
+  regularCount: regCnt,
+  ebikeCount: ebCnt,
+  ftpW: physio.ftpW,
+  wPerKg: physio.ftpW ? physio.ftpW / physio.riderKg : null,
+  latestRideDate: allBikeRides[0] ? allBikeRides[0].date : null,
+};
+  }
+
+  function getCyclingReportText() {
+if (!cySyncedOnce || allBikeRides.length === 0) return '';
+const physio = resolvePhysioProfile(cachedAllSummaries);
+const regCnt = allBikeRides.filter((r) => !r.isEbike).length;
+const ebCnt = allBikeRides.filter((r) => r.isEbike).length;
+const latest = allBikeRides[0];
+return [
+  '=== 單車功率曲線與踩踏力學專項報告 ===',
+  `騎乘場次：共 ${allBikeRides.length} 場（一般單車 ${regCnt} 場｜電輔單車 ${ebCnt} 場）`,
+  `生理基準：一般單車 FTP ${physio.ftpW ? `${Math.round(physio.ftpW)} W (${(physio.ftpW / physio.riderKg).toFixed(2)} W/kg)` : '未設定'}｜體重 ${physio.riderKg.toFixed(1)} kg`,
+  latest ? `最新騎乘：${latest.date} [${latest.isEbike ? '電輔單車' : '一般單車'}] ${latest.distKm.toFixed(1)} km (+${Math.round(latest.ascentM)}m)${latest.npW ? ` · NP ${Math.round(latest.npW)}W` : ''}${latest.medianCad ? ` · 踏頻 ${Math.round(latest.medianCad)}rpm` : ''}` : '',
+].filter(Boolean).join('\n');
+  }
+
+  async function syncIfNeededCy() {
+if (!cyDirty && cySyncedOnce) return;
+await syncCyclingData();
+  }
+
+  async function focusActivityCy(actId) {
+await syncIfNeededCy();
+const targetId = String(actId || '');
+if (targetId) {
+  const target = allBikeRides.find((r) => r.activityId === targetId);
+  if (target) {
+    if (cyPrefs.bikeScope === 'regular' && target.isEbike) cyPrefs.bikeScope = 'all';
+    if (cyPrefs.bikeScope === 'ebike' && !target.isEbike) cyPrefs.bikeScope = 'all';
+    cyPrefs.selectedActivityId = targetId;
+    saveCyPrefs();
+    renderAll();
+  }
+}
+const card = document.getElementById('cySingleCard');
+if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function bindCyEvents() {
+if (cyUi.tabBtn) {
+  cyUi.tabBtn.addEventListener('click', () => {
+    if (window.RunningZoneModule && typeof window.RunningZoneModule.switchTab === 'function') {
+      window.RunningZoneModule.switchTab('cycling');
+    }
+  });
+}
+
+if (cyUi.btnGoImport) {
+  cyUi.btnGoImport.addEventListener('click', () => {
+    if (window.RunningZoneModule && typeof window.RunningZoneModule.switchTab === 'function') {
+      window.RunningZoneModule.switchTab('import');
+    }
+  });
+}
+
+if (cyUi.scopeTabs) {
+  cyUi.scopeTabs.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-cy-scope]');
+    if (!btn) return;
+    const sc = btn.getAttribute('data-cy-scope') || 'all';
+    if (sc === cyPrefs.bikeScope) return;
+    cyPrefs.bikeScope = sc;
+    cyPrefs.selectedActivityId = '';
+    saveCyPrefs();
+    renderAll();
+  });
+}
+
+if (cyUi.cadModeTabs) {
+  cyUi.cadModeTabs.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-cy-cadmode]');
+    if (!btn) return;
+    cyPrefs.cadMode = btn.getAttribute('data-cy-cadmode') || 'aggregate';
+    saveCyPrefs();
+    renderCadenceMatrix(getScopedRides());
+  });
+}
+
+if (cyUi.activitySelect) {
+  cyUi.activitySelect.addEventListener('change', () => {
+    cyPrefs.selectedActivityId = cyUi.activitySelect.value;
+    saveCyPrefs();
+    renderAll();
+  });
+}
+
+if (cyUi.historyBody) {
+  cyUi.historyBody.addEventListener('click', (e) => {
+    const tr = e.target.closest('tr[data-cy-row]');
+    if (!tr) return;
+    cyPrefs.selectedActivityId = tr.getAttribute('data-cy-row') || '';
+    saveCyPrefs();
+    renderAll();
+    const card = document.getElementById('cySingleCard');
+    if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+}
+
+if (cyUi.btnSavePrefs) {
+  cyUi.btnSavePrefs.addEventListener('click', () => {
+    cyPrefs.manualFtpW = cyUi.inputFtpW ? cyUi.inputFtpW.value.trim() : '';
+    cyPrefs.manualRiderKg = cyUi.inputRiderKg ? cyUi.inputRiderKg.value.trim() : '';
+    const bk = cyUi.inputBikeKg ? parseFloat(cyUi.inputBikeKg.value) : 9.5;
+    cyPrefs.bikeMassKg = Number.isFinite(bk) && bk >= 5 && bk <= 35 ? bk : 9.5;
+    saveCyPrefs();
+    cyDirty = true;
+    syncCyclingData();
+    if (typeof showToast === 'function') showToast('已套用單車 FTP 與車重設定。', 'success');
+  });
+}
+
+if (cyUi.btnResetPrefs) {
+  cyUi.btnResetPrefs.addEventListener('click', () => {
+    cyPrefs.manualFtpW = '';
+    cyPrefs.manualRiderKg = '';
+    cyPrefs.bikeMassKg = 9.5;
+    saveCyPrefs();
+    cyDirty = true;
+    syncCyclingData();
+    if (typeof showToast === 'function') showToast('已恢復自動讀取 Garmin FTP 與最新體重。', 'success');
+  });
+}
+
+const jumpToBikeDecouple = (actId) => {
+  if (window.RunningZoneModule && typeof window.RunningZoneModule.switchTab === 'function') {
+    window.RunningZoneModule.switchTab('decoupling');
+  }
+  if (window.AerobicDecouplingModule && typeof window.AerobicDecouplingModule.focusActivity === 'function') {
+    window.AerobicDecouplingModule.focusActivity(actId || cyPrefs.selectedActivityId, 'cycling');
+  }
+};
+
+if (cyUi.btnGotoBikeDecouple) {
+  cyUi.btnGotoBikeDecouple.addEventListener('click', () => jumpToBikeDecouple(''));
+}
+if (cyUi.btnFocusRideDecouple) {
+  cyUi.btnFocusRideDecouple.addEventListener('click', () => jumpToBikeDecouple(cyPrefs.selectedActivityId));
+}
+
+window.addEventListener('garmin:data-updated', (evt) => {
+  cyDirty = true;
+  const list = evt && evt.detail && Array.isArray(evt.detail.summaries) ? evt.detail.summaries : null;
+  if (list) {
+    cachedAllSummaries = list;
+    updateUnlockVisibility(list);
+  }
+  if (window.GarminApp && window.GarminApp.activeTab === 'cycling') {
+    syncCyclingData(list);
+  }
+});
+
+window.addEventListener('garmin:health-updated', () => {
+  if (cySyncedOnce && window.GarminApp && window.GarminApp.activeTab === 'cycling') {
+    renderAll();
+  } else {
+    cyDirty = true;
+  }
+});
+  }
+
+  bindCyEvents();
+  setTimeout(async () => {
+const list = await getSummariesList();
+if (list.length > 0) {
+  cachedAllSummaries = list;
+  updateUnlockVisibility(list);
+}
+  }, 60);
+
+  window.CyclingAnalyticsModule = {
+sync: async (list, forceClear) => {
+  if (forceClear) cyDirty = true;
+  await syncCyclingData(list);
+},
+syncIfNeeded: syncIfNeededCy,
+focusActivity: focusActivityCy,
+updateUnlockVisibility,
+reloadPrefs: () => { Object.assign(cyPrefs, loadCyPrefs()); cyDirty = true; },
+markDirty: () => { cyDirty = true; },
+isReady: () => !cyDirty && cySyncedOnce,
+getReportText: getCyclingReportText,
+getSummarySnapshot: getCyclingSummarySnapshot,
+_testComputeNP: computeNormalizedPower30s,
+_testComputeMMP: computeMmpFromPower1Hz,
   };
 })();
   </script>
@@ -29871,7 +32333,7 @@ getSummarySnapshot: () => {
   const SPORT_STRIP_SPECS = [
     { key: 'running',      group: 'core', label: '跑步',     metricLabel: '總距離',   role: '主訓練專項',       accent: 'sky',     jump: 'analysis',   unitType: 'dist' },
     { key: 'hiking',       group: 'core', label: '爬山',     metricLabel: '總爬升',   role: '主訓練專項',       accent: 'emerald', jump: 'elevation',  unitType: 'elev' },
-    { key: 'cycling',      group: 'core', label: '騎車',     metricLabel: '總距離',   role: '主訓練專項',       accent: 'indigo',  jump: 'load',       unitType: 'dist' },
+    { key: 'cycling',      group: 'core', label: '騎車',     metricLabel: '總距離',   role: '主訓練專項',       accent: 'indigo',  jump: 'cycling',    unitType: 'dist' },
     { key: 'swimming',     group: 'core', label: '游泳',     metricLabel: '總距離',   role: '零衝擊心肺專項',   accent: 'cyan',    jump: 'load',       unitType: 'dist' },
     { key: 'walking',      group: 'aux',  label: '步行',     metricLabel: '估算步數', role: '低衝擊動態恢復',   accent: 'teal',    jump: 'load',       unitType: 'steps' },
     { key: 'strength',     group: 'aux',  label: '肌力訓練', metricLabel: '執行次數', role: '神經肌肉補強',     accent: 'amber',   jump: 'load',       unitType: 'count' },
@@ -30422,7 +32884,7 @@ getSummarySnapshot: () => {
       const bkNote = brk && brk.active
         ? `目前處於「${brk.label}」（距收車約 ${brk.elapsedHours.toFixed(1)}h／動態恢復窗 ${Math.round(brk.tRecHours)}h）`
         : '最近一次單車騎乘已完成肌肉恢復';
-      insight = `主訓練專項：單車騎乘負荷已納入全身長期體能（CTL），並於跑步耐受度偏高時作為無衝擊交叉訓練首選；電輔單車採 0.55x 下肢肌肉負荷係數與一般單車區隔評估——${bkNote}。`;
+      insight = `主訓練專項：已自動連動至「單車專項（MMP 功率曲線、NP/IF/VI、踏頻坡度護膝矩陣與一般車/電輔車雙軌對照）」與「解耦分析（Pw:Hr / Spd:Hr）」；電輔單車採 0.55x 下肢肌肉負荷係數與一般單車嚴格分離評估——${bkNote}。`;
     } else if (key === 'swimming') {
       const swk = statsMap._crossRecovery && statsMap._crossRecovery.swimming;
       const swNote = swk && swk.active ? `目前處於「${swk.label}」` : '上肢與心肺已完成恢復';
@@ -31278,7 +33740,13 @@ getSummarySnapshot: () => {
       }
       jumpBtns.push({ target: 'load', label: '看負荷趨勢圖' });
       jumpBtns.push({ target: 'quality', label: '檢核這場數據品質' });
-    } else if (p.cat === 'cycling' || p.cat === 'hiking' || p.cat === 'walking') {
+    } else if (p.cat === 'cycling') {
+      jumpBtns.push({ target: 'cycling', label: '定位這場單車專項' });
+      jumpBtns.push({ target: 'decoupling', label: '定位這場單車解耦' });
+      jumpBtns.push({ target: 'elevation', label: '定位這場地形爬升' });
+      jumpBtns.push({ target: 'load', label: '看負荷趨勢圖' });
+      jumpBtns.push({ target: 'quality', label: '檢核這場數據品質' });
+    } else if (p.cat === 'hiking' || p.cat === 'walking') {
       jumpBtns.push({ target: 'elevation', label: '定位這場地形爬升' });
       jumpBtns.push({ target: 'load', label: '看負荷趨勢圖' });
       jumpBtns.push({ target: 'quality', label: '檢核這場數據品質' });
@@ -33361,6 +35829,8 @@ getSummarySnapshot: () => {
             await window.AerobicDecouplingModule.focusActivity(actId);
           } else if (target === 'dynamics' && actId && window.RunningDynamicsModule && typeof window.RunningDynamicsModule.focusActivity === 'function') {
             await window.RunningDynamicsModule.focusActivity(actId);
+          } else if (target === 'cycling' && window.CyclingAnalyticsModule && typeof window.CyclingAnalyticsModule.focusActivity === 'function') {
+            await window.CyclingAnalyticsModule.focusActivity(actId);
           } else if (target === 'elevation' && actId && window.ElevationTerrainModule && typeof window.ElevationTerrainModule.focusActivity === 'function') {
             await window.ElevationTerrainModule.focusActivity(actId);
           } else if (target === 'quality' && actId && window.DataQualityModule && typeof window.DataQualityModule.focusActivity === 'function') {
@@ -37042,9 +39512,54 @@ env_altitude: {
   alert: '若伴隨劇烈頭痛、噁心嘔吐或血氧持續極低，請務必警覺急性高山症並優先下撤高度',
   tip: '上百岳前一晚住在中海拔民宿（如清境、武陵）做高度適應，隔天起登爆心率機率會大幅降低！',
 },
+np_if_vi: {
+  title: '標準化功率 NP・強度係數 IF・變異指數 VI',
+  explain: '單車功率訓練三大核心指標：NP 以 30 秒滾動四次方根真實反映爬坡與抽車的生理代謝成本（恆大於或等於均瓦）；IF = NP ÷ FTP 代表這趟騎了幾成力；VI = NP ÷ 均瓦代表踩踏有多平穩。',
+  good: '平路耐力騎 VI 1.00–1.05（踩踏極度平順省力）｜有氧長騎 IF 0.65–0.80',
+  caution: '丘陵或團騎 VI 1.06–1.13：有合理上下坡加減速，看 NP 比看均瓦更準',
+  alert: 'VI > 1.15：頻繁重踩衝刺又滑行停腳，股四頭肌與肝醣消耗遠高於表面平均瓦數',
+  tip: '想把單車騎得又快又不爆腿，練習上坡微加瓦、下坡不停腳，把 VI 壓進 1.06 內最有效！',
+},
+mmp_curve: {
+  title: '峰值功率持續時間曲線 (MMP / Power Curve)',
+  explain: '統計你在「5 秒、15 秒、1 分鐘、5 分鐘、20 分鐘」等不同時間長度內能踩出的最高平均瓦數，一眼描繪你的無氧衝刺爆發力與有氧耐力天花板。',
+  good: '20 分鐘最高均瓦 × 0.95 常作為實戰 eFTP 推估基準；曲線右端越平緩代表長程耐力越強',
+  caution: '5 秒很高但 5–20 分鐘快速掉瓦：代表爆發力強、但有氧底子與閾值續航仍有成長空間',
+  alert: '注意：電輔單車記錄的是「騎士自踩踏板瓦數」，系統已自動與無輔助公路車曲線分開標示',
+  tip: '沒有功率計的一般單車，系統會在 ≥4% 爬坡段自動用體重＋車重＋VAM 試算克服重力的瓦數喔！',
+},
+cadence_grinding: {
+  title: '單車踏頻與爬坡重齒硬踩 (< 65 rpm 護膝指標)',
+  explain: '功率 = 踏板扭力 × 轉速（踏頻 rpm）。同樣踩 150W，用 55 rpm 重齒硬踩時，膝蓋髕骨股骨關節承受的剪力比 80 rpm 輕齒高出近 45%！',
+  good: '平路巡航 78–92 rpm｜長爬坡維持 70–82 rpm：把負荷交給心肺分擔，雙腿不易鐵腿',
+  caution: '爬坡硬踩 (< 65 rpm) 佔 25%–40%：股四頭肌消耗較快，隔天跑步腿部易沉重',
+  alert: '爬坡硬踩 (< 65 rpm) > 40%：重齒低轉速比例偏高，長期容易引發前膝緊繃不適',
+  tip: '進坡前提前退 1–2 檔輕齒（或電輔車調高一格助力），讓轉速輕快轉起來才是跑者友善騎法！',
+},
+coasting_ratio: {
+  title: '零踩踏滑行佔比與淨踩踏時速心率比 (Spd:Hr)',
+  explain: '單車與跑步最大不同在於「不踩也會滑」！下坡或順風滑行時速度很快但踏板 0 瓦，若不先剔除滑行段，會嚴重扭曲前後半段的心率漂移評估。',
+  good: '系統於單車解耦分析自動剔除滑行段（<12W / <25rpm / 下坡 <-2%），純化真實踩踏心肺效率',
+  caution: '滑行佔比 15%–30%：常見於丘陵起伏或市區紅綠燈河濱路線',
+  alert: '滑行佔比 > 35%：間歇停腳比例高，評估耐力時請優先參考淨踩踏保留段數據',
+  tip: '無功率計的一般單車也能靠剔除滑行與陡坡後的「Spd:Hr 淨踩踏時速心率比」精準看懂有氧續航！',
+},
+coggan_zones: {
+  title: 'Coggan 單車功率六區間分布',
+  explain: '國際單車訓練標準（Andrew Coggan 博士制定），以個人 FTP 為 100% 基準切分 Z1 主動恢復（<55%）至 Z6 無氧衝刺（>120%），不受心率延遲與氣溫影響。',
+  good: '基礎耐力期 Z1–Z2 佔 75%–85%｜恢復排酸騎控制在 Z1–Z2 下緣',
+  caution: 'Z3–Z4 甜區（76%–105% FTP）：高效率提升閾值，每週安排 1–2 次即可',
+  alert: 'Z5–Z6 高強度無氧區佔比過高時，隔天應避免再排高衝擊間歇跑',
+  tip: '搭配心率區間一起看：當同一個 Z2 瓦數對應的心率越來越低，就是單車體能實質進步！',
+},
   };
 
   const AUTO_MATCH_RULES = [
+{ key: 'np_if_vi', rx: /NP\s*標準化功率|NP\s*自踩標準化功率|VI\s*輸出變異指數|IF\s*強度係數|NP\s*\/\s*均瓦/i },
+{ key: 'mmp_curve', rx: /功率能力曲線|峰值功率持續時間曲線|代表峰值(輸出|瓦數)|電輔自踩峰值|爬坡重力位能瓦數/i },
+{ key: 'cadence_grinding', rx: /踏頻\s*×\s*坡度|有效踏頻與爬坡硬踩|中位有效踏頻/ },
+{ key: 'coasting_ratio', rx: /淨踩踏時速比|淨踩踏有效比例|有氧續航漂移與滑行比|^滑行佔比$/ },
+{ key: 'coggan_zones', rx: /Coggan\s*功率|電輔自踩功率區間/i },
 { key: 'sustained_climb_hr', rx: /永續爬坡上限心率/ },
 { key: 'hr_forced_rest', rx: /紅線被迫休息懲罰|高心率伴隨停頓|留一法盲測/ },
 { key: 'downhill_eccentric', rx: /下坡肌力離心衰減|下坡離心煞車/ },
@@ -37386,7 +39901,7 @@ if (mobToggle) {
     : 'w-full px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 text-xs font-semibold text-center cursor-pointer';
 }
 
-const proTabs = ['decoupling', 'dynamics', 'elevation', 'quality'];
+const proTabs = ['decoupling', 'dynamics', 'cycling', 'elevation', 'quality'];
 const curTab = window.GarminApp && window.GarminApp.activeTab;
 if (!proMode && proTabs.includes(curTab)) {
   if (window.RunningZoneModule && typeof window.RunningZoneModule.switchTab === 'function') {
@@ -37397,7 +39912,7 @@ if (!proMode && proTabs.includes(curTab)) {
 if (notifyToast && typeof showToast === 'function') {
   showToast(
     proMode
-      ? '已開啟「專業模式」：已展開解耦分析、跑姿分析、地形爬升與數據品質分頁。'
+      ? '已開啟「專業模式」：已展開進階專項分析分頁（有單車紀錄時自動解鎖單車專項）。'
       : '已切回「精簡模式」：隱藏進階技術分頁，保留清爽核心畫面（全站 ⓘ 名詞小卡皆可隨時點擊）。',
     'info'
   );
@@ -37414,7 +39929,7 @@ applyProModeUi(notifyToast);
 
   function syncMobileNavHighlight(activeTab) {
 const tab = activeTab || (window.GarminApp && window.GarminApp.activeTab) || 'dashboard';
-const moreTabs = ['analysis', 'decoupling', 'dynamics', 'elevation', 'quality'];
+const moreTabs = ['analysis', 'decoupling', 'dynamics', 'cycling', 'elevation', 'quality'];
 const btns = document.querySelectorAll('#mobileBottomNav button[data-mob-tab]');
 btns.forEach((b) => {
   const target = b.getAttribute('data-mob-tab');
@@ -37428,7 +39943,12 @@ const sheetBtns = document.querySelectorAll('#mobileMoreSheet button[data-mob-go
 sheetBtns.forEach((b) => {
   const target = b.getAttribute('data-mob-goto');
   const isPorOnly = b.classList.contains('g-pro-only');
-  const extraCls = isPorOnly ? 'g-pro-only ' : '';
+  const cyLocked = b.id === 'mobGotoCycling' && (
+    window.CyclingAnalyticsModule && typeof window.CyclingAnalyticsModule.updateUnlockVisibility === 'function'
+      ? !window.CyclingAnalyticsModule.updateUnlockVisibility()
+      : b.classList.contains('hidden')
+  );
+  const extraCls = (isPorOnly ? 'g-pro-only ' : '') + (cyLocked ? 'hidden ' : '');
   const isAct = target === tab;
   b.className = extraCls + (isAct
     ? 'flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-brand-50 border border-brand-300 text-brand-800 text-xs font-bold cursor-pointer'
@@ -40111,6 +42631,7 @@ isReady: () => ssState.initialized,
     'garmin_v57_social_overlay_prefs_v1',
     'garmin_fit_hiking_gpx_prefs_v1',
     'garmin_fit_hiking_gpx_plans_v1',
+    'garmin_fit_cycling_analytics_prefs_v1',
   ];
   const SECRET_PREF_KEYS = new Set([
     'garmin_intervals_icu_sync_prefs_v1',
@@ -40214,7 +42735,7 @@ isReady: () => ssState.initialized,
         format: SNAPSHOT_FORMAT,
         version: SNAPSHOT_VERSION,
         app: 'Garmin運動數據分析',
-        appVersion: 'v60',
+        appVersion: 'v61',
         exportedAt: new Date().toISOString(),
         includeDetails,
         recent90dOnly,
@@ -40415,6 +42936,7 @@ isReady: () => ssState.initialized,
         window.IntervalsSyncModule,
         window.GarminPersonalApiModule,
         window.HikingGpxPredictorModule,
+        window.CyclingAnalyticsModule,
       ].forEach((mod) => {
         if (mod && typeof mod.reloadPrefs === 'function') {
           try { mod.reloadPrefs(); } catch (e) {}
