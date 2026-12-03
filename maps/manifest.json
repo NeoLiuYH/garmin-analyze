@@ -2,60 +2,116 @@
   "schema": "protomaps-basemap-v4",
   "regions": [
     {
-      "id": "tw_north",
-      "name_zh": "北台灣（雙北・基隆・桃園・新竹・宜蘭）",
-      "name_en": "Northern Taiwan (Taipei / Taoyuan / Hsinchu / Yilan)",
-      "file": "tw_north.pmtiles",
+      "id": "tw_taipei",
+      "name_zh": "北北基宜（台北・新北・基隆・宜蘭）",
+      "name_en": "Taipei / New Taipei / Keelung / Yilan",
+      "file": "tw_taipei.pmtiles",
       "bbox": [
-        120.85,
+        121.34,
         24.45,
         122.05,
         25.35
       ],
       "available": true,
-      "size_bytes": 32081251
+      "size_bytes": 19737757
     },
     {
-      "id": "tw_central",
-      "name_zh": "中台灣（苗栗・台中・彰化・南投・雲林）",
-      "name_en": "Central Taiwan (Miaoli / Taichung / Nantou / Changhua)",
-      "file": "tw_central.pmtiles",
+      "id": "tw_taoyuan_hsinchu",
+      "name_zh": "桃竹苗（桃園・新竹・苗栗）",
+      "name_en": "Taoyuan / Hsinchu / Miaoli",
+      "file": "tw_taoyuan_hsinchu.pmtiles",
+      "bbox": [
+        120.62,
+        24.28,
+        121.46,
+        25.14
+      ],
+      "available": true,
+      "size_bytes": 22490555
+    },
+    {
+      "id": "tw_taichung",
+      "name_zh": "中彰（台中・彰化）",
+      "name_en": "Taichung / Changhua",
+      "file": "tw_taichung.pmtiles",
+      "bbox": [
+        120.25,
+        23.82,
+        121.22,
+        24.42
+      ],
+      "available": true,
+      "size_bytes": 18678749
+    },
+    {
+      "id": "tw_nantou_chiayi",
+      "name_zh": "投雲嘉（南投・雲林・嘉義）",
+      "name_en": "Nantou / Yunlin / Chiayi",
+      "file": "tw_nantou_chiayi.pmtiles",
       "bbox": [
         120.05,
-        23.45,
-        121.45,
-        24.65
+        23.36,
+        121.32,
+        24.02
       ],
       "available": true,
-      "size_bytes": 34393079
+      "size_bytes": 19867814
     },
     {
-      "id": "tw_south",
-      "name_zh": "南台灣（嘉義・台南・高雄・屏東）",
-      "name_en": "Southern Taiwan (Chiayi / Tainan / Kaohsiung / Pingtung)",
-      "file": "tw_south.pmtiles",
+      "id": "tw_tainan",
+      "name_zh": "台南（大台南全區）",
+      "name_en": "Tainan",
+      "file": "tw_tainan.pmtiles",
       "bbox": [
-        119.95,
-        21.85,
-        121.25,
-        23.65
+        119.98,
+        22.85,
+        120.72,
+        23.45
       ],
       "available": true,
-      "size_bytes": 35021443
+      "size_bytes": 15324790
     },
     {
-      "id": "tw_east",
-      "name_zh": "東台灣（花蓮・台東・花東海岸與縱谷）",
-      "name_en": "Eastern Taiwan (Hualien / Taitung)",
-      "file": "tw_east.pmtiles",
+      "id": "tw_kaoping",
+      "name_zh": "高屏（高雄・屏東・恆春）",
+      "name_en": "Kaohsiung / Pingtung",
+      "file": "tw_kaoping.pmtiles",
+      "bbox": [
+        120.15,
+        21.85,
+        121.02,
+        23.02
+      ],
+      "available": true,
+      "size_bytes": 17118955
+    },
+    {
+      "id": "tw_hualien",
+      "name_zh": "花蓮（太魯閣・花東縱谷北段）",
+      "name_en": "Hualien",
+      "file": "tw_hualien.pmtiles",
+      "bbox": [
+        121.15,
+        23.15,
+        121.75,
+        24.5
+      ],
+      "available": true,
+      "size_bytes": 8200059
+    },
+    {
+      "id": "tw_taitung",
+      "name_zh": "台東（花東海岸與縱谷南段）",
+      "name_en": "Taitung",
+      "file": "tw_taitung.pmtiles",
       "bbox": [
         120.75,
         22.15,
-        121.8,
-        24.55
+        121.65,
+        23.35
       ],
       "available": true,
-      "size_bytes": 24107570
+      "size_bytes": 7219918
     }
   ]
 }
