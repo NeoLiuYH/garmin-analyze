@@ -3,10 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Garmin運動數據分析 V61</title>
+  <title>Garmin運動數據分析 V62</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:wght@600;700;800;900&family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Oswald:wght@600;700&family=Roboto:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:ital,wght@0,600;0,700;0,800;0,900;1,800;1,900&family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Oswald:wght@600;700&family=Roboto:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pmtiles@3.2.0/dist/pmtiles.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -210,7 +213,7 @@
             title="點擊查看歷來版本更新說明"
             class="inline-flex items-center gap-0.5 sm:gap-1 px-1.5 sm:px-2 py-0.5 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 text-[11px] sm:text-sm font-bold tracking-tight transition-colors shrink-0 cursor-pointer"
           >
-            <span>V61</span>
+            <span>V62</span>
             <svg id="versionChangelogChevron" class="w-3 h-3 sm:w-3.5 sm:h-3.5 transition-transform duration-150" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
             </svg>
@@ -263,9 +266,13 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
           <div class="rounded-xl bg-white border border-brand-200 p-3 space-y-1 shadow-sm">
             <div class="flex items-center justify-between gap-2">
-              <span class="font-bold text-brand-700">V61（目前版本）</span>
+              <span class="font-bold text-brand-700">V62（目前版本）</span>
               <span class="px-1.5 py-0.5 rounded bg-brand-50 text-brand-700 text-[10px] font-bold">最新</span>
             </div>
+            <p class="text-slate-600 leading-relaxed">「社群分享」升級為雙工作室架構，全新加入 1080×1920（9:16 豎屏）「運動軌跡動態回放器」：支援一鍵「中 / EN」雙語即時切換（不中斷播放進度與素材）；內建程序化「夜景湖畔步道與城市天際線」預設場景與 4.76 km 範例 GPX，並支援上傳 GPX（含無時間戳記自動配速推算）、直接載入本機已匯入 Garmin 戶外紀錄、自訂背景圖片（JPG/PNG/WebP）或背景影片（MP4/WebM）；具備半透明白色等高線／街道水岸 3D 線框層、右側垂直自訂品牌字樣、左上角隨進度點亮之每公里分段配速條、中央 3D 傾斜配速漸層發光軌跡與公里標記、左下角即時跳動核心數據儀表板、底部配速起伏面積波形圖（1x/2x/4x 倍速與拖曳控制），以及原生 <code>Canvas.captureStream + MediaRecorder</code> 高畫質短片錄製匯出。</p>
+          </div>
+          <div class="rounded-xl bg-white border border-slate-200 p-3 space-y-1">
+            <div class="font-bold text-slate-800">V61</div>
             <p class="text-slate-600 leading-relaxed">完成跨運動專業化第一階段「單車專項深度化」：新增資料驅動漸進式解鎖之「單車專項」分頁（精簡模式隱藏，專業模式下具備單車紀錄時自動解鎖），涵蓋 5 秒至 20 分鐘峰值功率曲線（MMP）、Coggan 30 秒滾動四次方根 NP／IF／VI／功率六區間、無功率計一般單車專屬「心率儲備五區間＋陡坡（≥4%）物理重力位能瓦數試算」、五級坡度×踏頻護膝診斷矩陣（自動標記 &lt;65 rpm 爬坡重齒硬踩風險與 75–92 rpm 省力甜蜜帶），以及「一般單車 vs 電輔單車」雙軌生理刺激與隔晨純恢復反應實證對照（嚴格分離無輔助 FTP 與電輔 ANT+ 騎士自踩瓦數）；同步將「解耦分析」升級為跑步＋單車雙棲引擎（支援單車 Pw:Hr、無功率計淨踩踏時速比 Spd:Hr、自動剔除零踩踏滑行段與室內訓練台判斷，絕不誤套跑步 Minetti GAP）。</p>
           </div>
           <div class="rounded-xl bg-white border border-slate-200 p-3 space-y-1">
@@ -5096,6 +5103,283 @@
   </section>
 
   <section id="ssPanelShare" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div id="ssStudioSwitchTabs" class="inline-flex flex-wrap rounded-xl border border-slate-200 bg-slate-100/80 p-1 gap-1 self-start">
+        <button
+          id="ssTabStudioReplay"
+          type="button"
+          data-ss-studio="replay"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-slate-900 text-white shadow-sm transition-all cursor-pointer"
+        >
+          <span>🎬 9:16 運動軌跡動態回放器</span>
+          <span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-emerald-400/20 text-emerald-300 border border-emerald-400/30">NEW</span>
+        </button>
+        <button
+          id="ssTabStudioOverlay"
+          type="button"
+          data-ss-studio="overlay"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-white/70 transition-all cursor-pointer"
+        >
+          <span>🖼️ 9:16 透明去背疊圖 (PNG)</span>
+        </button>
+      </div>
+      <p id="ssStudioTopHint" class="text-xs text-slate-500">支援 GPX 上傳或直接載入本機 Garmin 運動紀錄、自訂照片／影片背景、中英雙語即時切換與短影音錄製匯出</p>
+    </div>
+
+    <div id="rpReplayStudioWrap" class="space-y-5">
+
+      <div id="rpMapOffscreenHost" style="position:fixed;left:-9999px;top:0;width:540px;height:960px;pointer-events:none;opacity:0.01;"></div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h2 id="rpHdrTitle" class="text-base sm:text-lg font-bold text-slate-900">9:16 運動軌跡動態回放器</h2>
+            <span id="rpHdrBadge" class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 tabular-nums">1080 × 1920 · 自託管 3D 地形 PMTiles</span>
+          </div>
+          <p id="rpHdrSub" class="text-xs text-slate-500">自動依 GPX 經緯度對應全台灣四分區自託管向量地圖並疊加真實 3D DEM 山勢地形，可自由勾選影片元素並一鍵錄製 9:16 短片</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+
+          <button
+            id="rpBtnLangToggle"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-colors cursor-pointer"
+            title="僅切換 9:16 影片內的文字介面（中文 / English），網頁控制面板維持中文"
+          >
+            <span id="rpLangBtnLabel">🎬 影片文字：中文</span>
+          </button>
+
+          <button
+            id="rpBtnCapturePng"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+          >
+            <span id="rpBtnCapturePngLabel">擷取當前畫面 PNG</span>
+          </button>
+
+          <button
+            id="rpBtnRecordVideo"
+            type="button"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-colors cursor-pointer"
+          >
+            <span id="rpRecDot" class="w-2.5 h-2.5 rounded-full bg-white inline-block"></span>
+            <span id="rpBtnRecordLabel">從頭錄製 9:16 動態短片</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="rpRecordStatusBar" class="hidden rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 flex items-center justify-between gap-3 text-xs text-rose-900 font-semibold">
+        <span id="rpRecordStatusText">正在錄製 1080×1920 動態畫面...</span>
+        <button id="rpBtnStopRecordNow" type="button" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer">立即完成並下載</button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+
+        <div class="md:col-span-5 md:sticky md:top-16 bg-slate-950 rounded-3xl border border-slate-800 p-3 sm:p-4 shadow-xl space-y-3">
+          <div class="flex items-center justify-between text-[11px] text-slate-400 px-1 gap-2">
+            <span id="rpStageTopLabel" class="font-semibold text-slate-300 truncate">9:16 真實 3D 地圖舞台</span>
+            <span id="rpMapStatusBadge" class="tabular-nums text-amber-400 font-semibold shrink-0">初始化地圖引擎...</span>
+          </div>
+
+          <div class="flex justify-center">
+            <div id="rpStageFrame" class="relative w-full max-w-[360px] max-h-[78vh] aspect-[9/16] rounded-2xl overflow-hidden border border-white/15 shadow-2xl bg-slate-950 select-none">
+              <canvas id="rpStageCanvas" width="1080" height="1920" class="w-full h-full block cursor-pointer"></canvas>
+              <video id="rpBgVideo" class="hidden" muted loop playsinline preload="auto"></video>
+
+              <div class="absolute inset-x-0 bottom-2.5 px-3.5 flex items-center gap-2.5 z-10 pointer-events-auto">
+                <button
+                  id="rpBtnPlayPause"
+                  type="button"
+                  aria-label="播放或暫停"
+                  class="w-9 h-9 rounded-full bg-white/95 hover:bg-white text-slate-950 flex items-center justify-center shadow-lg transition-transform active:scale-95 shrink-0 cursor-pointer"
+                >
+                  <svg id="rpIconPlay" class="w-4 h-4 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z" /></svg>
+                  <svg id="rpIconPause" class="hidden w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6V5zm8 0h4v14h-4V5z" /></svg>
+                </button>
+
+                <input
+                  id="rpScrubberRange"
+                  type="range"
+                  min="0"
+                  max="1000"
+                  step="1"
+                  value="580"
+                  aria-label="播放進度"
+                  class="flex-1 h-1.5 accent-white bg-white/30 rounded-full cursor-pointer"
+                />
+
+                <button
+                  id="rpBtnSpeedCycle"
+                  type="button"
+                  class="px-2 py-1 rounded-lg bg-black/55 hover:bg-black/75 text-white border border-white/25 text-xs font-extrabold tabular-nums shrink-0 cursor-pointer"
+                >1x</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 px-1 text-xs text-slate-300">
+            <div class="flex items-center gap-2">
+              <button id="rpBtnRestart" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-[11px] font-semibold cursor-pointer">↺ <span id="rpBtnRestartLabel">重頭播放</span></button>
+              <span id="rpProgressReadout" class="text-[11px] text-slate-400 tabular-nums">58%</span>
+            </div>
+            <span id="rpSpeedHintText" class="text-[11px] text-slate-400 tabular-nums">1x ≈ 18 秒完整回放</span>
+          </div>
+        </div>
+
+        <div class="md:col-span-7 space-y-4">
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <h3 class="text-sm font-bold text-slate-900">1. 運動軌跡來源（已匯入 GPS 戶外活動 ／ GPX 上傳 ／ 內建 3D 範例）</h3>
+              <span id="rpSportDetectBadge" class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-50 text-sky-700 border border-sky-200">偵測類型：HIKING</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+              <div class="sm:col-span-6">
+                <label for="rpDbActivitySelect" class="block text-xs font-semibold text-slate-600 mb-1">已匯入 Garmin 戶外活動（僅含 GPS 軌跡）</label>
+                <select id="rpDbActivitySelect" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-brand-500">
+                  <option value="">-- 使用下方 3D 範例或上傳 GPX --</option>
+                </select>
+              </div>
+              <div class="sm:col-span-6">
+                <label for="rpDemoSelect" class="block text-xs font-semibold text-slate-600 mb-1">內建台北 3D 真實地形範例路線</label>
+                <select id="rpDemoSelect" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-brand-500">
+                  <option value="yangming">🏔️ 台北・七星山主峰步道（健行｜3D 山勢最明顯）</option>
+                  <option value="xiangshan">🏃 台北・象山與信義山路（跑步｜街區＋山坡）</option>
+                  <option value="fenggui">🚴 台北・風櫃嘴爬坡路段（單車｜連續山路）</option>
+                  <option value="daan">🌳 台北・大安森林公園環園（跑步｜棋盤路網）</option>
+                </select>
+              </div>
+            </div>
+
+            <p id="rpGpsFilterHint" class="text-[11px] text-slate-500 leading-relaxed">僅列出具有效 GPS 經緯度點位的戶外活動，室內跑步機、重訓、泳池游泳等無 GPS 活動會自動排除。</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end pt-0.5">
+              <div class="sm:col-span-5">
+                <label class="block text-xs font-semibold text-slate-600 mb-1">上傳 GPX 軌跡檔 (.gpx)</label>
+                <label class="flex items-center justify-center gap-2 w-full px-3 py-2 rounded-xl border border-dashed border-brand-400 bg-brand-50/50 hover:bg-brand-50 text-brand-700 text-xs sm:text-sm font-bold cursor-pointer transition-colors">
+                  <span>📂 選擇 GPX 檔案</span>
+                  <input id="rpInputGpxFile" type="file" accept=".gpx,application/gpx+xml,text/xml,application/xml" class="hidden" />
+                </label>
+              </div>
+              <div class="sm:col-span-3">
+                <label for="rpInputFallbackPace" class="block text-xs font-semibold text-slate-600 mb-1">無時間戳基準配速</label>
+                <input id="rpInputFallbackPace" type="text" value="06:00" placeholder="06:00" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm text-slate-800 tabular-nums focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              </div>
+              <div class="sm:col-span-4 flex items-center">
+                <p id="rpGpxParseSummary" class="text-[11px] text-slate-500 leading-relaxed">載入中...</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <h3 class="text-sm font-bold text-slate-900">2. 底圖模式、真實 3D 地形海拔與視角設定</h3>
+              <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-dashed border-sky-400 bg-sky-50 hover:bg-sky-100 text-sky-700 text-xs font-bold cursor-pointer" title="若以本機雙擊 file:// 開啟無法自動載入 maps/*.pmtiles，可手動選取本機檔案">
+                <span>📦 本機 .pmtiles（離線用）</span>
+                <input id="rpInputLocalPmtiles" type="file" accept=".pmtiles" class="hidden" />
+              </label>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="rpBtnModeDarkMap" data-rp-bgmode="darkmap" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-brand-600 text-white border border-brand-600 shadow-sm cursor-pointer">🗺️ 純黑真實向量地圖</button>
+              <button type="button" id="rpBtnModeMedia" data-rp-bgmode="media" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 cursor-pointer">🌃 照片／影片 ＋ 真實路網疊加</button>
+              <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs font-semibold cursor-pointer">
+                <span>🖼️ 上傳背景照片／影片</span>
+                <input id="rpInputBgMedia" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" class="hidden" />
+              </label>
+              <button id="rpBtnResetBg" type="button" class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 border border-slate-200 text-xs font-semibold cursor-pointer">恢復預設底圖</button>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+              <div>
+                <div class="flex items-center justify-between text-xs font-semibold text-slate-600 mb-1">
+                  <label for="rpTerrainRange">3D 地形海拔</label>
+                  <span id="rpTerrainVal" class="tabular-nums text-brand-700">1.8x</span>
+                </div>
+                <input id="rpTerrainRange" type="range" min="0" max="3.0" step="0.2" value="1.8" class="w-full accent-brand-600 cursor-pointer" />
+              </div>
+              <div>
+                <div class="flex items-center justify-between text-xs font-semibold text-slate-600 mb-1">
+                  <label for="rpPitchRange">3D 視角傾斜</label>
+                  <span id="rpPitchVal" class="tabular-nums text-brand-700">54°</span>
+                </div>
+                <input id="rpPitchRange" type="range" min="0" max="72" step="2" value="54" class="w-full accent-brand-600 cursor-pointer" />
+              </div>
+              <div>
+                <div class="flex items-center justify-between text-xs font-semibold text-slate-600 mb-1">
+                  <label for="rpBearingRange">地圖方位旋轉</label>
+                  <span id="rpBearingVal" class="tabular-nums text-brand-700">-15°</span>
+                </div>
+                <input id="rpBearingRange" type="range" min="-180" max="180" step="3" value="-15" class="w-full accent-brand-600 cursor-pointer" />
+              </div>
+              <div>
+                <div class="flex items-center justify-between text-xs font-semibold text-slate-600 mb-1">
+                  <label for="rpRoadOpRange">路網亮度</label>
+                  <span id="rpRoadOpVal" class="tabular-nums text-brand-700">95%</span>
+                </div>
+                <input id="rpRoadOpRange" type="range" min="20" max="100" step="5" value="95" class="w-full accent-brand-600 cursor-pointer" />
+              </div>
+            </div>
+
+            <div id="rpMapStatusBox" class="text-[11px] text-slate-600 leading-relaxed bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2">正在讀取 maps/manifest.json 並依路線經緯度自動對應分區 PMTiles...</div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <h3 class="text-sm font-bold text-slate-900">3. 影片顯示元素開關（即時預覽與錄製同步）</h3>
+              <div class="flex items-center gap-1.5">
+                <button id="rpBtnElemAll" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs font-semibold cursor-pointer">全選顯示</button>
+                <button id="rpBtnElemMinimal" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs font-semibold cursor-pointer">極簡純軌跡</button>
+              </div>
+            </div>
+            <div id="rpElemToggleGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs text-slate-700">
+              <label class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80 cursor-pointer select-none"><input type="checkbox" data-rp-elem="showSplits" checked class="w-3.5 h-3.5 accent-brand-600" /> 左上角分段配速</label>
+              <label class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80 cursor-pointer select-none"><input type="checkbox" data-rp-elem="showBrand" checked class="w-3.5 h-3.5 accent-brand-600" /> 右側垂直運動字樣</label>
+              <label class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80 cursor-pointer select-none"><input type="checkbox" data-rp-elem="showKmMarkers" checked class="w-3.5 h-3.5 accent-brand-600" /> 每公里發光分段點</label>
+              <label class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80 cursor-pointer select-none"><input type="checkbox" data-rp-elem="showStartDot" checked class="w-3.5 h-3.5 accent-brand-600" /> 起點白環標記</label>
+              <label class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80 cursor-pointer select-none"><input type="checkbox" data-rp-elem="showLegend" checked class="w-3.5 h-3.5 accent-brand-600" /> 快／慢速度色階條</label>
+              <label class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80 cursor-pointer select-none"><input type="checkbox" data-rp-elem="showDistance" checked class="w-3.5 h-3.5 accent-brand-600" /> 大字累積距離 (KM)</label>
+              <label class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80 cursor-pointer select-none"><input type="checkbox" data-rp-elem="showLocationDate" checked class="w-3.5 h-3.5 accent-brand-600" /> 地點與日期時間</label>
+              <label class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80 cursor-pointer select-none"><input type="checkbox" data-rp-elem="showPace" checked class="w-3.5 h-3.5 accent-brand-600" /> 核心數據：配速</label>
+              <label class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80 cursor-pointer select-none"><input type="checkbox" data-rp-elem="showDuration" checked class="w-3.5 h-3.5 accent-brand-600" /> 核心數據：時間</label>
+              <label class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80 cursor-pointer select-none"><input type="checkbox" data-rp-elem="showCalories" checked class="w-3.5 h-3.5 accent-brand-600" /> 核心數據：卡路里</label>
+              <label class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80 cursor-pointer select-none"><input type="checkbox" data-rp-elem="showElevationGain" checked class="w-3.5 h-3.5 accent-brand-600" /> 核心數據：累積爬升</label>
+              <label class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80 cursor-pointer select-none"><input type="checkbox" data-rp-elem="showAltitude" checked class="w-3.5 h-3.5 accent-brand-600" /> 即時高度／海拔</label>
+              <label class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80 cursor-pointer select-none"><input type="checkbox" data-rp-elem="showWaveform" checked class="w-3.5 h-3.5 accent-brand-600" /> 底部配速波形圖</label>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3.5">
+            <h3 class="text-sm font-bold text-slate-900">4. 自訂地點名稱、右側垂直運動字樣與日期</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label for="rpInputLocation" class="block text-xs font-semibold text-slate-600 mb-1">地點名稱（留空用活動預設）</label>
+                <input id="rpInputLocation" type="text" maxlength="36" value="" placeholder="例如：台北・象山步道" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              </div>
+              <div>
+                <label for="rpInputBrand" class="block text-xs font-semibold text-slate-600 mb-1">右側垂直字樣（依類型自動帶入）</label>
+                <div class="flex items-center gap-1.5">
+                  <input id="rpInputBrand" type="text" maxlength="24" value="HIKING" placeholder="RUNNING" class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-extrabold text-slate-900 uppercase focus:outline-none focus:ring-2 focus:ring-brand-500" />
+                  <button id="rpBtnResetBrand" type="button" title="恢復為自動偵測的運動類型英文" class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 text-xs font-bold cursor-pointer shrink-0">↺</button>
+                </div>
+              </div>
+              <div>
+                <label for="rpInputCustomDate" class="block text-xs font-semibold text-slate-600 mb-1">自訂日期時間（留空自動帶入）</label>
+                <input id="rpInputCustomDate" type="text" maxlength="36" value="" placeholder="2026年 12月 2日 · 21:53" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              </div>
+            </div>
+            <p class="text-[11px] text-slate-500 leading-relaxed bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2.5">
+              💡 錄製與匯出提示：點擊右上角「從頭錄製 9:16 動態短片」即可透過瀏覽器原生 <code>Canvas.captureStream + MediaRecorder</code> 自動重播並錄製 1080×1920 高畫質短片（WebM / MP4），直接分享至 IG Reels、TikTok 或 YouTube Shorts。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="ssStaticOverlayStudioWrap" class="hidden space-y-6">
     <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
         <div class="flex items-center gap-2 flex-wrap">
@@ -5297,6 +5581,7 @@
           <div id="ssMetricsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
         </div>
       </div>
+    </div>
     </div>
   </section>
 
@@ -6235,7 +6520,7 @@ return sum / arr.length;
   }
 
   const MODEL_VERSIONS = Object.freeze({
-appVersion: 'v61',
+appVersion: 'v62',
 trainingLoadEngine: 'tl-authoritative-v60.1',
 acwrConfidence: 'acwr-ewma-v60.1',
 lowerLimbThreeAxis: 'limb-proxy-v60.1',
@@ -6246,6 +6531,7 @@ aerobicEfficiencyDb: 'aero-db-2layer-v60.1',
 fourDimReadiness: 'readiness-rule-v60.1',
 cyclingAnalytics: 'cy-mmp-cadence-v61.1',
 aerobicDecoupling: 'ad-multisport-v61.1',
+socialRouteReplay: 'rp-9x16-bilingual-v62.1',
 runningDynamicsDual: 'rd-dual-v60.1',
   });
 
@@ -6896,6 +7182,19 @@ if (cyMod && typeof cyMod._testComputeNP === 'function' && typeof cyMod._testCom
   cyDetail = `定瓦 150W→NP ${rSteady.np.toFixed(1)}W (VI ${rSteady.vi.toFixed(2)})｜間歇均150W→NP ${rVar.np.toFixed(1)}W (VI ${rVar.vi.toFixed(2)})`;
 }
 pushCheck('cycling_np_mmp_invariants', '單車專項 NP 四次方根與 MMP 數學不變量', cyMathOk, cyDetail);
+
+const rpMod = window.SocialRouteReplayModule;
+let rpOk = false;
+let rpDetail = '尚未掛載 SocialRouteReplayModule';
+if (rpMod && typeof rpMod._testParseGpx === 'function') {
+  const sampleXml = '<gpx><trk><name>TestLoop</name><trkseg><trkpt lat="25.0300" lon="121.5300"><ele>20</ele></trkpt><trkpt lat="25.0350" lon="121.5300"><ele>26</ele></trkpt><trkpt lat="25.0400" lon="121.5300"><ele>30</ele></trkpt></trkseg></trk></gpx>';
+  const parsed = rpMod._testParseGpx(sampleXml);
+  rpOk = Boolean(parsed && parsed.track && parsed.track.totalDistKm > 1.0 && parsed.track.totalDurationSec > 200 && parsed.track.splits.length >= 2);
+  rpDetail = rpOk
+    ? `無時間戳 GPX 推算成功：${parsed.track.totalDistKm.toFixed(2)}km · ${Math.round(parsed.track.totalDurationSec)}s · ${parsed.track.splits.length} 分段`
+    : '解析測試未通過';
+}
+pushCheck('route_replay_gpx_parser', '9:16 軌跡動態回放器與 GPX 無時間戳推算', rpOk, rpDetail);
 
 const passed = checks.filter((c) => c.ok).length;
 return {
@@ -12480,8 +12779,15 @@ function bindEvents() {
       safeTabExec('地形爬升', () => window.ElevationTerrainModule.syncIfNeeded());
     } else if (isQuality && window.DataQualityModule && typeof window.DataQualityModule.syncIfNeeded === 'function') {
       safeTabExec('數據品質', () => window.DataQualityModule.syncIfNeeded());
-    } else if (isShare && window.SocialShareOverlayModule && typeof window.SocialShareOverlayModule.syncIfNeeded === 'function') {
-      safeTabExec('社群分享', () => window.SocialShareOverlayModule.syncIfNeeded());
+    } else if (isShare) {
+      safeTabExec('社群分享', () => {
+        if (window.SocialShareOverlayModule && typeof window.SocialShareOverlayModule.syncIfNeeded === 'function') {
+          window.SocialShareOverlayModule.syncIfNeeded();
+        }
+        if (window.SocialRouteReplayModule && typeof window.SocialRouteReplayModule.syncIfNeeded === 'function') {
+          window.SocialRouteReplayModule.syncIfNeeded();
+        }
+      });
     }
   }
 
@@ -33780,6 +34086,7 @@ getSummarySnapshot: () => {
         </div>
         <div class="flex flex-wrap items-center gap-1.5">
           ${jumpBtns.map((b) => `<button type="button" data-ov-jump="${b.target}" data-ov-act-id="${escapeHtml(p.activityId)}" class="inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-50 hover:bg-brand-50 text-slate-700 hover:text-brand-700 border border-slate-200 text-[11px] font-semibold transition-colors cursor-pointer">${escapeHtml(b.label)} &rarr;</button>`).join('')}
+          ${p.distKm && p.distKm >= 0.4 ? `<button type="button" data-open-replay-act="${escapeHtml(p.activityId)}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[11px] font-bold transition-colors cursor-pointer">🎬 軌跡動態回放</button>` : ''}
           <button type="button" data-open-share-act="${escapeHtml(p.activityId)}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-orange-50 hover:bg-orange-100 text-orange-700 border border-orange-200 text-[11px] font-bold transition-colors cursor-pointer">📸 製作疊圖分享</button>
         </div>
       </div>
@@ -42584,10 +42891,22 @@ if (ssState.initialized) {
   });
 
   document.addEventListener('click', (e) => {
+const replayBtn = e.target.closest('[data-open-replay-act]');
+if (replayBtn) {
+  e.preventDefault();
+  const actId = replayBtn.getAttribute('data-open-replay-act');
+  if (window.SocialRouteReplayModule && typeof window.SocialRouteReplayModule.openForActivity === 'function') {
+    window.SocialRouteReplayModule.openForActivity(actId);
+  }
+  return;
+}
 const shareBtn = e.target.closest('[data-open-share-act]');
 if (!shareBtn) return;
 e.preventDefault();
 const actId = shareBtn.getAttribute('data-open-share-act');
+if (window.SocialRouteReplayModule && typeof window.SocialRouteReplayModule.switchStudio === 'function') {
+  window.SocialRouteReplayModule.switchStudio('overlay');
+}
 openForActivity(actId);
   });
 
@@ -42596,6 +42915,1980 @@ syncIfNeeded,
 openForActivity,
 redraw: redrawPreview,
 isReady: () => ssState.initialized,
+  };
+})();
+  </script>
+
+  <script>
+/**
+ * SocialRouteReplayModule — V62 1080×1920 (9:16) 豎屏「3D 真實地形運動軌跡動態回放器」
+ * 整合自託管全台灣四分區 PMTiles 真實暗色向量路網 + 真實 3D DEM 山勢地形：
+ *   1. 僅切換 9:16 影片／畫布內文字語言（中文 / English），網頁控制面板全程維持繁體中文。
+ *   2. 自動依 GPX／Garmin 活動經緯度比對 ./maps/manifest.json，按需載入對應台灣分區 .pmtiles（零 Overpass API），並疊加真實 3D DEM 海拔山勢與深色陰影。
+ *   3. 13 項影片顯示元素獨立勾選開關（分段配速、垂直字樣、公里標記、核心數據、高度、底部波形等），即時預覽並同步錄製。
+ *   4. 右側垂直字樣依活動類型自動偵測為 RUNNING / HIKING / CYCLING / TRAIL RUN / WALKING / SWIMMING，並支援手動覆寫與一鍵還原。
+ *   5. 下拉選單自動排除無 GPS 點位的室內活動（室內跑步機、重訓、室內單車、泳池游泳等），上傳無效 GPX 亦防呆攔截。
+ */
+(function initSocialRouteReplayModule() {
+  'use strict';
+
+  const STAGE_W = 1080;
+  const STAGE_H = 1920;
+  const MAP_CSS_W = 540;
+  const MAP_CSS_H = 960;
+  const BASE_REPLAY_DURATION_SEC = 18.0;
+  const PREFS_KEY = 'garmin_v62_route_replay_prefs_v2';
+
+  const VIDEO_I18N = {
+zh: {
+  splitTitle: '分段配速 /km',
+  fast: '快',
+  slow: '慢',
+  pace: '配速',
+  time: '時間',
+  cal: '卡路里',
+  gain: '累積爬升',
+  alt: (m) => `高度 ${m} m`,
+  bestPace: (p) => `最佳配速 ${p} /km`,
+  customGpxLoc: '自訂 GPX 運動路線',
+},
+en: {
+  splitTitle: 'Split Pace /km',
+  fast: 'Fast',
+  slow: 'Slow',
+  pace: 'Pace',
+  time: 'Time',
+  cal: 'Calories',
+  gain: 'Elev Gain',
+  alt: (m) => `Altitude ${m} m`,
+  bestPace: (p) => `Best Pace ${p} /km`,
+  customGpxLoc: 'Custom GPX Route',
+},
+  };
+
+  const DEMO_ROUTES = {
+yangming: {
+  id: 'yangming',
+  sportType: 'hiking',
+  locZh: '台北・陽明山七星山',
+  locEn: 'Taipei · Mt. Qixing Trail',
+  pacePattern: [740, 680, 560],
+  waypoints: [
+    [25.1766, 121.5474, 795], [25.1748, 121.5495, 860], [25.1731, 121.5512, 945],
+    [25.1714, 121.5523, 1035], [25.1707, 121.5535, 1120], [25.1695, 121.5558, 1106],
+    [25.1665, 121.5572, 995], [25.1628, 121.5582, 870], [25.1585, 121.5585, 760],
+  ],
+},
+xiangshan: {
+  id: 'xiangshan',
+  sportType: 'running',
+  locZh: '台北・象山與信義區',
+  locEn: 'Taipei · Xiangshan & Xinyi',
+  pacePattern: [410, 355, 285],
+  waypoints: [
+    [25.0326, 121.5680, 18], [25.0324, 121.5734, 24], [25.0298, 121.5752, 46],
+    [25.0274, 121.5768, 92], [25.0260, 121.5742, 138], [25.0276, 121.5712, 112],
+    [25.0286, 121.5678, 68], [25.0308, 121.5668, 32], [25.0325, 121.5680, 18],
+  ],
+},
+fenggui: {
+  id: 'fenggui',
+  sportType: 'cycling',
+  locZh: '台北・至善路至風櫃嘴',
+  locEn: 'Taipei · Fengguizui Climb',
+  pacePattern: [215, 195, 165],
+  waypoints: [
+    [25.1145, 121.5842, 130], [25.1182, 121.5895, 210], [25.1225, 121.5940, 295],
+    [25.1268, 121.5975, 385], [25.1310, 121.5998, 460], [25.1348, 121.6022, 530],
+    [25.1384, 121.6048, 598],
+  ],
+},
+daan: {
+  id: 'daan',
+  sportType: 'running',
+  locZh: '台北・大安森林公園',
+  locEn: 'Taipei · Daan Forest Park',
+  pacePattern: [390, 340, 290],
+  waypoints: [
+    [25.0332, 121.5336, 14], [25.0332, 121.5376, 15], [25.0265, 121.5376, 16],
+    [25.0265, 121.5335, 15], [25.0308, 121.5335, 14], [25.0315, 121.5364, 17],
+    [25.0282, 121.5364, 16], [25.0284, 121.5343, 14], [25.0330, 121.5338, 14],
+  ],
+},
+  };
+
+  const DEFAULT_ELEMS = {
+showSplits: true,
+showBrand: true,
+showKmMarkers: true,
+showStartDot: true,
+showLegend: true,
+showDistance: true,
+showLocationDate: true,
+showPace: true,
+showDuration: true,
+showCalories: true,
+showElevationGain: true,
+showAltitude: true,
+showWaveform: true,
+  };
+
+  const rpPrefs = {
+studioMode: 'replay',
+videoLang: 'zh',
+bgMode: 'darkmap',
+demoKey: 'yangming',
+terrainExag: 1.8,
+pitchDeg: 54,
+bearingDeg: -15,
+roadOpacityPct: 95,
+brandText: 'HIKING',
+brandManual: false,
+customLocation: '',
+customDate: '',
+fallbackPace: '06:00',
+speedMultiplier: 1,
+elems: Object.assign({}, DEFAULT_ELEMS),
+  };
+
+  try {
+const raw = localStorage.getItem(PREFS_KEY);
+if (raw) {
+  const parsed = JSON.parse(raw);
+  if (parsed && typeof parsed === 'object') {
+    const savedElems = parsed.elems && typeof parsed.elems === 'object' ? parsed.elems : null;
+    Object.assign(rpPrefs, parsed);
+    rpPrefs.elems = Object.assign({}, DEFAULT_ELEMS, savedElems || {});
+  }
+}
+  } catch (e) {}
+
+  function saveRpPrefs() {
+try {
+  localStorage.setItem(PREFS_KEY, JSON.stringify(rpPrefs));
+} catch (e) {}
+  }
+
+  const rpState = {
+initialized: false,
+track: null,
+sourceKind: 'demo', // 'demo' | 'gpx' | 'db'
+sourceName: '',
+detectedBrand: 'HIKING',
+progress: 0.58,
+playing: false,
+rafId: 0,
+lastFrameTs: 0,
+pulsePhase: 0,
+
+manifest: null,
+manifestTried: false,
+localPmtilesUrl: '',
+activePmtilesUrl: '',
+activeStyleKey: '',
+map: null,
+mapReady: false,
+protocol: null,
+
+defaultBackdropCanvas: null,
+bgType: 'default',
+bgImage: null,
+bgObjectUrl: '',
+
+isRecording: false,
+mediaRecorder: null,
+recordedChunks: [],
+recordStartWallMs: 0,
+  };
+
+  function clamp(v, lo, hi) {
+return Math.max(lo, Math.min(hi, v));
+  }
+
+  function haversineMeters(lat1, lon1, lat2, lon2) {
+const R = 6371000;
+const toRad = Math.PI / 180;
+const dLat = (lat2 - lat1) * toRad;
+const dLon = (lon2 - lon1) * toRad;
+const a =
+  Math.sin(dLat * 0.5) * Math.sin(dLat * 0.5) +
+  Math.cos(lat1 * toRad) * Math.cos(lat2 * toRad) * Math.sin(dLon * 0.5) * Math.sin(dLon * 0.5);
+return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(Math.max(0, 1 - a)));
+  }
+
+  function formatQuotePace(secPerKm, padMin) {
+if (!Number.isFinite(secPerKm) || secPerKm <= 30 || secPerKm > 3600) return "--'--\"";
+const total = Math.round(secPerKm);
+const m = Math.floor(total / 60);
+const s = total % 60;
+return `${padMin ? String(m).padStart(2, '0') : String(m)}'${String(s).padStart(2, '0')}"`;
+  }
+
+  function formatClockDuration(secRaw) {
+const sec = Math.max(0, Math.round(secRaw || 0));
+const h = Math.floor(sec / 3600);
+const m = Math.floor((sec % 3600) / 60);
+const s = sec % 60;
+if (h > 0) return `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  }
+
+  function parsePaceStringToSec(str, fallbackSec) {
+const m = String(str || '').trim().match(/^(\d{1,2})[:'](\d{1,2})/);
+if (!m) return fallbackSec || 360;
+const sec = Number(m[1]) * 60 + Number(m[2]);
+return sec >= 60 && sec <= 1800 ? sec : (fallbackSec || 360);
+  }
+
+  function formatLocalizedStartDate(epochMs, lang) {
+const d = Number.isFinite(epochMs) && epochMs > 0 ? new Date(epochMs) : new Date(2026, 11, 2, 21, 53);
+const yr = d.getFullYear();
+const mo = d.getMonth() + 1;
+const da = d.getDate();
+const hh = String(d.getHours()).padStart(2, '0');
+const mm = String(d.getMinutes()).padStart(2, '0');
+if (lang === 'en') {
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  return `${months[mo - 1]} ${da}, ${yr} · ${hh}:${mm}`;
+}
+return `${yr}年 ${mo}月 ${da}日 · ${hh}:${mm}`;
+  }
+
+  const INDOOR_NON_GPS_RE = /(treadmill|indoor|strength|training|weight|gym|yoga|pilates|elliptical|stair|lap_swimming|pool|hiit|cardio|breathwork|meditation|fitness_equipment|floor_climbing|跑步機|重訓|肌力|重量訓練|室內|泳池|瑜珈|核心|划船機|飛輪|訓練台)/i;
+
+  function isGpsOutdoorSummary(s) {
+if (!s || typeof s !== 'object') return false;
+if (s.has_gps === false || s.hasGps === false) return false;
+const sportSig = `${s.sport || ''} ${s.sub_sport || ''} ${s.sport_profile_name || ''} ${s.activity_name || ''}`;
+if (INDOOR_NON_GPS_RE.test(sportSig)) return false;
+
+const sLat = parseFloat(s.start_lat);
+const sLon = parseFloat(s.start_lon);
+const hasStartCoords =
+  Number.isFinite(sLat) &&
+  Number.isFinite(sLon) &&
+  (Math.abs(sLat) > 0.001 || Math.abs(sLon) > 0.001);
+
+if (hasStartCoords) return true;
+
+if (Object.prototype.hasOwnProperty.call(s, 'start_lat') || Object.prototype.hasOwnProperty.call(s, 'end_lat')) {
+  return false;
+}
+
+const distKm = parseFloat(s.distance_km) || 0;
+return distKm >= 0.1;
+  }
+
+  function detectSportBrandLabel(rawType, track) {
+const s = String(rawType || '').trim().toLowerCase();
+if (s) {
+  if (/(trail.?run|越野)/.test(s)) return 'TRAIL RUN';
+  if (/(hik|mount|trek|climb|健行|登山|爬山|郊山|百岳)/.test(s)) return 'HIKING';
+  if (/(cycl|bik|ride|gravel|單車|自行車|騎行|公路車|登山車)/.test(s)) return 'CYCLING';
+  if (/(walk|健走|步行|散步)/.test(s)) return 'WALKING';
+  if (/(swim|open_water|游泳|海泳)/.test(s)) return 'SWIMMING';
+  if (/(run|jog|marathon|跑步|慢跑|馬拉松)/.test(s)) return 'RUNNING';
+}
+if (track && track.totalDistKm > 0.2 && track.totalDurationSec > 30) {
+  const avgKmh = track.totalDistKm / (track.totalDurationSec / 3600);
+  const avgPaceSec = track.totalDurationSec / track.totalDistKm;
+  const totalGain = track.points && track.points.length ? (track.points[track.points.length - 1].gainM || 0) : 0;
+  if (avgKmh >= 17.5) return 'CYCLING';
+  if (avgPaceSec >= 640 && totalGain >= 100) return 'HIKING';
+}
+return 'RUNNING';
+  }
+
+  const PACE_COLOR_STOPS = [
+{ t: 0.00, r: 56,  g: 189, b: 248 },
+{ t: 0.28, r: 45,  g: 212, b: 191 },
+{ t: 0.54, r: 74,  g: 222, b: 128 },
+{ t: 0.72, r: 190, g: 242, b: 100 },
+{ t: 0.87, r: 251, g: 146, b: 60  },
+{ t: 1.00, r: 192, g: 132, b: 252 },
+  ];
+
+  function speedNormToCssColor(normFast, alpha) {
+const t = clamp(normFast, 0, 1);
+let c0 = PACE_COLOR_STOPS[0];
+let c1 = PACE_COLOR_STOPS[PACE_COLOR_STOPS.length - 1];
+for (let i = 0; i < PACE_COLOR_STOPS.length - 1; i++) {
+  if (t >= PACE_COLOR_STOPS[i].t && t <= PACE_COLOR_STOPS[i + 1].t) {
+    c0 = PACE_COLOR_STOPS[i];
+    c1 = PACE_COLOR_STOPS[i + 1];
+    break;
+  }
+}
+const u = (t - c0.t) / Math.max(1e-5, c1.t - c0.t);
+const r = Math.round(c0.r + (c1.r - c0.r) * u);
+const g = Math.round(c0.g + (c1.g - c0.g) * u);
+const b = Math.round(c0.b + (c1.b - c0.b) * u);
+return alpha !== undefined ? `rgba(${r},${g},${b},${alpha})` : `rgb(${r},${g},${b})`;
+  }
+
+  function drawRoundedRect(ctx, x, y, w, h, r) {
+const rad = Math.min(r, w * 0.5, h * 0.5);
+ctx.beginPath();
+ctx.moveTo(x + rad, y);
+ctx.lineTo(x + w - rad, y);
+ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+ctx.lineTo(x + w, y + h - rad);
+ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+ctx.lineTo(x + rad, y + h);
+ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+ctx.lineTo(x, y + rad);
+ctx.quadraticCurveTo(x, y, x + rad, y);
+ctx.closePath();
+  }
+
+  function buildObsidianVectorStyle(pmtilesUrl, isOverlayMode, terrainExag) {
+const bgCol = isOverlayMode ? '#000000' : '#090b0f';
+const trailCol = isOverlayMode ? '#94a3b8' : '#586780';
+const minorCol = isOverlayMode ? '#cbd5e1' : '#3d485e';
+const medCol = isOverlayMode ? '#e2e8f0' : '#536280';
+const majorCol = isOverlayMode ? '#f1f5f9' : '#6b7c9c';
+const hwyCol = isOverlayMode ? '#ffffff' : '#8093b5';
+const waterLine = isOverlayMode ? '#7dd3fc' : '#5e97c4';
+const waterPoly = isOverlayMode ? '#051525' : '#0d1523';
+
+const layers = [
+  { id: 'bg', type: 'background', paint: { 'background-color': bgCol } },
+];
+
+if (!isOverlayMode) {
+  layers.push({
+    id: 'terrain_hillshade',
+    type: 'hillshade',
+    source: 'terrainDem',
+    paint: {
+      'hillshade-exaggeration': terrainExag > 0 ? 0.65 : 0.22,
+      'hillshade-shadow-color': '#020408',
+      'hillshade-highlight-color': '#384c6b',
+      'hillshade-accent-color': '#1e2c42',
+      'hillshade-illumination-direction': 315,
+    },
+  });
+}
+
+layers.push(
+  {
+    id: 'water_fill', type: 'fill', source: 'protomaps', 'source-layer': 'water',
+    filter: ['==', ['geometry-type'], 'Polygon'],
+    paint: { 'fill-color': waterPoly, 'fill-opacity': 0.9 },
+  },
+  {
+    id: 'water_outline', type: 'line', source: 'protomaps', 'source-layer': 'water',
+    filter: ['==', ['geometry-type'], 'Polygon'],
+    paint: { 'line-color': waterLine, 'line-width': 1.1, 'line-opacity': 0.55 },
+  },
+  {
+    id: 'water_streams', type: 'line', source: 'protomaps', 'source-layer': 'water',
+    filter: ['==', ['geometry-type'], 'LineString'],
+    layout: { 'line-cap': 'round', 'line-join': 'round' },
+    paint: {
+      'line-color': waterLine,
+      'line-width': ['interpolate', ['linear'], ['zoom'], 10, 0.9, 13, 1.8, 16, 3.2],
+      'line-opacity': 0.85,
+    },
+  },
+  {
+    id: 'roads_trails', type: 'line', source: 'protomaps', 'source-layer': 'roads',
+    filter: ['in', ['get', 'kind'], ['literal', ['path', 'other']]],
+    layout: { 'line-cap': 'round', 'line-join': 'round' },
+    paint: {
+      'line-color': trailCol,
+      'line-width': ['interpolate', ['linear'], ['zoom'], 12, 0.8, 15, 1.5],
+      'line-dasharray': [2.2, 3.0],
+      'line-opacity': 0.78,
+    },
+  },
+  {
+    id: 'roads_minor', type: 'line', source: 'protomaps', 'source-layer': 'roads',
+    filter: ['==', ['get', 'kind'], 'minor_road'],
+    layout: { 'line-cap': 'round', 'line-join': 'round' },
+    paint: {
+      'line-color': minorCol,
+      'line-width': ['interpolate', ['linear'], ['zoom'], 11, 0.6, 13, 1.3, 16, 2.8],
+      'line-opacity': 0.85,
+    },
+  },
+  {
+    id: 'roads_medium', type: 'line', source: 'protomaps', 'source-layer': 'roads',
+    filter: ['==', ['get', 'kind'], 'medium_road'],
+    layout: { 'line-cap': 'round', 'line-join': 'round' },
+    paint: {
+      'line-color': medCol,
+      'line-width': ['interpolate', ['linear'], ['zoom'], 10, 0.9, 13, 2.1, 16, 4.4],
+      'line-opacity': 0.92,
+    },
+  },
+  {
+    id: 'roads_major', type: 'line', source: 'protomaps', 'source-layer': 'roads',
+    filter: ['==', ['get', 'kind'], 'major_road'],
+    layout: { 'line-cap': 'round', 'line-join': 'round' },
+    paint: {
+      'line-color': majorCol,
+      'line-width': ['interpolate', ['linear'], ['zoom'], 10, 1.4, 13, 3.2, 16, 6.2],
+      'line-opacity': 0.96,
+    },
+  },
+  {
+    id: 'roads_highway_outer', type: 'line', source: 'protomaps', 'source-layer': 'roads',
+    filter: ['==', ['get', 'kind'], 'highway'],
+    layout: { 'line-cap': 'round', 'line-join': 'round' },
+    paint: {
+      'line-color': hwyCol,
+      'line-width': ['interpolate', ['linear'], ['zoom'], 10, 2.2, 13, 4.6, 16, 8.6],
+    },
+  },
+  {
+    id: 'roads_highway_inner', type: 'line', source: 'protomaps', 'source-layer': 'roads',
+    filter: ['==', ['get', 'kind'], 'highway'],
+    layout: { 'line-cap': 'round', 'line-join': 'round' },
+    paint: {
+      'line-color': '#141923',
+      'line-width': ['interpolate', ['linear'], ['zoom'], 10, 0.6, 13, 1.4, 16, 2.6],
+    },
+  }
+);
+
+const style = {
+  version: 8,
+  sources: {
+    protomaps: {
+      type: 'vector',
+      url: `pmtiles://${pmtilesUrl}`,
+      attribution: '© OpenStreetMap',
+    },
+    terrainDem: {
+      type: 'raster-dem',
+      tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],
+      encoding: 'terrarium',
+      tileSize: 256,
+      maxzoom: 14,
+      attribution: '© AWS Terrain',
+    },
+  },
+  layers,
+};
+if (terrainExag > 0) {
+  style.terrain = { source: 'terrainDem', exaggeration: terrainExag };
+}
+return style;
+  }
+
+  function matchRegionForTrack(track) {
+if (!rpState.manifest || !Array.isArray(rpState.manifest.regions) || !track || !track.bbox) return null;
+const midLon = (track.bbox.minLon + track.bbox.maxLon) * 0.5;
+const midLat = (track.bbox.minLat + track.bbox.maxLat) * 0.5;
+const avail = rpState.manifest.regions.filter((r) => r.available);
+for (let i = 0; i < avail.length; i++) {
+  const [w, s, e, n] = avail[i].bbox;
+  if (midLon >= w && midLon <= e && midLat >= s && midLat <= n) return avail[i];
+}
+return avail[0] || null;
+  }
+
+  function setMapStatusUi(shortText, ok, detailHtml) {
+const badge = document.getElementById('rpMapStatusBadge');
+const box = document.getElementById('rpMapStatusBox');
+if (badge) {
+  badge.textContent = shortText;
+  badge.className = ok
+    ? 'tabular-nums text-emerald-400 font-semibold shrink-0'
+    : 'tabular-nums text-amber-400 font-semibold shrink-0';
+}
+if (box && detailHtml !== undefined) {
+  box.innerHTML = detailHtml;
+}
+  }
+
+  function applyTerrainExaggeration() {
+if (!rpState.map || !rpState.mapReady) return;
+try {
+  const ex = Number(rpPrefs.terrainExag) || 0;
+  if (ex > 0) {
+    rpState.map.setTerrain({ source: 'terrainDem', exaggeration: ex });
+  } else {
+    rpState.map.setTerrain(null);
+  }
+  if (rpState.map.getLayer('terrain_hillshade')) {
+    rpState.map.setPaintProperty('terrain_hillshade', 'hillshade-exaggeration', ex > 0 ? 0.65 : 0.20);
+  }
+} catch (e) {}
+renderStageFrame();
+  }
+
+  function fitMapToTrack(track) {
+if (!rpState.map || !track || !track.bbox) return;
+const { minLon, minLat, maxLon, maxLat } = track.bbox;
+try {
+  rpState.map.fitBounds(
+    [[minLon, minLat], [maxLon, maxLat]],
+    {
+      padding: { top: 215, bottom: 335, left: 68, right: 68 },
+      pitch: Number(rpPrefs.pitchDeg) || 0,
+      bearing: Number(rpPrefs.bearingDeg) || 0,
+      animate: false,
+      maxZoom: 15.4,
+    }
+  );
+} catch (e) {}
+  }
+
+  async function initOrUpdateMapLibre(pmtilesUrl, labelInfo) {
+if (typeof window.maplibregl === 'undefined' || typeof window.pmtiles === 'undefined') {
+  setMapStatusUi('離線模式（簡化投影）', false, '目前無法載入 MapLibre／PMTiles 腳本（可能處於離線狀態），已自動切換為內建 3D 軌跡投影模式。');
+  return;
+}
+const host = document.getElementById('rpMapOffscreenHost');
+if (!host) return;
+
+if (!rpState.protocol) {
+  rpState.protocol = new window.pmtiles.Protocol();
+  window.maplibregl.addProtocol('pmtiles', rpState.protocol.tile);
+}
+
+const styleKey = `${pmtilesUrl}|${rpPrefs.bgMode}`;
+const style = buildObsidianVectorStyle(pmtilesUrl, rpPrefs.bgMode === 'media', Number(rpPrefs.terrainExag) || 0);
+
+if (!rpState.map) {
+  rpState.activeStyleKey = styleKey;
+  rpState.activePmtilesUrl = pmtilesUrl;
+  rpState.map = new window.maplibregl.Map({
+    container: 'rpMapOffscreenHost',
+    style,
+    center: [121.553, 25.170],
+    zoom: 13.5,
+    pitch: Number(rpPrefs.pitchDeg) || 54,
+    bearing: Number(rpPrefs.bearingDeg) || -15,
+    maxPitch: 78,
+    interactive: false,
+    attributionControl: false,
+    preserveDrawingBuffer: true,
+    pixelRatio: 2,
+  });
+  rpState.map.on('render', () => {
+    if (rpState.mapReady) renderStageFrame();
+  });
+  rpState.map.on('load', () => {
+    rpState.mapReady = true;
+    applyTerrainExaggeration();
+    fitMapToTrack(rpState.track);
+    setMapStatusUi(labelInfo.short, true, labelInfo.detail);
+    renderStageFrame();
+  });
+  rpState.map.on('idle', () => renderStageFrame());
+} else {
+  if (rpState.activeStyleKey !== styleKey) {
+    rpState.activeStyleKey = styleKey;
+    rpState.activePmtilesUrl = pmtilesUrl;
+    rpState.map.setStyle(style);
+    rpState.map.once('styledata', () => {
+      applyTerrainExaggeration();
+      fitMapToTrack(rpState.track);
+      renderStageFrame();
+    });
+  } else {
+    fitMapToTrack(rpState.track);
+  }
+  setMapStatusUi(labelInfo.short, true, labelInfo.detail);
+}
+  }
+
+  async function resolveAndLoadMapForTrack(track) {
+if (!track) return;
+if (rpState.localPmtilesUrl) {
+  await initOrUpdateMapLibre(rpState.localPmtilesUrl, {
+    short: '本機 PMTiles · 3D地形',
+    detail: '✅ 正使用您手動選取的本機離線 <code>.pmtiles</code> 向量地圖檔，搭配真實 3D DEM 海拔地形。',
+  });
+  return;
+}
+
+if (!rpState.manifest && !rpState.manifestTried) {
+  rpState.manifestTried = true;
+  try {
+    const resp = await fetch('./maps/manifest.json', { cache: 'no-cache' });
+    if (resp.ok) rpState.manifest = await resp.json();
+  } catch (e) {
+    rpState.manifest = null;
+  }
+}
+
+if (!rpState.manifest) {
+  setMapStatusUi('請用伺服器或選本機 .pmtiles', false,
+    '偵測到目前可能以 <code>file://</code> 開啟或同目錄尚無 <code>maps/manifest.json</code>。可點擊上方「📦 本機 .pmtiles」手動選取 <code>maps/tw_*.pmtiles</code>，或推上 GitHub Pages／透過 <code>python scripts/serve_local.py 8765</code> 開啟即可全自動分區載入。');
+  renderStageFrame();
+  return;
+}
+
+const reg = matchRegionForTrack(track);
+if (!reg) {
+  setMapStatusUi('找不到對應分區檔', false,
+    '<code>maps/manifest.json</code> 中尚無涵蓋此經緯度的 <code>.pmtiles</code> 檔，已先以簡化 3D 軌跡顯示。');
+  renderStageFrame();
+  return;
+}
+
+const pmUrl = new URL(`./maps/${reg.file}`, window.location.href).href;
+const sizeMb = (reg.size_bytes / (1024 * 1024)).toFixed(1);
+await initOrUpdateMapLibre(pmUrl, {
+  short: `自託管 ${reg.id} (${sizeMb}MB) · 3D地形`,
+  detail: `✅ 已依經緯度自動對應自託管分區「${reg.name_zh}」（<code>${reg.file}</code>，${sizeMb} MB，透過 HTTP Range 僅按需抓取視窗內數百 KB）並疊加真實 3D DEM 海拔山勢。`,
+});
+  }
+
+  function getDefaultLakesideBackdrop() {
+if (rpState.defaultBackdropCanvas) return rpState.defaultBackdropCanvas;
+const cv = document.createElement('canvas');
+cv.width = STAGE_W;
+cv.height = STAGE_H;
+const c = cv.getContext('2d');
+
+const skyGrad = c.createLinearGradient(0, 0, 0, STAGE_H);
+skyGrad.addColorStop(0.00, '#050b18');
+skyGrad.addColorStop(0.42, '#0f213d');
+skyGrad.addColorStop(0.68, '#182b3e');
+skyGrad.addColorStop(1.00, '#070a10');
+c.fillStyle = skyGrad;
+c.fillRect(0, 0, STAGE_W, STAGE_H);
+
+const cityGlow = c.createRadialGradient(340, 690, 20, 340, 690, 520);
+cityGlow.addColorStop(0, 'rgba(251, 191, 36, 0.30)');
+cityGlow.addColorStop(0.55, 'rgba(56, 189, 248, 0.12)');
+cityGlow.addColorStop(1, 'rgba(15, 23, 42, 0)');
+c.fillStyle = cityGlow;
+c.fillRect(0, 260, STAGE_W, 700);
+
+rpState.defaultBackdropCanvas = cv;
+return cv;
+  }
+
+  function finalizeTrackDataset(rawPts, meta) {
+if (!Array.isArray(rawPts) || rawPts.length < 2) return null;
+const fallbackPaceSec = parsePaceStringToSec(rpPrefs.fallbackPace, 360);
+const n = rawPts.length;
+const cumDistM = new Float64Array(n);
+let rawTimeValid = Number.isFinite(rawPts[0].timeMs);
+
+for (let i = 1; i < n; i++) {
+  const d = haversineMeters(rawPts[i - 1].lat, rawPts[i - 1].lon, rawPts[i].lat, rawPts[i].lon);
+  cumDistM[i] = cumDistM[i - 1] + (Number.isFinite(d) && d < 2500 ? d : 0);
+  if (!Number.isFinite(rawPts[i].timeMs) || rawPts[i].timeMs < rawPts[i - 1].timeMs) {
+    rawTimeValid = false;
+  }
+}
+if (rawTimeValid && rawPts[n - 1].timeMs - rawPts[0].timeMs < 5000) rawTimeValid = false;
+
+const smEle = new Float64Array(n);
+const hasEle = rawPts.some((p) => Number.isFinite(p.ele));
+for (let i = 0; i < n; i++) {
+  if (!hasEle) { smEle[i] = 24; continue; }
+  let sum = 0, cnt = 0;
+  for (let k = Math.max(0, i - 3); k <= Math.min(n - 1, i + 3); k++) {
+    if (Number.isFinite(rawPts[k].ele)) { sum += rawPts[k].ele; cnt++; }
+  }
+  smEle[i] = cnt > 0 ? sum / cnt : (i > 0 ? smEle[i - 1] : 24);
+}
+
+const cumGainM = new Float64Array(n);
+let anchorEle = smEle[0];
+let gainAcc = 0;
+for (let i = 1; i < n; i++) {
+  const diff = smEle[i] - anchorEle;
+  if (diff >= 1.1) { gainAcc += diff; anchorEle = smEle[i]; }
+  else if (diff <= -1.1) anchorEle = smEle[i];
+  cumGainM[i] = gainAcc;
+}
+
+const elapsedSec = new Float64Array(n);
+if (rawTimeValid) {
+  for (let i = 1; i < n; i++) elapsedSec[i] = (rawPts[i].timeMs - rawPts[0].timeMs) / 1000;
+} else {
+  for (let i = 1; i < n; i++) {
+    const dM = Math.max(0, cumDistM[i] - cumDistM[i - 1]);
+    const grade = dM > 1 ? clamp((smEle[i] - smEle[i - 1]) / dM, -0.15, 0.20) : 0;
+    elapsedSec[i] = elapsedSec[i - 1] + (dM / 1000) * fallbackPaceSec * (1 + grade * 3.0);
+  }
+}
+
+const totalDistKm = cumDistM[n - 1] / 1000;
+const totalDurationSec = Math.max(1, elapsedSec[n - 1]);
+const totalCalories = Number.isFinite(meta && meta.totalCalories) && meta.totalCalories > 0
+  ? meta.totalCalories
+  : Math.max(15, Math.round(totalDistKm * 66 + gainAcc * 0.45));
+const totalAscentOverride = Number.isFinite(meta && meta.totalAscentM) && meta.totalAscentM > gainAcc
+  ? meta.totalAscentM
+  : null;
+const gainScale = totalAscentOverride && gainAcc > 0.5 ? totalAscentOverride / gainAcc : 1;
+
+const instPaceSec = new Float64Array(n);
+const avgPaceOverall = totalDistKm > 0.05 ? totalDurationSec / totalDistKm : fallbackPaceSec;
+for (let i = 0; i < n; i++) {
+  const lo = Math.max(0, i - 6);
+  const hi = Math.min(n - 1, i + 6);
+  const ddKm = (cumDistM[hi] - cumDistM[lo]) / 1000;
+  const dtS = elapsedSec[hi] - elapsedSec[lo];
+  instPaceSec[i] = ddKm > 0.006 && dtS > 0.5 ? clamp(dtS / ddKm, 60, 1800) : (i > 0 ? instPaceSec[i - 1] : avgPaceOverall);
+}
+
+const sortedPaces = Array.from(instPaceSec).sort((a, b) => a - b);
+const fastPaceRef = sortedPaces[Math.floor(sortedPaces.length * 0.10)] || avgPaceOverall * 0.85;
+const slowPaceRef = Math.max(fastPaceRef + 40, sortedPaces[Math.floor(sortedPaces.length * 0.90)] || avgPaceOverall * 1.15);
+
+let minLat = Infinity, maxLat = -Infinity, minLon = Infinity, maxLon = -Infinity;
+const points = new Array(n);
+for (let i = 0; i < n; i++) {
+  const lat = rawPts[i].lat;
+  const lon = rawPts[i].lon;
+  if (lat < minLat) minLat = lat;
+  if (lat > maxLat) maxLat = lat;
+  if (lon < minLon) minLon = lon;
+  if (lon > maxLon) maxLon = lon;
+  points[i] = {
+    lat, lon, ele: smEle[i],
+    distKm: cumDistM[i] / 1000,
+    elapsedSec: elapsedSec[i],
+    gainM: cumGainM[i] * gainScale,
+    paceSec: instPaceSec[i],
+    normFast: clamp((slowPaceRef - instPaceSec[i]) / Math.max(20, slowPaceRef - fastPaceRef), 0, 1),
+  };
+}
+
+const splits = [];
+const fullKms = Math.floor(totalDistKm);
+const interpAtKm = (targetKm) => {
+  if (targetKm <= 0) return { elapsedSec: 0, pt: points[0] };
+  if (targetKm >= totalDistKm) return { elapsedSec: totalDurationSec, pt: points[n - 1] };
+  let lo = 0, hi = n - 1;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (points[mid].distKm < targetKm) lo = mid + 1; else hi = mid;
+  }
+  const i1 = lo;
+  const i0 = Math.max(0, i1 - 1);
+  const f = points[i1].distKm > points[i0].distKm ? (targetKm - points[i0].distKm) / (points[i1].distKm - points[i0].distKm) : 0;
+  return {
+    elapsedSec: points[i0].elapsedSec + (points[i1].elapsedSec - points[i0].elapsedSec) * f,
+    pt: {
+      lat: points[i0].lat + (points[i1].lat - points[i0].lat) * f,
+      lon: points[i0].lon + (points[i1].lon - points[i0].lon) * f,
+    },
+  };
+};
+
+let prevSplitT = 0;
+let prevSplitKm = 0;
+for (let k = 1; k <= fullKms; k++) {
+  const hit = interpAtKm(k);
+  splits.push({
+    numLabel: String(k),
+    startKm: prevSplitKm,
+    endKm: k,
+    spanKm: 1.0,
+    paceSec: Math.max(1, hit.elapsedSec - prevSplitT),
+    markerPt: hit.pt,
+    isFullKm: true,
+  });
+  prevSplitT = hit.elapsedSec;
+  prevSplitKm = k;
+}
+const remKm = totalDistKm - fullKms;
+if (remKm >= 0.05 || splits.length === 0) {
+  const segSec = Math.max(1, totalDurationSec - prevSplitT);
+  splits.push({
+    numLabel: totalDistKm.toFixed(2),
+    startKm: prevSplitKm,
+    endKm: totalDistKm,
+    spanKm: Math.max(0.01, remKm),
+    paceSec: remKm > 0.01 ? segSec / remKm : avgPaceOverall,
+    markerPt: null,
+    isFullKm: false,
+  });
+}
+
+const wave = [];
+for (let b = 0; b < 100; b++) {
+  const tt = (b / 99) * totalDurationSec;
+  let lo = 0, hi = n - 1;
+  while (lo < hi) { const m = (lo + hi) >> 1; if (points[m].elapsedSec < tt) lo = m + 1; else hi = m; }
+  wave.push(3600 / Math.max(80, points[lo].paceSec));
+}
+const wMin = Math.min(...wave);
+const wMax = Math.max(wMin + 1.5, ...wave);
+
+return {
+  points,
+  splits,
+  waveNorm: wave.map((v) => clamp(0.22 + ((v - wMin) / (wMax - wMin)) * 0.78, 0.2, 1)),
+  totalDistKm,
+  totalDurationSec,
+  totalCalories,
+  bestPaceSec: Math.min(...instPaceSec),
+  hasNativeTime: rawTimeValid,
+  startEpochMs: rawTimeValid ? rawPts[0].timeMs : ((meta && meta.startEpochMs) || new Date(2026, 11, 2, 21, 53).getTime()),
+  bbox: { minLat, maxLat, minLon, maxLon },
+};
+  }
+
+  function buildDemoTrack(demoKey) {
+const cfg = DEMO_ROUTES[demoKey] || DEMO_ROUTES.yangming;
+const startMs = new Date(2026, 11, 2, 21, 53).getTime();
+const waypoints = cfg.waypoints;
+const pat = cfg.pacePattern || [390, 340, 290];
+const raw = [];
+let accT = 0;
+for (let s = 0; s < waypoints.length - 1; s++) {
+  const [la0, lo0, e0] = waypoints[s];
+  const [la1, lo1, e1] = waypoints[s + 1];
+  for (let k = 0; k < 26; k++) {
+    const f = k / 26;
+    const lat = la0 + (la1 - la0) * f + 0.00018 * Math.sin(f * Math.PI);
+    const lon = lo0 + (lo1 - lo0) * f + 0.00015 * Math.cos(f * Math.PI);
+    const ele = e0 + (e1 - e0) * f;
+    if (raw.length > 0) {
+      const prev = raw[raw.length - 1];
+      const dM = haversineMeters(prev.lat, prev.lon, lat, lon);
+      accT += (dM / 1000) * pat[s % pat.length];
+    }
+    raw.push({ lat, lon, ele, timeMs: startMs + accT * 1000 });
+  }
+}
+return finalizeTrackDataset(raw, { startEpochMs: startMs });
+  }
+
+  function parseUploadedGpxXml(xmlText) {
+const parser = new DOMParser();
+const doc = parser.parseFromString(String(xmlText || ''), 'text/xml');
+if (doc.querySelector('parsererror')) throw new Error('GPX XML 格式不正確');
+
+const nameEl = doc.querySelector('trk > name, rte > name, metadata > name');
+const typeEl = doc.querySelector('trk > type, metadata > keywords');
+const gpxTitle = nameEl && nameEl.textContent ? nameEl.textContent.trim() : '';
+const gpxType = typeEl && typeEl.textContent ? typeEl.textContent.trim() : '';
+
+let ptNodes = Array.from(doc.getElementsByTagName('trkpt'));
+if (ptNodes.length < 2) ptNodes = Array.from(doc.getElementsByTagName('rtept'));
+if (ptNodes.length < 2) throw new Error('此 GPX 檔案沒有有效的 GPS 座標點位');
+
+const raw = [];
+const step = ptNodes.length > 2400 ? Math.ceil(ptNodes.length / 2000) : 1;
+for (let i = 0; i < ptNodes.length; i += step) {
+  const node = ptNodes[i];
+  const lat = parseFloat(node.getAttribute('lat'));
+  const lon = parseFloat(node.getAttribute('lon'));
+  if (!Number.isFinite(lat) || !Number.isFinite(lon) || (Math.abs(lat) < 0.001 && Math.abs(lon) < 0.001)) continue;
+  const eleNode = node.getElementsByTagName('ele')[0];
+  const timeNode = node.getElementsByTagName('time')[0];
+  const ele = eleNode ? parseFloat(eleNode.textContent) : NaN;
+  const timeMs = timeNode && timeNode.textContent ? Date.parse(timeNode.textContent.trim()) : NaN;
+  raw.push({ lat, lon, ele: Number.isFinite(ele) ? ele : null, timeMs: Number.isFinite(timeMs) ? timeMs : NaN });
+}
+if (raw.length < 2) throw new Error('此 GPX 檔案沒有有效的 GPS 座標點位');
+
+const track = finalizeTrackDataset(raw, {});
+if (!track || track.totalDistKm < 0.02) throw new Error('此 GPX 無移動軌跡（可能為室內活動）');
+return { track, gpxTitle, gpxType };
+  }
+
+  function buildTrackFromGarminDetail(summaryRow, detailRows) {
+if (!Array.isArray(detailRows) || detailRows.length < 2) return null;
+const startStr = String((summaryRow && (summaryRow.start_time_local || summaryRow.date_local)) || '');
+const baseEpoch = Date.parse(startStr.replace(' ', 'T')) || Date.now();
+const step = detailRows.length > 2400 ? Math.ceil(detailRows.length / 2000) : 1;
+const raw = [];
+for (let i = 0; i < detailRows.length; i += step) {
+  const r = detailRows[i];
+  const lat = parseFloat(r.latitude);
+  const lon = parseFloat(r.longitude);
+  if (!Number.isFinite(lat) || !Number.isFinite(lon) || (Math.abs(lat) < 0.001 && Math.abs(lon) < 0.001)) continue;
+  const elSec = parseFloat(r.elapsed_sec);
+  const alt = parseFloat(r.altitude_m);
+  raw.push({
+    lat, lon,
+    ele: Number.isFinite(alt) ? alt : null,
+    timeMs: Number.isFinite(elSec) ? baseEpoch + elSec * 1000 : NaN,
+  });
+}
+if (raw.length < 2) return null;
+const track = finalizeTrackDataset(raw, {
+  totalCalories: parseFloat(summaryRow && summaryRow.calories_kcal),
+  totalAscentM: parseFloat(summaryRow && summaryRow.total_ascent_m),
+  startEpochMs: baseEpoch,
+});
+return track && track.totalDistKm >= 0.02 ? track : null;
+  }
+
+  function projectPointToCanvas(lat, lon) {
+if (rpState.map && rpState.mapReady) {
+  const p = rpState.map.project([lon, lat]);
+  return { x: p.x * (STAGE_W / MAP_CSS_W), y: p.y * (STAGE_H / MAP_CSS_H) };
+}
+const b = rpState.track.bbox;
+const midLat = (b.minLat + b.maxLat) * 0.5;
+const cosLat = Math.max(0.25, Math.cos((midLat * Math.PI) / 180));
+const spanX = Math.max((b.maxLon - b.minLon) * cosLat, 1e-5);
+const spanY = Math.max(b.maxLat - b.minLat, 1e-5);
+const pitchRad = (clamp(Number(rpPrefs.pitchDeg) || 50, 0, 72) * Math.PI) / 180;
+const yTilt = Math.max(0.32, Math.cos(pitchRad));
+const scale = Math.min((STAGE_W * 0.66) / spanX, (STAGE_H * 0.28) / (spanY * yTilt));
+const nx = (lon - (b.minLon + b.maxLon) * 0.5) * cosLat;
+const ny = -(lat - midLat);
+return { x: STAGE_W * 0.5 + nx * scale, y: STAGE_H * 0.44 + ny * scale * yTilt };
+  }
+
+  function drawCoverSource(ctx, sourceEl, srcW, srcH) {
+if (!sourceEl || !srcW || !srcH) return;
+const scale = Math.max(STAGE_W / srcW, STAGE_H / srcH);
+const dw = srcW * scale;
+const dh = srcH * scale;
+ctx.drawImage(sourceEl, (STAGE_W - dw) * 0.5, (STAGE_H - dh) * 0.5, dw, dh);
+  }
+
+  function sampleTrackAtProgress(track, progressRatio) {
+const pts = track.points;
+const n = pts.length;
+const p = clamp(progressRatio, 0, 1);
+const targetSec = p * track.totalDurationSec;
+let lo = 0, hi = n - 1;
+while (lo < hi) { const mid = (lo + hi) >> 1; if (pts[mid].elapsedSec < targetSec) lo = mid + 1; else hi = mid; }
+const i1 = lo;
+const i0 = Math.max(0, i1 - 1);
+const f = pts[i1].elapsedSec > pts[i0].elapsedSec ? clamp((targetSec - pts[i0].elapsedSec) / (pts[i1].elapsedSec - pts[i0].elapsedSec), 0, 1) : 0;
+const curDistKm = pts[i0].distKm + (pts[i1].distKm - pts[i0].distKm) * f;
+return {
+  idx: i0, frac: f, elapsedSec: targetSec, distKm: curDistKm,
+  eleM: Math.round(pts[i0].ele + (pts[i1].ele - pts[i0].ele) * f),
+  gainM: Math.round(pts[i0].gainM + (pts[i1].gainM - pts[i0].gainM) * f),
+  kcal: Math.round(track.totalCalories * (track.totalDistKm > 0 ? curDistKm / track.totalDistKm : p)),
+  paceSec: curDistKm >= 0.03 ? targetSec / curDistKm : pts[i1].paceSec,
+  lat: pts[i0].lat + (pts[i1].lat - pts[i0].lat) * f,
+  lon: pts[i0].lon + (pts[i1].lon - pts[i0].lon) * f,
+};
+  }
+
+  function renderStageFrame() {
+const canvas = document.getElementById('rpStageCanvas');
+if (!canvas || !rpState.track) return;
+const ctx = canvas.getContext('2d');
+const track = rpState.track;
+const tDict = VIDEO_I18N[rpPrefs.videoLang] || VIDEO_I18N.zh;
+const el = rpPrefs.elems || DEFAULT_ELEMS;
+const font = 'Inter, "Noto Sans TC", system-ui, sans-serif';
+const videoEl = document.getElementById('rpBgVideo');
+
+if (rpPrefs.bgMode === 'darkmap') {
+  ctx.fillStyle = '#090b0f';
+  ctx.fillRect(0, 0, STAGE_W, STAGE_H);
+} else {
+  if (rpState.bgType === 'video' && videoEl && videoEl.readyState >= 2) {
+    drawCoverSource(ctx, videoEl, videoEl.videoWidth, videoEl.videoHeight);
+  } else if (rpState.bgType === 'image' && rpState.bgImage) {
+    drawCoverSource(ctx, rpState.bgImage, rpState.bgImage.naturalWidth, rpState.bgImage.naturalHeight);
+  } else {
+    ctx.drawImage(getDefaultLakesideBackdrop(), 0, 0);
+  }
+  ctx.fillStyle = 'rgba(4, 8, 16, 0.32)';
+  ctx.fillRect(0, 0, STAGE_W, STAGE_H);
+}
+
+if (rpState.map && rpState.mapReady) {
+  const mapCv = rpState.map.getCanvas();
+  if (mapCv && mapCv.width > 0) {
+    ctx.save();
+    const op = clamp((Number(rpPrefs.roadOpacityPct) || 95) / 100, 0.2, 1.0);
+    if (rpPrefs.bgMode === 'media') {
+      ctx.globalCompositeOperation = 'screen';
+      ctx.globalAlpha = clamp(op * 0.68, 0.15, 0.92);
+    } else {
+      ctx.globalAlpha = op;
+    }
+    ctx.drawImage(mapCv, 0, 0, STAGE_W, STAGE_H);
+    ctx.restore();
+  }
+}
+
+const topV = ctx.createLinearGradient(0, 0, 0, 410);
+topV.addColorStop(0, 'rgba(6, 9, 14, 0.72)');
+topV.addColorStop(1, 'rgba(6, 9, 14, 0)');
+ctx.fillStyle = topV;
+ctx.fillRect(0, 0, STAGE_W, 410);
+
+const botV = ctx.createLinearGradient(0, 1140, 0, STAGE_H);
+botV.addColorStop(0, 'rgba(6, 9, 14, 0)');
+botV.addColorStop(0.42, 'rgba(6, 9, 14, 0.70)');
+botV.addColorStop(1, 'rgba(5, 7, 12, 0.92)');
+ctx.fillStyle = botV;
+ctx.fillRect(0, 1140, STAGE_W, STAGE_H - 1140);
+
+const cur = sampleTrackAtProgress(track, rpState.progress);
+
+const brand = String(rpPrefs.brandText || '').trim().toUpperCase();
+if (el.showBrand && brand) {
+  ctx.save();
+  ctx.translate(STAGE_W - 50, 56);
+  ctx.rotate(Math.PI / 2);
+  ctx.font = `900 italic 42px Montserrat, ${font}`;
+  ctx.textBaseline = 'middle';
+  const parts = brand.split(/\s+/);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillText(parts[0], 0, 0);
+  if (parts.length > 1) {
+    const w1 = ctx.measureText(parts[0] + ' ').width;
+    ctx.fillStyle = '#BEF264';
+    ctx.fillText(parts.slice(1).join(' '), w1, 0);
+  }
+  ctx.restore();
+}
+
+const allSp = track.splits;
+if (el.showSplits) {
+  ctx.save();
+  ctx.fillStyle = 'rgba(255,255,255,0.88)';
+  ctx.font = `700 30px ${font}`;
+  ctx.fillText(tDict.splitTitle, 46, 80);
+
+  const minSp = Math.min(...allSp.map((s) => s.paceSec));
+  const maxSp = Math.max(minSp + 30, ...allSp.map((s) => s.paceSec));
+  allSp.slice(0, 6).forEach((sp, idx) => {
+    const y = 142 + idx * 62;
+    const reached = cur.distKm > sp.startKm + 0.005;
+    const done = cur.distKm >= sp.endKm - 0.002 || rpState.progress >= 0.999;
+    const ratio = done ? 1 : reached ? clamp((cur.distKm - sp.startKm) / sp.spanKm, 0.05, 1) : 0;
+
+    ctx.font = `800 italic 35px ${font}`;
+    ctx.fillStyle = reached ? '#FFFFFF' : 'rgba(255,255,255,0.30)';
+    ctx.fillText(sp.numLabel, 46, y);
+
+    const bx = 146, by = y - 18, bw = 244, bh = 12;
+    ctx.fillStyle = 'rgba(255,255,255,0.14)';
+    drawRoundedRect(ctx, bx, by, bw, bh, 6);
+    ctx.fill();
+
+    if (reached) {
+      const sn = clamp((maxSp - sp.paceSec) / Math.max(20, maxSp - minSp), 0.15, 1);
+      const curW = Math.max(14, bw * (0.42 + 0.58 * sn) * (sp.isFullKm ? 1 : clamp(sp.spanKm, 0.4, 1)) * ratio);
+      const bg = ctx.createLinearGradient(bx, by, bx + bw, by);
+      bg.addColorStop(0, '#38BDF8'); bg.addColorStop(0.55, '#4ADE80'); bg.addColorStop(1, '#BEF264');
+      ctx.fillStyle = bg;
+      drawRoundedRect(ctx, bx, by, curW, bh, 6);
+      ctx.fill();
+      ctx.font = `800 34px ${font}`;
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillText(formatQuotePace(sp.paceSec, false), bx + bw + 32, y);
+    }
+  });
+  ctx.restore();
+}
+
+const sPts = track.points.map((p) => projectPointToCanvas(p.lat, p.lon));
+const head = projectPointToCanvas(cur.lat, cur.lon);
+ctx.save();
+ctx.lineCap = 'round';
+ctx.lineJoin = 'round';
+ctx.beginPath();
+sPts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+ctx.strokeStyle = 'rgba(255,255,255,0.20)';
+ctx.lineWidth = 7;
+ctx.stroke();
+
+for (let pass = 0; pass < 2; pass++) {
+  const glow = pass === 0;
+  ctx.lineWidth = glow ? 24 : 10.5;
+  for (let i = 0; i < cur.idx; i++) {
+    ctx.beginPath();
+    ctx.moveTo(sPts[i].x, sPts[i].y);
+    ctx.lineTo(sPts[i + 1].x, sPts[i + 1].y);
+    ctx.strokeStyle = speedNormToCssColor(track.points[i + 1].normFast, glow ? 0.30 : 0.98);
+    ctx.stroke();
+  }
+  if (cur.idx < sPts.length - 1 && cur.frac > 0.001) {
+    ctx.beginPath();
+    ctx.moveTo(sPts[cur.idx].x, sPts[cur.idx].y);
+    ctx.lineTo(head.x, head.y);
+    ctx.strokeStyle = speedNormToCssColor(track.points[cur.idx].normFast, glow ? 0.30 : 0.98);
+    ctx.stroke();
+  }
+}
+
+if (el.showStartDot && sPts.length > 0) {
+  ctx.beginPath();
+  ctx.arc(sPts[0].x, sPts[0].y, 11, 0, Math.PI * 2);
+  ctx.fillStyle = '#090d16';
+  ctx.fill();
+  ctx.lineWidth = 4.5;
+  ctx.strokeStyle = '#FFFFFF';
+  ctx.stroke();
+}
+
+if (el.showKmMarkers) {
+  allSp.forEach((sp) => {
+    if (!sp.isFullKm || !sp.markerPt || cur.distKm < sp.endKm) return;
+    const mp = projectPointToCanvas(sp.markerPt.lat, sp.markerPt.lon);
+    ctx.save();
+    ctx.shadowColor = 'rgba(56,189,248,0.85)';
+    ctx.shadowBlur = 16;
+    ctx.beginPath();
+    ctx.arc(mp.x, mp.y, 18, 0, Math.PI * 2);
+    ctx.fillStyle = '#67E8F9';
+    ctx.fill();
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = '#ECFEFF';
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = '#082F49';
+    ctx.font = `800 20px ${font}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(sp.numLabel, mp.x, mp.y + 1);
+    ctx.restore();
+  });
+}
+
+const rHalo = 30 + (0.5 + 0.5 * Math.sin(rpState.pulsePhase)) * 12;
+const hg = ctx.createRadialGradient(head.x, head.y, 4, head.x, head.y, rHalo);
+hg.addColorStop(0, 'rgba(217,249,157,0.98)');
+hg.addColorStop(0.4, 'rgba(163,230,53,0.52)');
+hg.addColorStop(1, 'rgba(74,222,128,0)');
+ctx.fillStyle = hg;
+ctx.beginPath();
+ctx.arc(head.x, head.y, rHalo, 0, Math.PI * 2);
+ctx.fill();
+ctx.beginPath();
+ctx.arc(head.x, head.y, 11, 0, Math.PI * 2);
+ctx.fillStyle = '#F7FEE7';
+ctx.fill();
+ctx.lineWidth = 3.5;
+ctx.strokeStyle = '#84CC16';
+ctx.stroke();
+ctx.restore();
+
+if (el.showLegend) {
+  ctx.save();
+  const ly = 1192, lx = 835, lw = 132;
+  const lg = ctx.createLinearGradient(lx, ly, lx + lw, ly);
+  lg.addColorStop(0, '#BEF264'); lg.addColorStop(0.35, '#4ADE80'); lg.addColorStop(0.72, '#38BDF8'); lg.addColorStop(1, '#A855F7');
+  ctx.font = `700 22px ${font}`;
+  ctx.fillStyle = 'rgba(255,255,255,0.82)';
+  ctx.textBaseline = 'middle';
+  ctx.textAlign = 'right';
+  ctx.fillText(tDict.fast, lx - 12, ly);
+  ctx.fillStyle = lg;
+  drawRoundedRect(ctx, lx, ly - 4.5, lw, 9, 4.5);
+  ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,0.82)';
+  ctx.textAlign = 'left';
+  ctx.fillText(tDict.slow, lx + lw + 12, ly);
+  ctx.restore();
+}
+
+ctx.save();
+if (el.showDistance) {
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = `900 150px Inter, ${font}`;
+  const dTxt = cur.distKm.toFixed(2);
+  ctx.fillText(dTxt, 44, 1288);
+  const dw = ctx.measureText(dTxt).width;
+  ctx.font = `800 italic 48px Montserrat, ${font}`;
+  ctx.fillText('KM', 44 + dw + 16, 1286);
+}
+
+if (el.showLocationDate) {
+  const demoCfg = DEMO_ROUTES[rpPrefs.demoKey] || DEMO_ROUTES.yangming;
+  const fallbackLoc = rpState.sourceKind === 'demo'
+    ? (rpPrefs.videoLang === 'en' ? demoCfg.locEn : demoCfg.locZh)
+    : (rpState.sourceName || tDict.customGpxLoc);
+  const loc = (rpPrefs.customLocation || '').trim() || fallbackLoc;
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = `700 35px ${font}`;
+  ctx.fillText(`📍 ${loc}`, 44, 1356);
+  ctx.fillStyle = 'rgba(226,232,240,0.78)';
+  ctx.font = `600 28px ${font}`;
+  const dateStr = (rpPrefs.customDate || '').trim() || formatLocalizedStartDate(track.startEpochMs, rpPrefs.videoLang);
+  ctx.fillText(dateStr, 46, 1408);
+}
+
+const statCols = [];
+if (el.showPace) statCols.push({ v: formatQuotePace(cur.paceSec, true), u: '', l: tDict.pace });
+if (el.showDuration) statCols.push({ v: formatClockDuration(cur.elapsedSec), u: '', l: tDict.time });
+if (el.showCalories) statCols.push({ v: String(cur.kcal), u: ' kcal', l: tDict.cal });
+if (el.showElevationGain) statCols.push({ v: String(cur.gainM), u: ' m', l: tDict.gain });
+
+if (statCols.length > 0) {
+  const colStep = Math.min(256, (STAGE_W - 92) / statCols.length);
+  statCols.forEach((col, i) => {
+    const x = 46 + i * colStep;
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = `800 46px Inter, ${font}`;
+    ctx.fillText(col.v, x, 1496);
+    if (col.u) {
+      const vw = ctx.measureText(col.v).width;
+      ctx.font = `700 28px Inter, ${font}`;
+      ctx.fillText(col.u, x + vw + 3, 1495);
+    }
+    ctx.fillStyle = 'rgba(203,213,225,0.72)';
+    ctx.font = `600 25px ${font}`;
+    ctx.fillText(col.l, x, 1538);
+  });
+}
+
+if (el.showAltitude) {
+  ctx.fillStyle = 'rgba(226,232,240,0.78)';
+  ctx.font = `600 24px ${font}`;
+  ctx.fillText(tDict.alt(cur.eleM), 46, 1612);
+}
+ctx.restore();
+
+if (el.showWaveform) {
+  const wf = track.waveNorm;
+  const wl = 44, wr = STAGE_W - 44, ww = wr - wl, wb = 1796, wh = 124;
+  const drawWf = () => {
+    ctx.beginPath();
+    ctx.moveTo(wl, wb);
+    wf.forEach((v, i) => ctx.lineTo(wl + (i / (wf.length - 1)) * ww, wb - v * wh));
+    ctx.lineTo(wr, wb);
+    ctx.closePath();
+  };
+  ctx.save();
+  drawWf();
+  ctx.fillStyle = 'rgba(255,255,255,0.24)';
+  ctx.fill();
+  ctx.beginPath();
+  ctx.rect(wl, wb - wh - 10, ww * clamp(rpState.progress, 0, 1), wh + 14);
+  ctx.clip();
+  drawWf();
+  ctx.fillStyle = 'rgba(255,255,255,0.90)';
+  ctx.fill();
+  ctx.restore();
+
+  ctx.save();
+  ctx.fillStyle = 'rgba(226,232,240,0.72)';
+  ctx.font = `600 21px ${font}`;
+  ctx.textAlign = 'right';
+  ctx.fillText(tDict.bestPace(formatQuotePace(track.bestPaceSec, true)), wr, wb - wh - 14);
+  ctx.restore();
+
+  if (rpState.isRecording) {
+    ctx.save();
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.26)';
+    drawRoundedRect(ctx, wl, 1858, ww, 8, 4);
+    ctx.fill();
+    ctx.fillStyle = '#FFFFFF';
+    drawRoundedRect(ctx, wl, 1858, Math.max(8, ww * clamp(rpState.progress, 0, 1)), 8, 4);
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
+const scrubber = document.getElementById('rpScrubberRange');
+if (scrubber && document.activeElement !== scrubber) {
+  scrubber.value = String(Math.round(rpState.progress * 1000));
+}
+const readout = document.getElementById('rpProgressReadout');
+if (readout) {
+  readout.textContent = `${Math.round(rpState.progress * 100)}% · ${cur.distKm.toFixed(2)} / ${track.totalDistKm.toFixed(2)} km`;
+}
+  }
+
+  function syncPlayButtonsUi() {
+const icPlay = document.getElementById('rpIconPlay');
+const icPause = document.getElementById('rpIconPause');
+if (icPlay) icPlay.classList.toggle('hidden', rpState.playing);
+if (icPause) icPause.classList.toggle('hidden', !rpState.playing);
+
+const spdBtn = document.getElementById('rpBtnSpeedCycle');
+if (spdBtn) spdBtn.textContent = `${rpPrefs.speedMultiplier}x`;
+
+const spdHint = document.getElementById('rpSpeedHintText');
+if (spdHint) {
+  const estSec = Math.max(3, Math.round(BASE_REPLAY_DURATION_SEC / (rpPrefs.speedMultiplier || 1)));
+  spdHint.textContent = `${rpPrefs.speedMultiplier}x ≈ ${estSec} 秒完整回放`;
+}
+  }
+
+  function stepAnimation(ts) {
+if (!rpState.playing) { rpState.rafId = 0; return; }
+if (!rpState.lastFrameTs) rpState.lastFrameTs = ts;
+const dtSec = Math.min(0.1, Math.max(0, (ts - rpState.lastFrameTs) / 1000));
+rpState.lastFrameTs = ts;
+rpState.pulsePhase = (rpState.pulsePhase + dtSec * 5.2) % (Math.PI * 2);
+
+rpState.progress += (dtSec * (Number(rpPrefs.speedMultiplier) || 1)) / BASE_REPLAY_DURATION_SEC;
+if (rpState.progress >= 1.0) {
+  rpState.progress = 1.0;
+  renderStageFrame();
+  setPlaying(false);
+  if (rpState.isRecording) stopCanvasVideoRecording();
+  return;
+}
+
+if (rpState.isRecording) {
+  const statusTxt = document.getElementById('rpRecordStatusText');
+  if (statusTxt) {
+    const elapsedRec = ((Date.now() - rpState.recordStartWallMs) / 1000).toFixed(1);
+    statusTxt.textContent = `● 正在錄製 1080×1920 短片（${elapsedRec}s · 進度 ${Math.round(rpState.progress * 100)}%）— 播畢將自動下載`;
+  }
+}
+
+renderStageFrame();
+rpState.rafId = requestAnimationFrame(stepAnimation);
+  }
+
+  function setPlaying(wantPlay) {
+const videoEl = document.getElementById('rpBgVideo');
+if (wantPlay) {
+  if (rpState.progress >= 0.998) rpState.progress = 0;
+  rpState.playing = true;
+  rpState.lastFrameTs = 0;
+  if (rpState.bgType === 'video' && videoEl) videoEl.play().catch(() => {});
+  if (!rpState.rafId) rpState.rafId = requestAnimationFrame(stepAnimation);
+} else {
+  rpState.playing = false;
+  if (rpState.rafId) { cancelAnimationFrame(rpState.rafId); rpState.rafId = 0; }
+  if (rpState.bgType === 'video' && videoEl && !rpState.isRecording) videoEl.pause();
+}
+syncPlayButtonsUi();
+  }
+
+  function pickSupportedVideoMime() {
+if (typeof MediaRecorder === 'undefined' || typeof MediaRecorder.isTypeSupported !== 'function') return '';
+return ['video/mp4;codecs=avc1.42E01E', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm']
+  .find((m) => MediaRecorder.isTypeSupported(m)) || '';
+  }
+
+  function syncRecordUi() {
+const recBar = document.getElementById('rpRecordStatusBar');
+if (recBar) recBar.classList.toggle('hidden', !rpState.isRecording);
+const lbl = document.getElementById('rpBtnRecordLabel');
+if (lbl) lbl.textContent = rpState.isRecording ? '停止錄製並下載影片' : '從頭錄製 9:16 動態短片';
+const recDot = document.getElementById('rpRecDot');
+if (recDot) recDot.className = rpState.isRecording ? 'w-2.5 h-2.5 rounded-full bg-amber-300 animate-ping inline-block' : 'w-2.5 h-2.5 rounded-full bg-white inline-block';
+  }
+
+  function startCanvasVideoRecording() {
+const canvas = document.getElementById('rpStageCanvas');
+if (!canvas || typeof canvas.captureStream !== 'function' || typeof MediaRecorder === 'undefined') {
+  if (typeof showToast === 'function') showToast('此瀏覽器不支援 MediaRecorder，請使用螢幕錄影擷取舞台畫面', 'warn');
+  return;
+}
+const mimeType = pickSupportedVideoMime();
+let recorder;
+try {
+  const stream = canvas.captureStream(30);
+  recorder = mimeType ? new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 8_000_000 }) : new MediaRecorder(stream);
+} catch (err) {
+  if (typeof showToast === 'function') showToast('此瀏覽器不支援短片錄製', 'warn');
+  return;
+}
+
+rpState.recordedChunks = [];
+rpState.mediaRecorder = recorder;
+rpState.isRecording = true;
+rpState.recordStartWallMs = Date.now();
+recorder.ondataavailable = (evt) => { if (evt.data && evt.data.size > 0) rpState.recordedChunks.push(evt.data); };
+recorder.onstop = () => {
+  const usedMime = recorder.mimeType || mimeType || 'video/webm';
+  const ext = usedMime.includes('mp4') ? 'mp4' : 'webm';
+  const blob = new Blob(rpState.recordedChunks, { type: usedMime });
+  if (blob.size > 0) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const dateTag = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+    a.href = url;
+    a.download = `Garmin_9x16_3D_RouteReplay_${dateTag}.${ext}`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    if (typeof showToast === 'function') showToast('已完成 9:16 3D 動態軌跡短片錄製並下載！', 'success');
+  }
+  rpState.isRecording = false;
+  rpState.mediaRecorder = null;
+  syncRecordUi();
+  renderStageFrame();
+};
+
+recorder.start(200);
+rpState.progress = 0;
+syncRecordUi();
+setPlaying(true);
+  }
+
+  function stopCanvasVideoRecording() {
+if (rpState.mediaRecorder && rpState.mediaRecorder.state !== 'inactive') {
+  try { rpState.mediaRecorder.stop(); } catch (e) { rpState.isRecording = false; }
+} else {
+  rpState.isRecording = false;
+}
+setPlaying(false);
+syncRecordUi();
+  }
+
+  function captureCurrentFramePng() {
+const canvas = document.getElementById('rpStageCanvas');
+if (!canvas) return;
+renderStageFrame();
+canvas.toBlob((blob) => {
+  if (!blob) return;
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `Garmin_9x16_3D_ReplayFrame_${Math.round(rpState.progress * 100)}pct.png`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 3000);
+  if (typeof showToast === 'function') showToast('已匯出當前 1080×1920 畫面 PNG！', 'success');
+}, 'image/png');
+  }
+
+  function syncBgModeButtons() {
+const isDark = rpPrefs.bgMode === 'darkmap';
+const bDark = document.getElementById('rpBtnModeDarkMap');
+const bMedia = document.getElementById('rpBtnModeMedia');
+const actCls = 'px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-brand-600 text-white border border-brand-600 shadow-sm cursor-pointer';
+const idleCls = 'px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 cursor-pointer';
+if (bDark) bDark.className = isDark ? actCls : idleCls;
+if (bMedia) bMedia.className = !isDark ? actCls : idleCls;
+  }
+
+  function syncVideoLangButton() {
+const lbl = document.getElementById('rpLangBtnLabel');
+if (lbl) lbl.textContent = rpPrefs.videoLang === 'en' ? '🎬 影片文字：EN' : '🎬 影片文字：中文';
+  }
+
+  function syncTrackMetaLabels() {
+if (!rpState.track) return;
+const kmStr = rpState.track.totalDistKm.toFixed(2);
+const summaryEl = document.getElementById('rpGpxParseSummary');
+if (!summaryEl) return;
+if (rpState.sourceKind === 'gpx') {
+  summaryEl.textContent = `已解析 GPX「${rpState.sourceName || 'GPX'}」：${rpState.track.points.length} 點 · ${kmStr} km`;
+} else if (rpState.sourceKind === 'db') {
+  summaryEl.textContent = `已載入本機活動「${rpState.sourceName}」：${rpState.track.points.length} GPS 點 · ${kmStr} km`;
+} else {
+  const cfg = DEMO_ROUTES[rpPrefs.demoKey] || DEMO_ROUTES.yangming;
+  summaryEl.textContent = `目前範例：${cfg.locZh}（${kmStr} km · ${rpState.track.splits.length} 分段）`;
+}
+  }
+
+  function applyDetectedBrand(rawSportType, track) {
+const detected = detectSportBrandLabel(rawSportType, track);
+rpState.detectedBrand = detected;
+const badge = document.getElementById('rpSportDetectBadge');
+if (badge) badge.textContent = `偵測類型：${detected}`;
+if (!rpPrefs.brandManual) {
+  rpPrefs.brandText = detected;
+  const brandIn = document.getElementById('rpInputBrand');
+  if (brandIn) brandIn.value = detected;
+}
+  }
+
+  function isShareTabVisible() {
+const panel = document.getElementById('ssPanelShare');
+return Boolean(panel && !panel.classList.contains('hidden'));
+  }
+
+  async function loadTrackIntoStage(track, sourceKind, sourceName, rawSportType, autoPlay) {
+rpState.track = track;
+rpState.sourceKind = sourceKind;
+rpState.sourceName = sourceName || '';
+rpState.progress = autoPlay ? 0 : 0.58;
+applyDetectedBrand(rawSportType, track);
+syncTrackMetaLabels();
+if (isShareTabVisible() && rpPrefs.studioMode === 'replay') {
+  await resolveAndLoadMapForTrack(track);
+  fitMapToTrack(track);
+}
+if (autoPlay) setPlaying(true);
+else renderStageFrame();
+  }
+
+  function applyStudioMode(mode) {
+rpPrefs.studioMode = mode === 'overlay' ? 'overlay' : 'replay';
+saveRpPrefs();
+
+const replayWrap = document.getElementById('rpReplayStudioWrap');
+const overlayWrap = document.getElementById('ssStaticOverlayStudioWrap');
+const tabReplay = document.getElementById('ssTabStudioReplay');
+const tabOverlay = document.getElementById('ssTabStudioOverlay');
+const hint = document.getElementById('ssStudioTopHint');
+
+const isReplay = rpPrefs.studioMode === 'replay';
+if (replayWrap) replayWrap.classList.toggle('hidden', !isReplay);
+if (overlayWrap) overlayWrap.classList.toggle('hidden', isReplay);
+
+const activeCls = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-slate-900 text-white shadow-sm transition-all cursor-pointer';
+const idleCls = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-white/70 transition-all cursor-pointer';
+if (tabReplay) tabReplay.className = isReplay ? activeCls : idleCls;
+if (tabOverlay) tabOverlay.className = !isReplay ? activeCls : idleCls;
+if (hint) {
+  hint.textContent = isReplay
+    ? '支援自託管全台灣 3D 地形向量地圖、影片語言獨立切換、13 項元素開關與 9:16 短片錄製'
+    : '極簡高對比無底圖設計，匯出 1080×1920 透明背景 PNG 直接疊加於個人照片或剪輯軟體';
+}
+
+if (!isReplay) {
+  setPlaying(false);
+  if (window.SocialShareOverlayModule && typeof window.SocialShareOverlayModule.redraw === 'function') {
+    window.SocialShareOverlayModule.redraw();
+  }
+} else {
+  if (isShareTabVisible() && rpState.track) {
+    resolveAndLoadMapForTrack(rpState.track);
+  }
+  renderStageFrame();
+}
+  }
+
+  function populateDbActivitiesDropdown() {
+const sel = document.getElementById('rpDbActivitySelect');
+const hint = document.getElementById('rpGpsFilterHint');
+if (!sel) return;
+
+const all = typeof state !== 'undefined' && Array.isArray(state.summaries) ? state.summaries : [];
+const gpsActivities = all
+  .filter(isGpsOutdoorSummary)
+  .slice()
+  .sort((a, b) => String(b.start_time_local || b.date_local || '').localeCompare(String(a.start_time_local || a.date_local || '')))
+  .slice(0, 120);
+const excludedCount = Math.max(0, all.length - gpsActivities.length);
+
+const prevVal = sel.value;
+sel.innerHTML = `<option value="">-- 使用右側 3D 範例或上傳 GPX --</option>` + gpsActivities
+  .map((s) => {
+    const d = s.date_local || String(s.start_time_local || '').slice(0, 10);
+    const km = (parseFloat(s.distance_km) || 0).toFixed(2);
+    const sp = (window.GarminShared && window.GarminShared.getStandardSportLabel)
+      ? window.GarminShared.getStandardSportLabel(s)
+      : (s.sport_profile_name || s.sport || '');
+    const actId = String(s.activity_id || '').replace(/"/g, '&quot;');
+    return `<option value="${actId}">${d} · ${sp} · ${km} km</option>`;
+  })
+  .join('');
+
+if (prevVal && Array.from(sel.options).some((o) => o.value === prevVal)) {
+  sel.value = prevVal;
+}
+if (hint) {
+  if (all.length === 0) {
+    hint.textContent = '目前尚未匯入 Garmin 活動紀錄，可直接體驗右側台北 3D 地形範例或上傳 GPX；匯入後將自動排除無 GPS 的室內活動。';
+  } else {
+    hint.textContent = `✅ 下拉選單共列出 ${gpsActivities.length} 筆含有效 GPS 軌跡的戶外活動；已自動排除 ${excludedCount} 筆無 GPS 室內活動（如室內跑步機、重訓、泳池游泳等）。`;
+  }
+}
+  }
+
+  async function loadActivityFromDb(actId) {
+if (!actId) {
+  const demoCfg = DEMO_ROUTES[rpPrefs.demoKey] || DEMO_ROUTES.yangming;
+  await loadTrackIntoStage(buildDemoTrack(demoCfg.id), 'demo', '', demoCfg.sportType, false);
+  return;
+}
+const all = typeof state !== 'undefined' && Array.isArray(state.summaries) ? state.summaries : [];
+const sum = all.find((s) => String(s.activity_id) === String(actId));
+let rows = [];
+if (typeof getSharedActivityDetail === 'function') {
+  rows = await getSharedActivityDetail(String(actId));
+} else if (typeof dbGetActivityDetail === 'function') {
+  rows = await dbGetActivityDetail(String(actId));
+}
+const built = buildTrackFromGarminDetail(sum, rows);
+if (!built) {
+  if (typeof showToast === 'function') {
+    showToast('此活動沒有有效的 GPS 經緯度點位，無法用於地圖回放。', 'warn');
+  }
+  return;
+}
+const rawSport = sum ? `${sum.sport || ''} ${sum.sub_sport || ''} ${sum.sport_profile_name || ''}` : '';
+const actLabel = sum ? (sum.date_local || String(sum.start_time_local || '').slice(0, 10)) : actId;
+await loadTrackIntoStage(built, 'db', actLabel, rawSport, true);
+  }
+
+  function bindReplayEvents() {
+if (rpState.initialized) return;
+const canvas = document.getElementById('rpStageCanvas');
+if (!canvas) return;
+rpState.initialized = true;
+
+const demoSel = document.getElementById('rpDemoSelect');
+if (demoSel) demoSel.value = DEMO_ROUTES[rpPrefs.demoKey] ? rpPrefs.demoKey : 'yangming';
+
+const brandIn = document.getElementById('rpInputBrand');
+if (brandIn) brandIn.value = rpPrefs.brandText || 'HIKING';
+const locIn = document.getElementById('rpInputLocation');
+if (locIn) locIn.value = rpPrefs.customLocation || '';
+const dateIn = document.getElementById('rpInputCustomDate');
+if (dateIn) dateIn.value = rpPrefs.customDate || '';
+const fbPaceIn = document.getElementById('rpInputFallbackPace');
+if (fbPaceIn) fbPaceIn.value = rpPrefs.fallbackPace || '06:00';
+
+const terrR = document.getElementById('rpTerrainRange');
+const terrV = document.getElementById('rpTerrainVal');
+if (terrR) terrR.value = String(rpPrefs.terrainExag);
+if (terrV) terrV.textContent = Number(rpPrefs.terrainExag) === 0 ? '平面' : `${Number(rpPrefs.terrainExag).toFixed(1)}x`;
+
+const pitchR = document.getElementById('rpPitchRange');
+const pitchV = document.getElementById('rpPitchVal');
+if (pitchR) pitchR.value = String(rpPrefs.pitchDeg);
+if (pitchV) pitchV.textContent = `${rpPrefs.pitchDeg}°`;
+
+const bearR = document.getElementById('rpBearingRange');
+const bearV = document.getElementById('rpBearingVal');
+if (bearR) bearR.value = String(rpPrefs.bearingDeg);
+if (bearV) bearV.textContent = `${rpPrefs.bearingDeg}°`;
+
+const roadR = document.getElementById('rpRoadOpRange');
+const roadV = document.getElementById('rpRoadOpVal');
+if (roadR) roadR.value = String(rpPrefs.roadOpacityPct);
+if (roadV) roadV.textContent = `${rpPrefs.roadOpacityPct}%`;
+
+document.querySelectorAll('#rpElemToggleGrid input[data-rp-elem]').forEach((cb) => {
+  const k = cb.getAttribute('data-rp-elem');
+  cb.checked = rpPrefs.elems[k] !== false;
+  cb.addEventListener('change', () => {
+    rpPrefs.elems[k] = cb.checked;
+    saveRpPrefs();
+    renderStageFrame();
+  });
+});
+
+const studioTabs = document.getElementById('ssStudioSwitchTabs');
+if (studioTabs) {
+  studioTabs.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-ss-studio]');
+    if (!btn) return;
+    applyStudioMode(btn.getAttribute('data-ss-studio'));
+  });
+}
+
+const langBtn = document.getElementById('rpBtnLangToggle');
+if (langBtn) {
+  langBtn.addEventListener('click', () => {
+    rpPrefs.videoLang = rpPrefs.videoLang === 'zh' ? 'en' : 'zh';
+    saveRpPrefs();
+    syncVideoLangButton();
+    renderStageFrame();
+  });
+}
+
+const playBtn = document.getElementById('rpBtnPlayPause');
+if (playBtn) playBtn.addEventListener('click', () => setPlaying(!rpState.playing));
+canvas.addEventListener('click', () => setPlaying(!rpState.playing));
+
+const restartBtn = document.getElementById('rpBtnRestart');
+if (restartBtn) restartBtn.addEventListener('click', () => { rpState.progress = 0; setPlaying(true); });
+
+const spdBtn = document.getElementById('rpBtnSpeedCycle');
+if (spdBtn) {
+  spdBtn.addEventListener('click', () => {
+    const order = [1, 2, 4];
+    const idx = order.indexOf(Number(rpPrefs.speedMultiplier));
+    rpPrefs.speedMultiplier = order[(idx + 1) % order.length];
+    saveRpPrefs();
+    syncPlayButtonsUi();
+  });
+}
+
+const scrubber = document.getElementById('rpScrubberRange');
+if (scrubber) {
+  scrubber.addEventListener('input', () => {
+    rpState.progress = clamp(Number(scrubber.value) / 1000, 0, 1);
+    renderStageFrame();
+  });
+}
+
+const dbSel = document.getElementById('rpDbActivitySelect');
+if (dbSel) {
+  dbSel.addEventListener('change', () => { loadActivityFromDb(dbSel.value); });
+}
+if (demoSel) {
+  demoSel.addEventListener('change', () => {
+    rpPrefs.demoKey = demoSel.value;
+    saveRpPrefs();
+    if (dbSel) dbSel.value = '';
+    const cfg = DEMO_ROUTES[rpPrefs.demoKey] || DEMO_ROUTES.yangming;
+    loadTrackIntoStage(buildDemoTrack(cfg.id), 'demo', '', cfg.sportType, false);
+  });
+}
+
+const gpxInput = document.getElementById('rpInputGpxFile');
+if (gpxInput) {
+  gpxInput.addEventListener('change', () => {
+    const file = gpxInput.files && gpxInput.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const { track, gpxTitle, gpxType } = parseUploadedGpxXml(String(reader.result || ''));
+        if (dbSel) dbSel.value = '';
+        loadTrackIntoStage(track, 'gpx', gpxTitle || file.name.replace(/\.gpx$/i, ''), gpxType || file.name, true);
+      } catch (err) {
+        if (typeof showToast === 'function') showToast(`GPX 解析失敗：${err.message}`, 'error');
+        else alert(`GPX 解析失敗：${err.message}`);
+      }
+    };
+    reader.readAsText(file, 'utf-8');
+  });
+}
+
+if (fbPaceIn) {
+  fbPaceIn.addEventListener('change', () => {
+    rpPrefs.fallbackPace = fbPaceIn.value.trim() || '06:00';
+    saveRpPrefs();
+  });
+}
+
+document.querySelectorAll('[data-rp-bgmode]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    rpPrefs.bgMode = btn.getAttribute('data-rp-bgmode') === 'media' ? 'media' : 'darkmap';
+    saveRpPrefs();
+    syncBgModeButtons();
+    if (rpState.track) resolveAndLoadMapForTrack(rpState.track);
+    renderStageFrame();
+  });
+});
+
+const localPmIn = document.getElementById('rpInputLocalPmtiles');
+if (localPmIn) {
+  localPmIn.addEventListener('change', async () => {
+    const file = localPmIn.files && localPmIn.files[0];
+    if (!file || typeof window.pmtiles === 'undefined' || typeof window.maplibregl === 'undefined') return;
+    if (!rpState.protocol) {
+      rpState.protocol = new window.pmtiles.Protocol();
+      window.maplibregl.addProtocol('pmtiles', rpState.protocol.tile);
+    }
+    const pmInstance = new window.pmtiles.PMTiles(new window.pmtiles.FileSource(file));
+    rpState.protocol.add(pmInstance);
+    rpState.localPmtilesUrl = pmInstance.source.getKey();
+    await resolveAndLoadMapForTrack(rpState.track);
+  });
+}
+
+if (terrR) {
+  terrR.addEventListener('input', () => {
+    rpPrefs.terrainExag = Number(terrR.value) || 0;
+    if (terrV) terrV.textContent = rpPrefs.terrainExag === 0 ? '平面' : `${rpPrefs.terrainExag.toFixed(1)}x`;
+    saveRpPrefs();
+    applyTerrainExaggeration();
+  });
+}
+if (pitchR) {
+  pitchR.addEventListener('input', () => {
+    rpPrefs.pitchDeg = Number(pitchR.value) || 0;
+    if (pitchV) pitchV.textContent = `${rpPrefs.pitchDeg}°`;
+    saveRpPrefs();
+    if (rpState.map) rpState.map.setPitch(rpPrefs.pitchDeg);
+    renderStageFrame();
+  });
+}
+if (bearR) {
+  bearR.addEventListener('input', () => {
+    rpPrefs.bearingDeg = Number(bearR.value) || 0;
+    if (bearV) bearV.textContent = `${rpPrefs.bearingDeg}°`;
+    saveRpPrefs();
+    if (rpState.map) rpState.map.setBearing(rpPrefs.bearingDeg);
+    renderStageFrame();
+  });
+}
+if (roadR) {
+  roadR.addEventListener('input', () => {
+    rpPrefs.roadOpacityPct = Number(roadR.value) || 95;
+    if (roadV) roadV.textContent = `${rpPrefs.roadOpacityPct}%`;
+    saveRpPrefs();
+    renderStageFrame();
+  });
+}
+
+const btnAll = document.getElementById('rpBtnElemAll');
+if (btnAll) {
+  btnAll.addEventListener('click', () => {
+    Object.keys(DEFAULT_ELEMS).forEach((k) => { rpPrefs.elems[k] = true; });
+    document.querySelectorAll('#rpElemToggleGrid input[data-rp-elem]').forEach((cb) => { cb.checked = true; });
+    saveRpPrefs();
+    renderStageFrame();
+  });
+}
+const btnMin = document.getElementById('rpBtnElemMinimal');
+if (btnMin) {
+  btnMin.addEventListener('click', () => {
+    Object.keys(DEFAULT_ELEMS).forEach((k) => { rpPrefs.elems[k] = (k === 'showStartDot'); });
+    document.querySelectorAll('#rpElemToggleGrid input[data-rp-elem]').forEach((cb) => {
+      cb.checked = rpPrefs.elems[cb.getAttribute('data-rp-elem')];
+    });
+    saveRpPrefs();
+    renderStageFrame();
+  });
+}
+
+const bgInput = document.getElementById('rpInputBgMedia');
+const videoEl = document.getElementById('rpBgVideo');
+if (bgInput) {
+  bgInput.addEventListener('change', () => {
+    const file = bgInput.files && bgInput.files[0];
+    if (!file) return;
+    if (rpState.bgObjectUrl) URL.revokeObjectURL(rpState.bgObjectUrl);
+    const url = URL.createObjectURL(file);
+    rpState.bgObjectUrl = url;
+    rpPrefs.bgMode = 'media';
+    saveRpPrefs();
+    syncBgModeButtons();
+    if (rpState.track) resolveAndLoadMapForTrack(rpState.track);
+
+    if (file.type.startsWith('video/') || /\.(mp4|webm)$/i.test(file.name)) {
+      if (videoEl) {
+        videoEl.src = url;
+        videoEl.muted = true;
+        videoEl.loop = true;
+        videoEl.onloadeddata = () => {
+          rpState.bgType = 'video';
+          if (rpState.playing) videoEl.play().catch(() => {});
+          renderStageFrame();
+        };
+      }
+    } else {
+      const img = new Image();
+      img.onload = () => {
+        rpState.bgImage = img;
+        rpState.bgType = 'image';
+        if (videoEl) videoEl.pause();
+        renderStageFrame();
+      };
+      img.src = url;
+    }
+  });
+}
+
+const resetBgBtn = document.getElementById('rpBtnResetBg');
+if (resetBgBtn) {
+  resetBgBtn.addEventListener('click', () => {
+    rpState.bgType = 'default';
+    if (videoEl) videoEl.pause();
+    renderStageFrame();
+  });
+}
+
+if (locIn) {
+  locIn.addEventListener('input', () => {
+    rpPrefs.customLocation = locIn.value;
+    saveRpPrefs();
+    renderStageFrame();
+  });
+}
+if (brandIn) {
+  brandIn.addEventListener('input', () => {
+    rpPrefs.brandText = brandIn.value;
+    rpPrefs.brandManual = true;
+    saveRpPrefs();
+    renderStageFrame();
+  });
+}
+const resetBrandBtn = document.getElementById('rpBtnResetBrand');
+if (resetBrandBtn) {
+  resetBrandBtn.addEventListener('click', () => {
+    rpPrefs.brandManual = false;
+    rpPrefs.brandText = rpState.detectedBrand;
+    if (brandIn) brandIn.value = rpState.detectedBrand;
+    saveRpPrefs();
+    renderStageFrame();
+  });
+}
+if (dateIn) {
+  dateIn.addEventListener('input', () => {
+    rpPrefs.customDate = dateIn.value;
+    saveRpPrefs();
+    renderStageFrame();
+  });
+}
+
+const pngBtn = document.getElementById('rpBtnCapturePng');
+if (pngBtn) pngBtn.addEventListener('click', captureCurrentFramePng);
+const recBtn = document.getElementById('rpBtnRecordVideo');
+if (recBtn) {
+  recBtn.addEventListener('click', () => (rpState.isRecording ? stopCanvasVideoRecording() : startCanvasVideoRecording()));
+}
+const stopRecNow = document.getElementById('rpBtnStopRecordNow');
+if (stopRecNow) stopRecNow.addEventListener('click', stopCanvasVideoRecording);
+
+window.addEventListener('garmin:tab-changed', (evt) => {
+  const tab = evt && evt.detail && evt.detail.tab;
+  if (tab !== 'share' && rpState.playing && !rpState.isRecording) {
+    setPlaying(false);
+  } else if (tab === 'share') {
+    populateDbActivitiesDropdown();
+    if (rpPrefs.studioMode === 'replay' && rpState.track) {
+      resolveAndLoadMapForTrack(rpState.track);
+    }
+    renderStageFrame();
+  }
+});
+
+window.addEventListener('garmin:data-updated', () => {
+  populateDbActivitiesDropdown();
+});
+
+const initCfg = DEMO_ROUTES[rpPrefs.demoKey] || DEMO_ROUTES.yangming;
+rpState.track = buildDemoTrack(initCfg.id);
+applyDetectedBrand(initCfg.sportType, rpState.track);
+populateDbActivitiesDropdown();
+syncBgModeButtons();
+syncVideoLangButton();
+syncPlayButtonsUi();
+syncTrackMetaLabels();
+applyStudioMode(rpPrefs.studioMode);
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(() => renderStageFrame());
+}
+  }
+
+  function syncIfNeededReplay() {
+bindReplayEvents();
+populateDbActivitiesDropdown();
+if (isShareTabVisible() && rpPrefs.studioMode === 'replay' && rpState.track) {
+  resolveAndLoadMapForTrack(rpState.track);
+}
+renderStageFrame();
+  }
+
+  function openReplayForActivity(actId) {
+if (window.RunningZoneModule && typeof window.RunningZoneModule.switchTab === 'function') {
+  window.RunningZoneModule.switchTab('share');
+}
+bindReplayEvents();
+applyStudioMode('replay');
+if (actId) {
+  const dbSel = document.getElementById('rpDbActivitySelect');
+  if (dbSel) dbSel.value = String(actId);
+  loadActivityFromDb(String(actId));
+}
+  }
+
+  setTimeout(() => { bindReplayEvents(); }, 50);
+
+  window.SocialRouteReplayModule = {
+syncIfNeeded: syncIfNeededReplay,
+openForActivity: openReplayForActivity,
+switchStudio: applyStudioMode,
+reloadPrefs: () => {
+  try {
+    const raw = localStorage.getItem(PREFS_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      Object.assign(rpPrefs, parsed);
+      rpPrefs.elems = Object.assign({}, DEFAULT_ELEMS, parsed.elems || {});
+    }
+  } catch (e) {}
+  if (rpState.initialized) {
+    syncBgModeButtons();
+    syncVideoLangButton();
+    applyStudioMode(rpPrefs.studioMode);
+    renderStageFrame();
+  }
+},
+_testParseGpx: parseUploadedGpxXml,
+_testIsGpsOutdoorSummary: isGpsOutdoorSummary,
+_testDetectSportBrandLabel: detectSportBrandLabel,
   };
 })();
   </script>
@@ -42629,6 +44922,7 @@ isReady: () => ssState.initialized,
     'garmin_v57_pro_mode',
     'garmin_v57_lifestyle_prefs_v1',
     'garmin_v57_social_overlay_prefs_v1',
+    'garmin_v62_route_replay_prefs_v1',
     'garmin_fit_hiking_gpx_prefs_v1',
     'garmin_fit_hiking_gpx_plans_v1',
     'garmin_fit_cycling_analytics_prefs_v1',
@@ -42735,7 +45029,7 @@ isReady: () => ssState.initialized,
         format: SNAPSHOT_FORMAT,
         version: SNAPSHOT_VERSION,
         app: 'Garmin運動數據分析',
-        appVersion: 'v61',
+        appVersion: 'v62',
         exportedAt: new Date().toISOString(),
         includeDetails,
         recent90dOnly,
@@ -42937,6 +45231,7 @@ isReady: () => ssState.initialized,
         window.GarminPersonalApiModule,
         window.HikingGpxPredictorModule,
         window.CyclingAnalyticsModule,
+        window.SocialRouteReplayModule,
       ].forEach((mod) => {
         if (mod && typeof mod.reloadPrefs === 'function') {
           try { mod.reloadPrefs(); } catch (e) {}
