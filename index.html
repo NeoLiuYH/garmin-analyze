@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Garmin運動數據分析 V63</title>
+  <title>Garmin運動數據分析 V64</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:ital,wght@0,600;0,700;0,800;0,900;1,800;1,900&family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Oswald:wght@600;700&family=Roboto:wght@500;700;900&display=swap" rel="stylesheet" />
@@ -213,7 +213,7 @@
             title="點擊查看歷來版本更新說明"
             class="inline-flex items-center gap-0.5 sm:gap-1 px-1.5 sm:px-2 py-0.5 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 text-[11px] sm:text-sm font-bold tracking-tight transition-colors shrink-0 cursor-pointer"
           >
-            <span>V63</span>
+            <span>V64</span>
             <svg id="versionChangelogChevron" class="w-3 h-3 sm:w-3.5 sm:h-3.5 transition-transform duration-150" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
             </svg>
@@ -254,7 +254,7 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <div>
-            <h2 class="text-xs sm:text-sm font-bold text-slate-900">版本更新歷程（精簡摘要）</h2>
+            <h2 class="text-xs sm:text-sm font-bold text-slate-900">版本更新日誌</h2>
             <p class="text-[11px] text-slate-500">記錄各主要里程碑之核心功能、演算法校正與介面優化</p>
           </div>
           <button
@@ -263,12 +263,37 @@
             class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 text-xs font-semibold transition-colors cursor-pointer shrink-0"
           >收合</button>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
-          <div class="rounded-xl bg-white border border-brand-200 p-3 space-y-1 shadow-sm">
+
+        <div class="text-xs space-y-2.5">
+          <div class="rounded-xl bg-white border border-brand-200 p-3.5 space-y-1.5 shadow-sm">
             <div class="flex items-center justify-between gap-2">
-              <span class="font-bold text-brand-700">V63（目前版本）</span>
+              <span class="font-bold text-brand-700">V64（目前版本）</span>
               <span class="px-1.5 py-0.5 rounded bg-brand-50 text-brand-700 text-[10px] font-bold">最新</span>
             </div>
+            <p class="text-slate-600 leading-relaxed">重構「二、訓練適應與改善方向」並整合「個人化體能報告」：移除冗餘的近 8 週圖表、強度條與重複的獨立體能區塊，改為「左體能階級／專項活躍量能卡 ＋ 右 4 項前後期進步退步診斷問句與 2–3 條專屬行動建議（移除無關之量測提醒）」，全區統一改用「次」並移除推擠版面的重複橫幅；將十級百階「圖鑑」拆分為各運動階級旁的獨立 ⓘ「階級對照表」彈窗，綜合卡改以等級高至低排序並以十等份十級彩色分段條呈現（對調第 3 級與第 5 級配色）。同步升級「肌群訓練刺激雷達」：放大雷達圖並拉開標籤間距、右側改為三色水平並排白字百分比長條圖、三期皆 ≥90% 升級標示為「🔥 持續滿載」，並將 6 大肌群影響來源收進各肌群專屬 ⓘ 資訊小卡（列出所有會影響該肌群的運動並以近 3／7／14 天色點標註）。資料匯入頁精簡為「健康數據匯入與手動補登」，新增「快速補登營養（日期、餐別、蛋白質、脂肪、碳水、熱量，支援自動試算並即時連動每日營養統計）」。</p>
+          </div>
+
+          <div class="flex items-center justify-center pt-0.5">
+            <button
+              id="btnToggleOlderChangelog"
+              type="button"
+              data-collapse-target="versionChangelogOlder"
+              data-collapse-open="展開更早版本紀錄（V7 – V63）"
+              data-collapse-close="收合更早版本紀錄"
+              aria-expanded="false"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 text-xs font-semibold transition-colors cursor-pointer"
+            >
+              <span class="collapse-label">展開更早版本紀錄（V7 – V63）</span>
+              <svg class="collapse-chevron w-3.5 h-3.5 transition-transform duration-150" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="versionChangelogOlder" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+          <div class="rounded-xl bg-white border border-slate-200 p-3 space-y-1">
+            <div class="font-bold text-slate-800">V63</div>
             <p class="text-slate-600 leading-relaxed">全面精簡綜合儀表板資訊密度並統一全站視覺與指標標準：頁首移除冗長統計（僅非今日顯示最後更新）、改為自動背景完成 6/6 深度分析、統一「專業模式」柔和灰綠配色與「複製完整報告」圖示；全站 ⓘ 資訊小卡改中性淺灰並支援多色區間，讓 TRIMP（4 段色制）、心率漂移率（5 段 S–D）與 ACWR 門檻與主畫面 100% 同步；單場回顧改名「今日運動摘要／最近一次運動」、新增近 30 天同類均值對比與 100 字內具情緒價值之單場點評；「一週肌群訓練刺激雷達（3天綠／7天藍／14天灰）」以六角圓形雷達圖與獨立 0–100% 呈現努力與消退趨勢，生理活力圖升級為平滑貝茲曲線、支援 7/14/21 天全區連動並修正趨勢評語矛盾。</p>
           </div>
           <div class="rounded-xl bg-white border border-slate-200 p-3 space-y-1">
@@ -641,235 +666,56 @@
       </section>
 
       <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="px-5 py-4 border-b border-slate-100 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <div>
-            <h3 class="text-base font-bold text-slate-900">二、訓練適應</h3>
-            <p class="text-xs text-slate-500 mt-0.5">檢視這段時間的練習有沒有真正轉化成體能進步，以及身體吸收狀況</p>
+        <div class="px-5 py-3.5 border-b border-slate-100 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h3 class="text-base font-bold text-slate-900" data-glossary="ov_adapt_unified">二、訓練適應與改善方向</h3>
+            <span class="text-[11px] font-medium text-slate-400">近 30 天對比前期</span>
           </div>
           <span id="ovAdaptBadge" class="inline-flex px-2.5 py-1 rounded-full text-xs font-bold border self-start sm:self-center">--</span>
         </div>
 
-        <div class="p-5 space-y-5">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <div class="p-5 space-y-4">
 
-            <div class="lg:col-span-7 rounded-xl border border-slate-200 p-4 flex flex-col justify-between space-y-2.5">
-              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
-                <div>
-                  <h4 class="text-xs sm:text-sm font-bold text-slate-900">每週運動量與體能底子變化（近 8 週）</h4>
-                  <p class="text-[11px] text-slate-500">看體能底子有沒有隨著穩定練習慢慢墊高</p>
-                </div>
-                <div class="flex items-center gap-3 text-[11px] font-medium text-slate-600">
-                  <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 bg-sky-200 border border-sky-400 inline-block rounded-sm"></span>週總距離 (km)</span>
-                  <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-emerald-600 inline-block"></span>體能底子</span>
-                </div>
+          <div id="ovAdaptSportTabs" class="flex flex-wrap items-stretch gap-2"></div>
+
+          <div id="ovAdaptMainBody" class="space-y-4 transition-opacity">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+              <div id="ovAdaptRankCol" class="lg:col-span-5 lg:sticky lg:top-16 space-y-3"></div>
+              <div class="lg:col-span-7 space-y-4">
+                <div id="ovAdaptScorecardGrid" class="space-y-2.5"></div>
+                <div id="ovActionCardsList" class="space-y-2.5"></div>
               </div>
-              <div id="ovAdaptChartWrap" class="chart-scroll-wrap w-full overflow-x-auto my-auto"></div>
             </div>
 
-            <div id="ovAdaptScorecardGrid" class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5"></div>
+            <div id="ovAeroEfficiencyDbBox" class="hidden rounded-xl border border-slate-200 bg-slate-50/50 p-4 space-y-3"></div>
           </div>
 
-          <div id="ovAeroEfficiencyDbBox" class="hidden rounded-xl border border-slate-200 bg-slate-50/50 p-4 space-y-3"></div>
-
-          <div id="ovAdaptNarrativeBox" class="rounded-xl border p-4 space-y-1">
-            <div id="ovAdaptNarrativeTitle" class="text-sm font-bold"></div>
-            <p id="ovAdaptNarrativeText" class="text-xs sm:text-sm leading-relaxed"></p>
-          </div>
+          <div id="ovMindfulSummaryNote" class="hidden text-[11px] text-slate-500 bg-slate-50 border border-slate-200/80 rounded-lg px-3 py-2"></div>
         </div>
       </section>
 
-      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="px-5 py-4 border-b border-slate-100 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <div>
-            <h3 class="text-base font-bold text-slate-900">三、改善方向</h3>
-            <p class="text-xs text-slate-500 mt-0.5">綜合所有身體與運動訊號，挑出接下來 1 至 2 週最值得優先調整的具體做法</p>
-          </div>
-          <span id="ovLastRefreshedText" class="text-[11px] text-slate-400 tabular-nums"></span>
-        </div>
-
-        <div class="p-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
-
-          <div class="lg:col-span-5 rounded-xl border border-slate-200 bg-slate-50/60 p-4 flex flex-col justify-between space-y-4">
-            <div class="space-y-2">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <h4 class="text-xs sm:text-sm font-bold text-slate-900">近期練習強度時間分配（80/20 參考範圍）</h4>
-                <div id="ovMixSportTabs" class="inline-flex rounded-md border border-slate-300 bg-white p-0.5 text-[10px]">
-                  <button type="button" data-ov-mix-sport="all" class="ov-mix-tab px-2 py-0.5 rounded font-semibold bg-brand-600 text-white cursor-pointer">全部</button>
-                  <button type="button" data-ov-mix-sport="running" class="ov-mix-tab px-2 py-0.5 rounded font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">跑步</button>
-                  <button type="button" data-ov-mix-sport="hiking" class="ov-mix-tab px-2 py-0.5 rounded font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">爬山</button>
-                  <button type="button" data-ov-mix-sport="cycling" class="ov-mix-tab px-2 py-0.5 rounded font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">騎車</button>
-                </div>
-              </div>
-              <p class="text-[11px] text-slate-500">依心率時間估算之參考分配（80/20 為常見耐力參考範圍，實際配比應隨週期與項目調整）</p>
+      <div id="ovRankTableModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[1px] flex items-center justify-center p-3 sm:p-5">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-4xl w-full max-h-[86vh] flex flex-col overflow-hidden" role="dialog" aria-modal="true" aria-labelledby="ovRankTableTitle">
+          <div class="px-5 py-3.5 border-b border-slate-100 bg-slate-50/80 flex items-start justify-between gap-3 shrink-0">
+            <div class="min-w-0">
+              <h4 id="ovRankTableTitle" class="text-sm sm:text-base font-bold text-slate-900">階級對照表</h4>
+              <p id="ovRankTableSub" class="text-xs text-slate-500 mt-0.5 leading-relaxed"></p>
             </div>
-            <div id="ovIntensityMixWrap" class="space-y-3"></div>
-            <p id="ovIntensityMixComment" class="text-xs text-slate-700 leading-relaxed bg-white rounded-lg border border-slate-200 p-3"></p>
+            <button id="ovBtnCloseRankTable" type="button" aria-label="關閉階級對照表" class="shrink-0 w-8 h-8 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-500 hover:text-slate-800 flex items-center justify-center text-sm font-bold cursor-pointer">✕</button>
           </div>
-
-          <div id="ovActionCardsList" class="lg:col-span-7 space-y-3"></div>
-        </div>
-      </section>
-
-      <section id="ovSportStripSection" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
-          <div class="space-y-0.5">
-            <div class="flex items-center gap-2 flex-wrap">
-              <h3 class="text-base font-bold text-slate-900">四、各項運動與恢復總覽</h3>
-              <span id="ovSportStripTotals" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200 tabular-nums"></span>
-            </div>
-            <p id="ovSportStripHint" class="text-[11px] text-slate-500">點選任一項目卡片展開詳細統計與補強判讀，再點一次收合</p>
-          </div>
-          <div id="ovSportRangeTabs" class="inline-flex flex-wrap max-w-full rounded-lg border border-slate-300 bg-slate-50 p-0.5 text-xs self-start sm:self-center shrink-0">
-            <button type="button" data-ov-sport-range="30" class="ov-sport-range-btn px-2.5 py-1 rounded-md font-semibold text-slate-600 hover:bg-white transition-colors">近 30 天</button>
-            <button type="button" data-ov-sport-range="90" class="ov-sport-range-btn px-2.5 py-1 rounded-md font-semibold text-slate-600 hover:bg-white transition-colors">近 90 天</button>
-            <button type="button" data-ov-sport-range="all" class="ov-sport-range-btn px-2.5 py-1 rounded-md font-semibold bg-brand-600 text-white shadow-sm transition-colors">歷史全部</button>
+          <div id="ovRankTableContent" class="p-4 sm:p-5 overflow-y-auto space-y-3"></div>
+          <div class="px-5 py-2.5 border-t border-slate-100 bg-slate-50/60 text-[11px] text-slate-500 flex items-center justify-between gap-2 shrink-0">
+            <span>每 100 分升 1 階、每 10 階升 1 級；1–70 階依性別與年齡常模動態校準，71–100 階與傳說級對標國際標準。</span>
+            <button id="ovBtnCloseRankTableFoot" type="button" class="shrink-0 px-3 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold cursor-pointer">關閉</button>
           </div>
         </div>
-        <div id="ovSportIconGrid" class="space-y-4"></div>
-
-        <div id="ovSportDetailDrawer" class="hidden rounded-xl border border-slate-200 bg-slate-50/80 p-4 space-y-3"></div>
-      </section>
-
-      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="px-5 py-4 bg-slate-50/70 space-y-2.5">
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
-            <div class="space-y-1 min-w-0">
-              <div class="flex items-center gap-2 flex-wrap">
-                <h3 class="text-base font-bold text-slate-900">五、個人化體能報告</h3>
-                <span id="ovFitLevelBadge" class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold border">--</span>
-                <button
-                  id="ovBtnToggleFitRules"
-                  type="button"
-                  aria-expanded="false"
-                  class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium text-slate-500 hover:text-brand-700 hover:bg-white border border-transparent hover:border-slate-200 transition-colors cursor-pointer"
-                >計分規則</button>
-              </div>
-              <div id="ovFitQuickPreview" class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-slate-600 tabular-nums">匯入跑步、爬山或騎車紀錄後自動顯示各專項等級摘要</div>
-            </div>
-            <button
-              id="ovBtnToggleFitReport"
-              type="button"
-              aria-expanded="false"
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-brand-50 text-slate-700 hover:text-brand-700 border border-slate-200 text-xs font-semibold transition-colors self-start sm:self-center shrink-0 cursor-pointer"
-            >
-              <span id="ovFitReportToggleText">展開完整評級</span>
-              <svg id="ovFitReportChevron" class="w-3.5 h-3.5 transition-transform duration-150" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
-              </svg>
-            </button>
-          </div>
-
-          <div id="ovFitRulesBox" class="hidden rounded-lg bg-white border border-slate-200 px-3.5 py-2.5 text-xs text-slate-600 leading-relaxed">
-            <span class="font-bold text-slate-800">十級百階百分制規則：</span>每 100 分升 1 階、每 10 階升 1 級（1–100 階＋傳說級）。一般等級（1–70 階）依同齡同性別人口常模評定；頂尖等級（71–100 階）與傳說級對標世界田徑 2025（World Athletics）／國際越野爬升速率／職業單車推重比標準。
-          </div>
-        </div>
-
-        <div id="ovFitReportBody" class="hidden border-t border-slate-100 p-5 space-y-5">
-
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-1">
-            <span class="text-xs font-semibold text-slate-500">分齡與性別對標設定（修改後即時重算所有等級）</span>
-            <div class="inline-flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 text-xs">
-              <label for="ovRankGender" class="text-slate-500 font-medium">參照基準</label>
-              <select id="ovRankGender" class="text-xs font-semibold text-slate-800 bg-transparent focus:outline-none cursor-pointer">
-                <option value="male">男性</option>
-                <option value="female">女性</option>
-              </select>
-              <span class="text-slate-300">|</span>
-              <input id="ovRankAge" type="number" min="15" max="85" step="1" value="39" aria-label="年齡" class="w-12 text-center text-xs font-semibold text-slate-800 bg-white border border-slate-200 rounded px-1 py-0.5 tabular-nums focus:outline-none focus:ring-1 focus:ring-brand-500" />
-              <span class="text-slate-500">歲</span>
-            </div>
-          </div>
-
-          <div id="ovOverallRankCard" class="rounded-2xl border p-5 space-y-4">
-            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-              <div class="space-y-1.5 min-w-0">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="text-[11px] font-bold uppercase tracking-wider opacity-75">綜合運動體能等級</span>
-                  <span id="ovOverallTierTag" class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-bold border">--</span>
-                  <span id="ovOverallQuartTag" class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-semibold bg-white/80 border border-current/20">--</span>
-                </div>
-                <div id="ovOverallRankDisplay" class="text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums">--</div>
-                <p id="ovOverallSubMeta" class="text-xs opacity-80"></p>
-              </div>
-
-              <div class="w-full lg:w-80 rounded-xl bg-white/80 border border-current/15 p-3.5 space-y-2 shrink-0">
-                <div class="flex items-center justify-between text-xs">
-                  <span class="font-bold text-slate-800">本階晉升進度（0–100分）</span>
-                  <span id="ovOverallSubScoreText" class="font-extrabold text-brand-700 tabular-nums">--</span>
-                </div>
-                <div id="ovOverallQuartBar"></div>
-                <div class="flex items-center justify-between text-[10px] text-slate-400 tabular-nums">
-                  <span>0 初登</span><span>25 紮根</span><span>50 蓄力</span><span>75 臨門</span><span>100 進階</span>
-                </div>
-              </div>
-            </div>
-
-            <div id="ovOverallLadderSvg" class="chart-scroll-wrap w-full overflow-x-auto"></div>
-
-            <div class="rounded-xl bg-white/80 border border-current/15 p-4 space-y-2">
-              <div class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed">
-                <span id="ovOverallHeadline"></span>
-                <button
-                  id="ovBtnOverallMore"
-                  type="button"
-                  aria-expanded="false"
-                  class="inline-flex items-center ml-1.5 text-xs font-semibold text-brand-700 hover:text-brand-800 hover:underline align-baseline cursor-pointer"
-                >暸解更多</button>
-              </div>
-              <div id="ovOverallDetailBox" class="hidden space-y-2 pt-2 border-t border-slate-200/70">
-                <p id="ovOverallNarrative" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
-                <p id="ovOverallQuartileMsg" class="text-xs font-semibold text-brand-800 pt-1.5 border-t border-slate-200/80 leading-relaxed"></p>
-              </div>
-            </div>
-          </div>
-
-          <div class="space-y-2.5">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-              <h4 class="text-xs sm:text-sm font-bold text-slate-900">三大專項獨立階級（點擊任一區塊展開標準圖鑑，再按一次收回）</h4>
-              <span id="ovThreeSportsHint" class="text-[11px] text-slate-500"></span>
-            </div>
-            <div id="ovThreeSportsGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-4"></div>
-          </div>
-
-          <div id="ovAtlasDrawer" title="點擊圖鑑任一處即可收回" class="hidden rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5 space-y-4 cursor-pointer">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
-              <div>
-                <div class="flex items-center gap-2 flex-wrap">
-                  <h4 class="text-sm font-bold text-slate-900">十級百階百分 ＋ 傳說級 完整對標圖鑑</h4>
-                  <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-white text-slate-500 border border-slate-200">點擊圖鑑收回</span>
-                </div>
-                <p id="ovAtlasSubText" class="text-xs text-slate-500 mt-0.5">一般等級（1–70階）自動依上方性別與年齡調整，頂尖等級（71–100階）與傳說級對齊國際絕對競技標準</p>
-              </div>
-              <div class="inline-flex flex-wrap max-w-full rounded-lg border border-slate-300 p-0.5 bg-white text-xs self-start sm:self-center">
-                <button type="button" data-ov-atlas="running" class="ov-atlas-tab px-3 py-1 rounded-md font-semibold">跑步標準</button>
-                <button type="button" data-ov-atlas="hiking" class="ov-atlas-tab px-3 py-1 rounded-md font-semibold">爬山標準</button>
-                <button type="button" data-ov-atlas="cycling" class="ov-atlas-tab px-3 py-1 rounded-md font-semibold">騎車標準</button>
-              </div>
-            </div>
-            <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
-              <table class="min-w-full divide-y divide-slate-200 text-xs">
-                <thead id="ovAtlasHead" class="bg-slate-50 text-slate-600 font-semibold"></thead>
-                <tbody id="ovAtlasBody" class="divide-y divide-slate-100 tabular-nums"></tbody>
-              </table>
-            </div>
-            <div class="text-center text-[11px] font-semibold text-slate-500 hover:text-brand-700 pt-0.5">點擊圖鑑任一處即可收回</div>
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3" id="ovFitRaceGrid"></div>
-            <div id="ovFitBodyStrip" class="lg:col-span-5 hidden rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 space-y-2">
-              <div class="text-xs font-bold text-slate-700">身體與基礎健康現況</div>
-              <div id="ovFitBodyTags" class="flex flex-wrap gap-1.5 text-xs"></div>
-            </div>
-          </div>
-        </div>
-      </section>
+      </div>
 
       <section id="ovEnergyProfileAnchor" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="px-5 py-4 border-b border-slate-100 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
           <div>
             <div class="flex items-center gap-2.5 flex-wrap">
-              <h3 class="text-base font-bold text-slate-900">六、身體組成與能量收支</h3>
+              <h3 class="text-base font-bold text-slate-900">三、身體組成與能量收支</h3>
               <span id="epStatusBadge" class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold border bg-slate-100 text-slate-600 border-slate-200">待匯入健康紀錄</span>
             </div>
             <p class="text-xs text-slate-500 mt-0.5">整合體重／體脂／骨骼肌 7 日移動平均、每日熱量消耗與攝取平衡，以及血壓分級趨勢</p>
@@ -926,7 +772,7 @@
         <div class="px-5 py-4 border-b border-slate-100 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
           <div>
             <div class="flex items-center gap-2.5 flex-wrap">
-              <h3 class="text-base font-bold text-slate-900">七、作息一致性、工作日壓力與日常活動</h3>
+              <h3 class="text-base font-bold text-slate-900">四、作息一致性、工作日壓力與日常活動</h3>
               <span id="lsOverallBadge" class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold border g-badge-neutral">計算中</span>
             </div>
             <p class="text-xs text-slate-500 mt-0.5">追蹤跨午夜入睡標準差與週末補眠對隔天 HRV／電量的影響、比較平日與週末壓力抓出「高壓週」，並獨立評估久坐與日常活動分數</p>
@@ -1626,7 +1472,7 @@
             <svg class="w-5 h-5 text-emerald-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
             </svg>
-            身體健康數據匯入與手動補登（10 項 Garmin CSV 整合）
+            健康數據匯入與手動補登
           </h2>
           <p class="text-xs text-slate-500 mt-0.5">直接從上方拖曳健康 CSV 即可自動歸檔；靜止心率與跑步耐受度會自動連動至「心率區間」與「訓練負荷」</p>
         </div>
@@ -1709,6 +1555,51 @@
               <input id="hlBpNote" type="text" placeholder="備註（選填，如晨起量測、運動後）" class="flex-1 px-2.5 py-1.5 text-xs border border-slate-300 rounded-md bg-white focus:outline-none focus:ring-2 focus:ring-brand-500" />
               <button id="btnAddManualBp" type="button" class="shrink-0 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold transition-colors">
                 新增血壓紀錄
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-2 rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <h3 class="text-xs sm:text-sm font-bold text-slate-800">快速補登營養（飲食紀錄）</h3>
+              <span id="healthLatestNutTag" class="text-[11px] font-semibold text-emerald-700 tabular-nums">最新：--</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-6 gap-2">
+              <div>
+                <label for="hlNutDate" class="block text-[10px] font-semibold text-slate-500 mb-0.5">日期</label>
+                <input id="hlNutDate" type="date" class="w-full px-2 py-1.5 text-xs border border-slate-300 rounded-md bg-white tabular-nums focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              </div>
+              <div>
+                <label for="hlNutMeal" class="block text-[10px] font-semibold text-slate-500 mb-0.5">餐別</label>
+                <select id="hlNutMeal" class="w-full px-2 py-1.5 text-xs border border-slate-300 rounded-md bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                  <option value="早餐">早餐</option>
+                  <option value="午餐">午餐</option>
+                  <option value="晚餐">晚餐</option>
+                  <option value="點心">點心</option>
+                  <option value="全天彙總">全天彙總</option>
+                </select>
+              </div>
+              <div>
+                <label for="hlNutProtein" class="block text-[10px] font-semibold text-slate-500 mb-0.5">蛋白質 (g)</label>
+                <input id="hlNutProtein" type="number" step="0.5" min="0" max="500" placeholder="35" class="w-full px-2 py-1.5 text-xs border border-slate-300 rounded-md bg-white tabular-nums focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              </div>
+              <div>
+                <label for="hlNutFat" class="block text-[10px] font-semibold text-slate-500 mb-0.5">脂肪 (g)</label>
+                <input id="hlNutFat" type="number" step="0.5" min="0" max="300" placeholder="18" class="w-full px-2 py-1.5 text-xs border border-slate-300 rounded-md bg-white tabular-nums focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              </div>
+              <div>
+                <label for="hlNutCarbs" class="block text-[10px] font-semibold text-slate-500 mb-0.5">碳水 (g)</label>
+                <input id="hlNutCarbs" type="number" step="0.5" min="0" max="1000" placeholder="65" class="w-full px-2 py-1.5 text-xs border border-slate-300 rounded-md bg-white tabular-nums focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              </div>
+              <div>
+                <label for="hlNutKcal" class="block text-[10px] font-semibold text-slate-500 mb-0.5">熱量 (kcal)</label>
+                <input id="hlNutKcal" type="number" step="1" min="0" max="12000" placeholder="留空自動算" class="w-full px-2 py-1.5 text-xs border border-slate-300 rounded-md bg-white tabular-nums focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-[11px] text-slate-400">同日多餐會自動加總至每日營養攝取；熱量留空將依「蛋白×4＋碳水×4＋脂肪×9」自動試算</span>
+              <button id="btnAddManualNut" type="button" class="shrink-0 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors cursor-pointer">
+                新增營養紀錄
               </button>
             </div>
           </div>
@@ -7100,19 +6991,32 @@ return {
   }
 
   function computeMuscleRadarMultiWindow(summaries, tNowMs) {
+const SPORT_NAMES = {
+  running: '跑步',
+  hiking: '登山健行',
+  cycling: '單車',
+  strength: '重訓',
+  swimming: '游泳',
+  water_paddle: '划船',
+  ball_sports: '球類',
+  snow_sports: '滑雪',
+  walking: '健走',
+};
 const MUSCLES = [
-  { key: 'quads',    label: '股四頭肌',   fullLabel: '股四頭肌（前側煞車）', dailyCap: 15.0 },
-  { key: 'glutes',   label: '臀肌後側鏈', fullLabel: '臀肌與後側動力鏈',   dailyCap: 14.5 },
-  { key: 'calves',   label: '小腿與跟腱', fullLabel: '小腿與阿基里斯腱',   dailyCap: 15.0 },
-  { key: 'plantar',  label: '足底筋膜',   fullLabel: '足底筋膜與足弓',     dailyCap: 14.5 },
-  { key: 'core_cns', label: '核心穩定',   fullLabel: '核心穩定與神經敏捷', dailyCap: 13.5 },
-  { key: 'upper',    label: '上肢肩背',   fullLabel: '上肢與肩背肌群',     dailyCap: 13.5 },
+  { key: 'quads',    label: '股四頭肌',   fullLabel: '股四頭肌',           dailyCap: 15.0, allSports: ['running', 'hiking', 'cycling', 'strength', 'ball_sports', 'snow_sports', 'swimming'] },
+  { key: 'glutes',   label: '臀肌後側鏈', fullLabel: '臀肌與後側動力鏈',   dailyCap: 14.5, allSports: ['running', 'hiking', 'cycling', 'strength', 'water_paddle', 'swimming', 'snow_sports'] },
+  { key: 'calves',   label: '小腿與跟腱', fullLabel: '小腿與阿基里斯腱',   dailyCap: 15.0, allSports: ['running', 'hiking', 'cycling', 'ball_sports', 'snow_sports', 'walking'] },
+  { key: 'plantar',  label: '足底筋膜',   fullLabel: '足底筋膜與足弓',     dailyCap: 14.5, allSports: ['running', 'hiking', 'ball_sports', 'walking'] },
+  { key: 'core_cns', label: '核心穩定',   fullLabel: '核心穩定與神經敏捷', dailyCap: 13.5, allSports: ['running', 'hiking', 'cycling', 'strength', 'swimming', 'water_paddle', 'ball_sports', 'snow_sports'] },
+  { key: 'upper',    label: '上肢肩背',   fullLabel: '上肢與肩背肌群',     dailyCap: 13.5, allSports: ['strength', 'swimming', 'water_paddle', 'ball_sports', 'hiking', 'cycling'] },
 ];
 if (!Array.isArray(summaries) || summaries.length === 0 || !Number.isFinite(tNowMs)) {
   return { hasData: false, muscles: [] };
 }
 const acc = {};
-MUSCLES.forEach((m) => { acc[m.key] = { s3: 0, s7: 0, s14: 0, tags: new Map() }; });
+MUSCLES.forEach((m) => {
+  acc[m.key] = { s3: 0, s7: 0, s14: 0, tags: new Map(), hit3: new Set(), hit7: new Set(), hit14: new Set() };
+});
 let anyActivity = false;
 
 for (let i = 0; i < summaries.length; i++) {
@@ -7139,9 +7043,10 @@ for (let i = 0; i < summaries.length; i++) {
   const addPts = (k, pts) => {
     if (!acc[k] || !Number.isFinite(pts) || pts <= 0.5) return;
     anyActivity = true;
-    if (ageDays <= 3.2) acc[k].s3 += pts;
-    if (ageDays <= 7.2) acc[k].s7 += pts;
+    if (ageDays <= 3.2) { acc[k].s3 += pts; acc[k].hit3.add(cat); }
+    if (ageDays <= 7.2) { acc[k].s7 += pts; acc[k].hit7.add(cat); }
     acc[k].s14 += pts;
+    acc[k].hit14.add(cat);
     acc[k].tags.set(sportTag, (acc[k].tags.get(sportTag) || 0) + pts);
   };
 
@@ -7209,7 +7114,10 @@ const muscles = MUSCLES.map((m) => {
   const topSources = Array.from(a.tags.entries()).sort((x, y) => y[1] - x[1]).slice(0, 2).map((x) => x[0]);
 
   let trendLabel = '— 低刺激', trendCls = 'bg-slate-100 text-slate-500 border-slate-200';
-  if (pct3 >= Math.max(pct14 + 10, 15) || (pct3 >= pct7 + 12 && pct3 >= 15)) {
+  if (pct3 >= 90 && pct7 >= 90 && pct14 >= 90) {
+    trendLabel = '🔥 持續滿載';
+    trendCls = 'bg-amber-50 text-amber-800 border-amber-200';
+  } else if (pct3 >= Math.max(pct14 + 10, 15) || (pct3 >= pct7 + 12 && pct3 >= 15)) {
     trendLabel = '↗ 近期加溫';
     trendCls = 'bg-emerald-50 text-emerald-700 border-emerald-200';
   } else if (pct14 >= 12 && pct3 <= pct14 - 12) {
@@ -7219,6 +7127,14 @@ const muscles = MUSCLES.map((m) => {
     trendLabel = '→ 穩定維持';
     trendCls = 'bg-sky-50 text-sky-700 border-sky-200';
   }
+
+  const affectedSports = m.allSports.map((spCat) => ({
+    cat: spCat,
+    name: (spCat === 'swimming' && m.key === 'quads') ? '游泳(蛙式)' : (SPORT_NAMES[spCat] || spCat),
+    hit3: a.hit3.has(spCat),
+    hit7: a.hit7.has(spCat),
+    hit14: a.hit14.has(spCat),
+  }));
 
   return {
     key: m.key,
@@ -7230,6 +7146,7 @@ const muscles = MUSCLES.map((m) => {
     trendLabel,
     trendCls,
     topSourcesText: topSources.length > 0 ? topSources.join('、') : '近 14 天無明顯刺激',
+    affectedSports,
   };
 });
 
@@ -29366,6 +29283,14 @@ getSummarySnapshot: () => {
     bpPulse: document.getElementById('hlBpPulse'),
     bpNote: document.getElementById('hlBpNote'),
     btnAddBp: document.getElementById('btnAddManualBp'),
+    latestNutTag: document.getElementById('healthLatestNutTag'),
+    nutDate: document.getElementById('hlNutDate'),
+    nutMeal: document.getElementById('hlNutMeal'),
+    nutProtein: document.getElementById('hlNutProtein'),
+    nutFat: document.getElementById('hlNutFat'),
+    nutCarbs: document.getElementById('hlNutCarbs'),
+    nutKcal: document.getElementById('hlNutKcal'),
+    btnAddNut: document.getElementById('btnAddManualNut'),
     btnTogglePreview: document.getElementById('btnToggleHealthPreview'),
     toggleText: document.getElementById('healthToggleText'),
     btnExportDaily: document.getElementById('btnExportHealthDailyCsv'),
@@ -30398,6 +30323,11 @@ getSummarySnapshot: () => {
     hlUi.latestBpTag.textContent = bpEvents[0]
       ? `最新：${bpEvents[0].systolic}/${bpEvents[0].diastolic} mmHg (${bpEvents[0].date})`
       : '最新：--';
+    if (hlUi.latestNutTag) {
+      hlUi.latestNutTag.textContent = nutLatest
+        ? `最新：${Math.round(nutLatest.nut_kcal)} kcal (${nutLatest.date})`
+        : '最新：--';
+    }
 
     const rhrSum = getRestingHrSummary();
     if (rhrSum && hlUi.rhrLinkNote) {
@@ -30505,19 +30435,24 @@ getSummarySnapshot: () => {
       `;
     } else if (tab === 'events') {
       const list = healthState.events;
-      hlUi.drawerHint.textContent = `共 ${list.length} 筆體重／血壓量測事件（含 CSV 與手動補登）`;
+      hlUi.drawerHint.textContent = `共 ${list.length} 筆體重／血壓／營養量測與補登事件（含 CSV 與手動補登）`;
       if (list.length === 0) {
-        hlUi.drawerTableWrap.innerHTML = '<div class="py-8 text-center text-xs text-slate-400">尚無體重或血壓紀錄，可匯入 CSV 或於上方表單手動補登。</div>';
+        hlUi.drawerTableWrap.innerHTML = '<div class="py-8 text-center text-xs text-slate-400">尚無體重、血壓或營養補登紀錄，可匯入 CSV 或於上方表單手動補登。</div>';
         return;
       }
       const rowsHtml = list.map((ev) => {
         const isW = ev.type === 'weight';
+        const isN = ev.type === 'nutrition';
         const badge = isW
           ? '<span class="inline-flex px-2 py-0.5 rounded text-[10px] font-bold bg-brand-50 text-brand-700 border border-brand-200">體重</span>'
-          : '<span class="inline-flex px-2 py-0.5 rounded text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200">血壓</span>';
+          : isN
+            ? '<span class="inline-flex px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">營養</span>'
+            : '<span class="inline-flex px-2 py-0.5 rounded text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200">血壓</span>';
         const summary = isW
           ? `${ev.weight_kg} kg${ev.bmi ? `｜BMI ${ev.bmi}` : ''}${ev.body_fat_pct ? `｜體脂 ${ev.body_fat_pct}%` : ''}${ev.muscle_mass_kg ? `｜骨骼肌 ${ev.muscle_mass_kg} kg` : ''}`
-          : `${ev.systolic} / ${ev.diastolic} mmHg${ev.pulse_bpm ? `｜脈搏 ${ev.pulse_bpm} bpm` : ''}｜${ev.category || ''}${ev.note ? `（${ev.note}）` : ''}`;
+          : isN
+            ? `${ev.meal || '飲食'}｜${Number.isFinite(ev.kcal) ? `${Math.round(ev.kcal)} kcal` : '--'}｜蛋白 ${ev.protein_g ?? '-'}g · 脂肪 ${ev.fat_g ?? '-'}g · 碳水 ${ev.carbs_g ?? '-'}g`
+            : `${ev.systolic} / ${ev.diastolic} mmHg${ev.pulse_bpm ? `｜脈搏 ${ev.pulse_bpm} bpm` : ''}｜${ev.category || ''}${ev.note ? `（${ev.note}）` : ''}`;
         return `
           <tr class="hover:bg-slate-50">
             <td class="px-3 py-2 font-medium text-slate-900 whitespace-nowrap">${escapeHtml(ev.timestamp_local)}</td>
@@ -30623,10 +30558,46 @@ getSummarySnapshot: () => {
     }
   }
 
+  async function recomputeDailyNutritionForDate(dt) {
+    if (!dt) return;
+    const allEv = await dbGetStoreAll('health_events');
+    const dayNuts = allEv.filter((e) => e && e.type === 'nutrition' && e.date === dt);
+    const prevDaily = healthState.dailyMap.get(dt) || null;
+    if (dayNuts.length > 0) {
+      let totK = 0, totP = 0, totF = 0, totC = 0;
+      let hasP = false, hasF = false, hasC = false;
+      dayNuts.forEach((n) => {
+        if (Number.isFinite(n.kcal)) totK += n.kcal;
+        if (Number.isFinite(n.protein_g)) { totP += n.protein_g; hasP = true; }
+        if (Number.isFinite(n.fat_g)) { totF += n.fat_g; hasF = true; }
+        if (Number.isFinite(n.carbs_g)) { totC += n.carbs_g; hasC = true; }
+      });
+      const patch = {
+        nut_kcal: Math.round(totK),
+        nut_manual_flag: true,
+      };
+      if (hasP) patch.nut_protein_g = Number(totP.toFixed(1));
+      if (hasF) patch.nut_fat_g = Number(totF.toFixed(1));
+      if (hasC) patch.nut_carbs_g = Number(totC.toFixed(1));
+      const m = new Map();
+      m.set(dt, patch);
+      await mergeHealthDailyPatches(m, true, { sourceTag: 'manual' });
+    } else if (prevDaily && prevDaily.nut_manual_flag) {
+      const updated = { ...prevDaily };
+      delete updated.nut_kcal;
+      delete updated.nut_protein_g;
+      delete updated.nut_fat_g;
+      delete updated.nut_carbs_g;
+      delete updated.nut_manual_flag;
+      await dbPutStoreBatch('health_daily', [updated]);
+    }
+  }
+
   function bindHealthEvents() {
     const today = getTodayIsoLocal();
     if (hlUi.weightDate && !hlUi.weightDate.value) hlUi.weightDate.value = today;
     if (hlUi.bpDate && !hlUi.bpDate.value) hlUi.bpDate.value = today;
+    if (hlUi.nutDate && !hlUi.nutDate.value) hlUi.nutDate.value = today;
 
     if (hlUi.btnAddWeight) {
       hlUi.btnAddWeight.addEventListener('click', async () => {
@@ -30708,6 +30679,69 @@ getSummarySnapshot: () => {
       });
     }
 
+    const syncNutKcalPlaceholder = () => {
+      if (!hlUi.nutKcal) return;
+      const p = parseSignedNum(hlUi.nutProtein && hlUi.nutProtein.value) || 0;
+      const f = parseSignedNum(hlUi.nutFat && hlUi.nutFat.value) || 0;
+      const c = parseSignedNum(hlUi.nutCarbs && hlUi.nutCarbs.value) || 0;
+      const est = Math.round(p * 4 + c * 4 + f * 9);
+      hlUi.nutKcal.placeholder = est > 0 ? `約 ${est} kcal` : '留空自動算';
+    };
+    [hlUi.nutProtein, hlUi.nutFat, hlUi.nutCarbs].forEach((inp) => {
+      if (inp) inp.addEventListener('input', syncNutKcalPlaceholder);
+    });
+
+    if (hlUi.btnAddNut) {
+      hlUi.btnAddNut.addEventListener('click', async () => {
+        const dt = hlUi.nutDate ? hlUi.nutDate.value : '';
+        const meal = (hlUi.nutMeal && hlUi.nutMeal.value) || '早餐';
+        const pro = parseSignedNum(hlUi.nutProtein && hlUi.nutProtein.value);
+        const fat = parseSignedNum(hlUi.nutFat && hlUi.nutFat.value);
+        const carb = parseSignedNum(hlUi.nutCarbs && hlUi.nutCarbs.value);
+        let kcal = parseSignedNum(hlUi.nutKcal && hlUi.nutKcal.value);
+
+        if (!dt) {
+          showToast('請選擇有效日期。', 'warn');
+          return;
+        }
+        if (pro === null && fat === null && carb === null && kcal === null) {
+          showToast('請至少輸入蛋白質、脂肪、碳水或熱量任一數值。', 'warn');
+          return;
+        }
+        if (kcal === null) {
+          kcal = Math.round(((pro || 0) * 4) + ((carb || 0) * 4) + ((fat || 0) * 9));
+        }
+        if (kcal < 0 || kcal > 12000) {
+          showToast('熱量數值超出合理範圍（0–12000 kcal）。', 'warn');
+          return;
+        }
+
+        const mealOrderMap = { '早餐': '08:00', '午餐': '12:30', '點心': '15:30', '晚餐': '19:00', '全天彙總': '23:50' };
+        const tm = mealOrderMap[meal] || '12:00';
+        const rec = {
+          event_id: `nut_${dt}_${Date.now().toString(36)}`,
+          type: 'nutrition',
+          date: dt,
+          time: tm,
+          timestamp_local: `${dt} ${tm}`,
+          meal,
+          protein_g: pro !== null ? Number(pro.toFixed(1)) : null,
+          fat_g: fat !== null ? Number(fat.toFixed(1)) : null,
+          carbs_g: carb !== null ? Number(carb.toFixed(1)) : null,
+          kcal: Math.round(kcal),
+          source: 'manual',
+        };
+        await dbPutStoreBatch('health_events', [rec]);
+        await recomputeDailyNutritionForDate(dt);
+        if (hlUi.nutProtein) hlUi.nutProtein.value = '';
+        if (hlUi.nutFat) hlUi.nutFat.value = '';
+        if (hlUi.nutCarbs) hlUi.nutCarbs.value = '';
+        if (hlUi.nutKcal) { hlUi.nutKcal.value = ''; hlUi.nutKcal.placeholder = '留空自動算'; }
+        await reloadHealth(true);
+        showToast(`已新增營養紀錄：${dt} ${meal}（${rec.kcal} kcal）`, 'success');
+      });
+    }
+
     if (hlUi.btnTogglePreview) {
       hlUi.btnTogglePreview.addEventListener('click', () => {
         healthState.drawerOpen = !healthState.drawerOpen;
@@ -30730,7 +30764,11 @@ getSummarySnapshot: () => {
         if (!delBtn) return;
         const stName = delBtn.dataset.hlDelStore;
         const key = delBtn.dataset.hlDelKey;
+        const targetEv = stName === 'health_events' ? healthState.events.find((x) => x.event_id === key) : null;
         await dbDeleteStoreKey(stName, key);
+        if (targetEv && targetEv.type === 'nutrition' && targetEv.date) {
+          await recomputeDailyNutritionForDate(targetEv.date);
+        }
         await reloadHealth(true);
         showToast('已刪除該筆健康紀錄。', 'info');
       });
@@ -31780,9 +31818,9 @@ getSummarySnapshot: () => {
   const RANK_TIERS = [
     { idx: 0, num: 1, name: '起步級', short: '起步', range: '1–10階', pos: '初步建立運動能力', hex: '#64748b', badgeCls: 'bg-slate-100 text-slate-700 border-slate-300', cardCls: 'bg-slate-50/90 border-slate-200 text-slate-900', barCls: 'bg-slate-500' },
     { idx: 1, num: 2, name: '入門級', short: '入門', range: '11–20階', pos: '具備基本運動能力', hex: '#0d9488', badgeCls: 'bg-teal-50 text-teal-800 border-teal-200', cardCls: 'bg-teal-50/60 border-teal-200 text-teal-950', barCls: 'bg-teal-500' },
-    { idx: 2, num: 3, name: '基礎級', short: '基礎', range: '21–30階', pos: '開始形成穩定能力', hex: '#0284c7', badgeCls: 'bg-sky-50 text-sky-800 border-sky-200', cardCls: 'bg-sky-50/65 border-sky-200 text-sky-950', barCls: 'bg-sky-500' },
+    { idx: 2, num: 3, name: '基礎級', short: '基礎', range: '21–30階', pos: '開始形成穩定能力', hex: '#059669', badgeCls: 'bg-emerald-50 text-emerald-800 border-emerald-200', cardCls: 'bg-emerald-50/65 border-emerald-200 text-emerald-950', barCls: 'bg-emerald-600' },
     { idx: 3, num: 4, name: '成長級', short: '成長', range: '31–40階', pos: '能力逐漸發展', hex: '#2563eb', badgeCls: 'bg-blue-50 text-blue-800 border-blue-200', cardCls: 'bg-blue-50/65 border-blue-200 text-blue-950', barCls: 'bg-blue-600' },
-    { idx: 4, num: 5, name: '熟練級', short: '熟練', range: '41–50階', pos: '具備一定運動基礎', hex: '#059669', badgeCls: 'bg-emerald-50 text-emerald-800 border-emerald-200', cardCls: 'bg-emerald-50/65 border-emerald-200 text-emerald-950', barCls: 'bg-emerald-600' },
+    { idx: 4, num: 5, name: '熟練級', short: '熟練', range: '41–50階', pos: '具備一定運動基礎', hex: '#0284c7', badgeCls: 'bg-sky-50 text-sky-800 border-sky-200', cardCls: 'bg-sky-50/65 border-sky-200 text-sky-950', barCls: 'bg-sky-500' },
     { idx: 5, num: 6, name: '進階級', short: '進階', range: '51–60階', pos: '達到較成熟的能力', hex: '#4f46e5', badgeCls: 'bg-indigo-50 text-indigo-800 border-indigo-200', cardCls: 'bg-indigo-50/65 border-indigo-200 text-indigo-950', barCls: 'bg-indigo-600' },
     { idx: 6, num: 7, name: '優秀級', short: '優秀', range: '61–70階', pos: '具有明顯優勢', hex: '#7c3aed', badgeCls: 'bg-violet-50 text-violet-800 border-violet-200', cardCls: 'bg-violet-50/65 border-violet-200 text-violet-950', barCls: 'bg-violet-600' },
     { idx: 7, num: 8, name: '專精級', short: '專精', range: '71–80階', pos: '專項能力突出', hex: '#c026d3', badgeCls: 'bg-fuchsia-50 text-fuchsia-800 border-fuchsia-200', cardCls: 'bg-fuchsia-50/65 border-fuchsia-200 text-fuchsia-950', barCls: 'bg-fuchsia-600' },
@@ -32373,19 +32411,20 @@ getSummarySnapshot: () => {
     `;
   }
 
-  function renderWeeklyAdaptSvg(weeks) {
+  function renderWeeklyAdaptSvg(weeks, barSpec) {
     if (!weeks || weeks.length < 2) {
-      return '<div class="py-8 text-center text-xs text-slate-400">匯入超過兩週以上的活動紀錄後，這裡會自動呈現每週進步趨勢。</div>';
+      return '<div class="py-8 text-center text-xs text-slate-400">累積超過兩週以上的紀錄後，這裡會自動呈現近 8 週趨勢。</div>';
     }
-    const W = 560, H = 215, padL = 38, padR = 38, padT = 20, padB = 34;
+    const spec = barSpec || { unit: 'TRIMP', shortSuffix: '', axisLabel: '負荷', decimals: 0 };
+    const W = 560, H = 215, padL = 42, padR = 38, padT = 20, padB = 34;
     const plotW = W - padL - padR, plotH = H - padT - padB;
-    const maxKm = Math.max(10, ...weeks.map((w) => w.distKm));
+    const maxVal = Math.max(spec.minScale || 10, ...weeks.map((w) => w.val || 0));
     const maxCtl = Math.max(15, ...weeks.map((w) => w.ctl || 0));
 
     const stepX = plotW / weeks.length;
     const barW = Math.min(34, Math.max(12, stepX * 0.48));
     const xCenter = (i) => padL + stepX * i + stepX / 2;
-    const yKm = (v) => padT + plotH - (v / (maxKm * 1.18)) * plotH;
+    const yVal = (v) => padT + plotH - (v / (maxVal * 1.18)) * plotH;
     const yCtl = (v) => padT + plotH - (v / (maxCtl * 1.18)) * plotH;
 
     const grids = [0, 0.5, 1].map((frac) => {
@@ -32393,15 +32432,22 @@ getSummarySnapshot: () => {
       return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#e2e8f0" stroke-width="1" />`;
     }).join('');
 
+    const fmtBarVal = (v) => {
+      if (!v || v <= 0) return '0';
+      if (spec.decimals > 0) return `${v.toFixed(spec.decimals)}${spec.shortSuffix}`;
+      return `${Math.round(v)}${spec.shortSuffix}`;
+    };
+
     const bars = weeks.map((w, i) => {
+      const v = w.val || 0;
       const x = xCenter(i) - barW / 2;
-      const y = yKm(w.distKm);
+      const y = yVal(v);
       const h = Math.max(2, padT + plotH - y);
       return `
         <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="#bae6fd" stroke="#38bdf8" stroke-width="1">
-          <title>${w.label}｜運動 ${w.count} 次、共 ${w.distKm.toFixed(1)} 公里｜體能底子 ${Math.round(w.ctl || 0)}</title>
+          <title>${w.label}｜${w.count} 次 · ${fmtBarVal(v)} ${spec.unit}｜體能底子 ${Math.round(w.ctl || 0)}</title>
         </rect>
-        <text x="${xCenter(i).toFixed(1)}" y="${Math.max(padT + 10, y - 4).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="600" fill="#0369a1">${w.distKm.toFixed(0)}k</text>
+        <text x="${xCenter(i).toFixed(1)}" y="${Math.max(padT + 10, y - 4).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="600" fill="#0369a1">${fmtBarVal(v)}</text>
         <text x="${xCenter(i).toFixed(1)}" y="${H - 11}" text-anchor="middle" font-size="9.5" fill="#64748b">${w.shortLabel}</text>
       `;
     }).join('');
@@ -32409,8 +32455,21 @@ getSummarySnapshot: () => {
     const hasCtl = weeks.some((w) => w.ctl !== null && w.ctl > 0);
     let ctlLine = '', ctlDots = '';
     if (hasCtl) {
-      ctlLine = `<path d="${weeks.map((w, i) => `${i === 0 ? 'M' : 'L'}${xCenter(i).toFixed(1)},${yCtl(w.ctl || 0).toFixed(1)}`).join(' ')}" fill="none" stroke="#059669" stroke-width="2.5" stroke-linejoin="round" />`;
-      ctlDots = weeks.map((w, i) => `<circle cx="${xCenter(i).toFixed(1)}" cy="${yCtl(w.ctl || 0).toFixed(1)}" r="3.6" fill="#059669" stroke="#fff" stroke-width="1.3"><title>${w.label}｜體能底子指數 ${Math.round(w.ctl || 0)}</title></circle>`).join('');
+      const pts = weeks.map((w, i) => ({ x: xCenter(i), y: yCtl(w.ctl || 0), w }));
+      let dStr = `M${pts[0].x.toFixed(1)},${pts[0].y.toFixed(1)} `;
+      for (let k = 0; k < pts.length - 1; k++) {
+        const p0 = pts[Math.max(0, k - 1)];
+        const p1 = pts[k];
+        const p2 = pts[k + 1];
+        const p3 = pts[Math.min(pts.length - 1, k + 2)];
+        const cp1x = p1.x + (p2.x - p0.x) / 6;
+        const cp1y = clampNum(p1.y + (p2.y - p0.y) / 6, padT, padT + plotH);
+        const cp2x = p2.x - (p3.x - p1.x) / 6;
+        const cp2y = clampNum(p2.y - (p3.y - p1.y) / 6, padT, padT + plotH);
+        dStr += `C${cp1x.toFixed(1)},${cp1y.toFixed(1)} ${cp2x.toFixed(1)},${cp2y.toFixed(1)} ${p2.x.toFixed(1)},${p2.y.toFixed(1)} `;
+      }
+      ctlLine = `<path d="${dStr.trim()}" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />`;
+      ctlDots = pts.map((pt) => `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="3.5" fill="#059669" stroke="#fff" stroke-width="1.3"><title>${pt.w.label}｜體能底子 ${Math.round(pt.w.ctl || 0)}</title></circle>`).join('');
     }
 
     return `
@@ -32419,7 +32478,7 @@ getSummarySnapshot: () => {
         ${bars}
         ${ctlLine}
         ${ctlDots}
-        <text x="${padL - 4}" y="${padT - 5}" text-anchor="end" font-size="9.5" font-weight="600" fill="#0369a1">公里</text>
+        <text x="${padL - 4}" y="${padT - 5}" text-anchor="end" font-size="9.5" font-weight="600" fill="#0369a1">${escapeHtml(spec.axisLabel)}</text>
         <text x="${W - padR + 4}" y="${padT - 5}" text-anchor="start" font-size="9.5" font-weight="600" fill="#059669">底子</text>
       </svg>
     `;
@@ -34995,200 +35054,9 @@ getSummarySnapshot: () => {
       unlocked: unlockedSports,
     });
 
-    if (ovUi.rankGender) ovUi.rankGender.value = rGender;
-    if (ovUi.rankAge && document.activeElement !== ovUi.rankAge) ovUi.rankAge.value = String(rAge);
-
-    const showHikeRank = Boolean(unlockedSports.isUnlocked('hiking') || hikeEval.hasData);
-    const showBikeRank = Boolean(unlockedSports.isUnlocked('cycling') || bikeEval.hasData || (latestFtp && latestFtp.cycling_ftp_w >= 50));
-    const showRunRank = Boolean(unlockedSports.isUnlocked('running') || runEval.hasData || (!showHikeRank && !showBikeRank));
-    const visibleRankEvals = [];
-    if (showRunRank) visibleRankEvals.push({ ev: runEval, name: '跑步', tip: '匯入 3 公里以上的平路跑步紀錄後，即可依同齡人口與 World Athletics 2025 評分表計算跑步百階等級。' });
-    if (showHikeRank) visibleRankEvals.push({ ev: hikeEval, name: '爬山', tip: '匯入郊山健行、登山或含顯著爬升的山徑活動後，將依持續爬升速率（VAM）與單趟規模計算爬山百階等級。' });
-    if (showBikeRank) visibleRankEvals.push({ ev: bikeEval, name: '騎車', tip: '匯入 Garmin「功能閾值功率 (FTP)」CSV 或含功率計／非電輔車騎乘紀錄後，將依 Coggan 推重比計算騎車百階等級。' });
-    const visibleRankKeys = new Set(visibleRankEvals.map((x) => x.ev.sportKey));
-    if (!visibleRankKeys.has(rankState.atlasSport)) {
-      rankState.atlasSport = visibleRankEvals[0] ? visibleRankEvals[0].ev.sportKey : 'running';
-    }
-    ovUi.atlasTabs.forEach((btn) => {
-      btn.classList.toggle('hidden', !visibleRankKeys.has(btn.dataset.ovAtlas));
-    });
-
-    if (overallEval.hasData) {
-      ovUi.fitLevelBadge.textContent = overallEval.displayTitle;
-      ovUi.fitLevelBadge.className = `inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold border tabular-nums ${overallEval.tier.badgeCls}`;
-      ovUi.overallRankCard.className = `rounded-2xl border p-5 space-y-4 ${overallEval.tier.cardCls}`;
-      ovUi.overallTierTag.textContent = overallEval.isLegendary ? '傳說特殊認證' : `第 ${overallEval.tier.num} 級・${overallEval.tier.pos}`;
-      ovUi.overallTierTag.className = `inline-flex px-2 py-0.5 rounded-full text-[11px] font-bold border ${overallEval.tier.badgeCls}`;
-      ovUi.overallQuartTag.textContent = overallEval.quartile.tag;
-      ovUi.overallRankDisplay.textContent = overallEval.displayTitle;
-      ovUi.overallSubMeta.textContent = `已解鎖評級專項：${overallEval.activeCount} / ${visibleRankEvals.length} 項 ｜ 分齡參照：${rGender === 'female' ? '女性' : '男性'} ${rAge} 歲 ｜ 近 28 天共運動 ${d28Cnt} 次（${d28Dist.toFixed(1)} 公里）`;
-      ovUi.overallSubScoreText.textContent = overallEval.isLegendary ? '世界紀錄級' : `${overallEval.subScore} / 100 分`;
-      ovUi.overallQuartBar.innerHTML = renderQuartileBarHtml(overallEval.subScore, overallEval.tier.barCls, overallEval.isLegendary);
-      ovUi.overallLadderSvg.innerHTML = renderMasterLadderSvg(overallEval);
-      ovUi.overallHeadline.textContent = overallEval.headline;
-      ovUi.overallNarrative.textContent = overallEval.narrative;
-      ovUi.overallQuartileMsg.textContent = `【${overallEval.quartile.title}】${overallEval.quartile.msg}`;
-    } else {
-      ovUi.fitLevelBadge.textContent = '尚待運動資料';
-      ovUi.fitLevelBadge.className = 'inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold border bg-slate-100 text-slate-600 border-slate-200';
-      ovUi.overallRankCard.className = 'rounded-2xl border p-5 space-y-3 bg-slate-50 border-slate-200 text-slate-700';
-      ovUi.overallTierTag.textContent = '等待解鎖';
-      ovUi.overallQuartTag.textContent = '--';
-      ovUi.overallRankDisplay.textContent = '尚未建立運動等級';
-      ovUi.overallSubMeta.textContent = '匯入運動活動檔後即會依你涉獵的運動類型自動啟動對應十級百階評級';
-      ovUi.overallSubScoreText.textContent = '--';
-      ovUi.overallQuartBar.innerHTML = renderQuartileBarHtml(0, 'bg-slate-400', false);
-      ovUi.overallLadderSvg.innerHTML = '';
-      ovUi.overallHeadline.textContent = '目前僅偵測到日常健康或基礎步行資料，尚未建立專項評級';
-      ovUi.overallNarrative.textContent = '匯入跑步、健行或單車等 Garmin 活動紀錄後，系統將依你實際參與的項目自動解鎖對應專項能力卡。';
-      ovUi.overallQuartileMsg.textContent = '';
-    }
-
-    const activeSportCnt = visibleRankEvals.filter((x) => x.ev.hasData).length;
-    ovUi.threeSportsHint.textContent = `已呈現 ${visibleRankEvals.length} 項涉獵專項（已評定 ${activeSportCnt} 項；當匯入健行或單車新紀錄時自動解鎖）`;
-
-    const buildSportRankCardHtml = (ev, emptyTip) => {
-      const isActiveAtlas = rankState.atlasOpen && rankState.atlasSport === ev.sportKey;
-      const activeRingCls = isActiveAtlas ? 'border-brand-500 ring-2 ring-brand-200/80 shadow-md' : 'border-slate-200 hover:border-brand-400 hover:shadow-md';
-      if (!ev.hasData) {
-        const emptyActiveCls = isActiveAtlas ? 'border-brand-500 ring-2 ring-brand-200/80' : 'border-slate-300 hover:border-brand-400';
-        const isEbikeOnly = ev.sportKey === 'cycling' && ev.extra && ev.extra.powerMode === 'ebike_only';
-        const isNoWeight = ev.sportKey === 'cycling' && ev.extra && ev.extra.powerMode === 'no_weight';
-        const isSpeedRef = ev.sportKey === 'cycling' && ev.extra && ev.extra.powerMode === 'speed_ref';
-        const statusPill = isEbikeOnly
-          ? '<span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-100 text-indigo-800 border border-indigo-200">電輔騎乘（獨立）</span>'
-          : isNoWeight
-            ? '<span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200">缺體重・暫不評級</span>'
-            : isSpeedRef
-              ? '<span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-700">無功率計・僅參考</span>'
-              : '<span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-600">資料不足</span>';
-        const bodyTip = (ev.extra && ev.extra.refNote) ? ev.extra.refNote : emptyTip;
-        return `
-          <div data-ov-pick-atlas="${ev.sportKey}" class="rounded-xl border border-dashed ${emptyActiveCls} bg-slate-50/70 p-4 flex flex-col justify-between space-y-3 cursor-pointer transition-all">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-sm font-bold text-slate-800">${ev.label}</span>
-              ${statusPill}
-            </div>
-            <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(bodyTip)}</p>
-            <div class="text-[11px] font-semibold text-brand-600">${isActiveAtlas ? '再次點擊收回標準圖鑑' : `點擊展開「${ev.label}」對照圖鑑`}</div>
-          </div>
-        `;
-      }
-
-      let metricStrip = '';
-      if (ev.sportKey === 'running') {
-        const t5 = fmtCnDuration(predictSecQuick(ev.rawVal, 5000));
-        metricStrip = `等效 5K 約 ${t5}${ev.wa2025Pts !== null && ev.wa2025Pts > 0 ? ` ｜ WA 2025 參考 ${ev.wa2025Pts} 分` : ''}`;
-      } else if (ev.sportKey === 'hiking') {
-        metricStrip = `有效上坡 ${Math.round(ev.rawVal)} m/h${ev.extra.maxAscent ? ` ｜ 單趟最高 +${ev.extra.maxAscent}m` : ''}`;
-      } else {
-        metricStrip = `FTP 推重比 ${ev.rawVal.toFixed(2)} W/kg${ev.extra.ftpW ? `（約 ${ev.extra.ftpW} W）` : ''}`;
-      }
-
-      const isMoreOpen = Boolean(rankState.sportMoreOpen[ev.sportKey]);
-
-      return `
-        <div data-ov-pick-atlas="${ev.sportKey}" class="rounded-xl border ${activeRingCls} bg-white p-4 flex flex-col justify-between space-y-3 transition-all cursor-pointer">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-sm font-bold text-slate-900">${ev.label}</span>
-              <span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold border ${ev.tier.badgeCls}">第${ev.tier.num}級・${ev.tier.short}</span>
-            </div>
-            <div>
-              <div class="text-xl font-extrabold text-slate-900 tabular-nums">${escapeHtml(ev.displayTitle)}</div>
-              <div class="text-[11px] font-semibold text-brand-700 mt-0.5 tabular-nums">${escapeHtml(metricStrip)}</div>
-              <div class="text-[10px] text-slate-500 mt-0.5 truncate" title="${escapeHtml(ev.extra.source || '')}">可信度：${escapeHtml(ev.extra.credibility || '中')} ｜ 樣本 ${ev.extra.sampleCount || 0} 次 ｜ ${escapeHtml(ev.extra.source || ev.stdName)}</div>
-            </div>
-            <div class="space-y-1">
-              <div class="flex items-center justify-between text-[10px] font-semibold text-slate-500">
-                <span>${escapeHtml(ev.quartile.tag)}</span>
-                <span class="tabular-nums">${ev.isLegendary ? '傳說認證' : `${ev.subScore} / 100分`}</span>
-              </div>
-              ${renderQuartileBarHtml(ev.subScore, ev.tier.barCls, ev.isLegendary)}
-            </div>
-            <p class="text-xs text-slate-700 leading-relaxed">
-              <span>${escapeHtml(ev.benchmarkText)}</span>
-              <button
-                type="button"
-                data-ov-sport-more="${ev.sportKey}"
-                aria-expanded="${isMoreOpen ? 'true' : 'false'}"
-                class="inline-flex items-center ml-1.5 text-[11px] font-semibold text-brand-700 hover:text-brand-800 hover:underline align-baseline cursor-pointer"
-              >${isMoreOpen ? '收合說明' : '暸解更多'}</button>
-            </p>
-            <p data-ov-sport-detail="${ev.sportKey}" class="${isMoreOpen ? '' : 'hidden '}text-[11px] text-slate-600 bg-slate-50 rounded-lg border border-slate-100 px-2.5 py-2 leading-relaxed">
-              <span class="font-bold text-slate-800">${escapeHtml(ev.quartile.title)}：</span>${escapeHtml(ev.quartile.msg)}
-            </p>
-          </div>
-          <div class="pt-2 border-t border-slate-100">
-            <div class="text-[11px] font-semibold text-emerald-700">${escapeHtml(ev.nextGapText)}</div>
-          </div>
-        </div>
-      `;
-    };
-
-    const rGridCols = visibleRankEvals.length === 1
-      ? 'grid grid-cols-1 gap-3.5'
-      : (visibleRankEvals.length === 2 ? 'grid grid-cols-1 lg:grid-cols-2 gap-3.5' : 'grid grid-cols-1 lg:grid-cols-3 gap-3.5');
-    ovUi.threeSportsGrid.className = rGridCols;
-    ovUi.threeSportsGrid.innerHTML = visibleRankEvals
-      .map((item) => buildSportRankCardHtml(item.ev, item.tip))
-      .join('');
-
-    if (ovUi.fitQuickPreview) {
-      const fmtShortRank = (ev, name) => {
-        if (ev.hasData) {
-          const title = ev.isLegendary ? '傳說級' : `${ev.shortRank || (ev.tier.name + ev.rank + '階')}（${ev.subScore}分）`;
-          return `<span><span class="text-slate-400">${name}：</span><span class="font-semibold text-slate-800">${escapeHtml(title)}</span></span>`;
-        }
-        if (ev.sportKey === 'cycling' && ev.extra && ev.extra.powerMode === 'ebike_only') {
-          return `<span><span class="text-slate-400">${name}：</span><span class="text-indigo-700 font-medium">電輔獨立紀錄</span></span>`;
-        }
-        return `<span><span class="text-slate-400">${name}：</span><span class="text-slate-400">待累積</span></span>`;
-      };
-      ovUi.fitQuickPreview.innerHTML = [
-        ...visibleRankEvals.map((item) => fmtShortRank(item.ev, item.name)),
-        `<span class="text-[11px] text-slate-400">參照：${rGender === 'female' ? '女性' : '男性'} ${rAge} 歲</span>`,
-      ].join('<span class="text-slate-300">·</span>');
-    }
-
-    if (ovUi.fitReportBody) ovUi.fitReportBody.classList.toggle('hidden', !rankState.reportOpen);
-    if (ovUi.fitReportToggleText) ovUi.fitReportToggleText.textContent = rankState.reportOpen ? '收合評級' : '展開完整評級';
-    if (ovUi.fitReportChevron) ovUi.fitReportChevron.classList.toggle('rotate-180', rankState.reportOpen);
-    if (ovUi.btnToggleFitReport) ovUi.btnToggleFitReport.setAttribute('aria-expanded', rankState.reportOpen ? 'true' : 'false');
-
-    if (ovUi.overallDetailBox) ovUi.overallDetailBox.classList.toggle('hidden', !rankState.overallMoreOpen);
-    if (ovUi.btnOverallMore) {
-      ovUi.btnOverallMore.textContent = rankState.overallMoreOpen ? '收合說明' : '暸解更多';
-      ovUi.btnOverallMore.setAttribute('aria-expanded', rankState.overallMoreOpen ? 'true' : 'false');
-    }
-
-    if (rankState.atlasOpen) {
-      ovUi.atlasDrawer.classList.remove('hidden');
-      renderRankAtlasTable(rankState.atlasSport, evalBundle);
-    } else {
-      ovUi.atlasDrawer.classList.add('hidden');
-    }
-
     const p5 = rzSnap && rzSnap.pred5kSec ? rzSnap.pred5kSec : (effectiveVdot ? predictSecQuick(effectiveVdot, 5000) : null);
     const p10 = rzSnap && rzSnap.pred10kSec ? rzSnap.pred10kSec : (effectiveVdot ? predictSecQuick(effectiveVdot, 10000) : null);
     const pHm = rzSnap && rzSnap.predHmSec ? rzSnap.predHmSec : (effectiveVdot ? predictSecQuick(effectiveVdot, 21097.5) : null);
-    const raceTiles = [
-      { lbl: '5 公里平路預估', val: p5 ? fmtCnDuration(p5) : '累積中', sub: '日常測驗參考' },
-      { lbl: '10 公里平路預估', val: p10 ? fmtCnDuration(p10) : '累積中', sub: '標準路跑參考' },
-      { lbl: '半程馬拉松預估', val: pHm ? fmtCnDuration(pHm) : '累積中', sub: '需搭配長跑耐力' },
-    ];
-    ovUi.fitRaceGrid.innerHTML = raceTiles
-      .map(
-        (t) => `
-        <div class="rounded-xl border border-slate-200 bg-white p-3 text-center flex flex-col justify-center">
-          <div class="text-[11px] font-medium text-slate-500">${t.lbl}</div>
-          <div class="mt-1 text-sm sm:text-base font-bold text-brand-700 tabular-nums">${t.val}</div>
-          <div class="text-[10px] text-slate-400 mt-0.5">${t.sub}</div>
-        </div>
-      `
-      )
-      .join('');
-
     const bodyTags = [];
     if (latestWt) {
       bodyTags.push(`體重 ${latestWt.weight_kg} 公斤${latestWt.body_fat_pct ? `（體脂 ${latestWt.body_fat_pct}%）` : ''}`);
@@ -35201,14 +35069,6 @@ getSummarySnapshot: () => {
     }
     if (latestFtp && latestFtp.cycling_ftp_w) {
       bodyTags.push(`單車 FTP ${latestFtp.cycling_ftp_w} 瓦${latestWtKg ? `（${(latestFtp.cycling_ftp_w / latestWtKg).toFixed(2)} W/kg）` : ''}`);
-    }
-    if (bodyTags.length > 0) {
-      ovUi.fitBodyStrip.classList.remove('hidden');
-      ovUi.fitBodyTags.innerHTML = bodyTags
-        .map((t) => `<span class="inline-flex px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 font-medium">${escapeHtml(t)}</span>`)
-        .join('');
-    } else {
-      ovUi.fitBodyStrip.classList.add('hidden');
     }
 
     ovUi.fatigueMetersGrid.innerHTML =
@@ -35224,10 +35084,16 @@ getSummarySnapshot: () => {
         : { hasData: false, muscles: [] };
       if (radarData.hasData && radarData.muscles.length === 6) {
         const ms = radarData.muscles;
-        const cx = 175, cy = 148, maxR = 96;
+        rankState.lastMuscleRadar = radarData;
+        const cx = 215, cy = 170, maxR = 114;
         const ptAt = (idx, pct) => {
           const ang = -Math.PI / 2 + (idx * Math.PI * 2) / 6;
           const r = (clampNum(pct, 0, 100) / 100) * maxR;
+          return { x: cx + r * Math.cos(ang), y: cy + r * Math.sin(ang) };
+        };
+        const ptOut = (idx, mult) => {
+          const ang = -Math.PI / 2 + (idx * Math.PI * 2) / 6;
+          const r = mult * maxR;
           return { x: cx + r * Math.cos(ang), y: cy + r * Math.sin(ang) };
         };
         const polyStr = (key) => ms.map((m, idx) => {
@@ -35238,16 +35104,16 @@ getSummarySnapshot: () => {
         const ringsSvg = [25, 50, 75, 100].map((v) => {
           const r = (v / 100) * maxR;
           return `<circle cx="${cx}" cy="${cy}" r="${r.toFixed(1)}" fill="none" stroke="#cbd5e1" stroke-width="${v === 100 ? '1.1' : '0.8'}" stroke-dasharray="${v === 100 ? '' : '3 3'}" />` +
-            `<text x="${cx + 3}" y="${(cy - r + 10).toFixed(1)}" font-size="8.5" fill="#94a3b8">${v}%</text>`;
+            `<text x="${cx + 4}" y="${(cy - r + 11).toFixed(1)}" font-size="9" fill="#94a3b8">${v}%</text>`;
         }).join('');
 
         const spokesSvg = ms.map((m, idx) => {
           const outer = ptAt(idx, 100);
-          const lblPt = ptAt(idx, 124);
-          const anchor = Math.abs(lblPt.x - cx) < 10 ? 'middle' : (lblPt.x > cx ? 'start' : 'end');
-          const dy = lblPt.y < cy - 70 ? -2 : (lblPt.y > cy + 70 ? 8 : 3);
+          const lblPt = ptOut(idx, 1.25);
+          const anchor = Math.abs(lblPt.x - cx) < 12 ? 'middle' : (lblPt.x > cx ? 'start' : 'end');
+          const dy = lblPt.y < cy - 95 ? -4 : (lblPt.y > cy + 95 ? 11 : 4);
           return `<line x1="${cx}" y1="${cy}" x2="${outer.x.toFixed(1)}" y2="${outer.y.toFixed(1)}" stroke="#e2e8f0" stroke-width="1" />` +
-            `<text x="${lblPt.x.toFixed(1)}" y="${(lblPt.y + dy).toFixed(1)}" text-anchor="${anchor}" font-size="10.5" font-weight="700" fill="#334155">${escapeHtml(m.label)}</text>`;
+            `<text x="${lblPt.x.toFixed(1)}" y="${(lblPt.y + dy).toFixed(1)}" text-anchor="${anchor}" font-size="11.5" font-weight="700" fill="#334155">${escapeHtml(m.label)}</text>`;
         }).join('');
 
         const dotsSvg = [
@@ -35256,11 +35122,11 @@ getSummarySnapshot: () => {
           { key: 'pct3',  col: '#10b981', lbl: '3天' },
         ].map((layer) => ms.map((m, idx) => {
           const p = ptAt(idx, m[layer.key]);
-          return `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.2" fill="${layer.col}" stroke="#ffffff" stroke-width="1"><title>${escapeHtml(m.fullLabel)}｜近3天 ${m.pct3}% · 近7天 ${m.pct7}% · 近14天 ${m.pct14}%（${escapeHtml(m.topSourcesText)}）</title></circle>`;
+          return `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.5" fill="${layer.col}" stroke="#ffffff" stroke-width="1.1"><title>${escapeHtml(m.fullLabel)}｜近3天 ${m.pct3}% · 近7天 ${m.pct7}% · 近14天 ${m.pct14}%</title></circle>`;
         }).join('')).join('');
 
         const radarSvg = `
-          <svg viewBox="0 0 350 296" class="w-full max-w-[340px] mx-auto h-auto select-none" role="img" aria-label="6 大肌群 3天/7天/14天 刺激雷達圖">
+          <svg viewBox="0 0 430 340" class="w-full max-w-[420px] mx-auto h-auto select-none" role="img" aria-label="6 大肌群 3天/7天/14天 刺激雷達圖">
             ${ringsSvg}
             ${spokesSvg}
             <polygon points="${polyStr('pct14')}" fill="rgba(148,163,184,0.22)" stroke="#94a3b8" stroke-width="1.8" stroke-linejoin="round" />
@@ -35270,10 +35136,20 @@ getSummarySnapshot: () => {
           </svg>
         `;
 
+        const renderHorizPctBar = (pct, fillCls, trackCls, titleTxt) => {
+          const p = clampNum(Number(pct) || 0, 0, 100);
+          return `
+            <div class="relative h-5 rounded-md ${trackCls} overflow-hidden select-none" title="${escapeHtml(titleTxt)}">
+              <div class="h-full ${fillCls} transition-all duration-300" style="width:${p}%"></div>
+              <span class="absolute inset-0 flex items-center justify-center text-[10px] font-extrabold text-white tabular-nums" style="text-shadow:0 1px 2px rgba(15,23,42,0.55)">${p}%</span>
+            </div>
+          `;
+        };
+
         ovUi.bodyPartLoadBox.innerHTML = `
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <div class="flex items-center gap-1.5 flex-wrap">
-              <h4 class="text-xs sm:text-sm font-bold text-slate-900">肌群訓練刺激雷達（3天 / 7天 / 14天）</h4>
+              <h4 class="text-xs sm:text-sm font-bold text-slate-900">肌群訓練刺激雷達</h4>
               <span data-glossary="body_part_load" class="inline-flex items-center"></span>
             </div>
             <div class="flex flex-wrap items-center gap-3 text-[11px] font-semibold text-slate-600">
@@ -35288,18 +35164,16 @@ getSummarySnapshot: () => {
             </div>
             <div class="lg:col-span-7 space-y-2">
               ${ms.map((m) => `
-                <div class="rounded-lg border border-slate-200 bg-white px-3 py-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
-                  <div class="min-w-0">
-                    <div class="flex items-center gap-2 flex-wrap">
-                      <span class="text-xs font-bold text-slate-900">${escapeHtml(m.fullLabel)}</span>
-                      <span class="inline-flex px-1.5 py-0.5 rounded text-[10px] font-bold border ${m.trendCls}">${escapeHtml(m.trendLabel)}</span>
-                    </div>
-                    <div class="text-[10px] text-slate-400 truncate mt-0.5">主要來源：${escapeHtml(m.topSourcesText)}</div>
+                <div class="rounded-lg border border-slate-200 bg-white px-3 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                  <div class="flex items-center gap-1.5 flex-wrap min-w-0">
+                    <span class="text-xs font-bold text-slate-900">${escapeHtml(m.fullLabel)}</span>
+                    <button type="button" data-ov-muscle-info="${m.key}" aria-label="查看${escapeHtml(m.fullLabel)}影響運動來源" title="查看影響運動項目" class="inline-flex items-center justify-center w-4 h-4 rounded-full text-[10px] font-bold text-slate-400 hover:text-brand-700 hover:bg-brand-50 border border-slate-300 hover:border-brand-300 transition-colors cursor-pointer shrink-0">i</button>
+                    <span class="inline-flex px-1.5 py-0.5 rounded text-[10px] font-bold border ${m.trendCls}">${escapeHtml(m.trendLabel)}</span>
                   </div>
-                  <div class="flex items-center gap-2 text-[11px] font-bold tabular-nums shrink-0">
-                    <span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">3天 ${m.pct3}%</span>
-                    <span class="px-1.5 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200">7天 ${m.pct7}%</span>
-                    <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">14天 ${m.pct14}%</span>
+                  <div class="grid grid-cols-3 gap-1.5 w-full sm:w-56 shrink-0">
+                    ${renderHorizPctBar(m.pct3, 'bg-emerald-500', 'bg-emerald-950/20', `近 3 天：${m.pct3}%`)}
+                    ${renderHorizPctBar(m.pct7, 'bg-sky-600', 'bg-sky-950/20', `近 7 天：${m.pct7}%`)}
+                    ${renderHorizPctBar(m.pct14, 'bg-slate-500', 'bg-slate-400/35', `近 14 天：${m.pct14}%`)}
                   </div>
                 </div>
               `).join('')}
@@ -35357,102 +35231,7 @@ getSummarySnapshot: () => {
     const fTitle = vitRes.fTitle || '近期身體恢復穩定';
     const fText = vitRes.fText || '';
 
-    const weeklyBuckets = [];
-    if (latestActMs !== null) {
-      const ctlByDate = new Map();
-      if (tlSnap && Array.isArray(tlSnap.timeline)) {
-        tlSnap.timeline.forEach((p) => ctlByDate.set(p.date, p.ctl));
-      }
-      for (let w = 7; w >= 0; w--) {
-        const endMs = latestActMs - w * 7 * DAY;
-        const startMs = endMs - 6 * DAY;
-        let dist = 0, cnt = 0;
-        for (let i = 0; i < summaries.length; i++) {
-          const ms = parseIsoMs(summaries[i].date_local || summaries[i].start_time_local);
-          if (ms !== null && ms >= startMs && ms <= endMs) {
-            dist += parseFloat(summaries[i].distance_km) || 0;
-            cnt++;
-          }
-        }
-        const endIso = msToIso(endMs);
-        const ctlVal = ctlByDate.has(endIso) ? ctlByDate.get(endIso) : null;
-        if (weeklyBuckets.length > 0 || dist > 0 || cnt > 0) {
-          weeklyBuckets.push({
-            label: `${msToIso(startMs).slice(5)} ~ ${endIso.slice(5)}`,
-            shortLabel: endIso.slice(5),
-            distKm: dist,
-            count: cnt,
-            ctl: ctlVal,
-          });
-        }
-      }
-    }
-    ovUi.adaptChartWrap.innerHTML = renderWeeklyAdaptSvg(weeklyBuckets);
-
-    const scorecards = [];
-
-    if (rdSnap && rdSnap.matchedPaceHrDelta !== null) {
-      const d = rdSnap.matchedPaceHrDelta;
-      scorecards.push(d <= -2
-        ? { title: '同速度更省力了嗎？', tag: '明顯變省力', tone: 'green', desc: `一樣的跑速下，最近心跳比早期平均少跳了 ${Math.abs(d).toFixed(1)} 下，心肺效率實質進步。` }
-        : d >= 2.5
-          ? { title: '同速度更省力了嗎？', tag: '近期略費力', tone: 'amber', desc: `同樣配速心跳比早期多跳了 ${d.toFixed(1)} 下，可能受近期疲勞或氣溫影響。` }
-          : { title: '同速度更省力了嗎？', tag: '平穩維持', tone: 'sky', desc: '相同配速下的心跳表現與早期相當，體能維持得很穩。' });
-    } else {
-      scorecards.push({ title: '同速度更省力了嗎？', tag: '點更新解鎖', tone: 'slate', desc: '點上方「更新完整深度報告」後，即可比對早期與近期同配速的心跳變化。' });
-    }
-
-    if (rzSnap && rzSnap.vdot30 !== null && rzSnap.vdot60 !== null) {
-      const dv = rzSnap.vdot30 - rzSnap.vdot60;
-      scorecards.push(dv >= 0.4
-        ? { title: '跑步實力有在進步嗎？', tag: '穩步上升', tone: 'green', desc: '最近一個月的可持續平路表現比前兩個月更好，練習真的有收到效果。' }
-        : dv <= -0.6
-          ? { title: '跑步實力有在進步嗎？', tag: '微幅回落', tone: 'amber', desc: '近期平路表現略低於前兩個月，可能因休息較多或最近多跑輕鬆課表。' }
-          : { title: '跑步實力有在進步嗎？', tag: '穩定保持', tone: 'sky', desc: '近一個月與前兩個月的跑步實力持平，表現相當穩定。' });
-    } else {
-      scorecards.push({ title: '跑步實力有在進步嗎？', tag: effectiveVdot ? '已建基準' : '累積中', tone: 'slate', desc: '持續累積 30 至 60 天的平路跑步後，會自動追蹤你的實力升降。' });
-    }
-
-    if (adSnap) {
-      scorecards.push(adSnap.passRatePct >= 70
-        ? { title: '跑久了心肺撐得住嗎？', tag: '續航很穩', tone: 'green', desc: `可分析的 ${adSnap.count} 場裡有 ${adSnap.passCnt} 場後半段心跳都很穩，有氧耐力打得很紮實。` }
-        : { title: '跑久了心肺撐得住嗎？', tag: '後段偏累', tone: 'amber', desc: `目前有 ${adSnap.passCnt}/${adSnap.count} 場達標，長跑後半段心跳還容易上飄，適合多練慢速長跑。` });
-    } else {
-      scorecards.push({ title: '跑久了心肺撐得住嗎？', tag: '點更新解鎖', tone: 'slate', desc: '點上方「更新完整深度報告」即可檢視跑久之後心肺會不會撐不住。' });
-    }
-
-    if (activeWeeklyList.length >= 2) {
-      const newest = activeWeeklyList[0].tolerance_km;
-      const oldest = activeWeeklyList[activeWeeklyList.length - 1].tolerance_km;
-      const growthPct = oldest > 0 ? ((newest - oldest) / oldest) * 100 : 0;
-      const tolSrcNote = tolIsEstimated ? '（公式推導）' : '';
-      scorecards.push(growthPct >= 8
-        ? { title: '雙腿越來越耐跑了嗎？', tag: `提升 +${Math.round(growthPct)}%`, tone: 'green', desc: `這幾週雙腿每週可安心承受的跑量從 ${oldest.toFixed(0)} 公里成長到 ${newest.toFixed(0)} 公里${tolSrcNote}。` }
-        : growthPct <= -8
-          ? { title: '雙腿越來越耐跑了嗎？', tag: `略降 ${Math.round(growthPct)}%`, tone: 'amber', desc: `近期跑量減少，雙腿能承受的上限從 ${oldest.toFixed(0)} 略降至 ${newest.toFixed(0)} 公里${tolSrcNote}，重啟時要慢慢加量。` }
-          : { title: '雙腿越來越耐跑了嗎？', tag: '維持穩定', tone: 'sky', desc: `雙腿每週可安心承受的跑量穩定在 ${newest.toFixed(0)} 公里左右${tolSrcNote}。` });
-    } else {
-      scorecards.push({ title: '雙腿越來越耐跑了嗎？', tag: '待累積週數', tone: 'slate', desc: '匯入 Garmin「跑步耐受度」CSV 或點上方「更新完整深度報告」後，即可追蹤跑步耐受度成長。' });
-    }
-
-    const scToneCls = (t) => t === 'green' ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-      : t === 'amber' ? 'bg-amber-50 text-amber-800 border-amber-200'
-        : t === 'sky' ? 'bg-sky-50 text-sky-700 border-sky-200'
-          : 'bg-slate-100 text-slate-600 border-slate-200';
-
-    ovUi.adaptScorecardGrid.innerHTML = scorecards
-      .map(
-        (c) => `
-        <div class="rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 space-y-1">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold text-slate-900">${c.title}</span>
-            <span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold border shrink-0 ${scToneCls(c.tone)}">${escapeHtml(c.tag)}</span>
-          </div>
-          <p class="text-[11px] text-slate-600 leading-relaxed">${escapeHtml(c.desc)}</p>
-        </div>
-      `
-      )
-      .join('');
+    let hasRunAeroEfficiencyDb = false;
 
     if (ovUi.aeroEfficiencyDbBox) {
       const fmtPaceMmSs = (secPerKm) => {
@@ -35682,357 +35461,54 @@ getSummarySnapshot: () => {
             <span>目前合格平緩路跑共 ${cleanFlatRuns.length} 場（需累積滿 10 場使早／近期各達 n≥5 門檻後啟用統計對照）</span>
           </div>
         ` : '';
-        ovUi.aeroEfficiencyDbBox.classList.toggle('hidden', cleanFlatRuns.length === 0);
+        hasRunAeroEfficiencyDb = cleanFlatRuns.length > 0;
+        ovUi.aeroEfficiencyDbBox.classList.add('hidden');
       }
     }
 
-    const ctlTrend = weeklyBuckets.length >= 2 && weeklyBuckets[0].ctl !== null && weeklyBuckets[weeklyBuckets.length - 1].ctl !== null
-      ? weeklyBuckets[weeklyBuckets.length - 1].ctl - weeklyBuckets[0].ctl
-      : null;
-    const greenCards = scorecards.filter((c) => c.tone === 'green').length;
-    let adpBadge = '穩健維持中', adpBadgeCls = 'bg-sky-50 text-sky-700 border-sky-200', adpBoxCls = 'bg-sky-50/60 border-sky-200 text-sky-950';
-    let adpTitle = '目前的練習讓體能保持得很穩，沒有退步也沒有過度負荷';
-    let adpText = '你的體能底子維持在平穩水準。如果想看到更明顯的突破，可以在狀態好的日子每週加入一次稍微喘的品質課表。';
-
-    if (heroReds.length >= 1 && (ctlTrend !== null && ctlTrend > 0)) {
-      adpBadge = '練得勤但消化偏慢';
-      adpBadgeCls = 'bg-amber-50 text-amber-800 border-amber-200';
-      adpBoxCls = 'bg-amber-50/70 border-amber-200 text-amber-950';
-      adpTitle = '運動量有拉起來，但身體需要多一點時間把訓練吸收進去';
-      adpText = '進步其實發生在「練完後的休息」，而不是連續高強度推進。接下來一週稍微收斂運動量、把睡眠補滿，你會發現體能反而往上跳。';
-    } else if (greenCards >= 2 || (ctlTrend !== null && ctlTrend >= 4)) {
-      adpBadge = '良性成長中';
-      adpBadgeCls = 'bg-emerald-50 text-emerald-700 border-emerald-200';
-      adpBoxCls = 'bg-emerald-50/70 border-emerald-200 text-emerald-950';
-      adpTitle = '這段時間的練習方向正確，身體確實正在變強！';
-      adpText = '從每週運動量與多項適應指標來看，你的身體不只吃得消目前的課表，還正把練習穩定轉化成更強的心肺與耐力，繼續保持這個節奏就對了。';
-    } else if (ctlTrend !== null && ctlTrend <= -5) {
-      adpBadge = '休養回調期';
-      adpBadgeCls = 'bg-slate-100 text-slate-700 border-slate-200';
-      adpBoxCls = 'bg-slate-50 border-slate-200 text-slate-800';
-      adpTitle = '最近練習量比前幾週少了一些，體能底子稍微回落';
-      adpText = '如果剛比完賽、旅行或刻意讓身體休養，這是很正常的調整期；準備重新開始時，先從輕鬆慢跑把每週次數慢慢補回來即可。';
-    }
-
-    if (tlSnap && Number.isFinite(tlSnap.ctl) && Number.isFinite(tlSnap.runCtl) && tlSnap.ctl - tlSnap.runCtl >= 15) {
-      adpText += ` 【跨運動體能提醒】你的全身有氧長期體能（CTL ${Math.round(tlSnap.ctl)}）明顯高於跑步專項長期體能（CTL ${Math.round(tlSnap.runCtl)}），代表單車／電輔單車與健行建立起優異的心肺底蘊；切換回跑步時請避免因心肺不喘而一次拉高跑量，讓下肢肌腱循序跟上心肺水準。`;
-    }
-    ovUi.adaptBadge.textContent = adpBadge;
-    ovUi.adaptBadge.className = `inline-flex px-2.5 py-1 rounded-full text-xs font-bold border self-start sm:self-center ${adpBadgeCls}`;
-    ovUi.adaptNarrativeBox.className = `rounded-xl border p-4 space-y-1 ${adpBoxCls}`;
-    ovUi.adaptNarrativeTitle.textContent = adpTitle;
-    ovUi.adaptNarrativeText.textContent = adpText;
-
-    function renderIntensityMixPanel(mixCtx) {
-      if (!mixCtx || !ovUi.intensityMixWrap) return;
-      const { summaries: allSum, rzSnap: rSnap } = mixCtx;
-      const gs = window.GarminShared || null;
-
-      const steadyTabDefs = [
-        { key: 'running', label: '跑步' },
-        { key: 'walking', label: '步行' },
-        { key: 'hiking', label: '爬山' },
-        { key: 'cycling', label: '騎車' },
-        { key: 'swimming', label: '游泳' },
-        { key: 'water_paddle', label: '划船' },
-      ];
-      const activeSteadyTabs = steadyTabDefs.filter((t) => unlockedSports.isUnlocked(t.key));
-      const tabOptions = activeSteadyTabs.length >= 2
-        ? [{ key: 'all', label: '全部有氧' }, ...activeSteadyTabs]
-        : (activeSteadyTabs.length === 1 ? activeSteadyTabs : [{ key: 'running', label: '跑步' }]);
-
-      let filter = rankState.mixSportFilter || tabOptions[0].key;
-      if (!tabOptions.some((t) => t.key === filter)) {
-        filter = tabOptions[0].key;
-        rankState.mixSportFilter = filter;
-      }
-
-      if (ovUi.mixSportTabs) {
-        ovUi.mixSportTabs.innerHTML = tabOptions.map((t) => {
-          const on = t.key === filter;
-          const cls = on
-            ? 'ov-mix-tab px-2 py-0.5 rounded font-semibold bg-brand-600 text-white cursor-pointer'
-            : 'ov-mix-tab px-2 py-0.5 rounded font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer';
-          return `<button type="button" data-ov-mix-sport="${t.key}" class="${cls}">${escapeHtml(t.label)}</button>`;
-        }).join('');
-      }
-
-      const labelMap = {
-        all: '全部穩態有氧',
-        running: '跑步',
-        walking: '健走步行',
-        hiking: '登山健行',
-        cycling: '單車騎乘',
-        swimming: '游泳（水中心率雙軌）',
-        water_paddle: '划船水上',
-      };
-      let mixLow = null, mixMid = null, mixHigh = null, mixSourceNote = '';
-      let nonSteadyCount = 0;
-      const filterLabel = labelMap[filter] || '全部穩態有氧';
-
-      if (allSum.length > 0) {
-        nonSteadyCount = allSum.filter((s) => {
-          const cat = classifySportCategory(s);
-          if (cat === 'breathwork' || cat === 'meditation') return false;
-          return gs && typeof gs.isSteadyEnduranceSport === 'function' ? !gs.isSteadyEnduranceSport(cat) : (cat === 'strength');
-        }).length;
-      }
-
-      if (filter === 'running' && rSnap && rSnap.lowZonePct !== null) {
-        mixLow = rSnap.lowZonePct;
-        mixMid = rSnap.midZonePct || 0;
-        mixHigh = rSnap.highZonePct || 0;
-        mixSourceNote = `跑步逐秒心率時間（${rSnap.aggCount} 筆）`;
-      } else if (allSum.length > 0) {
-        const hrP = resolveOverviewHrParams(allSum, rSnap);
-        if (hrP.hrMax !== null && hrP.hrMax >= 130) {
-          const preferFrielMix = hrP.hrMode === 'friel' && hrP.lthr !== null;
-          const useHrr = !preferFrielMix && hrP.hrRest !== null && hrP.hrMax - hrP.hrRest >= 30;
-          let sLo = 0, sMd = 0, sHi = 0, usedCnt = 0;
-          const scoped = allSum
-            .filter((s) => {
-              const cat = classifySportCategory(s);
-              if (cat === 'breathwork' || cat === 'meditation') return false;
-              if (filter === 'all') {
-                return gs && typeof gs.isSteadyEnduranceSport === 'function' ? gs.isSteadyEnduranceSport(cat) : (cat !== 'strength');
-              }
-              return cat === filter;
-            })
-            .sort((a, b) => String(b.start_time_local || b.date_local || '').localeCompare(String(a.start_time_local || a.date_local || '')))
-            .slice(0, 30);
-          scoped.forEach((s) => {
-            const rawHr = parseFloat(s.avg_hr_bpm);
-            const hr = Number.isFinite(rawHr)
-              ? (gs && typeof gs.getEffectivePhysioHeartRate === 'function' ? gs.getEffectivePhysioHeartRate(s, rawHr, hrP.hrMax) : rawHr)
-              : NaN;
-            const sec = parseFloat(s.timer_time_sec) || 0;
-            if (!Number.isFinite(hr) || sec < 60) return;
-            usedCnt++;
-            if (preferFrielMix) {
-              const rL = hr / hrP.lthr;
-              if (rL < 0.90) sLo += sec;
-              else if (rL < 0.95) sMd += sec;
-              else sHi += sec;
-            } else if (useHrr) {
-              const hrr = (hr - hrP.hrRest) / (hrP.hrMax - hrP.hrRest);
-              if (hrr < 0.70) sLo += sec;
-              else if (hrr < 0.80) sMd += sec;
-              else sHi += sec;
-            } else if (hrP.lthr !== null) {
-              const rL = hr / hrP.lthr;
-              if (rL < 0.90) sLo += sec;
-              else if (rL < 0.95) sMd += sec;
-              else sHi += sec;
-            } else {
-              const r = hr / hrP.hrMax;
-              if (r < 0.78) sLo += sec;
-              else if (r < 0.86) sMd += sec;
-              else sHi += sec;
-            }
-          });
-          const tot = sLo + sMd + sHi;
-          if (tot > 0) {
-            mixLow = (sLo / tot) * 100;
-            mixMid = (sMd / tot) * 100;
-            mixHigh = (sHi / tot) * 100;
-            mixSourceNote = `近 ${usedCnt} 筆${filterLabel}（整場均心率估算${filter === 'all' && unlockedSports.isUnlocked('running') ? '，點「跑步」可看逐秒精算' : ''}）`;
-          }
-        }
-      }
-
-      const renderMixBar = (title, lo, md, hi, sub) => `
-        <div class="space-y-1">
-          <div class="flex items-center justify-between text-[11px]">
-            <span class="font-bold text-slate-800">${title}</span>
-            <span class="text-slate-500 tabular-nums">${sub}</span>
-          </div>
-          <div class="w-full h-5 rounded-full overflow-hidden flex bg-slate-200 text-[10px] font-bold text-white tabular-nums">
-            ${lo >= 8 ? `<div class="bg-emerald-500 flex items-center justify-center" style="width:${lo.toFixed(1)}%">${Math.round(lo)}%</div>` : `<div class="bg-emerald-500" style="width:${lo.toFixed(1)}%"></div>`}
-            ${md >= 8 ? `<div class="bg-amber-400 text-amber-950 flex items-center justify-center" style="width:${md.toFixed(1)}%">${Math.round(md)}%</div>` : `<div class="bg-amber-400" style="width:${md.toFixed(1)}%"></div>`}
-            ${hi >= 8 ? `<div class="bg-rose-500 flex items-center justify-center" style="width:${hi.toFixed(1)}%">${Math.round(hi)}%</div>` : `<div class="bg-rose-500" style="width:${hi.toFixed(1)}%"></div>`}
-          </div>
-        </div>
-      `;
-
-      const nonSteadyTail = nonSteadyCount > 0 && filter === 'all'
-        ? `（另 ${nonSteadyCount} 筆肌力／球類／間歇／滑雪等非穩態項目已獨立納入訓練負荷與肌肉恢復追蹤，不混入穩態 80/20 統計）`
-        : '';
-
-      if (mixLow !== null) {
-        ovUi.intensityMixWrap.innerHTML =
-          renderMixBar('常見耐力參考範圍', 80, 10, 10, '約 75–85% 低強度 · 15–25% 中高強度') +
-          renderMixBar(`近期實際分配（${filterLabel}）`, mixLow, mixMid, mixHigh, mixSourceNote) +
-          `<div class="flex flex-wrap items-center gap-3 text-[11px] text-slate-600 pt-1">
-            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span>低強度輕鬆區</span>
-            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400 inline-block"></span>中強度節奏區</span>
-            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500 inline-block"></span>高強度閾值以上</span>
-          </div>`;
-
-        if (mixLow >= 72) {
-          ovUi.intensityMixComment.textContent = `【${filterLabel}】近期約 ${Math.round(mixLow)}% 時間落在低強度輕鬆區，與常見耐力參考範圍接近${nonSteadyTail}。`;
-        } else if (mixMid >= 30) {
-          ovUi.intensityMixComment.textContent = `【${filterLabel}】近期約 ${Math.round(mixMid)}% 時間落在中強度區。若屬於爬坡、馬拉松配速或比賽準備期屬常見現象；若是一般日常打底期，可留意是否讓輕鬆日偏快${nonSteadyTail}。`;
-        } else {
-          ovUi.intensityMixComment.textContent = `【${filterLabel}】近期中高強度時間佔約 ${Math.round(mixMid + mixHigh)}%，屬於較高強度週期；請留意搭配足夠恢復日與低強度打底${nonSteadyTail}。`;
-        }
-      } else {
-        ovUi.intensityMixWrap.innerHTML = renderMixBar('常見耐力參考範圍', 80, 10, 10, `目前「${filterLabel}」尚無足夠含心率資料`);
-        ovUi.intensityMixComment.textContent = `「${filterLabel}」目前資料不足，尚無法計算強度時間分配；匯入含心率紀錄後即可檢視。`;
-      }
-      return { mixLow, mixMid, mixHigh };
-    }
-
-    rankState.lastMixContext = { summaries, rzSnap };
-    const mixRes = renderIntensityMixPanel(rankState.lastMixContext) || {};
-    const mixLow = mixRes.mixLow ?? null;
-    const mixMid = mixRes.mixMid ?? null;
-    const mixHigh = mixRes.mixHigh ?? null;
-
-    const actions = [];
-    if (recSnap.hasData && recSnap.level === 'poor') {
-      actions.push({
-        prio: '最優先',
-        tone: 'rose',
-        title: '先把睡眠與身體電量補回來，再談加量',
-        desc: `目前偵測到「${plainRec.issues.slice(0, 2).join('、') || '夜間恢復明顯不足'}」。接下來 2 天提早 30 到 60 分鐘入睡，把高強度品質課表換成散步或伸展，恢復好了進步反而更快。`,
-        target: 'load',
-        btnText: '查看疲勞與恢復明細',
-      });
-    }
-    if (crossRecAll.interleaving && crossRecAll.interleaving.highImpactBackToBackCnt >= 2) {
-      actions.push({
-        prio: '本週重點',
-        tone: 'amber',
-        title: '高衝擊運動連續疊加，中間穿插「步行、單車或游泳」緩衝',
-        desc: `近兩週出現 ${crossRecAll.interleaving.highImpactBackToBackCnt} 次高衝擊運動（如跑步、陡下坡健行或球類變向）背靠背進行；在兩場高衝擊之間隔一天低衝擊運動，能大幅降低跟腱與膝關節緊繃。`,
-        target: 'load',
-        btnText: '查看跨運動負荷明細',
-      });
-    }
-    if (latestTolUtil !== null && latestTolUtil > 100) {
-      actions.push({
-        prio: '最優先',
-        tone: 'rose',
-        title: '雙腿衝擊超載了，本週多用「騎車或快走」替代跑步',
-        desc: `這週雙腿的落地負擔已達上限的 ${Math.round(latestTolUtil)}%。想維持心肺又不想傷膝蓋或小腿，這幾天先把跑步換成單車等低衝擊運動最聰明。`,
-        target: 'load',
-        btnText: '查看雙腿耐受度',
-      });
-    } else if (tlSnap && Number.isFinite(tlSnap.acwr) && tlSnap.acwr > 1.30 && !lowBaseAcwr) {
-      actions.push({
-        prio: '最優先',
-        tone: 'amber',
-        title: '這週加量踩一下煞車，維持原本習慣的量就好',
-        desc: '最近運動量拉升得比過去一個月快太多，肌腱與關節的適應速度比心肺慢，接下來 3 到 5 天先穩住不要再往上加量。',
-        target: 'load',
-        btnText: '查看訓練負荷趨勢',
-      });
-    }
-    if (mixLow !== null && mixLow < 68) {
-      actions.push({
-        prio: '本週重點',
-        tone: 'amber',
-        title: '把輕鬆跑真正放慢，別每次出門都跑成微喘',
-        desc: '輕鬆跑跑快不會多賺耐力，只會多賺疲勞。下次輕鬆跑試著刻意放慢每公里 15 到 20 秒，維持可以順暢講完一句話的呼吸節奏。',
-        target: 'analysis',
-        btnText: '查看心率與配速區間',
-      });
-    }
-    if (adSnap && adSnap.avgCleanPct > 5.0) {
-      actions.push({
-        prio: '本週重點',
-        tone: 'brand',
-        title: '拉長「慢速長跑」時間，把後半段心肺穩定度練起來',
-        desc: '你在長跑後半段心跳還容易慢慢往上飄，建議每週安排 1 次 45 至 60 分鐘全程放慢、不急著加速的有氧跑，能明顯改善後段掉速問題。',
-        target: 'decoupling',
-        btnText: '查看前後半段續航分析',
-      });
-    }
-    if (rdSnap && rdSnap.weakestName) {
-      const formTipMap = {
-        cad: { t: '練習把腳步變輕快，步頻稍微加快一點點', d: '目前步伐節奏略偏慢，容易跨大步造成煞車感。下週輕鬆跑試著縮短一點點步幅、讓雙腳落地更輕快。' },
-        gct: { t: '加強腳踝彈性，讓腳掌離開地面更俐落', d: '目前雙腳停留在地面時間稍長，跑前可加入 2 組 30 秒原地輕快小跳繩，幫助步伐更有彈性。' },
-        vo: { t: '減少身體上下彈跳，把力氣留在往前推', d: '跑步時想像頭頂貼著天花板平平往前滑行，就能省下很多浪費在上下跳動的體力。' },
-        vr: { t: '減少身體上下晃動，讓每一步更省力', d: '跑步時維持核心微收、從腳踝微微前傾，能明顯降低上下耗能、同樣體力跑更遠。' },
-      };
-      const fTip = formTipMap[rdSnap.weakestKey] || {
-        t: `跑姿微調：優先優化「${rdSnap.weakestName}」`,
-        d: '每週安排 2 次跑後 4 趟 80 公尺輕快漸速跑，能自然讓步伐變得更流暢省力。',
-      };
-      actions.push({
-        prio: '加分強化',
-        tone: 'brand',
-        title: fTip.t,
-        desc: fTip.d,
-        target: 'dynamics',
-        btnText: '查看跑姿分析',
-      });
-    }
-    if (dqSnap && (dqSnap.latestCadenceLockSec >= 25 || dqSnap.warnCount > 0)) {
-      actions.push({
-        prio: '小提醒',
-        tone: 'slate',
-        title: '開跑前把錶帶扣緊一格，讓心率紀錄更準確',
-        desc: '最近有場次出現手腕光學心率誤抓成步頻或瞬時跳動的情況，開跑前把手錶往上移一指寬並稍微扣緊，數據判讀會更準。',
-        target: 'quality',
-        btnText: '查看數據品質診斷',
-      });
-    }
-    if (actions.length < 2) {
-      if (heroReds.length === 0 && heroTier !== 'rest' && heroTier !== 'easy') {
-        actions.push({
-          prio: '持續保持',
-          tone: 'green',
-          title: '目前節奏非常理想，穩穩推進下一階段目標',
-          desc: '你的體力、恢復與運動量目前沒有明顯紅燈，可以維持每週 3 到 4 次規律練習，並偶爾安排一次 5 公里平路測驗來更新你的最新實力。',
-          target: 'analysis',
-          btnText: '查看配速與完賽目標',
-        });
-      } else {
-        actions.push({
-          prio: '恢復配套',
-          tone: 'amber',
-          title: '搭配充足水分、優質蛋白質與輕緩伸展加速回血',
-          desc: '今日身體處於修復階段，白天留意分次補水與均衡碳水蛋白質，睡前減少藍光刺激，有助明晨 HRV 與身體電量更快彈回穩定區間。',
-          target: 'import',
-          btnText: '檢視近期睡眠與健康紀錄',
-        });
-      }
-    }
-    if (readyCount < 6 && hasActivities && actions.length < 4) {
-      actions.push({
-        prio: '小提示',
-        tone: 'slate',
-        title: '點上方「更新完整深度報告」解鎖更細緻的個人化建議',
-        desc: '系統為了讓你打開頁面完全不卡頓，尚未展開全部逐秒紀錄；點一下更新鈕即可補齊前後半段耐力、跑姿與感測品質的精準建議。',
-        target: 'sync',
-        btnText: '立即更新深度分析',
-      });
-    }
-
-    const actBadgeCls = (t) => t === 'rose' ? 'bg-rose-100 text-rose-800 border-rose-300'
-      : t === 'amber' ? 'bg-amber-100 text-amber-900 border-amber-300'
-        : t === 'green' ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
-          : t === 'brand' ? 'bg-brand-50 text-brand-700 border-brand-200'
-            : 'bg-slate-100 text-slate-600 border-slate-200';
-
-    ovUi.actionCardsList.innerHTML = actions.slice(0, 4).map((a, idx) => `
-      <div class="rounded-xl border border-slate-200 hover:border-brand-300 bg-white p-4 transition-colors space-y-1.5">
-        <div class="flex items-start justify-between gap-2">
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="inline-flex px-2 py-0.5 rounded-md text-[10px] font-bold border ${actBadgeCls(a.tone)}">${idx + 1}. ${a.prio}</span>
-            <h4 class="text-xs sm:text-sm font-bold text-slate-900">${escapeHtml(a.title)}</h4>
-          </div>
-          <button type="button" data-ov-jump="${a.target}" class="shrink-0 text-[11px] font-semibold text-brand-600 hover:text-brand-800 whitespace-nowrap">${escapeHtml(a.btnText)} &rarr;</button>
-        </div>
-        <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(a.desc)}</p>
-      </div>
-    `).join('');
-
-    ovUi.lastRefreshedText.textContent = `最後更新：${formatNowLocal().slice(11)}`;
+    const muscleRadarForAdapt = (window.GarminShared && typeof window.GarminShared.computeMuscleRadarMultiWindow === 'function')
+      ? window.GarminShared.computeMuscleRadarMultiWindow(summaries, resolveReferenceNowEpochMs(summaries, dailyList, Number.isFinite(refNowMs) ? refNowMs : latestActMs))
+      : { hasData: false, muscles: [] };
+    rankState.lastAdaptCtx = {
+      summaries,
+      dailyList,
+      latestActMs,
+      refNowMs: Number.isFinite(refNowMs) ? refNowMs : latestActMs,
+      tlSnap,
+      rzSnap,
+      adSnap,
+      rdSnap,
+      elSnap,
+      dqSnap,
+      activeWeeklyList,
+      tolIsEstimated,
+      latestTolUtil,
+      lowBaseAcwr,
+      heroReds,
+      heroTier,
+      effectiveVdot,
+      hasRunAeroEfficiencyDb,
+      muscleRadar: muscleRadarForAdapt,
+      recSnap,
+      plainRec,
+      crossRecAll,
+      evalBundle,
+      p5,
+      p10,
+      pHm,
+      latestWtKg,
+      rGender,
+      rAge,
+    };
+    const unifiedRes = renderUnifiedAdaptAndImprove(rankState.adaptSportKey || 'all') || { adpBadge: '--', adpTitle: '', adpText: '', scorecards: [], actions: [] };
+    const adpBadge = unifiedRes.adpBadge;
+    const adpTitle = unifiedRes.adpTitle || '';
+    const adpText = unifiedRes.adpText || '';
+    const scorecards = unifiedRes.scorecards || [];
+    const actions = unifiedRes.actions || [];
 
     lastPlainReport = [
-      '=== 個人運動與健康白話總結報告 ===',
+      '=== 個人運動與健康完整分析報告 ===',
       `資料基準日：${refNowDate || latestHealthDate || latestActDate || '--'} ｜ 今日綜合狀態：${heroScore} 分（${isTodayWorkoutDone ? '起跑前：' + hBadgePre + '／今日已練完' : hBadge}）`,
       `今日一句話：${hTitle}`,
       breakdownLine,
@@ -36040,7 +35516,7 @@ getSummarySnapshot: () => {
       hDesc,
       hAction,
       todayReviewReportLine ? '' : null,
-      todayReviewReportLine ? '[今日／最新運動即時回顧]' : null,
+      todayReviewReportLine ? '[今日運動摘要／最近一次運動]' : null,
       todayReviewReportLine || null,
       '',
       '[一、恢復狀態與疲勞趨勢]',
@@ -36048,16 +35524,13 @@ getSummarySnapshot: () => {
       fText,
       `四維恢復：心肺[${dCardio.state}${dCardio.pct !== null ? ' ' + dCardio.pct + '%' : ''}] ｜ 神經[${dNeuro.state}${dNeuro.pct !== null ? ' ' + dNeuro.pct + '%' : ''}] ｜ 肌肉骨骼[${dMusc.state}${dMusc.pct !== null ? ' ' + dMusc.pct + '%' : ''}] ｜ 能量[${dEnergy.state}${dEnergy.pct !== null ? ' ' + dEnergy.pct + '%' : ''}]`,
       '',
-      '[二、訓練適應]',
-      `適應階段：${adpBadge} — ${adpTitle}`,
-      adpText,
+      '[二、訓練適應與改善方向]',
+      `視角狀態：${adpBadge}`,
       ...scorecards.map((c) => `- ${c.title} [${c.tag}]：${c.desc}`),
+      ovUi.intensityMixComment ? ovUi.intensityMixComment.textContent : '',
+      ...actions.slice(0, 3).map((a, i) => `${i + 1}. [${a.prio}] ${a.title}：${a.desc}`),
       '',
-      '[三、接下來 1–2 週改善方向]',
-      ovUi.intensityMixComment.textContent,
-      ...actions.slice(0, 4).map((a, i) => `${i + 1}. [${a.prio}] ${a.title}：${a.desc}`),
-      '',
-      '[五、個人化體能報告（十級百階百分制）]',
+      '[三、個人化體能報告（十級百階百分制）]',
       overallEval.hasData ? `綜合體能等級：${overallEval.displayTitle}（參照：${rGender === 'female' ? '女' : '男'} ${rAge} 歲）` : '綜合體能等級：尚待運動資料',
       overallEval.hasData ? `${overallEval.headline} ${overallEval.narrative}` : '',
       overallEval.hasData ? `【${overallEval.quartile.title}】${overallEval.quartile.msg}` : '',
@@ -36215,8 +35688,1161 @@ getSummarySnapshot: () => {
     return { fBadge, fTitle, fText };
   }
 
+  function openRankTableModal(sportKey) {
+    const modal = document.getElementById('ovRankTableModal');
+    const titleEl = document.getElementById('ovRankTableTitle');
+    const subEl = document.getElementById('ovRankTableSub');
+    const contentEl = document.getElementById('ovRankTableContent');
+    if (!modal || !contentEl) return;
+
+    const bundle = rankState.lastEvalBundle || {};
+    const g = rankState.gender;
+    const age = rankState.age;
+    const genderTxt = g === 'female' ? '女性' : '男性';
+
+    const titleMap = {
+      running: '跑步階級對照表（十級百階＋傳說級）',
+      cycling: '單車階級對照表（十級百階＋傳說級）',
+      hiking:  '健行階級對照表（十級百階＋傳說級）',
+      all:     '綜合體能階級對照表（十級百階＋傳說級）',
+    };
+    if (titleEl) titleEl.textContent = titleMap[sportKey] || '階級對照表';
+
+    if (sportKey === 'all') {
+      const ovEv = bundle.overall || null;
+      const curTierIdx = ovEv && ovEv.hasData ? ovEv.tier.idx : -1;
+      if (subEl) subEl.textContent = `目前依「${genderTxt}・${age} 歲」動態校準；綜合體能由已建立紀錄的核心耐力專項（跑步／單車／健行）加權整合計算`;
+      const coreList = [
+        { k: 'running', icon: '🏃', name: '跑步', ev: bundle.running },
+        { k: 'cycling', icon: '🚴', name: '單車', ev: bundle.cycling },
+        { k: 'hiking',  icon: '🏔️', name: '健行', ev: bundle.hiking },
+      ].filter((x) => x.ev && x.ev.hasData);
+      const summaryStrip = coreList.length > 0
+        ? `<div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">${coreList.map((x) => `
+            <div class="rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-700">${x.icon} ${x.name}</span>
+              <span class="text-xs font-extrabold text-brand-700 tabular-nums">${escapeHtml(x.ev.displayTitle)}</span>
+            </div>
+          `).join('')}</div>`
+        : '';
+      const rows = RANK_TIERS.map((t, i) => {
+        const isHere = curTierIdx === i;
+        return `
+          <tr class="${isHere ? 'bg-brand-50/80 font-semibold' : 'hover:bg-slate-50'}">
+            <td class="px-3 py-2.5 whitespace-nowrap">
+              <span class="inline-flex px-2 py-0.5 rounded text-[11px] font-bold border ${t.badgeCls}">第${t.num}級・${t.name}</span>
+              <span class="ml-1 text-[11px] text-slate-500">${t.range}</span>
+              ${isHere ? `<span class="ml-1 inline-flex px-1.5 py-0.5 rounded text-[10px] font-bold bg-brand-600 text-white">目前 ${ovEv.rank}階 ${ovEv.subScore}分</span>` : ''}
+            </td>
+            <td class="px-3 py-2.5 whitespace-nowrap text-slate-700">${t.pos}</td>
+            <td class="px-3 py-2.5 text-slate-600 leading-relaxed">${escapeHtml(t.desc || `綜合體能達 ${t.range} 區間，具備對應級別的跨專項有氧與耐力底蘊。`)}</td>
+          </tr>
+        `;
+      });
+      rows.push(`
+        <tr class="bg-amber-50/80 font-semibold">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <span class="inline-flex px-2 py-0.5 rounded text-[11px] font-bold border ${LEGENDARY_TIER.badgeCls}">傳說級認證</span>
+            <span class="ml-1 text-[11px] text-amber-800">特殊認證</span>
+          </td>
+          <td class="px-3 py-2.5 whitespace-nowrap text-amber-950">${LEGENDARY_TIER.pos}</td>
+          <td class="px-3 py-2.5 text-amber-950 leading-relaxed">在任一核心專項達成國際頂尖傳說級標準並通過可信度驗證。</td>
+        </tr>
+      `);
+      contentEl.innerHTML = `
+        ${summaryStrip}
+        <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+          <table class="min-w-full divide-y divide-slate-200 text-xs">
+            <thead class="bg-slate-50 text-slate-600 font-semibold">
+              <tr>
+                <th class="px-3 py-2.5 text-left whitespace-nowrap">等級 / 階數</th>
+                <th class="px-3 py-2.5 text-left whitespace-nowrap">能力定位</th>
+                <th class="px-3 py-2.5 text-left">綜合體能說明</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 tabular-nums">${rows.join('')}</tbody>
+          </table>
+        </div>
+      `;
+    } else {
+      const cfg = SPORT_CURVES[sportKey];
+      if (!cfg) return;
+      const anchors = buildEffectiveAnchors(sportKey, g, age);
+      const legVal = g === 'female' ? cfg.legendary.female : cfg.legendary.male;
+      const curEval = bundle[sportKey] || null;
+      const curTierIdx = curEval && curEval.hasData ? curEval.tier.idx : -1;
+      if (subEl) subEl.textContent = `目前依「${genderTxt}・${age} 歲」動態校準一般等級（1–70階），71–100 階與傳說級對標國際競技標準（${cfg.stdName}）`;
+
+      let headHtml = '';
+      if (sportKey === 'running') {
+        headHtml = `<tr><th class="px-3 py-2.5 text-left whitespace-nowrap">等級 / 階數</th><th class="px-3 py-2.5 text-left whitespace-nowrap">能力定位</th><th class="px-3 py-2.5 text-right whitespace-nowrap">5 公里參考</th><th class="px-3 py-2.5 text-right whitespace-nowrap">10 公里 / 全馬參考</th><th class="px-3 py-2.5 text-left">實戰對標說明</th></tr>`;
+      } else if (sportKey === 'hiking') {
+        headHtml = `<tr><th class="px-3 py-2.5 text-left whitespace-nowrap">等級 / 階數</th><th class="px-3 py-2.5 text-left whitespace-nowrap">能力定位</th><th class="px-3 py-2.5 text-right whitespace-nowrap">持續爬升速率 (VAM)</th><th class="px-3 py-2.5 text-right whitespace-nowrap">爬升 1000m 耗時</th><th class="px-3 py-2.5 text-left">山徑與越野對標說明</th></tr>`;
+      } else {
+        const wt = bundle.weightKg > 20 ? bundle.weightKg : null;
+        headHtml = `<tr><th class="px-3 py-2.5 text-left whitespace-nowrap">等級 / 階數</th><th class="px-3 py-2.5 text-left whitespace-nowrap">能力定位</th><th class="px-3 py-2.5 text-right whitespace-nowrap">FTP 推重比 (W/kg)</th><th class="px-3 py-2.5 text-right whitespace-nowrap">${wt ? `以 ${wt}kg 換算瓦數` : '競賽分級參照'}</th><th class="px-3 py-2.5 text-left">騎乘實力對標說明</th></tr>`;
+      }
+
+      const rowsHtml = RANK_TIERS.map((t, i) => {
+        const v0 = anchors[i], v1 = anchors[i + 1];
+        const isHere = curTierIdx === i;
+        let col3 = '', col4 = '';
+        if (sportKey === 'running') {
+          col3 = `${fmtCnDuration(predictSecQuick(v0, 5000))} → ${fmtCnDuration(predictSecQuick(v1, 5000))}`;
+          col4 = `10K ${fmtCnDuration(predictSecQuick(v1, 10000))} ｜ 全馬 ${fmtCnDuration(predictSecQuick(v1, 42195))}`;
+        } else if (sportKey === 'hiking') {
+          col3 = `${Math.round(v0)} – ${Math.round(v1)} m/h`;
+          const min1000 = Math.round((1000 / v1) * 60);
+          col4 = `約 ${Math.floor(min1000 / 60)} 時 ${String(min1000 % 60).padStart(2, '0')} 分`;
+        } else {
+          const wt = bundle.weightKg > 20 ? bundle.weightKg : null;
+          col3 = `${v0.toFixed(2)} – ${v1.toFixed(2)} W/kg`;
+          const catNames = ['休閒起步', '市民健康', '百K穩騎', 'Cat 5 俱樂部', 'Cat 4 主力', 'Cat 3 進階', 'Cat 2 優秀', 'Cat 1 頂尖', '洲際職業', 'WorldTour 世巡'];
+          col4 = wt ? `${Math.round(v0 * wt)} – ${Math.round(v1 * wt)} W` : catNames[i];
+        }
+        return `
+          <tr class="${isHere ? 'bg-brand-50/80 font-semibold' : 'hover:bg-slate-50'}">
+            <td class="px-3 py-2.5 whitespace-nowrap">
+              <span class="inline-flex px-2 py-0.5 rounded text-[11px] font-bold border ${t.badgeCls}">第${t.num}級・${t.name}</span>
+              <span class="ml-1 text-[11px] text-slate-500">${t.range}</span>
+              ${isHere ? `<span class="ml-1 inline-flex px-1.5 py-0.5 rounded text-[10px] font-bold bg-brand-600 text-white">目前 ${curEval.rank}階 ${curEval.subScore}分</span>` : ''}
+            </td>
+            <td class="px-3 py-2.5 whitespace-nowrap text-slate-700">${t.pos}</td>
+            <td class="px-3 py-2.5 text-right whitespace-nowrap text-slate-800">${col3}</td>
+            <td class="px-3 py-2.5 text-right whitespace-nowrap text-slate-600">${col4}</td>
+            <td class="px-3 py-2.5 text-slate-600 leading-relaxed">${cfg.tierBenchmarks[i]}</td>
+          </tr>
+        `;
+      });
+
+      let legCol3 = '', legCol4 = '';
+      if (sportKey === 'running') {
+        legCol3 = `<= ${fmtCnDuration(predictSecQuick(legVal, 5000))}`;
+        legCol4 = `全馬 <= ${fmtCnDuration(predictSecQuick(legVal, 42195))} (WA 1275+)`;
+      } else if (sportKey === 'hiking') {
+        legCol3 = `>= ${Math.round(legVal)} m/h`;
+        legCol4 = `1000m 爬升 <= ${Math.round((1000 / legVal) * 60)} 分`;
+      } else {
+        const wt = bundle.weightKg > 20 ? bundle.weightKg : null;
+        legCol3 = `>= ${legVal.toFixed(2)} W/kg`;
+        legCol4 = wt ? `>= ${Math.round(legVal * wt)} W` : '環法總冠軍級別';
+      }
+      rowsHtml.push(`
+        <tr class="bg-amber-50/80 font-semibold">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <span class="inline-flex px-2 py-0.5 rounded text-[11px] font-bold border ${LEGENDARY_TIER.badgeCls}">傳說級認證</span>
+            <span class="ml-1 text-[11px] text-amber-800">特殊認證</span>
+          </td>
+          <td class="px-3 py-2.5 whitespace-nowrap text-amber-950">${LEGENDARY_TIER.pos}</td>
+          <td class="px-3 py-2.5 text-right whitespace-nowrap text-amber-950">${legCol3}</td>
+          <td class="px-3 py-2.5 text-right whitespace-nowrap text-amber-900">${legCol4}</td>
+          <td class="px-3 py-2.5 text-amber-950 leading-relaxed">${cfg.legendaryText}</td>
+        </tr>
+      `);
+
+      contentEl.innerHTML = `
+        <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+          <table class="min-w-full divide-y divide-slate-200 text-xs">
+            <thead class="bg-slate-50 text-slate-600 font-semibold">${headHtml}</thead>
+            <tbody class="divide-y divide-slate-100 tabular-nums">${rowsHtml.join('')}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    modal.classList.remove('hidden');
+  }
+
+  function closeRankTableModal() {
+    const modal = document.getElementById('ovRankTableModal');
+    if (modal) modal.classList.add('hidden');
+  }
+
+  function renderUnifiedAdaptAndImprove(reqSportKey) {
+    const ctx = rankState.lastAdaptCtx;
+    if (!ctx) return { adpBadge: '--', adpTitle: '', adpText: '', scorecards: [], actions: [] };
+
+    const {
+      summaries, latestActMs, refNowMs, tlSnap, rzSnap, adSnap, rdSnap, elSnap,
+      activeWeeklyList, latestTolUtil, lowBaseAcwr, heroReds, heroTier,
+      effectiveVdot, hasRunAeroEfficiencyDb, muscleRadar, recSnap, plainRec, crossRecAll,
+      evalBundle, p5, p10, pHm, rGender, rAge,
+    } = ctx;
+    const DAY = 86400000;
+    const gs = window.GarminShared || null;
+    const nowRef = Number.isFinite(refNowMs) ? refNowMs : (Number.isFinite(latestActMs) ? latestActMs : Date.now());
+
+    const SPORT_CATALOG = [
+      { key: 'running',      icon: '🏃', label: '跑步',   steady: true,  target30: 10 },
+      { key: 'cycling',      icon: '🚴', label: '單車',   steady: true,  target30: 8 },
+      { key: 'hiking',       icon: '🏔️', label: '健行',   steady: true,  target30: 4 },
+      { key: 'walking',      icon: '🚶', label: '健走',   steady: true,  target30: 12 },
+      { key: 'swimming',     icon: '🏊', label: '游泳',   steady: true,  target30: 6 },
+      { key: 'strength',     icon: '🏋️', label: '重訓',   steady: false, target30: 8 },
+      { key: 'ball_sports',  icon: '🏸', label: '球類',   steady: false, target30: 6 },
+      { key: 'water_paddle', icon: '🚣', label: '划船',   steady: true,  target30: 6 },
+      { key: 'snow_sports',  icon: '⛷️', label: '滑雪',   steady: false, target30: 4 },
+    ];
+
+    const sportMetaMap = new Map();
+    let totalCnt30 = 0;
+    let mindful30Cnt = 0, mindful30Min = 0;
+    for (let i = 0; i < summaries.length; i++) {
+      const s = summaries[i];
+      const cat = classifySportCategory(s);
+      const ms = parseIsoMs(s.date_local || s.start_time_local);
+      const ageDays = ms !== null ? Math.max(0, Math.round((nowRef - ms) / DAY)) : 999;
+      if (cat === 'breathwork' || cat === 'meditation') {
+        if (ageDays <= 30) {
+          mindful30Cnt++;
+          mindful30Min += Math.round((parseFloat(s.timer_time_sec) || 0) / 60);
+        }
+        continue;
+      }
+      if (ageDays <= 30) totalCnt30++;
+      let rec = sportMetaMap.get(cat);
+      if (!rec) {
+        rec = { key: cat, totalCnt: 0, cnt30: 0, cnt14: 0, latestMs: null, latestDate: '', daysAgo: 999 };
+        sportMetaMap.set(cat, rec);
+      }
+      rec.totalCnt++;
+      if (ageDays <= 30) rec.cnt30++;
+      if (ageDays <= 14) rec.cnt14++;
+      if (ms !== null && (rec.latestMs === null || ms > rec.latestMs)) {
+        rec.latestMs = ms;
+        rec.latestDate = s.date_local || String(s.start_time_local || '').slice(0, 10);
+        rec.daysAgo = ageDays;
+      }
+    }
+
+    const recordedSports = SPORT_CATALOG
+      .filter((def) => sportMetaMap.has(def.key))
+      .map((def) => ({ ...def, ...sportMetaMap.get(def.key) }))
+      .sort((a, b) => {
+        const aAct = a.daysAgo <= 14 ? 1 : 0;
+        const bAct = b.daysAgo <= 14 ? 1 : 0;
+        if (aAct !== bAct) return bAct - aAct;
+        if (b.cnt30 !== a.cnt30) return b.cnt30 - a.cnt30;
+        return a.daysAgo - b.daysAgo;
+      });
+
+    const validKeys = ['all', ...recordedSports.map((s) => s.key)];
+    const activeKey = validKeys.includes(reqSportKey) ? reqSportKey : 'all';
+    rankState.adaptSportKey = activeKey;
+    const activeSportObj = recordedSports.find((s) => s.key === activeKey) || null;
+    const activeLabel = activeSportObj ? activeSportObj.label : '綜合全部';
+
+    const tabHost = document.getElementById('ovAdaptSportTabs');
+    if (tabHost) {
+      const allOn = activeKey === 'all';
+      const cardsHtml = [
+        `<button type="button" data-ov-adapt-sport="all" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${allOn ? 'bg-slate-900 text-white border-slate-900 shadow-sm' : 'bg-white hover:bg-slate-50 text-slate-700 border-slate-200'}">
+          <span>📊</span><span>綜合全部</span>
+          <span class="text-[10px] font-semibold tabular-nums ${allOn ? 'text-slate-300' : 'text-slate-400'}">${totalCnt30}次</span>
+        </button>`,
+        ...recordedSports.map((sp) => {
+          const on = activeKey === sp.key;
+          const isInactive = sp.daysAgo > 14;
+          const subTxt = isInactive ? `${sp.daysAgo}天未練` : `${sp.cnt30}次`;
+          const cls = on
+            ? 'bg-brand-600 text-white border-brand-600 shadow-sm'
+            : (isInactive
+              ? 'bg-slate-50 hover:bg-slate-100 text-slate-400 border-slate-200/80'
+              : 'bg-white hover:bg-slate-50 text-slate-800 border-slate-200');
+          return `<button type="button" data-ov-adapt-sport="${sp.key}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${cls}">
+            <span>${sp.icon}</span><span>${escapeHtml(sp.label)}</span>
+            <span class="text-[10px] font-semibold tabular-nums ${on ? 'text-sky-100' : 'text-slate-400'}">${subTxt}</span>
+          </button>`;
+        }),
+      ];
+      tabHost.innerHTML = cardsHtml.join('');
+    }
+
+    const scopeCnt30 = activeKey === 'all' ? totalCnt30 : (activeSportObj ? activeSportObj.cnt30 : 0);
+    const scopeDaysAgo = activeKey === 'all'
+      ? (latestActMs !== null ? Math.max(0, Math.round((nowRef - latestActMs) / DAY)) : 999)
+      : (activeSportObj ? activeSportObj.daysAgo : 999);
+    let freshness = 'active'; // 'active' | 'low_sample' | 'stale'
+    if (scopeDaysAgo > 21 || scopeCnt30 <= 1) freshness = 'stale';
+    else if (scopeCnt30 <= 3) freshness = 'low_sample';
+
+    const mainBody = document.getElementById('ovAdaptMainBody');
+    if (mainBody) {
+      mainBody.classList.toggle('opacity-75', freshness === 'stale');
+    }
+
+    const hrP = resolveOverviewHrParams(summaries, rzSnap);
+    const scopedAll = summaries.filter((s) => {
+      const cat = classifySportCategory(s);
+      if (cat === 'breathwork' || cat === 'meditation') return false;
+      return activeKey === 'all' ? true : cat === activeKey;
+    });
+    const scoped30 = scopedAll.filter((s) => {
+      const ms = parseIsoMs(s.date_local || s.start_time_local);
+      return ms !== null && (nowRef - ms) / DAY <= 30;
+    });
+    const scopedPrev30 = scopedAll.filter((s) => {
+      const ms = parseIsoMs(s.date_local || s.start_time_local);
+      return ms !== null && (nowRef - ms) / DAY > 30 && (nowRef - ms) / DAY <= 60;
+    });
+    const sumNum = (arr, fn) => arr.reduce((a, x) => a + (Number(fn(x)) || 0), 0);
+    const avgNum = (arr, fn) => {
+      const vals = arr.map(fn).filter((v) => Number.isFinite(v) && v > 0);
+      return vals.length > 0 ? vals.reduce((a, b) => a + b, 0) / vals.length : null;
+    };
+
+    let ctlTrend = null, ctlNow = null;
+    if (tlSnap && Array.isArray(tlSnap.timeline) && tlSnap.timeline.length >= 14) {
+      const tail = tlSnap.timeline.slice(-56);
+      if (tail.length >= 2 && Number.isFinite(tail[0].ctl) && Number.isFinite(tail[tail.length - 1].ctl)) {
+        ctlNow = tail[tail.length - 1].ctl;
+        ctlTrend = ctlNow - tail[0].ctl;
+      }
+    }
+
+    let mixLow = null;
+    if ((activeKey === 'running' || activeKey === 'cycling') && hrP.hrMax !== null && hrP.hrMax >= 130) {
+      let sLo = 0, sTot = 0;
+      const preferFriel = hrP.hrMode === 'friel' && hrP.lthr !== null;
+      const useHrr = !preferFriel && hrP.hrRest !== null && hrP.hrMax - hrP.hrRest >= 30;
+      const baseList = scoped30.length >= 3 ? scoped30 : scopedAll.slice(0, 12);
+      baseList.forEach((s) => {
+        const rawHr = parseFloat(s.avg_hr_bpm);
+        const hr = Number.isFinite(rawHr)
+          ? (gs && typeof gs.getEffectivePhysioHeartRate === 'function' ? gs.getEffectivePhysioHeartRate(s, rawHr, hrP.hrMax) : rawHr)
+          : NaN;
+        const sec = parseFloat(s.timer_time_sec) || 0;
+        if (!Number.isFinite(hr) || sec < 60) return;
+        sTot += sec;
+        const isEasy = preferFriel ? (hr / hrP.lthr < 0.90) : (useHrr ? ((hr - hrP.hrRest) / (hrP.hrMax - hrP.hrRest) < 0.70) : (hr / hrP.hrMax < 0.78));
+        if (isEasy) sLo += sec;
+      });
+      if (sTot > 0) mixLow = (sLo / sTot) * 100;
+    }
+
+    const rankColEl = document.getElementById('ovAdaptRankCol');
+    if (rankColEl) {
+      const infoBtnForTable = (tableKey, labelTxt) =>
+        `<button type="button" data-ov-open-rank-table="${tableKey}" aria-label="查看${escapeHtml(labelTxt)}階級對照表" title="查看${escapeHtml(labelTxt)}階級對照表" class="inline-flex items-center justify-center w-4 h-4 rounded-full text-[11px] font-bold text-slate-400 hover:text-brand-700 hover:bg-brand-50 border border-slate-300 hover:border-brand-300 transition-colors cursor-pointer shrink-0">i</button>`;
+
+      const inlineProfileBar = `
+        <div class="inline-flex items-center gap-1 text-[11px] text-slate-500">
+          <select data-ov-inline-gender class="text-[11px] font-semibold text-slate-700 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-md px-1.5 py-0.5 focus:outline-none cursor-pointer">
+            <option value="male"${rGender !== 'female' ? ' selected' : ''}>男</option>
+            <option value="female"${rGender === 'female' ? ' selected' : ''}>女</option>
+          </select>
+          <input data-ov-inline-age type="number" min="15" max="85" step="1" value="${rAge}" aria-label="對標年齡" class="w-11 text-center text-[11px] font-semibold text-slate-700 bg-slate-50 border border-slate-200 rounded-md px-1 py-0.5 tabular-nums focus:outline-none focus:ring-1 focus:ring-brand-500" />
+          <span>歲</span>
+        </div>
+      `;
+
+      const buildMilestoneBar = (subScore, barCls, isLegendary, customTicks) => {
+        const pct = isLegendary ? 100 : clampNum(Number(subScore) || 0, 2, 100);
+        const ticks = customTicks || ['0 初登', '25 紮根', '50 蓄力', '75 臨門', '100 升級'];
+        return `
+          <div class="space-y-1">
+            <div class="relative w-full h-2.5 rounded-full bg-slate-100 overflow-hidden border border-slate-200/70">
+              <div class="h-full rounded-full transition-all duration-300 ${barCls || 'bg-brand-600'}" style="width:${pct}%"></div>
+              <span class="absolute top-0 bottom-0 left-1/4 w-px bg-white/80"></span>
+              <span class="absolute top-0 bottom-0 left-1/2 w-px bg-white/80"></span>
+              <span class="absolute top-0 bottom-0 left-3/4 w-px bg-white/80"></span>
+            </div>
+            <div class="flex items-center justify-between text-[10px] text-slate-400 tabular-nums">
+              ${ticks.map((t) => `<span>${t}</span>`).join('')}
+            </div>
+          </div>
+        `;
+      };
+
+      const buildTenTierBar = (ev) => {
+        const has = Boolean(ev && ev.hasData);
+        const pts = has ? (ev.isLegendary ? 10000 : clampNum(Number(ev.totalPts) || 0, 0, 10000)) : 0;
+        const segs = RANK_TIERS.map((t, i) => {
+          let fill = 0;
+          if (has) {
+            const raw = clampNum((pts - i * 1000) / 10, 0, 100);
+            fill = raw > 0 ? Math.max(10, raw) : 0;
+          }
+          const rndCls = i === 0 ? 'rounded-l-full' : (i === 9 ? 'rounded-r-full' : '');
+          return `<div class="flex-1 h-full bg-slate-200/80 overflow-hidden ${rndCls}"><div class="h-full" style="width:${fill.toFixed(1)}%;background:${t.hex}"></div></div>`;
+        }).join('');
+        return `<div class="mt-2 w-full h-2.5 flex gap-[2px] rounded-full overflow-hidden">${segs}</div>`;
+      };
+
+      const isRankedSport = activeKey === 'all' || activeKey === 'running' || activeKey === 'cycling' || activeKey === 'hiking';
+      if (isRankedSport && evalBundle) {
+        if (activeKey === 'all') {
+          const ovEv = evalBundle.overall;
+          const isMoreOpen = Boolean(rankState.overallMoreOpen);
+          const coreItems = [
+            { k: 'running', icon: '🏃', name: '跑步', ev: evalBundle.running },
+            { k: 'cycling', icon: '🚴', name: '單車', ev: evalBundle.cycling },
+            { k: 'hiking',  icon: '🏔️', name: '健行', ev: evalBundle.hiking },
+          ]
+            .filter((x) => x.ev && (x.ev.hasData || recordedSports.some((r) => r.key === x.k)))
+            .sort((a, b) => {
+              const pa = a.ev && a.ev.hasData ? (a.ev.isLegendary ? 10001 : (Number(a.ev.totalPts) || 0)) : -1;
+              const pb = b.ev && b.ev.hasData ? (b.ev.isLegendary ? 10001 : (Number(b.ev.totalPts) || 0)) : -1;
+              return pb - pa;
+            });
+
+          if (ovEv && ovEv.hasData) {
+            const rankMainTitle = ovEv.isLegendary ? '傳說級認證' : `${ovEv.tier.name}${ovEv.rank}階`;
+            const subSportsHtml = coreItems.length > 0 ? `
+              <div class="space-y-1.5 pt-1">
+                <div class="text-[11px] font-semibold text-slate-500">核心專項分佈</div>
+                ${coreItems.map((it) => {
+                  const has = it.ev && it.ev.hasData;
+                  const hoverTip = has ? (it.ev.isLegendary ? `${it.name}：傳說級` : `${it.name}：${it.ev.tier.name}${it.ev.rank}階 ${it.ev.subScore}分`) : `${it.name}：待建立評級`;
+                  return `
+                    <button type="button" data-ov-adapt-sport="${it.k}" title="${escapeHtml(hoverTip)}" class="w-full text-left rounded-xl border border-slate-200/90 hover:border-brand-300 bg-slate-50/70 hover:bg-brand-50/40 px-3 py-2 transition-colors cursor-pointer">
+                      <div class="flex items-center gap-1.5 text-xs font-bold text-slate-800">
+                        <span>${it.icon}</span><span>${it.name}</span>
+                      </div>
+                      ${buildTenTierBar(it.ev)}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            ` : '';
+
+            rankColEl.innerHTML = `
+              <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+                <div class="px-4 py-3 border-b border-slate-100 bg-gradient-to-r from-slate-50 via-white to-slate-50 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <span class="text-sm font-bold text-slate-900">綜合體能階級</span>
+                    ${infoBtnForTable('all', '綜合體能')}
+                  </div>
+                  <span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-bold border shrink-0 ${ovEv.tier.badgeCls}">${ovEv.isLegendary ? '傳說認證' : `第${ovEv.tier.num}級・${ovEv.tier.short}`}</span>
+                </div>
+                <div class="p-4 space-y-4">
+                  <div class="flex items-end justify-between gap-3">
+                    <div class="min-w-0">
+                      <div class="text-2xl sm:text-[26px] font-extrabold text-slate-900 tracking-tight leading-none tabular-nums">${escapeHtml(rankMainTitle)}</div>
+                      <div class="text-xs font-semibold text-brand-700 mt-1.5">${escapeHtml(ovEv.quartile.tag)} · 已評定 ${ovEv.activeCount} 項核心專項</div>
+                    </div>
+                    <div class="text-right shrink-0 tabular-nums">
+                      <span class="text-2xl font-extrabold text-brand-700">${ovEv.isLegendary ? 'MAX' : ovEv.subScore}</span>
+                      <span class="text-xs font-semibold text-slate-400">${ovEv.isLegendary ? '' : ' / 100分'}</span>
+                    </div>
+                  </div>
+
+                  ${buildMilestoneBar(ovEv.subScore, ovEv.tier.barCls, ovEv.isLegendary)}
+
+                  ${subSportsHtml}
+
+                  <div class="text-xs text-slate-700 leading-relaxed">
+                    <button type="button" data-ov-rank-more="overall" aria-expanded="${isMoreOpen ? 'true' : 'false'}" class="inline-flex items-center text-[11px] font-semibold text-brand-700 hover:underline cursor-pointer">${isMoreOpen ? '收合說明' : '了解更多'}</button>
+                    <div class="${isMoreOpen ? '' : 'hidden '}mt-2 rounded-xl bg-slate-50 border border-slate-200/80 p-2.5 text-[11px] text-slate-600 space-y-1 leading-relaxed">
+                      <p>${escapeHtml(ovEv.narrative)}</p>
+                      <p class="font-semibold text-brand-800 pt-1 border-t border-slate-200/70">【${escapeHtml(ovEv.quartile.title)}】${escapeHtml(ovEv.quartile.msg)}</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="px-4 py-2.5 bg-slate-50/80 border-t border-slate-100 flex items-center justify-end gap-2">
+                  ${inlineProfileBar}
+                </div>
+              </div>
+            `;
+          } else {
+            rankColEl.innerHTML = `
+              <div class="rounded-2xl border border-dashed border-slate-300 bg-slate-50/70 p-5 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-sm font-bold text-slate-800">綜合體能階級</span>
+                    ${infoBtnForTable('all', '綜合體能')}
+                  </div>
+                  <span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-600">等待解鎖</span>
+                </div>
+                <p class="text-xs text-slate-600 leading-relaxed">累積跑步、單車或健行紀錄後，將自動建立你的十級百階綜合體能評級。</p>
+                <div class="pt-2 border-t border-slate-200/80 flex justify-end">${inlineProfileBar}</div>
+              </div>
+            `;
+          }
+        } else {
+          const ev = evalBundle[activeKey];
+          const rankNameMap = { running: '跑步階級', cycling: '單車階級', hiking: '健行階級' };
+          const cardTitle = rankNameMap[activeKey] || `${activeLabel}階級`;
+
+          if (ev && ev.hasData) {
+            const rankMainTitle = ev.isLegendary ? '傳說級認證' : `${ev.tier.name}${ev.rank}階`;
+            const isMoreOpen = Boolean(rankState.sportMoreOpen[activeKey]);
+
+            let metricTilesHtml = '';
+            if (activeKey === 'running') {
+              const t5 = p5 ? fmtCnDuration(p5) : fmtCnDuration(predictSecQuick(ev.rawVal, 5000));
+              const t10 = p10 ? fmtCnDuration(p10) : fmtCnDuration(predictSecQuick(ev.rawVal, 10000));
+              const tHm = pHm ? fmtCnDuration(pHm) : fmtCnDuration(predictSecQuick(ev.rawVal, 21097.5));
+              metricTilesHtml = `
+                <div class="grid grid-cols-3 gap-2">
+                  <div class="rounded-xl bg-brand-50/70 border border-brand-100 px-2.5 py-2 text-center">
+                    <div class="text-[10px] font-medium text-slate-500">等效 5K</div>
+                    <div class="text-xs font-extrabold text-brand-800 tabular-nums mt-0.5">${escapeHtml(t5)}</div>
+                  </div>
+                  <div class="rounded-xl bg-slate-50 border border-slate-200/80 px-2.5 py-2 text-center">
+                    <div class="text-[10px] font-medium text-slate-500">10K 預估</div>
+                    <div class="text-xs font-bold text-slate-800 tabular-nums mt-0.5">${escapeHtml(t10)}</div>
+                  </div>
+                  <div class="rounded-xl bg-slate-50 border border-slate-200/80 px-2.5 py-2 text-center">
+                    <div class="text-[10px] font-medium text-slate-500">半馬預估</div>
+                    <div class="text-xs font-bold text-slate-800 tabular-nums mt-0.5">${escapeHtml(tHm)}</div>
+                  </div>
+                </div>
+              `;
+            } else if (activeKey === 'cycling') {
+              metricTilesHtml = `
+                <div class="grid grid-cols-2 gap-2">
+                  <div class="rounded-xl bg-brand-50/70 border border-brand-100 px-3 py-2 text-center">
+                    <div class="text-[10px] font-medium text-slate-500">FTP 推重比</div>
+                    <div class="text-sm font-extrabold text-brand-800 tabular-nums mt-0.5">${ev.rawVal.toFixed(2)} W/kg</div>
+                  </div>
+                  <div class="rounded-xl bg-slate-50 border border-slate-200/80 px-3 py-2 text-center">
+                    <div class="text-[10px] font-medium text-slate-500">推估 FTP 功率</div>
+                    <div class="text-sm font-bold text-slate-800 tabular-nums mt-0.5">${ev.extra && ev.extra.ftpW ? `${ev.extra.ftpW} W` : '--'}</div>
+                  </div>
+                </div>
+              `;
+            } else if (activeKey === 'hiking') {
+              metricTilesHtml = `
+                <div class="grid grid-cols-2 gap-2">
+                  <div class="rounded-xl bg-brand-50/70 border border-brand-100 px-3 py-2 text-center">
+                    <div class="text-[10px] font-medium text-slate-500">持續上坡 VAM</div>
+                    <div class="text-sm font-extrabold text-brand-800 tabular-nums mt-0.5">${Math.round(ev.rawVal)} m/h</div>
+                  </div>
+                  <div class="rounded-xl bg-slate-50 border border-slate-200/80 px-3 py-2 text-center">
+                    <div class="text-[10px] font-medium text-slate-500">單次最高爬升</div>
+                    <div class="text-sm font-bold text-slate-800 tabular-nums mt-0.5">${ev.extra && ev.extra.maxAscent ? `+${ev.extra.maxAscent} m` : '--'}</div>
+                  </div>
+                </div>
+              `;
+            }
+
+            rankColEl.innerHTML = `
+              <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+                <div class="px-4 py-3 border-b border-slate-100 bg-gradient-to-r from-slate-50 via-white to-slate-50 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <span class="text-sm font-bold text-slate-900">${cardTitle}</span>
+                    ${infoBtnForTable(activeKey, activeLabel)}
+                  </div>
+                  <span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-bold border shrink-0 ${ev.tier.badgeCls}">${ev.isLegendary ? '傳說認證' : `第${ev.tier.num}級・${ev.tier.short}`}</span>
+                </div>
+                <div class="p-4 space-y-4">
+                  <div class="flex items-end justify-between gap-3">
+                    <div class="min-w-0">
+                      <div class="text-2xl sm:text-[26px] font-extrabold text-slate-900 tracking-tight leading-none tabular-nums">${escapeHtml(rankMainTitle)}</div>
+                      <div class="text-xs font-semibold text-slate-500 mt-1.5">${escapeHtml(ev.quartile.tag)}</div>
+                    </div>
+                    <div class="text-right shrink-0 tabular-nums">
+                      <span class="text-2xl font-extrabold text-brand-700">${ev.isLegendary ? 'MAX' : ev.subScore}</span>
+                      <span class="text-xs font-semibold text-slate-400">${ev.isLegendary ? '' : ' / 100分'}</span>
+                    </div>
+                  </div>
+
+                  ${buildMilestoneBar(ev.subScore, ev.tier.barCls, ev.isLegendary)}
+
+                  ${metricTilesHtml}
+
+                  <div class="text-xs text-slate-700 leading-relaxed">
+                    <span>${escapeHtml(ev.benchmarkText)}</span>
+                    <button type="button" data-ov-rank-more="${activeKey}" aria-expanded="${isMoreOpen ? 'true' : 'false'}" class="inline-flex items-center ml-1 text-[11px] font-semibold text-brand-700 hover:underline cursor-pointer">${isMoreOpen ? '收合說明' : '了解更多'}</button>
+                    <p class="${isMoreOpen ? '' : 'hidden '}mt-2 rounded-xl bg-slate-50 border border-slate-200/80 px-3 py-2 text-[11px] text-slate-600 leading-relaxed">
+                      <span class="font-bold text-slate-800">${escapeHtml(ev.quartile.title)}：</span>${escapeHtml(ev.quartile.msg)}
+                    </p>
+                  </div>
+
+                  ${ev.nextGapText ? `
+                    <div class="rounded-xl bg-emerald-50/80 border border-emerald-200/90 px-3.5 py-2.5 flex items-start gap-2">
+                      <span class="text-sm leading-none mt-0.5 shrink-0">🎯</span>
+                      <div class="text-xs font-semibold text-emerald-900 leading-relaxed">${escapeHtml(ev.nextGapText)}</div>
+                    </div>
+                  ` : ''}
+                </div>
+                <div class="px-4 py-2.5 bg-slate-50/80 border-t border-slate-100 flex items-center justify-end gap-2">
+                  ${inlineProfileBar}
+                </div>
+              </div>
+            `;
+          } else {
+            const pm = ev && ev.extra ? ev.extra.powerMode : '';
+            const pillTxt = pm === 'ebike_only' ? '電輔獨立追蹤' : (pm === 'no_weight' ? '缺體重・暫不評級' : (pm === 'speed_ref' ? '無功率計・僅參考' : '累積評級中'));
+            const bodyNote = (ev && ev.extra && ev.extra.refNote)
+              ? ev.extra.refNote
+              : `持續累積有效${activeLabel}紀錄後，將自動啟動${activeLabel}十級百階評級。`;
+            const hr30Card = sumNum(scoped30, (s) => (parseFloat(s.timer_time_sec) || 0) / 3600);
+            const km30Card = sumNum(scoped30, (s) => parseFloat(s.distance_km) || 0);
+            rankColEl.innerHTML = `
+              <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+                <div class="px-4 py-3 border-b border-slate-100 bg-slate-50/80 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-sm font-bold text-slate-900">${cardTitle}</span>
+                    ${infoBtnForTable(activeKey, activeLabel)}
+                  </div>
+                  <span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200">${pillTxt}</span>
+                </div>
+                <div class="p-4 space-y-3.5">
+                  <div class="grid grid-cols-2 gap-2">
+                    <div class="rounded-xl bg-slate-50 border border-slate-200/80 px-3 py-2 text-center">
+                      <div class="text-[10px] text-slate-500">本月次數 / 時數</div>
+                      <div class="text-sm font-extrabold text-slate-900 tabular-nums mt-0.5">${scoped30.length} 次 · ${hr30Card.toFixed(1)}h</div>
+                    </div>
+                    <div class="rounded-xl bg-slate-50 border border-slate-200/80 px-3 py-2 text-center">
+                      <div class="text-[10px] text-slate-500">本月累積距離</div>
+                      <div class="text-sm font-extrabold text-slate-900 tabular-nums mt-0.5">${km30Card.toFixed(1)} km</div>
+                    </div>
+                  </div>
+                  <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(bodyNote)}</p>
+                </div>
+                <div class="px-4 py-2.5 bg-slate-50/80 border-t border-slate-100 flex items-center justify-end gap-2">
+                  ${inlineProfileBar}
+                </div>
+              </div>
+            `;
+          }
+        }
+      } else {
+        const target30 = (activeSportObj && activeSportObj.target30) || 6;
+        const hr30 = sumNum(scoped30, (s) => (parseFloat(s.timer_time_sec) || 0) / 3600);
+        const avgMin = scoped30.length > 0 ? Math.round((hr30 * 60) / scoped30.length) : 0;
+        const avgLd = avgNum(scoped30, (s) => computeSingleActivityLoadOv(s, hrP, rankState.gender, null, 'TRIMP').load);
+        const pctGoal = clampNum(Math.round((scoped30.length / target30) * 100), 0, 100);
+        const statusObj = freshness === 'stale'
+          ? { label: '久未執行', cls: 'bg-slate-100 text-slate-600 border-slate-200', bar: 'bg-slate-400', goal: `已 ${scopeDaysAgo} 天未進行${activeLabel}，建議先安排 1 次輕鬆暖身重新找回節奏。` }
+          : scoped30.length >= target30
+            ? { label: '規律達標', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200', bar: 'bg-emerald-500', goal: `本月已完成 ${scoped30.length} 次，達到建議規律門檻（${target30} 次/月），維持穩定節奏即可！` }
+            : scoped30.length >= Math.ceil(target30 * 0.5)
+              ? { label: '穩健累積', cls: 'bg-sky-50 text-sky-700 border-sky-200', bar: 'bg-sky-500', goal: `距離每月 ${target30} 次規律目標還差 ${target30 - scoped30.length} 次，維持每週 ${Math.max(1, Math.round(target30 / 4))} 次即可達標。` }
+              : { label: '起步累積', cls: 'bg-amber-50 text-amber-800 border-amber-200', bar: 'bg-amber-500', goal: `本月累積 ${scoped30.length} 次，建議先以每週 1–2 次、每次 30 分鐘建立穩定習慣。` };
+
+        rankColEl.innerHTML = `
+          <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+            <div class="px-4 py-3 border-b border-slate-100 bg-gradient-to-r from-slate-50 via-white to-slate-50 flex items-center justify-between gap-2">
+              <span class="text-sm font-bold text-slate-900">${escapeHtml(activeLabel)}活躍與量能</span>
+              <span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${statusObj.cls}">${statusObj.label}</span>
+            </div>
+            <div class="p-4 space-y-4">
+              <div class="flex items-end justify-between gap-3">
+                <div>
+                  <div class="text-2xl sm:text-[26px] font-extrabold text-slate-900 tracking-tight leading-none tabular-nums">${scoped30.length} 次 <span class="text-sm font-bold text-slate-400">/ ${hr30.toFixed(1)}h</span></div>
+                  <div class="text-xs font-medium text-slate-500 mt-1.5">建議規律目標：每月 ${target30} 次</div>
+                </div>
+                <div class="text-right tabular-nums">
+                  <span class="text-2xl font-extrabold text-brand-700">${pctGoal}%</span>
+                  <span class="block text-[10px] font-semibold text-slate-400">月達標率</span>
+                </div>
+              </div>
+
+              ${buildMilestoneBar(pctGoal, statusObj.bar, false, ['0%', '25%', '50%', '75%', '100% 達標'])}
+
+              <div class="grid grid-cols-3 gap-2">
+                <div class="rounded-xl bg-slate-50 border border-slate-200/80 px-2.5 py-2 text-center">
+                  <div class="text-[10px] text-slate-500">平均時間</div>
+                  <div class="text-xs font-extrabold text-slate-900 tabular-nums mt-0.5">${avgMin > 0 ? `${avgMin} 分` : '--'}</div>
+                </div>
+                <div class="rounded-xl bg-slate-50 border border-slate-200/80 px-2.5 py-2 text-center">
+                  <div class="text-[10px] text-slate-500">平均負荷</div>
+                  <div class="text-xs font-extrabold text-slate-900 tabular-nums mt-0.5">${avgLd ? `${Math.round(avgLd)}` : '--'}</div>
+                </div>
+                <div class="rounded-xl bg-slate-50 border border-slate-200/80 px-2.5 py-2 text-center">
+                  <div class="text-[10px] text-slate-500">距上次</div>
+                  <div class="text-xs font-extrabold text-slate-900 tabular-nums mt-0.5">${scopeDaysAgo < 900 ? `${scopeDaysAgo} 天` : '--'}</div>
+                </div>
+              </div>
+
+              <div class="rounded-xl bg-emerald-50/80 border border-emerald-200/90 px-3.5 py-2.5 flex items-start gap-2">
+                <span class="text-sm leading-none mt-0.5 shrink-0">🎯</span>
+                <div class="text-xs font-semibold text-emerald-900 leading-relaxed">${escapeHtml(statusObj.goal)}</div>
+              </div>
+            </div>
+            <div class="px-4 py-2.5 bg-slate-50/80 border-t border-slate-100 flex items-center justify-between gap-2 text-[10px] text-slate-400 tabular-nums">
+              <span>歷史累計 ${activeSportObj ? activeSportObj.totalCnt : scopedAll.length} 次</span>
+              <span>最後紀錄 ${activeSportObj && activeSportObj.latestDate ? activeSportObj.latestDate : '--'}</span>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    const scorecards = [];
+    if (activeKey === 'all') {
+      if (ctlTrend !== null) {
+        scorecards.push(ctlTrend >= 3
+          ? { title: '體能底子變厚了嗎？', tag: `成長 +${Math.round(ctlTrend)}`, tone: 'green', desc: `近 8 週慢性體能 (CTL) 穩步上升至 ${Math.round(ctlNow)}，訓練確實轉化為底蘊。` }
+          : ctlTrend <= -4
+            ? { title: '體能底子變厚了嗎？', tag: `回調 ${Math.round(ctlTrend)}`, tone: 'amber', desc: '近期總量較前段少，體能底子略為回落，重新規律出門後可快速拉回。' }
+            : { title: '體能底子變厚了嗎？', tag: '穩定維持', tone: 'sky', desc: `體能底子平穩維持在 ${Math.round(ctlNow)} 左右，狀態相當穩固。` });
+      } else {
+        scorecards.push({ title: '體能底子變厚了嗎？', tag: '累積中', tone: 'slate', desc: '持續累積兩週以上紀錄後，將自動追蹤全身慢性體能趨勢。' });
+      }
+
+      const hr30 = sumNum(scoped30, (s) => (parseFloat(s.timer_time_sec) || 0) / 3600);
+      const hrPrev = sumNum(scopedPrev30, (s) => (parseFloat(s.timer_time_sec) || 0) / 3600);
+      const cntDiff = scoped30.length - scopedPrev30.length;
+      if (scopedPrev30.length > 0) {
+        scorecards.push(cntDiff >= 2 || hr30 >= hrPrev * 1.1
+          ? { title: '訓練規律度有進步嗎？', tag: `多 ${cntDiff >= 0 ? '+' : ''}${cntDiff} 次`, tone: 'green', desc: `本月完成 ${scoped30.length} 次（${hr30.toFixed(1)}h），優於前期 ${scopedPrev30.length} 次（${hrPrev.toFixed(1)}h），節奏更紮實。` }
+          : cntDiff <= -3 || hr30 < hrPrev * 0.78
+            ? { title: '訓練規律度有進步嗎？', tag: `減少 ${cntDiff} 次`, tone: 'amber', desc: `本月 ${scoped30.length} 次（${hr30.toFixed(1)}h）少於前期 ${scopedPrev30.length} 次（${hrPrev.toFixed(1)}h），可留意是否因忙碌中斷。` }
+            : { title: '訓練規律度有進步嗎？', tag: `${scoped30.length} 次 · 穩定`, tone: 'sky', desc: `本月完成 ${scoped30.length} 次（${hr30.toFixed(1)}h），與前期 ${scopedPrev30.length} 次持平，運動習慣穩定。` });
+      } else {
+        scorecards.push({ title: '訓練規律度有進步嗎？', tag: `${scoped30.length} 次`, tone: scoped30.length >= 10 ? 'green' : 'sky', desc: `本月完成 ${scoped30.length} 次（${hr30.toFixed(1)}h），累積滿兩個月後將自動呈現前後期對比。` });
+      }
+
+      if (adSnap && adSnap.count > 0) {
+        scorecards.push(adSnap.passRatePct >= 70
+          ? { title: '有氧續航撐得住嗎？', tag: '心率漂移穩', tone: 'green', desc: `可分析紀錄中有 ${adSnap.passCnt}/${adSnap.count} 次心率漂移率 ≤ 5%，後半段耐力穩健。` }
+          : { title: '有氧續航撐得住嗎？', tag: '後段略上飄', tone: 'amber', desc: `目前 ${adSnap.passCnt}/${adSnap.count} 次心率漂移率達標，拉長輕鬆有氧有助強化後半段續航。` });
+      } else {
+        scorecards.push({ title: '有氧續航撐得住嗎？', tag: '待累積長課', tone: 'slate', desc: '完成 25 分鐘以上穩定有氧運動後，系統會自動檢核後半段心率漂移率。' });
+      }
+
+      const hrStatusOk = heroReds.length === 0 && heroTier !== 'rest';
+      scorecards.push(hrStatusOk
+        ? { title: '身體吸收效率好嗎？', tag: '吸收良好', tone: 'green', desc: '近期睡眠與生理指標未見連續紅燈，顯示目前總負荷在身體可消化範圍內。' }
+        : { title: '身體吸收效率好嗎？', tag: '消化偏慢', tone: 'amber', desc: '近期恢復指標出現疲勞訊號，建議把休息與睡眠放進課表，讓訓練真正轉化成進步。' });
+    } else if (activeKey === 'running') {
+      if (rdSnap && rdSnap.matchedPaceHrDelta !== null) {
+        const d = rdSnap.matchedPaceHrDelta;
+        scorecards.push(d <= -2
+          ? { title: '同配速更省力了嗎？', tag: '明顯變省力', tone: 'green', desc: `相同跑速下心跳比早期少跳 ${Math.abs(d).toFixed(1)} 下，跑步經濟性實質進步。` }
+          : d >= 2.5
+            ? { title: '同配速更省力了嗎？', tag: '近期略費力', tone: 'amber', desc: `同配速心跳比早期多跳 ${d.toFixed(1)} 下，可能受近期疲勞或氣溫影響。` }
+            : { title: '同配速更省力了嗎？', tag: '平穩維持', tone: 'sky', desc: '同配速下心跳表現與早期相當，跑步效率維持穩定。' });
+      } else {
+        scorecards.push({ title: '同配速更省力了嗎？', tag: '累積中', tone: 'slate', desc: '累積更多相近配速的平路跑步後，將自動對比早期與近期心率效率。' });
+      }
+
+      if (rzSnap && rzSnap.vdot30 !== null && rzSnap.vdot60 !== null) {
+        const dv = rzSnap.vdot30 - rzSnap.vdot60;
+        scorecards.push(dv >= 0.4
+          ? { title: '平路跑步實力有進步嗎？', tag: '穩步上升', tone: 'green', desc: '近一個月可持續平路表現優於前兩個月，訓練成效明顯。' }
+          : dv <= -0.6
+            ? { title: '平路跑步實力有進步嗎？', tag: '微幅回落', tone: 'amber', desc: '近期平路表現略低於前段，可能因休整或近期多跑輕鬆課表。' }
+            : { title: '平路跑步實力有進步嗎？', tag: '穩定保持', tone: 'sky', desc: '近一個月與前兩個月平路實力持平，底子相當穩。' });
+      } else {
+        scorecards.push({ title: '平路跑步實力有進步嗎？', tag: effectiveVdot ? '已建基準' : '累積中', tone: 'slate', desc: '持續累積平路跑步後會自動追蹤你的實力升降。' });
+      }
+
+      if (adSnap && adSnap.count > 0) {
+        scorecards.push(adSnap.passRatePct >= 70
+          ? { title: '後半段心率還穩得住嗎？', tag: '續航很穩', tone: 'green', desc: `${adSnap.passCnt}/${adSnap.count} 次心率漂移率 ≤ 5%，長跑後半段不輕易掉速。` }
+          : { title: '後半段心率還穩得住嗎？', tag: '後段偏累', tone: 'amber', desc: `目前 ${adSnap.passCnt}/${adSnap.count} 次達標，長距離後半段心率易上飄，建議加強慢速長跑。` });
+      } else {
+        scorecards.push({ title: '後半段心率還穩得住嗎？', tag: '累積中', tone: 'slate', desc: '完成 25 分鐘以上穩定跑步後將自動計算心率漂移率。' });
+      }
+
+      if (activeWeeklyList.length >= 2) {
+        const newest = activeWeeklyList[0].tolerance_km;
+        const oldest = activeWeeklyList[activeWeeklyList.length - 1].tolerance_km;
+        const growthPct = oldest > 0 ? ((newest - oldest) / oldest) * 100 : 0;
+        scorecards.push(growthPct >= 8
+          ? { title: '雙腿跑量耐受度有成長嗎？', tag: `提升 +${Math.round(growthPct)}%`, tone: 'green', desc: `雙腿每週可安心承受的跑量已成長至約 ${newest.toFixed(0)} 公里。` }
+          : growthPct <= -8
+            ? { title: '雙腿跑量耐受度有成長嗎？', tag: `略降 ${Math.round(growthPct)}%`, tone: 'amber', desc: `近期跑量減少，耐受上限略降至約 ${newest.toFixed(0)} 公里，重啟宜漸進加量。` }
+            : { title: '雙腿跑量耐受度有成長嗎？', tag: '維持穩定', tone: 'sky', desc: `雙腿每週可安心承受的跑量穩定在 ${newest.toFixed(0)} 公里左右。` });
+      } else {
+        scorecards.push({ title: '雙腿跑量耐受度有成長嗎？', tag: '待累積週數', tone: 'slate', desc: '累積多週跑步紀錄後將自動追蹤下肢跑量承受上限。' });
+      }
+    } else if (activeKey === 'cycling') {
+      const hr30 = sumNum(scoped30, (s) => (parseFloat(s.timer_time_sec) || 0) / 3600);
+      const hrPrev = sumNum(scopedPrev30, (s) => (parseFloat(s.timer_time_sec) || 0) / 3600);
+      const km30 = sumNum(scoped30, (s) => parseFloat(s.distance_km) || 0);
+      const avgPwr30 = avgNum(scoped30, (s) => parseFloat(s.avg_power_w));
+      const avgPwrPrev = avgNum(scopedPrev30, (s) => parseFloat(s.avg_power_w));
+      const avgSpd30 = avgNum(scoped30, (s) => parseFloat(s.avg_speed_kmh));
+      const avgSpdPrev = avgNum(scopedPrev30, (s) => parseFloat(s.avg_speed_kmh));
+      const avgCad30 = avgNum(scoped30, (s) => parseFloat(s.avg_cadence));
+      const avgCadPrev = avgNum(scopedPrev30, (s) => parseFloat(s.avg_cadence));
+      const avgHr30 = avgNum(scoped30, (s) => parseFloat(s.avg_hr_bpm));
+      const avgHrPrev = avgNum(scopedPrev30, (s) => parseFloat(s.avg_hr_bpm));
+
+      if (avgPwr30 !== null) {
+        const pDiff = avgPwrPrev !== null ? Math.round(avgPwr30 - avgPwrPrev) : null;
+        scorecards.push(pDiff !== null && pDiff >= 5
+          ? { title: '踩踏輸出變強了嗎？', tag: `提升 +${pDiff}W`, tone: 'green', desc: `本月均功 ${Math.round(avgPwr30)}W 較前期 ${Math.round(avgPwrPrev)}W 進步，下肢推力實質增強。` }
+          : pDiff !== null && pDiff <= -8
+            ? { title: '踩踏輸出變強了嗎？', tag: `回落 ${pDiff}W`, tone: 'amber', desc: `本月均功 ${Math.round(avgPwr30)}W 低於前期 ${Math.round(avgPwrPrev)}W，可能多為輕鬆恢復騎或近期較累。` }
+            : { title: '踩踏輸出變強了嗎？', tag: `均功 ${Math.round(avgPwr30)}W`, tone: 'sky', desc: '踩踏功率輸出與前期相當，維持穩定輸出水準。' });
+      } else if (avgSpd30 !== null) {
+        const sDiff = avgSpdPrev !== null ? (avgSpd30 - avgSpdPrev) : null;
+        scorecards.push(sDiff !== null && sDiff >= 0.8
+          ? { title: '巡航速度變快了嗎？', tag: `快 +${sDiff.toFixed(1)} km/h`, tone: 'green', desc: `本月均速 ${avgSpd30.toFixed(1)} km/h 優於前期 ${avgSpdPrev.toFixed(1)} km/h，巡航效率提升。` }
+          : sDiff !== null && sDiff <= -1.0
+            ? { title: '巡航速度變快了嗎？', tag: `慢 ${sDiff.toFixed(1)} km/h`, tone: 'amber', desc: `本月均速 ${avgSpd30.toFixed(1)} km/h 較前期慢，可能路線爬升較多或刻意放慢打底。` }
+            : { title: '巡航速度變快了嗎？', tag: `${avgSpd30.toFixed(1)} km/h · 穩定`, tone: 'sky', desc: '平均巡航速度與前期持平，騎乘節奏穩健。' });
+      } else {
+        scorecards.push({ title: '踩踏輸出變強了嗎？', tag: '累積中', tone: 'slate', desc: '累積含功率或速度的騎乘紀錄後，將自動對比前後期輸出變化。' });
+      }
+
+      if (hrPrev > 0) {
+        const hrPct = Math.round(((hr30 - hrPrev) / hrPrev) * 100);
+        scorecards.push(hrPct >= 10
+          ? { title: '騎乘量能有成長嗎？', tag: `增加 +${hrPct}%`, tone: 'green', desc: `本月累積 ${hr30.toFixed(1)}h（${km30.toFixed(0)} km），較前期 ${hrPrev.toFixed(1)}h 明顯成長。` }
+          : hrPct <= -20
+            ? { title: '騎乘量能有成長嗎？', tag: `減少 ${hrPct}%`, tone: 'amber', desc: `本月累積 ${hr30.toFixed(1)}h 少於前期 ${hrPrev.toFixed(1)}h，若想拉升單車體能可逐步補回週時數。` }
+            : { title: '騎乘量能有成長嗎？', tag: `${hr30.toFixed(1)}h · 持平`, tone: 'sky', desc: `本月累積 ${hr30.toFixed(1)}h（${km30.toFixed(0)} km），與前期 ${hrPrev.toFixed(1)}h 維持穩定。` });
+      } else {
+        scorecards.push({ title: '騎乘量能有成長嗎？', tag: `${scoped30.length} 次 · ${hr30.toFixed(1)}h`, tone: scoped30.length >= 4 ? 'green' : 'sky', desc: `本月累積 ${km30.toFixed(0)} 公里，持續滿兩個月後將自動比對量能增減。` });
+      }
+
+      if (avgCad30 !== null) {
+        const cDiff = avgCadPrev !== null ? Math.round(avgCad30 - avgCadPrev) : null;
+        scorecards.push(avgCad30 >= 75
+          ? { title: '踩踏踏頻夠護膝嗎？', tag: `${Math.round(avgCad30)} rpm · 省力`, tone: 'green', desc: `平均踏頻落在護膝省力區間${cDiff !== null ? `（較前期 ${cDiff >= 0 ? '+' : ''}${cDiff} rpm）` : ''}，膝蓋前側壓力低。` }
+          : { title: '踩踏踏頻夠護膝嗎？', tag: `${Math.round(avgCad30)} rpm · 偏重齒`, tone: 'amber', desc: `平均踏頻偏低${cDiff !== null ? `（較前期 ${cDiff >= 0 ? '+' : ''}${cDiff} rpm）` : ''}，爬坡或逆風建議退輕齒比拉高轉速。` });
+      } else {
+        scorecards.push({ title: '踩踏踏頻夠護膝嗎？', tag: '未含踏頻器', tone: 'slate', desc: '配戴踏頻感測器後可自動追蹤是否重齒硬踩及踏頻進步幅度。' });
+      }
+
+      if (avgPwr30 !== null && avgHr30 !== null && avgPwrPrev !== null && avgHrPrev !== null) {
+        const ef30 = avgPwr30 / avgHr30;
+        const efPrev = avgPwrPrev / avgHrPrev;
+        const efPct = ((ef30 - efPrev) / efPrev) * 100;
+        scorecards.push(efPct >= 3
+          ? { title: '同心率踩得更省力了嗎？', tag: `效率 +${efPct.toFixed(1)}%`, tone: 'green', desc: `功率／心率比值較前期提升，代表同樣心跳下你能輸出更大瓦數。` }
+          : efPct <= -4
+            ? { title: '同心率踩得更省力了嗎？', tag: `效率 ${efPct.toFixed(1)}%`, tone: 'amber', desc: '同輸出下心跳較前期略高，留意是否累積疲勞或環境氣溫偏熱。' }
+            : { title: '同心率踩得更省力了嗎？', tag: '效率穩定', tone: 'sky', desc: '功率與心率比值與前期相當，單車有氧效率維持穩固。' });
+      } else if (avgHr30 !== null && avgHrPrev !== null) {
+        const hrDiff = avgHr30 - avgHrPrev;
+        scorecards.push(hrDiff <= -3
+          ? { title: '騎乘心肺負擔變輕鬆了嗎？', tag: `低 ${Math.abs(hrDiff).toFixed(0)} bpm`, tone: 'green', desc: `本月平均心率 ${Math.round(avgHr30)} bpm 較前期更從容，心肺適應良好。` }
+          : hrDiff >= 5
+            ? { title: '騎乘心肺負擔變輕鬆了嗎？', tag: `高 +${hrDiff.toFixed(0)} bpm`, tone: 'amber', desc: `本月平均心率 ${Math.round(avgHr30)} bpm 偏高，近期強度較硬，記得穿插輕鬆騎。` }
+            : { title: '騎乘心肺負擔變輕鬆了嗎？', tag: '平穩維持', tone: 'sky', desc: `本月平均心率約 ${Math.round(avgHr30)} bpm，與前期相近。` });
+      } else {
+        scorecards.push({ title: '騎乘心肺負擔變輕鬆了嗎？', tag: '累積中', tone: 'slate', desc: '持續累積含心率的騎乘紀錄後，將自動對比前後期有氧效率變化。' });
+      }
+    } else if (activeKey === 'hiking') {
+      const asc30 = sumNum(scoped30, (s) => parseFloat(s.total_ascent_m) || 0);
+      const ascPrev = sumNum(scopedPrev30, (s) => parseFloat(s.total_ascent_m) || 0);
+      const desc30 = sumNum(scoped30, (s) => parseFloat(s.total_descent_m) || 0);
+      const descPrev = sumNum(scopedPrev30, (s) => parseFloat(s.total_descent_m) || 0);
+      const maxAsc30 = scoped30.reduce((m, s) => Math.max(m, parseFloat(s.total_ascent_m) || 0), 0);
+      const maxAscPrev = scopedPrev30.reduce((m, s) => Math.max(m, parseFloat(s.total_ascent_m) || 0), 0);
+      const estVamOf = (arr) => avgNum(arr, (s) => {
+        const a = parseFloat(s.total_ascent_m) || 0;
+        const d = parseFloat(s.total_descent_m) || 0;
+        const sec = parseFloat(s.timer_time_sec) || 0;
+        if (a < 50 || sec < 600) return null;
+        const upF = d > 10 ? clampNum(a / (a + d * 0.72), 0.35, 0.82) : 0.78;
+        return a / ((sec / 3600) * upF);
+      });
+      const vam30 = estVamOf(scoped30);
+      const vamPrev = estVamOf(scopedPrev30);
+
+      if (ascPrev > 0) {
+        const aPct = Math.round(((asc30 - ascPrev) / ascPrev) * 100);
+        scorecards.push(aPct >= 10
+          ? { title: '爬升總量有進步嗎？', tag: `增加 +${aPct}%`, tone: 'green', desc: `本月累積爬升 +${Math.round(asc30)}m，較前期 +${Math.round(ascPrev)}m 明顯提升。` }
+          : aPct <= -20
+            ? { title: '爬升總量有進步嗎？', tag: `減少 ${aPct}%`, tone: 'amber', desc: `本月累積爬升 +${Math.round(asc30)}m 較前期少，若備戰高山可逐步拉回週爬升量。` }
+            : { title: '爬升總量有進步嗎？', tag: `+${Math.round(asc30)}m · 穩定`, tone: 'sky', desc: `本月累積爬升 +${Math.round(asc30)}m，與前期 +${Math.round(ascPrev)}m 保持平穩。` });
+      } else {
+        scorecards.push({ title: '爬升總量有進步嗎？', tag: `+${Math.round(asc30)}m`, tone: asc30 >= 800 ? 'green' : 'sky', desc: `本月完成 ${scoped30.length} 次、累積爬升 +${Math.round(asc30)}m。` });
+      }
+
+      if (vam30 !== null && vamPrev !== null) {
+        const vDiff = Math.round(vam30 - vamPrev);
+        scorecards.push(vDiff >= 25
+          ? { title: '持續上坡更有效率嗎？', tag: `快 +${vDiff} m/h`, tone: 'green', desc: `本月估算上坡速率約 ${Math.round(vam30)} m/h，優於前期 ${Math.round(vamPrev)} m/h，爬坡肌耐力提升。` }
+          : vDiff <= -30
+            ? { title: '持續上坡更有效率嗎？', tag: `慢 ${vDiff} m/h`, tone: 'amber', desc: `本月上坡速率約 ${Math.round(vam30)} m/h 較前期慢，可能路線較陡、重裝或坡段疲勞。` }
+            : { title: '持續上坡更有效率嗎？', tag: `${Math.round(vam30)} m/h · 穩定`, tone: 'sky', desc: `上坡速率維持在 ${Math.round(vam30)} m/h 左右，爬坡節奏穩健。` });
+      } else if (elSnap && elSnap.bestClimbVam) {
+        scorecards.push({ title: '持續上坡更有效率嗎？', tag: `VAM ${Math.round(elSnap.bestClimbVam)} m/h`, tone: 'green', desc: '已建立個人上坡速率基準，累積前後兩期紀錄後將自動比對爬升進步幅度。' });
+      } else {
+        scorecards.push({ title: '持續上坡更有效率嗎？', tag: '累積中', tone: 'slate', desc: '累積含連續爬升的山徑紀錄後將自動追蹤上坡效率變化。' });
+      }
+
+      if (maxAsc30 > 0 && maxAscPrev > 0) {
+        const mDiff = Math.round(maxAsc30 - maxAscPrev);
+        scorecards.push(mDiff >= 80
+          ? { title: '單趟爬升耐受有突破嗎？', tag: `突破 +${mDiff}m`, tone: 'green', desc: `本月單趟最高 +${Math.round(maxAsc30)}m 超過前期 +${Math.round(maxAscPrev)}m，長程爬升耐力正在推進。` }
+          : mDiff <= -120
+            ? { title: '單趟爬升耐受有突破嗎？', tag: `略降 ${mDiff}m`, tone: 'amber', desc: `本月單趟最高 +${Math.round(maxAsc30)}m 較前期輕鬆，挑戰大落差前宜先做漸進拉升。` }
+            : { title: '單趟爬升耐受有突破嗎？', tag: `最高 +${Math.round(maxAsc30)}m`, tone: 'sky', desc: `單趟最大爬升規模與前期相當，維持穩定承載能力。` });
+      } else {
+        scorecards.push({ title: '單趟爬升耐受有突破嗎？', tag: maxAsc30 > 0 ? `最高 +${Math.round(maxAsc30)}m` : '累積中', tone: 'sky', desc: '持續累積長程山徑後，將自動對比單日最大爬升量級成長。' });
+      }
+
+      scorecards.push(desc30 >= 1000
+        ? { title: '下坡股四頭肌負荷吃得消嗎？', tag: `下降 ${Math.round(desc30)}m · 偏高`, tone: 'amber', desc: `本月累計下坡 ${Math.round(desc30)}m${descPrev > 0 ? `（前期 ${Math.round(descPrev)}m）` : ''}，大落差後記得留 48 小時緩衝避免鐵腿。` }
+        : { title: '下坡股四頭肌負荷吃得消嗎？', tag: `下降 ${Math.round(desc30)}m · 適中`, tone: 'green', desc: '近期下坡離心煞車負荷溫和，膝蓋與股四頭肌承受度良好。' });
+    } else {
+      const hr30 = sumNum(scoped30, (s) => (parseFloat(s.timer_time_sec) || 0) / 3600);
+      const hrPrev = sumNum(scopedPrev30, (s) => (parseFloat(s.timer_time_sec) || 0) / 3600);
+      const avgLd30 = avgNum(scoped30, (s) => computeSingleActivityLoadOv(s, hrP, rankState.gender, null, 'TRIMP').load);
+      const avgLdPrev = avgNum(scopedPrev30, (s) => computeSingleActivityLoadOv(s, hrP, rankState.gender, null, 'TRIMP').load);
+      const cntDiff = scoped30.length - scopedPrev30.length;
+
+      if (scopedPrev30.length > 0) {
+        scorecards.push(cntDiff >= 1
+          ? { title: `${activeLabel}頻率有變穩定嗎？`, tag: `增加 +${cntDiff} 次`, tone: 'green', desc: `本月完成 ${scoped30.length} 次，多於前期 ${scopedPrev30.length} 次，規律度明顯進步。` }
+          : cntDiff <= -2
+            ? { title: `${activeLabel}頻率有變穩定嗎？`, tag: `減少 ${cntDiff} 次`, tone: 'amber', desc: `本月 ${scoped30.length} 次少於前期 ${scopedPrev30.length} 次，建議排進固定行事曆避免中斷。` }
+            : { title: `${activeLabel}頻率有變穩定嗎？`, tag: `${scoped30.length} 次 · 穩定`, tone: 'sky', desc: `本月 ${scoped30.length} 次與前期 ${scopedPrev30.length} 次持平，維持良好頻率。` });
+      } else {
+        scorecards.push({ title: `${activeLabel}頻率有變穩定嗎？`, tag: `${scoped30.length} 次`, tone: scoped30.length >= 4 ? 'green' : 'sky', desc: `本月完成 ${scoped30.length} 次，累積滿兩個月後將自動呈現前後期頻率對比。` });
+      }
+
+      if (hrPrev > 0) {
+        const hDiff = hr30 - hrPrev;
+        scorecards.push(hDiff >= 0.5
+          ? { title: '總訓練時數有成長嗎？', tag: `+${hDiff.toFixed(1)}h`, tone: 'green', desc: `本月累積 ${hr30.toFixed(1)} 小時，較前期 ${hrPrev.toFixed(1)} 小時成長，總量穩步推進。` }
+          : hDiff <= -0.8
+            ? { title: '總訓練時數有成長嗎？', tag: `${hDiff.toFixed(1)}h`, tone: 'amber', desc: `本月累積 ${hr30.toFixed(1)} 小時少於前期 ${hrPrev.toFixed(1)} 小時，總時數略有回落。` }
+            : { title: '總訓練時數有成長嗎？', tag: `${hr30.toFixed(1)}h · 持平`, tone: 'sky', desc: `本月累積 ${hr30.toFixed(1)} 小時，與前期 ${hrPrev.toFixed(1)} 小時相近。` });
+      } else {
+        scorecards.push({ title: '總訓練時數有成長嗎？', tag: `${hr30.toFixed(1)}h`, tone: 'sky', desc: `本月累積 ${hr30.toFixed(1)} 小時，持續記錄後將自動追蹤時數增減。` });
+      }
+
+      if (avgLd30 !== null && avgLdPrev !== null) {
+        const lDiff = Math.round(avgLd30 - avgLdPrev);
+        scorecards.push(lDiff >= 6
+          ? { title: '單次刺激強度有提升嗎？', tag: `提高 +${lDiff}`, tone: 'green', desc: `平均負荷 ${Math.round(avgLd30)} 較前期 ${Math.round(avgLdPrev)} 更高，代表單次訓練紮實度上升。` }
+          : lDiff <= -8
+            ? { title: '單次刺激強度有提升嗎？', tag: `較輕 ${lDiff}`, tone: 'amber', desc: `平均負荷 ${Math.round(avgLd30)} 較前期輕鬆，若非恢復期可適度增加組數或時長。` }
+            : { title: '單次刺激強度有提升嗎？', tag: `平均 ${Math.round(avgLd30)} · 穩定`, tone: 'sky', desc: '單次生理負荷與前期相近，強度控制平穩。' });
+      } else {
+        scorecards.push({ title: '單次刺激強度有提升嗎？', tag: avgLd30 ? `平均 ${Math.round(avgLd30)}` : '計時型', tone: 'sky', desc: avgLd30 ? '已依心率與時間納入全身負荷模型，持續累積後可比對強度進退。' : '無心率紀錄時以訓練時長估算負荷。' });
+      }
+
+      const recOk = heroReds.length === 0 && heroTier !== 'rest';
+      scorecards.push(recOk
+        ? { title: '肌群與恢復節奏跟得上嗎？', tag: '銜接良好', tone: 'green', desc: activeKey === 'strength' ? '近期恢復無紅燈，肌力訓練正穩定轉化為肌腱剛性與保護力。' : '近期恢復指標穩定，與其他運動穿插銜接順暢。' }
+        : { title: '肌群與恢復節奏跟得上嗎？', tag: '宜多留修復', tone: 'amber', desc: '近期全身恢復訊號偏緊，建議把高強度課次錯開並優先補眠。' });
+    }
+
+    const scToneCls = (t) => t === 'green' ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+      : t === 'amber' ? 'bg-amber-50 text-amber-800 border-amber-200'
+        : t === 'sky' ? 'bg-sky-50 text-sky-700 border-sky-200'
+          : 'bg-slate-100 text-slate-600 border-slate-200';
+    if (ovUi.adaptScorecardGrid) {
+      ovUi.adaptScorecardGrid.innerHTML = scorecards.map((c) => `
+        <div class="rounded-xl border border-slate-200 bg-slate-50/60 px-3.5 py-3 space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs sm:text-[13px] font-bold text-slate-900">${escapeHtml(c.title)}</span>
+            <span class="inline-flex px-2.5 py-0.5 rounded-full text-[10px] font-bold border shrink-0 ${scToneCls(c.tone)}">${escapeHtml(c.tag)}</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(c.desc)}</p>
+        </div>
+      `).join('');
+    }
+
+    if (ovUi.aeroEfficiencyDbBox) {
+      ovUi.aeroEfficiencyDbBox.classList.toggle('hidden', !(activeKey === 'running' && hasRunAeroEfficiencyDb));
+    }
+
+    const actions = [];
+    if (freshness === 'stale') {
+      actions.push({
+        prio: '重啟建議',
+        tone: 'slate',
+        title: `已 ${scopeDaysAgo} 天未進行${activeLabel}，重啟先從輕鬆暖身起步`,
+        desc: `由於近期樣本較舊，原本的強度判定參考價值已降低；下次重啟${activeLabel}建議先縮短至平時 60%–70% 時間、以輕鬆有氧為主，讓肌腱與動作模式順利銜接。`,
+      });
+      actions.push({
+        prio: '觀察重點',
+        tone: 'brand',
+        title: `重啟後累積 2–3 次，系統將自動恢復即時趨勢追蹤`,
+        desc: `完成 2 到 3 次${activeLabel}後，本區會自動切換回活躍高參考模式並更新專屬改善方向。`,
+      });
+    } else {
+      if (recSnap && recSnap.hasData && recSnap.level === 'poor') {
+        actions.push({
+          prio: '最優先',
+          tone: 'rose',
+          title: '先把睡眠與生理電量補回來，再安排強度課',
+          desc: `目前偵測到「${(plainRec && plainRec.issues && plainRec.issues.slice(0, 2).join('、')) || '夜間恢復偏低'}」，接下來 1–2 天提早入睡並以輕鬆活動緩衝最划算。`,
+        });
+      } else if (tlSnap && Number.isFinite(tlSnap.acwr) && tlSnap.acwr > 1.30 && !lowBaseAcwr) {
+        actions.push({
+          prio: '最優先',
+          tone: 'amber',
+          title: '近期加量偏快，本週先穩住現有訓練量',
+          desc: '短期負荷爬升比過去一個月快，肌腱適應比心肺慢，接下來 3–5 天維持原本習慣量即可。',
+        });
+      }
+
+      if (activeKey === 'all') {
+        if (muscleRadar && muscleRadar.hasData && Array.isArray(muscleRadar.muscles)) {
+          const lowMuscles = muscleRadar.muscles.filter((m) => m.pct7 < 15 && m.pct3 < 15);
+          const fadingMuscles = muscleRadar.muscles.filter((m) => m.trendLabel.includes('消退'));
+          if (lowMuscles.length > 0) {
+            const names = lowMuscles.slice(0, 2).map((m) => m.label).join('、');
+            actions.push({
+              prio: '肌群均衡',
+              tone: 'brand',
+              title: `近期「${names}」刺激偏少，可穿插補強`,
+              desc: `對照上方 6 軸肌群雷達，近 7 天${names}參與度較低；在休跑日或恢復日加入 15–20 分鐘核心／上肢肌力或游泳，能讓全身更均衡。`,
+            });
+          } else if (fadingMuscles.length > 0) {
+            const names = fadingMuscles.slice(0, 2).map((m) => m.label).join('、');
+            actions.push({
+              prio: '維持提醒',
+              tone: 'sky',
+              title: `「${names}」近 3 天刺激正在消退`,
+              desc: `這幾天較少用到${names}，若屬你的目標專項肌群，接下來 2–3 天可安排一次輕鬆課維持神經連結。`,
+            });
+          }
+        }
+        if (crossRecAll && crossRecAll.interleaving && crossRecAll.interleaving.highImpactBackToBackCnt >= 2) {
+          actions.push({
+            prio: '護膝建議',
+            tone: 'amber',
+            title: '高衝擊運動連續疊加，中間穿插低衝擊緩衝',
+            desc: `近兩週出現 ${crossRecAll.interleaving.highImpactBackToBackCnt} 次高衝擊背靠背進行，中間穿插一天單車、步行或游泳可大幅降低關節緊繃。`,
+          });
+        }
+      } else if (activeKey === 'running') {
+        if (latestTolUtil !== null && latestTolUtil > 100) {
+          actions.push({ prio: '最優先', tone: 'rose', title: '下肢跑步衝擊超載，本週先以低衝擊運動替代', desc: `本週落地負荷已達耐受上限 ${Math.round(latestTolUtil)}%，先改騎單車或快走維持心肺最保護膝蓋。` });
+        }
+        if (mixLow !== null && mixLow < 68) {
+          actions.push({ prio: '本週重點', tone: 'amber', title: '輕鬆跑刻意放慢，守住可輕鬆對話的呼吸節奏', desc: '輕鬆跑配速偏快會累積多餘疲勞，建議比平常放慢 15–20 秒/km，把體力留給真正的品質課。' });
+        }
+        if (adSnap && adSnap.avgCleanPct > 5.0) {
+          actions.push({ prio: '續航強化', tone: 'brand', title: '拉長慢速有氧時間，壓低後半段心率漂移率', desc: '每週安排 1 次 45–60 分鐘全程放慢的輕鬆長跑，能顯著改善後半段心率上飄與掉速。' });
+        }
+        if (rdSnap && rdSnap.weakestName) {
+          actions.push({ prio: '跑姿微調', tone: 'sky', title: `優先微調「${rdSnap.weakestName}」，讓每一步更輕快省力`, desc: '可在輕鬆跑後加入 4 趟 80 公尺輕快漸速跑，自然提升步頻彈性與落地效率。' });
+        }
+      } else if (activeKey === 'cycling') {
+        const avgCad30 = avgNum(scoped30, (s) => parseFloat(s.avg_cadence));
+        if (avgCad30 !== null && avgCad30 < 75) {
+          actions.push({ prio: '護膝重點', tone: 'amber', title: '爬坡與巡航適度退輕齒比，將踏頻拉至 75–88 rpm', desc: `近期平均踏頻約 ${Math.round(avgCad30)} rpm 偏重齒，拉高轉速能明顯降低膝蓋前側壓力並延長續航。` });
+        }
+        if (mixLow !== null && mixLow < 68) {
+          actions.push({ prio: '有氧打底', tone: 'brand', title: '增加穩定 Z2 長距離巡航，厚實單車有氧底子', desc: '近期中高強度騎乘比例偏高，穿插 60–90 分鐘平緩輕鬆騎能讓心肺與脂肪代謝效率更好。' });
+        } else {
+          actions.push({ prio: '實力推進', tone: 'brand', title: '每週安排 1 趟節奏間歇，穩定推升持續輸出功率', desc: '在輕鬆有氧底子之上，每週加入 2–3 趟 10 分鐘微喘甜區巡航，能有效推進單車階級。' });
+        }
+      } else if (activeKey === 'hiking') {
+        actions.push({ prio: '山徑策略', tone: 'brand', title: '上坡控心率不爆衝、下坡縮短步幅保護股四頭肌', desc: '陡上坡守住微喘可對話節奏，陡下坡搭配登山杖與小步輕落，能有效減少隔日大腿鐵腿。' });
+        actions.push({ prio: '爬坡強化', tone: 'sky', title: '平日搭配階梯或緩坡快走，強化持續上坡效率 (VAM)', desc: '每週補 1 次 30–40 分鐘坡度快走或臀腿肌力，能明顯拉升長程上坡續航與體能階級。' });
+      } else if (activeKey === 'strength') {
+        actions.push({ prio: '肌力節奏', tone: 'brand', title: '上下肢分流輪替，重要肌群保留 48 小時超補償修復', desc: '搭配耐力運動日可將重訓排在輕鬆有氧日或獨立日，避免高強度長跑後立刻大重量深蹲。' });
+        actions.push({ prio: '漸進超負荷', tone: 'sky', title: '維持每週 2 次規律頻率，逐月微調組數或負重', desc: '穩定的頻率比偶爾一次練到力竭更能提升肌腱剛性與全身保護力。' });
+      } else if (activeKey === 'walking') {
+        actions.push({ prio: '動態恢復', tone: 'brand', title: '善用快走作為高強度日隔天的低衝擊排酸工具', desc: '30–45 分鐘微喘快走能促進下肢血液循環、加速乳酸與疲勞代謝，同時零關節負擔。' });
+      }
+
+      if (actions.length === 0) {
+        actions.push({
+          prio: '持續保持',
+          tone: 'green',
+          title: `${activeLabel}訓練節奏非常穩健，可按既定步調推進`,
+          desc: '近期強度、恢復與運動量之間沒有明顯紅燈，維持規律頻率並視狀態適度安排品質課即可。',
+        });
+      }
+    }
+
+    const actBadgeCls = (t) => t === 'rose' ? 'bg-rose-100 text-rose-800 border-rose-300'
+      : t === 'amber' ? 'bg-amber-100 text-amber-900 border-amber-300'
+        : t === 'green' ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+          : t === 'brand' ? 'bg-brand-50 text-brand-700 border-brand-200'
+            : 'bg-slate-100 text-slate-600 border-slate-200';
+    if (ovUi.actionCardsList) {
+      ovUi.actionCardsList.innerHTML = actions.slice(0, 3).map((a, idx) => `
+        <div class="rounded-xl border border-slate-200 bg-white p-3.5 space-y-1">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="inline-flex px-2 py-0.5 rounded-md text-[10px] font-bold border ${actBadgeCls(a.tone)}">${idx + 1}. ${escapeHtml(a.prio)}</span>
+            <h4 class="text-xs sm:text-sm font-bold text-slate-900">${escapeHtml(a.title)}</h4>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(a.desc)}</p>
+        </div>
+      `).join('');
+    }
+
+    let adpBadge = `${activeLabel} · 穩健維持`, adpBadgeCls = 'bg-sky-50 text-sky-700 border-sky-200';
+    if (freshness === 'stale') {
+      adpBadge = `${activeLabel} · 歷史回顧`;
+      adpBadgeCls = 'bg-slate-100 text-slate-600 border-slate-200';
+    } else if (freshness === 'low_sample') {
+      adpBadge = `${activeLabel} · 樣本偏少 (${scopeCnt30}次)`;
+      adpBadgeCls = 'bg-amber-50 text-amber-800 border-amber-200';
+    } else if (scorecards.filter((c) => c.tone === 'green').length >= 2 || (ctlTrend !== null && ctlTrend >= 4)) {
+      adpBadge = `${activeLabel} · 良性成長中`;
+      adpBadgeCls = 'bg-emerald-50 text-emerald-700 border-emerald-200';
+    }
+    if (ovUi.adaptBadge) {
+      ovUi.adaptBadge.textContent = adpBadge;
+      ovUi.adaptBadge.className = `inline-flex px-2.5 py-1 rounded-full text-xs font-bold border self-start sm:self-center ${adpBadgeCls}`;
+    }
+
+    const mindfulEl = document.getElementById('ovMindfulSummaryNote');
+    if (mindfulEl) {
+      if (activeKey === 'all' && mindful30Cnt > 0) {
+        mindfulEl.textContent = `🧘 近 30 天另含 ${mindful30Cnt} 次靜心／呼吸恢復練習（約 ${mindful30Min} 分鐘），有助副交感神經放鬆修復。`;
+        mindfulEl.classList.remove('hidden');
+      } else {
+        mindfulEl.classList.add('hidden');
+      }
+    }
+
+    return { adpBadge, adpTitle: activeLabel, adpText: '', scorecards, actions };
+  }
+
   function bindOverviewEvents() {
     if (ovUi.tabBtn) ovUi.tabBtn.addEventListener('click', () => goToTab('dashboard'));
+    const adaptTabs = document.getElementById('ovAdaptSportTabs');
+    if (adaptTabs) {
+      adaptTabs.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-ov-adapt-sport]');
+        if (!btn) return;
+        renderUnifiedAdaptAndImprove(btn.getAttribute('data-ov-adapt-sport'));
+      });
+    }
+    const rankCol = document.getElementById('ovAdaptRankCol');
+    if (rankCol) {
+      rankCol.addEventListener('click', (e) => {
+        const tblBtn = e.target.closest('button[data-ov-open-rank-table]');
+        if (tblBtn) {
+          e.stopPropagation();
+          openRankTableModal(tblBtn.getAttribute('data-ov-open-rank-table'));
+          return;
+        }
+        const moreBtn = e.target.closest('button[data-ov-rank-more]');
+        if (moreBtn) {
+          const mk = moreBtn.getAttribute('data-ov-rank-more');
+          if (mk === 'overall') rankState.overallMoreOpen = !rankState.overallMoreOpen;
+          else rankState.sportMoreOpen[mk] = !rankState.sportMoreOpen[mk];
+          renderUnifiedAdaptAndImprove(rankState.adaptSportKey || 'all');
+          return;
+        }
+        const spBtn = e.target.closest('button[data-ov-adapt-sport]');
+        if (spBtn) {
+          renderUnifiedAdaptAndImprove(spBtn.getAttribute('data-ov-adapt-sport'));
+        }
+      });
+      rankCol.addEventListener('change', (e) => {
+        if (e.target.matches('[data-ov-inline-gender]')) {
+          rankState.gender = e.target.value === 'female' ? 'female' : 'male';
+          saveRankProfile();
+          refreshOverviewDashboard();
+        } else if (e.target.matches('[data-ov-inline-age]')) {
+          const v = Number(e.target.value);
+          if (Number.isFinite(v) && v >= 15 && v <= 85) {
+            rankState.age = Math.round(v);
+            saveRankProfile();
+            refreshOverviewDashboard();
+          }
+        }
+      });
+    }
+    const rankModal = document.getElementById('ovRankTableModal');
+    if (rankModal) {
+      rankModal.addEventListener('click', (e) => {
+        if (e.target === rankModal || e.target.closest('#ovBtnCloseRankTable') || e.target.closest('#ovBtnCloseRankTableFoot')) {
+          closeRankTableModal();
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !rankModal.classList.contains('hidden')) {
+          closeRankTableModal();
+        }
+      });
+    }
     const vTabs = document.getElementById('ovVitalityRangeTabs');
     if (vTabs) {
       vTabs.addEventListener('click', (e) => {
@@ -36225,6 +36851,94 @@ getSummarySnapshot: () => {
         renderVitalitySectionWithDays(Number(btn.getAttribute('data-ov-vdays')));
       });
     }
+
+    let musclePopEl = null;
+    let musclePopKey = null;
+    const closeMusclePopover = () => {
+      if (musclePopEl) musclePopEl.classList.add('hidden');
+      musclePopKey = null;
+    };
+    const openMusclePopover = (mKey, anchorBtn) => {
+      const radar = rankState.lastMuscleRadar;
+      if (!radar || !Array.isArray(radar.muscles)) return;
+      const m = radar.muscles.find((x) => x.key === mKey);
+      if (!m) return;
+      if (musclePopEl && !musclePopEl.classList.contains('hidden') && musclePopKey === mKey) {
+        closeMusclePopover();
+        return;
+      }
+      if (!musclePopEl) {
+        musclePopEl = document.createElement('div');
+        musclePopEl.id = 'ovMuscleInfoPopover';
+        musclePopEl.className = 'hidden fixed z-50 w-80 max-w-[92vw] rounded-2xl border border-slate-200 bg-white shadow-xl p-3.5 space-y-2.5';
+        document.body.appendChild(musclePopEl);
+      }
+      musclePopKey = mKey;
+
+      const sports = Array.isArray(m.affectedSports) ? m.affectedSports : [];
+      const pillsHtml = sports.map((sp) => {
+        const cls = sp.hit3
+          ? 'bg-emerald-50 border-emerald-300 text-emerald-900 font-bold'
+          : sp.hit7
+            ? 'bg-sky-50 border-sky-300 text-sky-900 font-bold'
+            : sp.hit14
+              ? 'bg-slate-100 border-slate-300 text-slate-700 font-semibold'
+              : 'bg-white border-dashed border-slate-200 text-slate-400 font-medium';
+        const dots = [
+          sp.hit3 ? '<span class="w-2 h-2 rounded-full bg-emerald-500 inline-block" title="近3天有刺激"></span>' : '',
+          sp.hit7 ? '<span class="w-2 h-2 rounded-full bg-sky-600 inline-block" title="近7天有刺激"></span>' : '',
+          sp.hit14 ? '<span class="w-2 h-2 rounded-full bg-slate-400 inline-block" title="近14天有刺激"></span>' : '',
+        ].filter(Boolean).join('');
+        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-xs ${cls}"><span>${escapeHtml(sp.name)}</span>${dots ? `<span class="inline-flex items-center gap-0.5">${dots}</span>` : ''}</span>`;
+      }).join('');
+
+      musclePopEl.innerHTML = `
+        <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-slate-100">
+          <div class="text-xs font-extrabold text-slate-900">${escapeHtml(m.fullLabel)} · 影響運動項目</div>
+          <button type="button" data-ov-muscle-pop-close aria-label="關閉" class="w-5 h-5 rounded-md hover:bg-slate-100 text-slate-400 hover:text-slate-700 flex items-center justify-center text-xs font-bold cursor-pointer">✕</button>
+        </div>
+        <div class="flex flex-wrap gap-1.5">${pillsHtml}</div>
+        <div class="pt-1.5 border-t border-slate-100 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] text-slate-500">
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>近 3 天</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-sky-600 inline-block"></span>近 7 天</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-slate-400 inline-block"></span>近 14 天</span>
+          <span class="text-slate-400">虛線＝近14天未練</span>
+        </div>
+      `;
+      musclePopEl.classList.remove('hidden');
+
+      if (anchorBtn && typeof anchorBtn.getBoundingClientRect === 'function') {
+        const r = anchorBtn.getBoundingClientRect();
+        const pr = musclePopEl.getBoundingClientRect();
+        const vw = window.innerWidth, vh = window.innerHeight;
+        let left = Math.max(12, Math.min(vw - pr.width - 12, r.left - pr.width / 2 + r.width / 2));
+        let top = r.bottom + 8;
+        if (top + pr.height > vh - 12) top = Math.max(12, r.top - pr.height - 8);
+        musclePopEl.style.left = `${Math.round(left)}px`;
+        musclePopEl.style.top = `${Math.round(top)}px`;
+      }
+    };
+
+    if (ovUi.bodyPartLoadBox) {
+      ovUi.bodyPartLoadBox.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-ov-muscle-info]');
+        if (!btn) return;
+        e.stopPropagation();
+        openMusclePopover(btn.getAttribute('data-ov-muscle-info'), btn);
+      });
+    }
+    document.addEventListener('click', (e) => {
+      if (!musclePopEl || musclePopEl.classList.contains('hidden')) return;
+      if (e.target.closest('[data-ov-muscle-pop-close]') || (!musclePopEl.contains(e.target) && !e.target.closest('button[data-ov-muscle-info]'))) {
+        closeMusclePopover();
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMusclePopover();
+    });
+    window.addEventListener('scroll', () => {
+      if (musclePopEl && !musclePopEl.classList.contains('hidden')) closeMusclePopover();
+    }, { passive: true });
     if (ovUi.btnGoImportEmpty) ovUi.btnGoImportEmpty.addEventListener('click', () => goToTab('import'));
     if (ovUi.btnGoIcuEmpty) {
       ovUi.btnGoIcuEmpty.addEventListener('click', () => {
@@ -39522,6 +40236,26 @@ ov_vitality_chart: {
   ],
   tip: '因純生理活力未額外扣減下肢局部負荷，數值可能略高於最上方的綜合狀態分數。',
 },
+ov_adapt_unified: {
+  title: '訓練適應與改善方向（跨運動視角與時效性）',
+  explain: '頂部僅顯示您實際有紀錄的運動小卡；切換視角後，近 8 週量能圖、4 項適應檢核、近 30 天強度配比與行動建議會完全同步切換。',
+  bands: [
+    { color: 'emerald', text: '活躍高參考（10 天內有練且近 30 天 ≥ 4 場）：完整呈現進階趨勢與訓練建議' },
+    { color: 'amber', text: '樣本偏少（11–21 天未練或僅 2–3 場）：參考價值遞減，趨勢判讀僅供輔助參考' },
+    { color: 'slate', text: '久未練習（> 21 天未練或 ≤ 1 場）：自動降飽和轉為歷史回顧，並改提供溫和重啟建議' },
+  ],
+  tip: '近 14 天內有練的主力項目會自動排在最前面，久未練的項目排在後方以淡灰標示。',
+},
+ov_intensity_mix: {
+  title: '近 30 天強度時間分配（80/20 與型態構成）',
+  explain: '統一以近 30 天紀錄估算低／中／高強度時間占比（若近 30 天不足 3 筆則自動放寬至近 90 天）；切換至重訓或球類等非穩態項目時，會自動改顯示訓練型態構成。',
+  bands: [
+    { color: 'emerald', text: '輕鬆有氧（約 75%–85%）：累積有氧底子與微血管密度，疲勞代價低' },
+    { color: 'amber', text: '微喘節奏（約 5%–15%）：中等區間，過高容易陷入「不夠輕鬆又不夠快」的灰區疲勞' },
+    { color: 'rose', text: '高強度突破（約 10%–20%）：拉高心肺上限與最大攝氧量，需搭配足夠恢復' },
+  ],
+  tip: '80/20 為常見耐力運動參考範圍，實際配比仍可依個人目標賽事與週期彈性調整。',
+},
 banister_edwards_hrtss: {
   title: '單次負荷計分模型 (Banister / Edwards / hrTSS)',
   explain: '三種把心跳換算成疲勞分數的經典算法：Banister 對高心率呈指數加權最細膩、Edwards 依五區間給 1–5 倍分最直覺、hrTSS 則以乳酸閾值 1 小時為 100 分對齊三鐵標準。',
@@ -40514,7 +41248,8 @@ const candidates = scope.querySelectorAll(
 
 for (let i = 0; i < candidates.length; i++) {
   const el = candidates[i];
-  if (el.querySelector('.g-info-btn')) continue;
+  if (el.hasAttribute('data-glossary') || el.querySelector('.g-info-btn')) continue;
+  if (el.parentElement && el.parentElement.querySelector('[data-glossary]')) continue;
 
   const inTbody = Boolean(el.closest('tbody'));
   if (inTbody && !el.matches('#rzZoneTableBody td:first-child, #tlHealthMatrixBody td:first-child, #rdFatigueTableBody td:first-child')) {
