@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Garmin運動數據分析 V64</title>
+  <title>Garmin運動數據分析 V65</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:ital,wght@0,600;0,700;0,800;0,900;1,800;1,900&family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Oswald:wght@600;700&family=Roboto:wght@500;700;900&display=swap" rel="stylesheet" />
@@ -213,7 +213,7 @@
             title="點擊查看歷來版本更新說明"
             class="inline-flex items-center gap-0.5 sm:gap-1 px-1.5 sm:px-2 py-0.5 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 text-[11px] sm:text-sm font-bold tracking-tight transition-colors shrink-0 cursor-pointer"
           >
-            <span>V64</span>
+            <span>V65</span>
             <svg id="versionChangelogChevron" class="w-3 h-3 sm:w-3.5 sm:h-3.5 transition-transform duration-150" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
             </svg>
@@ -267,10 +267,10 @@
         <div class="text-xs space-y-2.5">
           <div class="rounded-xl bg-white border border-brand-200 p-3.5 space-y-1.5 shadow-sm">
             <div class="flex items-center justify-between gap-2">
-              <span class="font-bold text-brand-700">V64（目前版本）</span>
+              <span class="font-bold text-brand-700">V65（目前版本）</span>
               <span class="px-1.5 py-0.5 rounded bg-brand-50 text-brand-700 text-[10px] font-bold">最新</span>
             </div>
-            <p class="text-slate-600 leading-relaxed">重構「二、訓練適應與改善方向」並整合「個人化體能報告」：移除冗餘的近 8 週圖表、強度條與重複的獨立體能區塊，改為「左體能階級／專項活躍量能卡 ＋ 右 4 項前後期進步退步診斷問句與 2–3 條專屬行動建議（移除無關之量測提醒）」，全區統一改用「次」並移除推擠版面的重複橫幅；將十級百階「圖鑑」拆分為各運動階級旁的獨立 ⓘ「階級對照表」彈窗，綜合卡改以等級高至低排序並以十等份十級彩色分段條呈現（對調第 3 級與第 5 級配色）。同步升級「肌群訓練刺激雷達」：放大雷達圖並拉開標籤間距、右側改為三色水平並排白字百分比長條圖、三期皆 ≥90% 升級標示為「🔥 持續滿載」，並將 6 大肌群影響來源收進各肌群專屬 ⓘ 資訊小卡（列出所有會影響該肌群的運動並以近 3／7／14 天色點標註）。資料匯入頁精簡為「健康數據匯入與手動補登」，新增「快速補登營養（日期、餐別、蛋白質、脂肪、碳水、熱量，支援自動試算並即時連動每日營養統計）」。</p>
+            <p class="text-slate-600 leading-relaxed">推出未付費使用者專屬「AI 拍照估熱量 ＋ 營養快速補登」（精簡關鍵營養提示詞、雙層容錯解析、相容 Garmin 20 欄《營養_*.csv》匯出匯入與餐點紀錄），並於私人 Cloudflare Worker 與 Garmin Personal API 同步引擎補齊 5 大官方端點：營養飲食（新增預設不勾選之「已訂閱 Connect+」核取方塊與前 2 天 403/404 自動早停）、每日飲水、官方 VO2 Max／體能年齡、SpO2 血氧與高海拔適應、個人生理設定／心率區間／體重目標；同步加入 30/90 天動態請求間隔、遇 429 立即止損並保留已抓資料與重試提示、以及「立即同步」30 秒防連點冷卻保護。全數新資料深度融入既有分析（心率區間／跑姿自動回填與 VO2 Max × VDOT 對照、身體組成目標線與飲水流汗補給、恢復快照與解耦高海拔低氧干擾標記）並完整相容 v2 欄位式 Gzip 備份還原。</p>
           </div>
 
           <div class="flex items-center justify-center pt-0.5">
@@ -278,12 +278,12 @@
               id="btnToggleOlderChangelog"
               type="button"
               data-collapse-target="versionChangelogOlder"
-              data-collapse-open="展開更早版本紀錄（V7 – V63）"
+              data-collapse-open="展開更早版本紀錄（V7 – V64）"
               data-collapse-close="收合更早版本紀錄"
               aria-expanded="false"
               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 text-xs font-semibold transition-colors cursor-pointer"
             >
-              <span class="collapse-label">展開更早版本紀錄（V7 – V63）</span>
+              <span class="collapse-label">展開更早版本紀錄（V7 – V64）</span>
               <svg class="collapse-chevron w-3.5 h-3.5 transition-transform duration-150" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
               </svg>
@@ -292,6 +292,10 @@
         </div>
 
         <div id="versionChangelogOlder" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+          <div class="rounded-xl bg-white border border-slate-200 p-3 space-y-1">
+            <div class="font-bold text-slate-800">V64</div>
+            <p class="text-slate-600 leading-relaxed">重構「二、訓練適應與改善方向」並整合「個人化體能報告」：移除冗餘的近 8 週圖表、強度條與重複的獨立體能區塊，改為「左體能階級／專項活躍量能卡 ＋ 右 4 項前後期進步退步診斷問句與 2–3 條專屬行動建議（移除無關之量測提醒）」，全區統一改用「次」並移除推擠版面的重複橫幅；將十級百階「圖鑑」拆分為各運動階級旁的獨立 ⓘ「階級對照表」彈窗，綜合卡改以等級高至低排序並以十等份十級彩色分段條呈現（對調第 3 級與第 5 級配色）。同步升級「肌群訓練刺激雷達」：放大雷達圖並拉開標籤間距、右側改為三色水平並排白字百分比長條圖、三期皆 ≥90% 升級標示為「🔥 持續滿載」，並將 6 大肌群影響來源收進各肌群專屬 ⓘ 資訊小卡（列出所有會影響該肌群的運動並以近 3／7／14 天色點標註）。資料匯入頁精簡為「健康數據匯入與手動補登」，新增「快速補登營養（日期、餐別、蛋白質、脂肪、碳水、熱量，支援自動試算並即時連動每日營養統計）」。</p>
+          </div>
           <div class="rounded-xl bg-white border border-slate-200 p-3 space-y-1">
             <div class="font-bold text-slate-800">V63</div>
             <p class="text-slate-600 leading-relaxed">全面精簡綜合儀表板資訊密度並統一全站視覺與指標標準：頁首移除冗長統計（僅非今日顯示最後更新）、改為自動背景完成 6/6 深度分析、統一「專業模式」柔和灰綠配色與「複製完整報告」圖示；全站 ⓘ 資訊小卡改中性淺灰並支援多色區間，讓 TRIMP（4 段色制）、心率漂移率（5 段 S–D）與 ACWR 門檻與主畫面 100% 同步；單場回顧改名「今日運動摘要／最近一次運動」、新增近 30 天同類均值對比與 100 字內具情緒價值之單場點評；「一週肌群訓練刺激雷達（3天綠／7天藍／14天灰）」以六角圓形雷達圖與獨立 0–100% 呈現努力與消退趨勢，生理活力圖升級為平滑貝茲曲線、支援 7/14/21 天全區連動並修正趨勢評語矛盾。</p>
@@ -1175,7 +1179,11 @@
             </label>
             <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
               <input id="gapiSyncHealth" type="checkbox" checked class="w-3.5 h-3.5 rounded border-slate-300 text-brand-600 focus:ring-brand-500" />
-              <span>同步每日摘要、睡眠、HRV、身體電量與體重</span>
+              <span>同步每日摘要、睡眠、HRV、電量、飲水、VO2 Max、SpO2、體重與個人設定</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-brand-800 font-medium" title="預設不勾選，避免未訂閱 Connect+ 帳號對營養端點發出無效請求；勾選後若前 2 天回傳 403/404 亦會自動早停">
+              <input id="gapiSyncConnectPlus" type="checkbox" class="w-3.5 h-3.5 rounded border-brand-400 text-brand-600 focus:ring-brand-500" />
+              <span>已訂閱 Garmin Connect+（啟用官方營養紀錄同步）</span>
             </label>
             <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-amber-800 font-medium" title="勾選後密碼與 API 金鑰僅暫存於本次工作階段，關閉分頁即自動清除，不寫入 localStorage">
               <input id="gapiSessionOnlyKey" type="checkbox" class="w-3.5 h-3.5 rounded border-amber-400 text-amber-600 focus:ring-amber-500" />
@@ -1483,7 +1491,7 @@
 
       <div class="p-4 sm:p-5 space-y-4">
 
-        <div id="healthStatusGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+        <div id="healthStatusGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
 
         </div>
 
@@ -1559,12 +1567,33 @@
             </div>
           </div>
 
-          <div class="lg:col-span-2 rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 space-y-2.5">
-            <div class="flex items-center justify-between gap-2 flex-wrap">
-              <h3 class="text-xs sm:text-sm font-bold text-slate-800">快速補登營養（飲食紀錄）</h3>
-              <span id="healthLatestNutTag" class="text-[11px] font-semibold text-emerald-700 tabular-nums">最新：--</span>
+          <div class="lg:col-span-2 rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h3 class="text-xs sm:text-sm font-bold text-slate-800">快速補登營養（飲食紀錄 · 支援 AI 拍照估算）</h3>
+                <span id="healthLatestNutTag" class="text-[11px] font-semibold text-emerald-700 tabular-nums">最新：--</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                <button id="btnCopyAiNutPrompt" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white hover:bg-brand-50 text-brand-700 border border-brand-200 text-[11px] font-semibold transition-colors cursor-pointer" title="複製精簡關鍵營養提示詞，貼到你慣用的 AI 搭配食物照片估算">
+                  📋 複製 AI 提示詞
+                </button>
+                <button id="btnExportNutCsv" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-[11px] font-semibold transition-colors cursor-pointer" title="匯出對齊 Garmin 營養 20 欄格式之 CSV">
+                  📥 匯出營養 CSV
+                </button>
+              </div>
             </div>
-            <div class="grid grid-cols-2 sm:grid-cols-6 gap-2">
+
+            <div class="rounded-lg border border-brand-100 bg-white p-2.5 space-y-1.5">
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                <input id="hlNutAiPaste" type="text" placeholder="將 AI 回覆（含 [Garmin營養摘要] 或一般文字）貼上此處，自動解析填入下方欄位..." class="flex-1 px-2.5 py-1.5 text-xs border border-slate-300 rounded-md bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500" />
+                <button id="btnParseAiNut" type="button" class="shrink-0 px-3 py-1.5 rounded-md bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition-colors cursor-pointer">
+                  貼上並解析
+                </button>
+              </div>
+              <div id="hlNutAiStatus" class="hidden text-[11px] font-medium text-emerald-700"></div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-7 gap-2">
               <div>
                 <label for="hlNutDate" class="block text-[10px] font-semibold text-slate-500 mb-0.5">日期</label>
                 <input id="hlNutDate" type="date" class="w-full px-2 py-1.5 text-xs border border-slate-300 rounded-md bg-white tabular-nums focus:outline-none focus:ring-2 focus:ring-brand-500" />
@@ -1578,6 +1607,10 @@
                   <option value="點心">點心</option>
                   <option value="全天彙總">全天彙總</option>
                 </select>
+              </div>
+              <div>
+                <label for="hlNutFoodName" class="block text-[10px] font-semibold text-slate-500 mb-0.5">餐點（選填）</label>
+                <input id="hlNutFoodName" type="text" placeholder="如雞胸肉便當" class="w-full px-2 py-1.5 text-xs border border-slate-300 rounded-md bg-white focus:outline-none focus:ring-2 focus:ring-brand-500" />
               </div>
               <div>
                 <label for="hlNutProtein" class="block text-[10px] font-semibold text-slate-500 mb-0.5">蛋白質 (g)</label>
@@ -1597,7 +1630,7 @@
               </div>
             </div>
             <div class="flex items-center justify-between gap-2 flex-wrap">
-              <span class="text-[11px] text-slate-400">同日多餐會自動加總至每日營養攝取；熱量留空將依「蛋白×4＋碳水×4＋脂肪×9」自動試算</span>
+              <span class="text-[11px] text-slate-400">同日多餐自動加總至每日營養攝取；熱量留空依「蛋白×4＋碳水×4＋脂肪×9」自動試算</span>
               <button id="btnAddManualNut" type="button" class="shrink-0 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors cursor-pointer">
                 新增營養紀錄
               </button>
@@ -11607,6 +11640,9 @@ function bindEvents() {
       formatDeltaBadge(s90.susVdot, baseline.allTimePeak ? baseline.allTimePeak.vdot : null, 'vs 峰值')
     );
 
+    const vo2Info = (window.GarminHealth && typeof window.GarminHealth.getLatestVo2Max === 'function')
+      ? window.GarminHealth.getLatestVo2Max()
+      : null;
     if (ui.vdotCollapsedSummary) {
       const sumParts = [];
       if (baseline && baseline.selected) {
@@ -11615,9 +11651,44 @@ function bindEvents() {
       if (s30.susVdot !== null) sumParts.push(`近 30 天可持續 ${s30.susVdot.toFixed(1)}`);
       else if (s60.susVdot !== null) sumParts.push(`近 60 天可持續 ${s60.susVdot.toFixed(1)}`);
       if (baseline && baseline.allTimePeak) sumParts.push(`歷史峰值 ${baseline.allTimePeak.vdot.toFixed(1)}`);
+      if (vo2Info && (vo2Info.vo2max_run !== null || vo2Info.fitness_age !== null)) {
+        const vTxt = vo2Info.vo2max_run !== null ? `官方 VO2 Max ${vo2Info.vo2max_run}` : '';
+        const fTxt = vo2Info.fitness_age !== null ? `體能年齡 ${vo2Info.fitness_age} 歲` : '';
+        sumParts.push([vTxt, fTxt].filter(Boolean).join(' / '));
+      }
       ui.vdotCollapsedSummary.textContent = sumParts.length > 0
         ? sumParts.join(' · ')
         : '目前無符合門檻之平路紀錄，可於上方「參數與篩選設定」調整門檻或展開明細檢視';
+    }
+    if (ui.vdotTrendSvgWrap && ui.vdotTrendSvgWrap.parentElement) {
+      let vo2Box = document.getElementById('rzVo2CompareStrip');
+      if (!vo2Box) {
+        vo2Box = document.createElement('div');
+        vo2Box.id = 'rzVo2CompareStrip';
+        ui.vdotTrendSvgWrap.parentElement.insertBefore(vo2Box, ui.vdotTrendSvgWrap);
+      }
+      if (vo2Info && (vo2Info.vo2max_run !== null || vo2Info.vo2max_bike !== null || vo2Info.fitness_age !== null)) {
+        const baseV = baseline && baseline.selected ? baseline.selected.vdot : null;
+        const diffTxt = (baseV !== null && vo2Info.vo2max_run !== null)
+          ? (() => {
+              const d = vo2Info.vo2max_run - baseV;
+              return Math.abs(d) < 1.2 ? '與實戰 VDOT 高度一致' : (d > 0 ? `高於實戰 VDOT +${d.toFixed(1)}（有氧潛力尚有配速轉換空間）` : `略低於實戰 VDOT ${d.toFixed(1)}（跑步經濟性佳）`);
+            })()
+          : '';
+        vo2Box.className = 'mb-3 rounded-xl border border-brand-200 bg-brand-50/50 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs';
+        vo2Box.innerHTML = `
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span class="font-bold text-brand-800">Garmin 官方 VO2 Max × 體能年齡對照</span>
+            ${vo2Info.vo2max_run !== null ? `<span class="font-extrabold text-slate-900 tabular-nums">跑步 VO2 Max ${vo2Info.vo2max_run}</span>` : ''}
+            ${vo2Info.vo2max_bike !== null ? `<span class="font-bold text-slate-700 tabular-nums">單車 VO2 Max ${vo2Info.vo2max_bike}</span>` : ''}
+            ${vo2Info.fitness_age !== null ? `<span class="font-bold text-emerald-700 tabular-nums">體能年齡 ${vo2Info.fitness_age} 歲${vo2Info.chronological_age ? `（實際 ${vo2Info.chronological_age} 歲）` : ''}${vo2Info.achievable_fitness_age ? ` · 目標 ${vo2Info.achievable_fitness_age} 歲` : ''}</span>` : ''}
+          </div>
+          ${diffTxt ? `<span class="text-[11px] font-semibold text-brand-700">${diffTxt}</span>` : ''}
+        `;
+      } else {
+        vo2Box.className = 'hidden';
+        vo2Box.innerHTML = '';
+      }
     }
     renderVdotTrendSvg(evaluatedRuns, anchorUtcMs, baseline);
     return { s30, s60, s90 };
@@ -17358,6 +17429,19 @@ function bindEvents() {
       { k: '身體電量', v: bbTxt, warn: Number.isFinite(r.bb_high) && r.bb_high < 60 },
       { k: '全日平均壓力', v: strTxt, warn: Number.isFinite(r.stress_avg) && r.stress_avg >= 40 },
     ];
+    if (Number.isFinite(r.spo2_avg_pct) || Number.isFinite(r.spo2_acclimation_pct)) {
+      const spAvg = Number.isFinite(r.spo2_avg_pct) ? `${r.spo2_avg_pct}%` : '--';
+      const spMin = Number.isFinite(r.spo2_min_pct) ? `低${r.spo2_min_pct}%` : '';
+      const accl = Number.isFinite(r.spo2_acclimation_pct) ? `適應${r.spo2_acclimation_pct}%` : '';
+      const isHypoxia = (Number.isFinite(r.spo2_avg_pct) && r.spo2_avg_pct <= 93)
+        || (Number.isFinite(r.spo2_min_pct) && r.spo2_min_pct <= 88)
+        || (Number.isFinite(r.spo2_acclimation_pct) && r.spo2_acclimation_pct < 80);
+      tiles.push({
+        k: isHypoxia ? '血氧 SpO2（高海拔低氧干擾）' : '夜間血氧 SpO2',
+        v: [spAvg, spMin, accl].filter(Boolean).join(' · '),
+        warn: isHypoxia,
+      });
+    }
 
     tlUi.recStripMetrics.innerHTML = tiles
       .map(
@@ -29244,15 +29328,47 @@ getSummarySnapshot: () => {
     'sleep_awake_min', 'sleep_awake_cnt', 'nap_min', 'sleep_breath_disruption',
     'next_sleep_need_min', 'optimal_bedtime_str', 'sleep_stress_avg', 'sleep_restless_cnt', 'sleep_avg_hr_bpm',
     'hrv_night_ms', 'hrv_5min_high_ms', 'hrv_7d_avg_ms', 'hrv_baseline_low', 'hrv_baseline_high', 'hrv_status_label',
-    'spo2_avg_pct', 'spo2_min_pct', 'resp_avg_brpm', 'resp_min_brpm', 'resp_max_brpm', 'skin_temp_delta_c', 'avg_env_altitude_m',
+    'spo2_avg_pct', 'spo2_min_pct', 'spo2_acclimation_pct', 'resp_avg_brpm', 'resp_min_brpm', 'resp_max_brpm', 'skin_temp_delta_c', 'avg_env_altitude_m',
     'stress_avg', 'stress_max', 'stress_rest_pct', 'stress_low_pct', 'stress_high_pct',
     'bb_high', 'bb_low', 'bb_wake', 'bb_sleep_charge', 'bb_charged', 'bb_total_drain', 'bb_activity_drain', 'bb_latest',
     'steps', 'step_goal', 'daily_dist_m', 'active_min', 'mod_intensity_min', 'vig_intensity_min', 'intensity_goal_wk',
     'sedentary_min', 'hourly_stand_cnt', 'floors_climbed', 'floors_descended', 'floors_goal',
+    'hydration_ml', 'hydration_goal_ml', 'vo2max_run', 'vo2max_bike', 'fitness_age', 'fitness_age_target',
     'cal_active_kcal', 'cal_static_kcal', 'cal_total_kcal',
-    'nut_kcal', 'nut_protein_g', 'nut_fat_g', 'nut_carbs_g', 'nut_fiber_g', 'nut_sugar_g',
-    'nut_sodium_mg', 'nut_potassium_mg', 'nut_calcium_mg', 'nut_iron_mg'
+    'nut_kcal', 'nut_goal_kcal', 'nut_protein_g', 'nut_fat_g', 'nut_carbs_g',
+    'nut_sat_fat_g', 'nut_trans_fat_g', 'nut_poly_fat_g', 'nut_mono_fat_g', 'nut_chol_mg',
+    'nut_fiber_g', 'nut_sugar_g', 'nut_added_sugar_g', 'nut_sodium_mg',
+    'nut_vit_a_mcg', 'nut_vit_c_mg', 'nut_vit_d_mcg', 'nut_calcium_mg', 'nut_iron_mg', 'nut_potassium_mg'
   ];
+
+  const GARMIN_NUTRITION_CSV_COLS = [
+    { header: '日期',               key: 'date' },
+    { header: '卡路里',             key: 'nut_kcal' },
+    { header: '蛋白質 (g)',         key: 'nut_protein_g' },
+    { header: '脂肪 (g)',           key: 'nut_fat_g' },
+    { header: '碳水 (g)',           key: 'nut_carbs_g' },
+    { header: '飽和脂肪 (g)',       key: 'nut_sat_fat_g' },
+    { header: '反式脂肪 (g)',       key: 'nut_trans_fat_g' },
+    { header: '多元不飽和脂肪 (g)', key: 'nut_poly_fat_g' },
+    { header: '單元不飽和脂肪 (g)', key: 'nut_mono_fat_g' },
+    { header: '膽固醇 (mg)',        key: 'nut_chol_mg' },
+    { header: '纖維 (g)',           key: 'nut_fiber_g' },
+    { header: '糖 (g)',             key: 'nut_sugar_g' },
+    { header: '添加糖 (g)',         key: 'nut_added_sugar_g' },
+    { header: '鈉 (mg)',            key: 'nut_sodium_mg' },
+    { header: '維他命 A (mcg)',     key: 'nut_vit_a_mcg' },
+    { header: '維他命 C (mg)',      key: 'nut_vit_c_mg' },
+    { header: '維他命 D (mcg)',     key: 'nut_vit_d_mcg' },
+    { header: '鈣 (mg)',            key: 'nut_calcium_mg' },
+    { header: '鐵 (mg)',            key: 'nut_iron_mg' },
+    { header: '鉀 (mg)',            key: 'nut_potassium_mg' },
+  ];
+
+  const AI_NUTRITION_PROMPT_TEXT = [
+    '請幫我估算這張照片中食物的熱量與關鍵營養素（卡路里、蛋白質、脂肪、碳水）。請先簡短列出辨識到的食材與估計份量，並在回覆的「最後一行」嚴格依照以下格式輸出（數值僅填數字，不要加 ~ 或 - 範圍）：',
+    '',
+    '[Garmin營養摘要] 日期：YYYY-MM-DD | 餐別：早餐/午餐/晚餐/點心 | 餐點：品項名稱 | 卡路里：0 | 蛋白質 (g)：0 | 脂肪 (g)：0 | 碳水 (g)：0',
+  ].join('\n');
 
   const healthState = {
     daily: [],
@@ -29284,8 +29400,14 @@ getSummarySnapshot: () => {
     bpNote: document.getElementById('hlBpNote'),
     btnAddBp: document.getElementById('btnAddManualBp'),
     latestNutTag: document.getElementById('healthLatestNutTag'),
+    btnCopyAiNutPrompt: document.getElementById('btnCopyAiNutPrompt'),
+    btnExportNutCsv: document.getElementById('btnExportNutCsv'),
+    nutAiPaste: document.getElementById('hlNutAiPaste'),
+    btnParseAiNut: document.getElementById('btnParseAiNut'),
+    nutAiStatus: document.getElementById('hlNutAiStatus'),
     nutDate: document.getElementById('hlNutDate'),
     nutMeal: document.getElementById('hlNutMeal'),
+    nutFoodName: document.getElementById('hlNutFoodName'),
     nutProtein: document.getElementById('hlNutProtein'),
     nutFat: document.getElementById('hlNutFat'),
     nutCarbs: document.getElementById('hlNutCarbs'),
@@ -29900,12 +30022,21 @@ getSummarySnapshot: () => {
         nut_protein_g: r0.indexOf('蛋白質 (g)'),
         nut_fat_g: r0.indexOf('脂肪 (g)'),
         nut_carbs_g: r0.indexOf('碳水 (g)'),
+        nut_sat_fat_g: r0.indexOf('飽和脂肪 (g)'),
+        nut_trans_fat_g: r0.indexOf('反式脂肪 (g)'),
+        nut_poly_fat_g: r0.indexOf('多元不飽和脂肪 (g)'),
+        nut_mono_fat_g: r0.indexOf('單元不飽和脂肪 (g)'),
+        nut_chol_mg: r0.indexOf('膽固醇 (mg)'),
         nut_fiber_g: r0.indexOf('纖維 (g)'),
         nut_sugar_g: r0.indexOf('糖 (g)'),
+        nut_added_sugar_g: r0.indexOf('添加糖 (g)'),
         nut_sodium_mg: r0.indexOf('鈉 (mg)'),
-        nut_potassium_mg: r0.indexOf('鉀 (mg)'),
+        nut_vit_a_mcg: r0.indexOf('維他命 A (mcg)'),
+        nut_vit_c_mg: r0.indexOf('維他命 C (mg)'),
+        nut_vit_d_mcg: r0.indexOf('維他命 D (mcg)'),
         nut_calcium_mg: r0.indexOf('鈣 (mg)'),
         nut_iron_mg: r0.indexOf('鐵 (mg)'),
+        nut_potassium_mg: r0.indexOf('鉀 (mg)'),
       };
       const patches = new Map();
       for (let i = 1; i < rows.length; i++) {
@@ -30275,6 +30406,12 @@ getSummarySnapshot: () => {
     const bpEvents = healthState.events.filter((e) => e.type === 'bp');
     const ftpCnt = healthState.ftp.length;
     const ftpLatest = ftpCnt > 0 ? healthState.ftp[0] : null;
+    const hydCnt = countBy((r) => Number.isFinite(r.hydration_ml) && r.hydration_ml > 0);
+    const hydLatest = firstBy((r) => Number.isFinite(r.hydration_ml) && r.hydration_ml > 0);
+    const vo2Cnt = countBy((r) => Number.isFinite(r.vo2max_run) || Number.isFinite(r.vo2max_bike));
+    const vo2Latest = firstBy((r) => Number.isFinite(r.vo2max_run) || Number.isFinite(r.vo2max_bike));
+    const spo2Cnt = countBy((r) => Number.isFinite(r.spo2_avg_pct));
+    const spo2Latest = firstBy((r) => Number.isFinite(r.spo2_avg_pct));
     const shortDate = (dt) => {
       const s = String(dt || '').trim();
       const m = s.match(/(\d{4}-\d{2}-\d{2})/);
@@ -30287,11 +30424,13 @@ getSummarySnapshot: () => {
       { name: '3. 全日壓力', cnt: `${stressCnt} 天`, sub: stressLatest ? `最新均壓 ${stressLatest.stress_avg}${Number.isFinite(stressLatest.stress_rest_pct) ? `·休${Math.round(stressLatest.stress_rest_pct)}%` : ''} (${shortDate(stressLatest.date)})` : '建議匯入 4 週檔', ok: stressCnt > 0 },
       { name: '4. 身體電量', cnt: `${bbCnt} 天`, sub: bbLatest ? `高${bbLatest.bb_high}/低${bbLatest.bb_low}${Number.isFinite(bbLatest.bb_wake) ? `·晨${bbLatest.bb_wake}` : ''} (${shortDate(bbLatest.date)})` : '建議匯入 4 週檔', ok: bbCnt > 0 },
       { name: '5. 全日卡路里', cnt: `${calCnt} 天`, sub: calLatest ? `最新 ${Math.round(calLatest.cal_total_kcal)} kcal (${shortDate(calLatest.date)})` : (healthState.staticCalMedian ? `靜態 BMR 中位 ${Math.round(healthState.staticCalMedian)}` : '選配（熱量平衡）'), ok: calCnt > 0 },
-      { name: '6. 營養攝取', cnt: `${nutCnt} 天`, sub: nutLatest ? `最新 ${Math.round(nutLatest.nut_kcal)} kcal (${shortDate(nutLatest.date)})` : '選配（飲食記錄）', ok: nutCnt > 0 },
+      { name: '6. 營養攝取', cnt: `${nutCnt} 天`, sub: nutLatest ? `最新 ${Math.round(nutLatest.nut_kcal)} kcal (${shortDate(nutLatest.date)})` : '下方 AI 估算或 CSV', ok: nutCnt > 0 },
       { name: '7. 跑步耐受度', cnt: `${tolCnt} 週`, sub: tolLatest ? `上限 ${tolLatest.tolerance_km} / 衝擊 ${tolLatest.impact_load_km} km (${shortDate(tolLatest.week_start || tolLatest.date)})` : '選配（12 週衝擊）', ok: tolCnt > 0 },
       { name: '8. 體重 / 體脂', cnt: `${wtEvents.length} 筆`, sub: wtEvents[0] ? `最新 ${wtEvents[0].weight_kg} kg (${shortDate(wtEvents[0].date)})` : 'CSV 或下方補登', ok: wtEvents.length > 0 },
       { name: '9. 血壓', cnt: `${bpEvents.length} 筆`, sub: bpEvents[0] ? `最新 ${bpEvents[0].systolic}/${bpEvents[0].diastolic} (${shortDate(bpEvents[0].date)})` : 'CSV 或下方補登', ok: bpEvents.length > 0 },
       { name: '10. 騎乘 FTP', cnt: `${ftpCnt} 筆`, sub: ftpLatest && ftpLatest.cycling_ftp_w ? `最新 ${ftpLatest.cycling_ftp_w} W (${shortDate(ftpLatest.date)})` : '低頻更新', ok: ftpCnt > 0 },
+      { name: '11. 每日飲水', cnt: `${hydCnt} 天`, sub: hydLatest ? `最新 ${Math.round(hydLatest.hydration_ml)} ml (${shortDate(hydLatest.date)})` : 'API 自動同步', ok: hydCnt > 0 },
+      { name: '12. VO2 / SpO2', cnt: `${Math.max(vo2Cnt, spo2Cnt)} 天`, sub: vo2Latest ? `VO2 ${vo2Latest.vo2max_run ?? vo2Latest.vo2max_bike}${spo2Latest ? `｜SpO2 ${spo2Latest.spo2_avg_pct}%` : ''}` : (spo2Latest ? `SpO2 ${spo2Latest.spo2_avg_pct}% (${shortDate(spo2Latest.date)})` : 'API 自動同步'), ok: vo2Cnt > 0 || spo2Cnt > 0 },
     ];
 
     hlUi.statusGrid.innerHTML = cards
@@ -30397,6 +30536,15 @@ getSummarySnapshot: () => {
         const nutTxt = Number.isFinite(r.nut_kcal)
           ? `${Math.round(r.nut_kcal)}${isIncompleteNut ? '*' : ''} · P${r.nut_protein_g ? Math.round(r.nut_protein_g) : '-'} C${r.nut_carbs_g ? Math.round(r.nut_carbs_g) : '-'} F${r.nut_fat_g ? Math.round(r.nut_fat_g) : '-'}`
           : '-';
+        const hydTxt = Number.isFinite(r.hydration_ml)
+          ? `${Math.round(r.hydration_ml)}${Number.isFinite(r.hydration_goal_ml) && r.hydration_goal_ml > 0 ? `/${Math.round(r.hydration_goal_ml)}` : ''} ml`
+          : '-';
+        const bioParts = [];
+        if (Number.isFinite(r.vo2max_run)) bioParts.push(`VO2 ${r.vo2max_run}`);
+        else if (Number.isFinite(r.vo2max_bike)) bioParts.push(`單車VO2 ${r.vo2max_bike}`);
+        if (Number.isFinite(r.fitness_age)) bioParts.push(`體齡${r.fitness_age}`);
+        if (Number.isFinite(r.spo2_avg_pct)) bioParts.push(`SpO2 ${r.spo2_avg_pct}%`);
+        const bioTxt = bioParts.length > 0 ? bioParts.join(' · ') : '-';
         const rhrCellHtml = Number.isFinite(r.rhr_bpm)
           ? `<span class="font-semibold text-rose-700">${r.rhr_bpm}</span>`
           : (Number.isFinite(r.sleep_avg_hr_bpm)
@@ -30412,6 +30560,8 @@ getSummarySnapshot: () => {
             <td class="px-3 py-2 text-right text-slate-700 whitespace-nowrap">${bbTxt}</td>
             <td class="px-3 py-2 text-right ${isIncompleteCal ? 'text-amber-700' : 'text-slate-700'} whitespace-nowrap">${calTxt}</td>
             <td class="px-3 py-2 text-right ${isIncompleteNut ? 'text-amber-700' : 'text-slate-700'} whitespace-nowrap">${nutTxt}</td>
+            <td class="px-3 py-2 text-right text-sky-700 whitespace-nowrap">${hydTxt}</td>
+            <td class="px-3 py-2 text-right text-slate-600 whitespace-nowrap">${bioTxt}</td>
           </tr>
         `;
       }).join('');
@@ -30428,6 +30578,8 @@ getSummarySnapshot: () => {
               <th class="px-3 py-2 text-right whitespace-nowrap">身體電量 (高/低/充)</th>
               <th class="px-3 py-2 text-right whitespace-nowrap">總消耗 (NEAT)</th>
               <th class="px-3 py-2 text-right whitespace-nowrap">飲食營養 (kcal·PCF)</th>
+              <th class="px-3 py-2 text-right whitespace-nowrap">飲水 (ml)</th>
+              <th class="px-3 py-2 text-right whitespace-nowrap">VO2 / 體齡 / SpO2</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-100 bg-white tabular-nums">${rowsHtml}</tbody>
@@ -30435,7 +30587,7 @@ getSummarySnapshot: () => {
       `;
     } else if (tab === 'events') {
       const list = healthState.events;
-      hlUi.drawerHint.textContent = `共 ${list.length} 筆體重／血壓／營養量測與補登事件（含 CSV 與手動補登）`;
+      hlUi.drawerHint.textContent = `共 ${list.length} 筆體重／血壓／營養量測與補登事件（含 CSV、AI 估算與手動補登）`;
       if (list.length === 0) {
         hlUi.drawerTableWrap.innerHTML = '<div class="py-8 text-center text-xs text-slate-400">尚無體重、血壓或營養補登紀錄，可匯入 CSV 或於上方表單手動補登。</div>';
         return;
@@ -30451,14 +30603,15 @@ getSummarySnapshot: () => {
         const summary = isW
           ? `${ev.weight_kg} kg${ev.bmi ? `｜BMI ${ev.bmi}` : ''}${ev.body_fat_pct ? `｜體脂 ${ev.body_fat_pct}%` : ''}${ev.muscle_mass_kg ? `｜骨骼肌 ${ev.muscle_mass_kg} kg` : ''}`
           : isN
-            ? `${ev.meal || '飲食'}｜${Number.isFinite(ev.kcal) ? `${Math.round(ev.kcal)} kcal` : '--'}｜蛋白 ${ev.protein_g ?? '-'}g · 脂肪 ${ev.fat_g ?? '-'}g · 碳水 ${ev.carbs_g ?? '-'}g`
+            ? `${ev.meal || '飲食'}${ev.food_name ? ` · ${ev.food_name}` : ''}｜${Number.isFinite(ev.kcal) ? `${Math.round(ev.kcal)} kcal` : '--'}｜蛋白 ${ev.protein_g ?? '-'}g · 脂肪 ${ev.fat_g ?? '-'}g · 碳水 ${ev.carbs_g ?? '-'}g`
             : `${ev.systolic} / ${ev.diastolic} mmHg${ev.pulse_bpm ? `｜脈搏 ${ev.pulse_bpm} bpm` : ''}｜${ev.category || ''}${ev.note ? `（${ev.note}）` : ''}`;
+        const srcLabel = ev.source === 'photo_ai' ? 'AI 估算' : (ev.source === 'manual' ? '手動補登' : (ev.source === 'garmin_api' ? 'API 同步' : 'CSV 匯入'));
         return `
           <tr class="hover:bg-slate-50">
             <td class="px-3 py-2 font-medium text-slate-900 whitespace-nowrap">${escapeHtml(ev.timestamp_local)}</td>
             <td class="px-3 py-2 whitespace-nowrap">${badge}</td>
             <td class="px-3 py-2 text-slate-800">${escapeHtml(summary)}</td>
-            <td class="px-3 py-2 text-center text-slate-500 whitespace-nowrap">${ev.source === 'manual' ? '手動補登' : 'CSV 匯入'}</td>
+            <td class="px-3 py-2 text-center text-slate-500 whitespace-nowrap">${srcLabel}</td>
             <td class="px-3 py-2 text-right whitespace-nowrap">
               <button type="button" data-hl-del-store="health_events" data-hl-del-key="${escapeHtml(ev.event_id)}" class="text-rose-600 hover:underline font-medium">刪除</button>
             </td>
@@ -30558,6 +30711,151 @@ getSummarySnapshot: () => {
     }
   }
 
+  const NUT_MICRO_KEYS = [
+    'nut_sat_fat_g', 'nut_trans_fat_g', 'nut_poly_fat_g', 'nut_mono_fat_g', 'nut_chol_mg',
+    'nut_fiber_g', 'nut_sugar_g', 'nut_added_sugar_g', 'nut_sodium_mg',
+    'nut_vit_a_mcg', 'nut_vit_c_mg', 'nut_vit_d_mcg', 'nut_calcium_mg', 'nut_iron_mg', 'nut_potassium_mg',
+  ];
+
+  function parseAiNutritionText(rawText) {
+    const cleaned = String(rawText || '')
+      .replace(/\r\n/g, '\n')
+      .replace(/[*`]/g, '')
+      .trim();
+    if (!cleaned) return null;
+
+    const out = {
+      date: null,
+      meal: null,
+      food_name: '',
+      kcal: null,
+      protein_g: null,
+      fat_g: null,
+      carbs_g: null,
+      micros: {},
+      matchedTagLine: false,
+    };
+
+    const lines = cleaned.split('\n').map((l) => l.trim()).filter(Boolean);
+    const tagLine = [...lines].reverse().find((l) => /\[?Garmin\s*營養摘要\]?/i.test(l)) || '';
+
+    const parseValNum = (s) => {
+      const t = String(s || '').trim();
+      if (!t || /^(-+|無|無法|未知|n\/a|null)$/i.test(t)) return null;
+      const m = t.match(/(\d+(?:\.\d+)?)/);
+      if (!m) return null;
+      const v = Number(m[1]);
+      return Number.isFinite(v) ? v : null;
+    };
+
+    const normalizeMeal = (s) => {
+      const t = String(s || '').trim();
+      if (/早/.test(t)) return '早餐';
+      if (/午/.test(t)) return '午餐';
+      if (/晚/.test(t)) return '晚餐';
+      if (/點|宵|下午|零/.test(t)) return '點心';
+      if (/全天|全日|彙總/.test(t)) return '全天彙總';
+      return null;
+    };
+
+    const MICRO_LABEL_MAP = [
+      { rx: /^飽和脂肪/, key: 'nut_sat_fat_g' },
+      { rx: /^反式脂肪/, key: 'nut_trans_fat_g' },
+      { rx: /^多元不飽和脂肪/, key: 'nut_poly_fat_g' },
+      { rx: /^單元不飽和脂肪/, key: 'nut_mono_fat_g' },
+      { rx: /^膽固醇/, key: 'nut_chol_mg' },
+      { rx: /^纖維|^膳食纖維/, key: 'nut_fiber_g' },
+      { rx: /^添加糖/, key: 'nut_added_sugar_g' },
+      { rx: /^糖(?:\s|\(|$)/, key: 'nut_sugar_g' },
+      { rx: /^鈉/, key: 'nut_sodium_mg' },
+      { rx: /^維他命\s*A|^維生素\s*A/i, key: 'nut_vit_a_mcg' },
+      { rx: /^維他命\s*C|^維生素\s*C/i, key: 'nut_vit_c_mg' },
+      { rx: /^維他命\s*D|^維生素\s*D/i, key: 'nut_vit_d_mcg' },
+      { rx: /^鈣/, key: 'nut_calcium_mg' },
+      { rx: /^鐵/, key: 'nut_iron_mg' },
+      { rx: /^鉀/, key: 'nut_potassium_mg' },
+    ];
+
+    if (tagLine) {
+      out.matchedTagLine = true;
+      const body = tagLine.replace(/^.*?\[?Garmin\s*營養摘要\]?\s*/i, '');
+      const parts = body.split(/[|｜]/).map((p) => p.trim()).filter(Boolean);
+      parts.forEach((p) => {
+        const kv = p.match(/^([^:：]+)[:：]\s*(.*)$/);
+        if (!kv) return;
+        const k = kv[1].trim();
+        const v = kv[2].trim();
+        if (/^日期/.test(k)) {
+          const dm = v.match(/(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+          if (dm) out.date = `${dm[1]}-${String(dm[2]).padStart(2, '0')}-${String(dm[3]).padStart(2, '0')}`;
+        } else if (/^餐別/.test(k)) {
+          out.meal = normalizeMeal(v);
+        } else if (/^餐點|^品項|^食物/.test(k)) {
+          if (v && !/^(--|品項名稱)$/.test(v)) out.food_name = v.slice(0, 40);
+        } else if (/^卡路里|^熱量/.test(k)) {
+          out.kcal = parseValNum(v);
+        } else if (/^蛋白質/.test(k)) {
+          out.protein_g = parseValNum(v);
+        } else if (/^脂肪/.test(k)) {
+          out.fat_g = parseValNum(v);
+        } else if (/^碳水/.test(k)) {
+          out.carbs_g = parseValNum(v);
+        } else {
+          for (let i = 0; i < MICRO_LABEL_MAP.length; i++) {
+            if (MICRO_LABEL_MAP[i].rx.test(k)) {
+              const mv = parseValNum(v);
+              if (mv !== null) out.micros[MICRO_LABEL_MAP[i].key] = mv;
+              break;
+            }
+          }
+        }
+      });
+    }
+
+    const grabRx = (rx) => {
+      const m = cleaned.match(rx);
+      return m ? parseValNum(m[1]) : null;
+    };
+    if (out.kcal === null) out.kcal = grabRx(/(?:總?熱量|卡路里|Calories?)\s*[:：約為]?\s*(\d+(?:\.\d+)?)\s*(?:大卡|kcal)?/i);
+    if (out.protein_g === null) out.protein_g = grabRx(/(?:蛋白質?|Protein)\s*(?:\(g\))?\s*[:：約為]?\s*(\d+(?:\.\d+)?)/i);
+    if (out.fat_g === null) out.fat_g = grabRx(/(?:(?<![飽和反式不])脂肪|Fat)\s*(?:\(g\))?\s*[:：約為]?\s*(\d+(?:\.\d+)?)/i);
+    if (out.carbs_g === null) out.carbs_g = grabRx(/(?:碳水(?:化合物)?|Carbs?)\s*(?:\(g\))?\s*[:：約為]?\s*(\d+(?:\.\d+)?)/i);
+    if (!out.date) {
+      const dm = cleaned.match(/(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+      if (dm) out.date = `${dm[1]}-${String(dm[2]).padStart(2, '0')}-${String(dm[3]).padStart(2, '0')}`;
+    }
+    if (!out.meal) {
+      const mm = cleaned.match(/(早餐|午餐|晚餐|點心|宵夜)/);
+      if (mm) out.meal = normalizeMeal(mm[1]);
+    }
+
+    const hasAnyNum = out.kcal !== null || out.protein_g !== null || out.fat_g !== null || out.carbs_g !== null;
+    return hasAnyNum ? out : null;
+  }
+
+  function exportGarminNutritionCsv() {
+    const nutDays = healthState.daily
+      .filter((r) => Number.isFinite(r.nut_kcal) || Number.isFinite(r.nut_protein_g) || Number.isFinite(r.nut_fat_g) || Number.isFinite(r.nut_carbs_g))
+      .sort((a, b) => (a.date < b.date ? -1 : 1));
+    if (nutDays.length === 0) {
+      showToast('尚無可匯出的營養紀錄，請先手動補登或貼上 AI 估算結果。', 'warn');
+      return;
+    }
+    const headers = GARMIN_NUTRITION_CSV_COLS.map((c) => c.header);
+    const rows = nutDays.map((r) => {
+      const obj = {};
+      GARMIN_NUTRITION_CSV_COLS.forEach((c) => {
+        if (c.key === 'date') obj[c.header] = r.date;
+        else obj[c.header] = Number.isFinite(r[c.key]) ? r[c.key] : '';
+      });
+      return obj;
+    });
+    const fromD = nutDays[0].date;
+    const toD = nutDays[nutDays.length - 1].date;
+    downloadCsvChunked(`營養_${fromD}_to_${toD}.csv`, headers, rows);
+    showToast(`已匯出 Garmin 20 欄格式營養 CSV（共 ${nutDays.length} 天）`, 'success');
+  }
+
   async function recomputeDailyNutritionForDate(dt) {
     if (!dt) return;
     const allEv = await dbGetStoreAll('health_events');
@@ -30566,11 +30864,21 @@ getSummarySnapshot: () => {
     if (dayNuts.length > 0) {
       let totK = 0, totP = 0, totF = 0, totC = 0;
       let hasP = false, hasF = false, hasC = false;
+      const microSums = {};
+      const microHas = {};
       dayNuts.forEach((n) => {
         if (Number.isFinite(n.kcal)) totK += n.kcal;
         if (Number.isFinite(n.protein_g)) { totP += n.protein_g; hasP = true; }
         if (Number.isFinite(n.fat_g)) { totF += n.fat_g; hasF = true; }
         if (Number.isFinite(n.carbs_g)) { totC += n.carbs_g; hasC = true; }
+        if (n.micros && typeof n.micros === 'object') {
+          NUT_MICRO_KEYS.forEach((mk) => {
+            if (Number.isFinite(n.micros[mk])) {
+              microSums[mk] = (microSums[mk] || 0) + n.micros[mk];
+              microHas[mk] = true;
+            }
+          });
+        }
       });
       const patch = {
         nut_kcal: Math.round(totK),
@@ -30579,6 +30887,9 @@ getSummarySnapshot: () => {
       if (hasP) patch.nut_protein_g = Number(totP.toFixed(1));
       if (hasF) patch.nut_fat_g = Number(totF.toFixed(1));
       if (hasC) patch.nut_carbs_g = Number(totC.toFixed(1));
+      NUT_MICRO_KEYS.forEach((mk) => {
+        if (microHas[mk]) patch[mk] = Number(microSums[mk].toFixed(1));
+      });
       const m = new Map();
       m.set(dt, patch);
       await mergeHealthDailyPatches(m, true, { sourceTag: 'manual' });
@@ -30588,6 +30899,7 @@ getSummarySnapshot: () => {
       delete updated.nut_protein_g;
       delete updated.nut_fat_g;
       delete updated.nut_carbs_g;
+      NUT_MICRO_KEYS.forEach((mk) => { delete updated[mk]; });
       delete updated.nut_manual_flag;
       await dbPutStoreBatch('health_daily', [updated]);
     }
@@ -30679,6 +30991,9 @@ getSummarySnapshot: () => {
       });
     }
 
+    let pendingAiMicros = null;
+    let pendingNutSource = 'manual';
+
     const syncNutKcalPlaceholder = () => {
       if (!hlUi.nutKcal) return;
       const p = parseSignedNum(hlUi.nutProtein && hlUi.nutProtein.value) || 0;
@@ -30691,10 +31006,101 @@ getSummarySnapshot: () => {
       if (inp) inp.addEventListener('input', syncNutKcalPlaceholder);
     });
 
+    const applyParsedAiNutrition = (rawText) => {
+      const parsed = parseAiNutritionText(rawText);
+      if (!parsed) {
+        if (hlUi.nutAiStatus) {
+          hlUi.nutAiStatus.textContent = '⚠ 無法從貼上內容辨識熱量或三大營養素，請確認有複製到 AI 回覆的摘要行。';
+          hlUi.nutAiStatus.className = 'text-[11px] font-medium text-amber-700';
+        }
+        showToast('未能解析 AI 回覆，請確認貼上內容包含熱量或營養素數值。', 'warn');
+        return false;
+      }
+      if (parsed.date && hlUi.nutDate) hlUi.nutDate.value = parsed.date;
+      if (parsed.meal && hlUi.nutMeal) hlUi.nutMeal.value = parsed.meal;
+      if (parsed.food_name && hlUi.nutFoodName) hlUi.nutFoodName.value = parsed.food_name;
+      if (parsed.protein_g !== null && hlUi.nutProtein) hlUi.nutProtein.value = String(parsed.protein_g);
+      if (parsed.fat_g !== null && hlUi.nutFat) hlUi.nutFat.value = String(parsed.fat_g);
+      if (parsed.carbs_g !== null && hlUi.nutCarbs) hlUi.nutCarbs.value = String(parsed.carbs_g);
+      if (parsed.kcal !== null && hlUi.nutKcal) hlUi.nutKcal.value = String(Math.round(parsed.kcal));
+      syncNutKcalPlaceholder();
+      pendingAiMicros = Object.keys(parsed.micros || {}).length > 0 ? parsed.micros : null;
+      pendingNutSource = 'photo_ai';
+
+      const microCnt = pendingAiMicros ? Object.keys(pendingAiMicros).length : 0;
+      if (hlUi.nutAiStatus) {
+        hlUi.nutAiStatus.textContent = `✓ 已自動填入 AI 估算${parsed.food_name ? `（${parsed.food_name}）` : ''}${microCnt > 0 ? `，並同步擷取 ${microCnt} 項細項營養素` : ''}；確認數值無誤後按「新增營養紀錄」即可入庫。`;
+        hlUi.nutAiStatus.className = 'text-[11px] font-medium text-emerald-700';
+      }
+      showToast('已自動解析 AI 回覆並填入營養欄位，確認後按「新增營養紀錄」。', 'success');
+      return true;
+    };
+
+    if (hlUi.btnCopyAiNutPrompt) {
+      hlUi.btnCopyAiNutPrompt.addEventListener('click', async () => {
+        let copied = false;
+        try {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            await navigator.clipboard.writeText(AI_NUTRITION_PROMPT_TEXT);
+            copied = true;
+          }
+        } catch (e) {}
+        if (!copied) {
+          const ta = document.createElement('textarea');
+          ta.value = AI_NUTRITION_PROMPT_TEXT;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          copied = document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+        if (copied) {
+          const orig = hlUi.btnCopyAiNutPrompt.textContent;
+          hlUi.btnCopyAiNutPrompt.textContent = '✓ 已複製提示詞';
+          setTimeout(() => { hlUi.btnCopyAiNutPrompt.textContent = orig; }, 2000);
+          showToast('已複製 AI 提示詞！貼到你慣用的 AI 並附上食物照片即可取得摘要。', 'success');
+        }
+      });
+    }
+
+    if (hlUi.btnExportNutCsv) {
+      hlUi.btnExportNutCsv.addEventListener('click', exportGarminNutritionCsv);
+    }
+
+    if (hlUi.nutAiPaste) {
+      hlUi.nutAiPaste.addEventListener('paste', (e) => {
+        const pasted = (e.clipboardData && e.clipboardData.getData('text')) || '';
+        if (pasted && pasted.trim()) {
+          setTimeout(() => applyParsedAiNutrition(pasted), 20);
+        }
+      });
+    }
+
+    if (hlUi.btnParseAiNut) {
+      hlUi.btnParseAiNut.addEventListener('click', async () => {
+        let txt = hlUi.nutAiPaste ? hlUi.nutAiPaste.value.trim() : '';
+        if (!txt && navigator.clipboard && typeof navigator.clipboard.readText === 'function') {
+          try {
+            txt = (await navigator.clipboard.readText() || '').trim();
+            if (txt && hlUi.nutAiPaste) hlUi.nutAiPaste.value = txt;
+          } catch (e) {}
+        }
+        if (!txt) {
+          showToast('請先將 AI 回覆貼入左側輸入框後再點擊解析。', 'warn');
+          if (hlUi.nutAiPaste) hlUi.nutAiPaste.focus();
+          return;
+        }
+        applyParsedAiNutrition(txt);
+      });
+    }
+
     if (hlUi.btnAddNut) {
       hlUi.btnAddNut.addEventListener('click', async () => {
         const dt = hlUi.nutDate ? hlUi.nutDate.value : '';
         const meal = (hlUi.nutMeal && hlUi.nutMeal.value) || '早餐';
+        const foodName = hlUi.nutFoodName ? String(hlUi.nutFoodName.value || '').trim().slice(0, 40) : '';
         const pro = parseSignedNum(hlUi.nutProtein && hlUi.nutProtein.value);
         const fat = parseSignedNum(hlUi.nutFat && hlUi.nutFat.value);
         const carb = parseSignedNum(hlUi.nutCarbs && hlUi.nutCarbs.value);
@@ -30725,20 +31131,27 @@ getSummarySnapshot: () => {
           time: tm,
           timestamp_local: `${dt} ${tm}`,
           meal,
+          food_name: foodName,
           protein_g: pro !== null ? Number(pro.toFixed(1)) : null,
           fat_g: fat !== null ? Number(fat.toFixed(1)) : null,
           carbs_g: carb !== null ? Number(carb.toFixed(1)) : null,
           kcal: Math.round(kcal),
-          source: 'manual',
+          micros: pendingAiMicros || undefined,
+          source: pendingNutSource || 'manual',
         };
         await dbPutStoreBatch('health_events', [rec]);
         await recomputeDailyNutritionForDate(dt);
+        pendingAiMicros = null;
+        pendingNutSource = 'manual';
+        if (hlUi.nutFoodName) hlUi.nutFoodName.value = '';
         if (hlUi.nutProtein) hlUi.nutProtein.value = '';
         if (hlUi.nutFat) hlUi.nutFat.value = '';
         if (hlUi.nutCarbs) hlUi.nutCarbs.value = '';
         if (hlUi.nutKcal) { hlUi.nutKcal.value = ''; hlUi.nutKcal.placeholder = '留空自動算'; }
+        if (hlUi.nutAiPaste) hlUi.nutAiPaste.value = '';
+        if (hlUi.nutAiStatus) { hlUi.nutAiStatus.textContent = ''; hlUi.nutAiStatus.className = 'hidden text-[11px] font-medium text-emerald-700'; }
         await reloadHealth(true);
-        showToast(`已新增營養紀錄：${dt} ${meal}（${rec.kcal} kcal）`, 'success');
+        showToast(`已新增營養紀錄：${dt} ${meal}${foodName ? `（${foodName}）` : ''} ${rec.kcal} kcal`, 'success');
       });
     }
 
@@ -31385,6 +31798,252 @@ getSummarySnapshot: () => {
       }
     }
 
+    let hydrationDays = 0;
+    const hydArr = Array.isArray(data.hydrationList) ? data.hydrationList : [];
+    for (let i = 0; i < hydArr.length; i++) {
+      const h = hydArr[i];
+      if (!h || typeof h !== 'object') continue;
+      const dIso = toDateStr(h.calendarDate || h.date);
+      const p = ensurePatch(dIso);
+      if (!p) continue;
+      const valMl = Number(h.valueInML ?? h.hydrationInML ?? h.totalHydrationInML);
+      const goalMl = Number(h.goalInML ?? h.dailyGoalInML);
+      let hit = false;
+      if (Number.isFinite(valMl) && valMl >= 0 && valMl <= 15000) { p.hydration_ml = Math.round(valMl); hit = true; }
+      if (Number.isFinite(goalMl) && goalMl > 0 && goalMl <= 15000) { p.hydration_goal_ml = Math.round(goalMl); hit = true; }
+      if (hit) hydrationDays++;
+    }
+
+    let vo2Days = 0;
+    const maxMetArr = Array.isArray(data.maxMetList) ? data.maxMetList : [];
+    for (let i = 0; i < maxMetArr.length; i++) {
+      const m = maxMetArr[i];
+      if (!m || typeof m !== 'object') continue;
+      const gen = (m.generic && typeof m.generic === 'object') ? m.generic : m;
+      const cyc = (m.cycling && typeof m.cycling === 'object') ? m.cycling : null;
+      const dIso = toDateStr(gen.calendarDate || m.calendarDate || m.date || (cyc && cyc.calendarDate));
+      const p = ensurePatch(dIso);
+      if (!p) continue;
+      const rVo2 = Number(gen.vo2MaxPreciseValue ?? gen.vo2MaxValue ?? m.vo2MaxValue);
+      const bVo2 = cyc ? Number(cyc.vo2MaxPreciseValue ?? cyc.vo2MaxValue) : NaN;
+      let hit = false;
+      if (Number.isFinite(rVo2) && rVo2 >= 15 && rVo2 <= 95) { p.vo2max_run = Number(rVo2.toFixed(1)); hit = true; }
+      if (Number.isFinite(bVo2) && bVo2 >= 15 && bVo2 <= 95) { p.vo2max_bike = Number(bVo2.toFixed(1)); hit = true; }
+      if (hit) vo2Days++;
+    }
+
+    const PROFILE_SYNC_KEY = 'garmin_user_profile_sync_v1';
+    let syncedProfile = {};
+    try {
+      const rawP = localStorage.getItem(PROFILE_SYNC_KEY);
+      if (rawP) syncedProfile = JSON.parse(rawP) || {};
+    } catch (e) {}
+    let profileSynced = false;
+
+    if (data.fitnessAge && typeof data.fitnessAge === 'object') {
+      const fa = data.fitnessAge;
+      const fAge = Number(fa.fitnessAge ?? fa.currentFitnessAge);
+      const cAge = Number(fa.chronologicalAge ?? fa.actualAge);
+      const tAge = Number(fa.achievableFitnessAge ?? fa.targetFitnessAge);
+      const dIso = toDateStr(fa.asOfDate || fa.calendarDate) || getTodayIsoLocal();
+      const p = ensurePatch(dIso);
+      if (p && Number.isFinite(fAge) && fAge >= 12 && fAge <= 100) {
+        p.fitness_age = Number(fAge.toFixed(1));
+        if (Number.isFinite(tAge) && tAge >= 12 && tAge <= 100) p.fitness_age_target = Number(tAge.toFixed(1));
+      }
+      if (Number.isFinite(fAge) && fAge >= 12 && fAge <= 100) {
+        syncedProfile.fitnessAge = Number(fAge.toFixed(1));
+        if (Number.isFinite(cAge)) syncedProfile.chronologicalAge = Math.round(cAge);
+        if (Number.isFinite(tAge)) syncedProfile.achievableFitnessAge = Number(tAge.toFixed(1));
+        if (fa.components && typeof fa.components === 'object') syncedProfile.fitnessAgeDate = dIso;
+        profileSynced = true;
+      }
+    }
+
+    let spo2Days = 0;
+    const spo2Arr = Array.isArray(data.spo2List) ? data.spo2List : [];
+    for (let i = 0; i < spo2Arr.length; i++) {
+      const sp = spo2Arr[i];
+      if (!sp || typeof sp !== 'object') continue;
+      const dIso = toDateStr(sp.calendarDate || sp.date);
+      const p = ensurePatch(dIso);
+      if (!p) continue;
+      const avgSp = Number(sp.averageSpO2 ?? sp.averageSpo2 ?? sp.latestSpO2);
+      const minSp = Number(sp.lowestSpO2 ?? sp.lowestSpo2);
+      const accl = Number(sp.acclimationPercentage ?? sp.altitudeAcclimationPercentage);
+      let hit = false;
+      if (Number.isFinite(avgSp) && avgSp >= 70 && avgSp <= 100) { p.spo2_avg_pct = Number(avgSp.toFixed(1)); hit = true; }
+      if (Number.isFinite(minSp) && minSp >= 60 && minSp <= 100) { p.spo2_min_pct = Math.round(minSp); hit = true; }
+      if (Number.isFinite(accl) && accl >= 0 && accl <= 100) { p.spo2_acclimation_pct = Math.round(accl); hit = true; }
+      if (hit) spo2Days++;
+    }
+
+    let nutritionDays = 0;
+    const nutLogs = Array.isArray(data.nutritionLogs) ? data.nutritionLogs : [];
+    const mealNameMap = { BREAKFAST: '早餐', LUNCH: '午餐', DINNER: '晚餐', SNACK: '點心', SNACKS: '點心' };
+    const mealTimeMap = { '早餐': '08:00', '午餐': '12:30', '點心': '15:30', '晚餐': '19:00' };
+    for (let i = 0; i < nutLogs.length; i++) {
+      const entry = nutLogs[i];
+      if (!entry || !entry.date || !entry.payload || typeof entry.payload !== 'object') continue;
+      const dIso = toDateStr(entry.date);
+      const pl = entry.payload;
+      const sum = pl.dailyNutritionSummary || pl.DailyNutritionSummaryDTO || pl.summary || pl;
+      const goals = pl.nutritionGoals || pl.NutritionGoalsDTO || pl.goals || null;
+      const kc = Number(sum.calories ?? sum.totalCalories ?? sum.consumedCalories);
+      const pro = Number(sum.proteinInGrams ?? sum.protein ?? sum.proteinGrams);
+      const fat = Number(sum.fatInGrams ?? sum.fat ?? sum.fatGrams);
+      const carb = Number(sum.carbsInGrams ?? sum.carbohydratesInGrams ?? sum.carbs ?? sum.carbohydrates);
+      const hasSum = (Number.isFinite(kc) && kc > 0) || (Number.isFinite(pro) && pro > 0) || (Number.isFinite(fat) && fat > 0) || (Number.isFinite(carb) && carb > 0);
+      if (goals && typeof goals === 'object') {
+        const gKc = Number(goals.calories ?? goals.calorieGoal ?? goals.dailyCalorieGoal);
+        if (Number.isFinite(gKc) && gKc >= 800 && gKc <= 8000) {
+          syncedProfile.nutritionGoalKcal = Math.round(gKc);
+          const pg = ensurePatch(dIso);
+          if (pg) pg.nut_goal_kcal = Math.round(gKc);
+          profileSynced = true;
+        }
+      }
+      if (!hasSum) continue; // API 該日無實際飲食紀錄 -> 保留既有手動/AI/CSV 紀錄
+      const p = ensurePatch(dIso);
+      if (!p) continue;
+      if (Number.isFinite(kc) && kc > 0) p.nut_kcal = Math.round(kc);
+      if (Number.isFinite(pro) && pro >= 0) p.nut_protein_g = Number(pro.toFixed(1));
+      if (Number.isFinite(fat) && fat >= 0) p.nut_fat_g = Number(fat.toFixed(1));
+      if (Number.isFinite(carb) && carb >= 0) p.nut_carbs_g = Number(carb.toFixed(1));
+      const optMap = [
+        ['nut_sat_fat_g', sum.saturatedFatInGrams ?? sum.saturatedFat],
+        ['nut_trans_fat_g', sum.transFatInGrams ?? sum.transFat],
+        ['nut_poly_fat_g', sum.polyunsaturatedFatInGrams ?? sum.polyunsaturatedFat],
+        ['nut_mono_fat_g', sum.monounsaturatedFatInGrams ?? sum.monounsaturatedFat],
+        ['nut_chol_mg', sum.cholesterolInMilligrams ?? sum.cholesterol],
+        ['nut_fiber_g', sum.fiberInGrams ?? sum.fiber],
+        ['nut_sugar_g', sum.sugarInGrams ?? sum.sugar],
+        ['nut_added_sugar_g', sum.addedSugarInGrams ?? sum.addedSugar],
+        ['nut_sodium_mg', sum.sodiumInMilligrams ?? sum.sodium],
+        ['nut_vit_a_mcg', sum.vitaminAInMicrograms ?? sum.vitaminA],
+        ['nut_vit_c_mg', sum.vitaminCInMilligrams ?? sum.vitaminC],
+        ['nut_vit_d_mcg', sum.vitaminDInMicrograms ?? sum.vitaminD],
+        ['nut_calcium_mg', sum.calciumInMilligrams ?? sum.calcium],
+        ['nut_iron_mg', sum.ironInMilligrams ?? sum.iron],
+        ['nut_potassium_mg', sum.potassiumInMilligrams ?? sum.potassium],
+      ];
+      optMap.forEach(([k, v]) => {
+        const nv = Number(v);
+        if (Number.isFinite(nv) && nv >= 0) p[k] = Number(nv.toFixed(1));
+      });
+      nutritionDays++;
+
+      const meals = Array.isArray(pl.meals) ? pl.meals : (Array.isArray(pl.mealDetails) ? pl.mealDetails : []);
+      meals.forEach((ml, mIdx) => {
+        if (!ml || typeof ml !== 'object') return;
+        const mName = mealNameMap[String(ml.mealType || ml.name || '').toUpperCase()] || '飲食';
+        const foods = Array.isArray(ml.loggedFoods) ? ml.loggedFoods : (Array.isArray(ml.foods) ? ml.foods : [ml]);
+        foods.forEach((fd, fIdx) => {
+          if (!fd || typeof fd !== 'object') return;
+          const fKc = Number(fd.calories ?? fd.totalCalories);
+          if (!Number.isFinite(fKc) || fKc <= 0) return;
+          const fId = String(fd.foodId || fd.id || `${mIdx}_${fIdx}`);
+          const evId = `nut_api_${dIso}_${mName}_${fId}`;
+          const rec = {
+            event_id: evId,
+            type: 'nutrition',
+            date: dIso,
+            time: mealTimeMap[mName] || '12:00',
+            timestamp_local: `${dIso} ${mealTimeMap[mName] || '12:00'}`,
+            meal: mName,
+            food_name: String(fd.name || fd.foodName || '').trim().slice(0, 40),
+            protein_g: Number.isFinite(Number(fd.proteinInGrams ?? fd.protein)) ? Number(Number(fd.proteinInGrams ?? fd.protein).toFixed(1)) : null,
+            fat_g: Number.isFinite(Number(fd.fatInGrams ?? fd.fat)) ? Number(Number(fd.fatInGrams ?? fd.fat).toFixed(1)) : null,
+            carbs_g: Number.isFinite(Number(fd.carbsInGrams ?? fd.carbs)) ? Number(Number(fd.carbsInGrams ?? fd.carbs).toFixed(1)) : null,
+            kcal: Math.round(fKc),
+            source: 'garmin_api',
+          };
+          if (!existingEvents.has(evId) || overwrite) {
+            eventsToWrite.push(rec);
+            existingEvents.set(evId, rec);
+          }
+        });
+      });
+    }
+
+    if (data.userProfile && typeof data.userProfile === 'object') {
+      const ud = (data.userProfile.userData && typeof data.userProfile.userData === 'object') ? data.userProfile.userData : data.userProfile;
+      const hCm = Number(ud.height);
+      if (Number.isFinite(hCm) && hCm >= 120 && hCm <= 230) {
+        syncedProfile.heightCm = Math.round(hCm);
+        profileSynced = true;
+      }
+      const gStr = String(ud.gender || '').toLowerCase();
+      if (gStr === 'male' || gStr === 'female') {
+        syncedProfile.gender = gStr;
+        profileSynced = true;
+      }
+      if (ud.birthDate && /^\d{4}/.test(String(ud.birthDate))) {
+        const by = Number(String(ud.birthDate).slice(0, 4));
+        const curY = new Date().getFullYear();
+        if (by >= 1930 && by <= curY - 12) {
+          syncedProfile.age = curY - by;
+          profileSynced = true;
+        }
+      }
+    }
+    if (data.hrZones) {
+      const zArr = Array.isArray(data.hrZones) ? data.hrZones : [data.hrZones];
+      const runZ = zArr.find((z) => z && /RUN/i.test(String(z.sport || ''))) || zArr.find((z) => z && /DEFAULT/i.test(String(z.sport || ''))) || zArr[0];
+      if (runZ && typeof runZ === 'object') {
+        if (Number.isFinite(Number(runZ.maxHeartRateUsed)) && Number(runZ.maxHeartRateUsed) >= 130) syncedProfile.hrMax = Math.round(Number(runZ.maxHeartRateUsed));
+        if (Number.isFinite(Number(runZ.restingHeartRateUsed)) && Number(runZ.restingHeartRateUsed) >= 30) syncedProfile.hrRest = Math.round(Number(runZ.restingHeartRateUsed));
+        if (Number.isFinite(Number(runZ.lactateThresholdHeartRateUsed)) && Number(runZ.lactateThresholdHeartRateUsed) >= 110) syncedProfile.lthr = Math.round(Number(runZ.lactateThresholdHeartRateUsed));
+        syncedProfile.hrZonesSyncedAt = getTodayIsoLocal();
+        profileSynced = true;
+      }
+    }
+    if (data.weightGoal) {
+      const wgArr = Array.isArray(data.weightGoal) ? data.weightGoal : [data.weightGoal];
+      const wg = wgArr.find((w) => w && (Number.isFinite(Number(w.targetWeight)) || Number.isFinite(Number(w.weight)))) || null;
+      if (wg) {
+        const rawTg = Number(wg.targetWeight ?? wg.weight);
+        const tgKg = rawTg > 500 ? rawTg / 1000 : rawTg;
+        if (Number.isFinite(tgKg) && tgKg >= 30 && tgKg <= 200) {
+          syncedProfile.weightGoalKg = Number(tgKg.toFixed(1));
+          profileSynced = true;
+        }
+      }
+    }
+
+    if (profileSynced) {
+      syncedProfile.updatedAt = new Date().toISOString();
+      try { localStorage.setItem(PROFILE_SYNC_KEY, JSON.stringify(syncedProfile)); } catch (e) {}
+
+      try {
+        if (syncedProfile.heightCm) {
+          const rdRaw = localStorage.getItem('garmin_fit_running_dynamics_prefs_v2');
+          const rdP = rdRaw ? JSON.parse(rdRaw) : {};
+          if (!rdP.heightCm) {
+            rdP.heightCm = syncedProfile.heightCm;
+            localStorage.setItem('garmin_fit_running_dynamics_prefs_v2', JSON.stringify(rdP));
+            const hEl = document.getElementById('rdHeightCm');
+            if (hEl && !hEl.value) hEl.value = String(syncedProfile.heightCm);
+          }
+        }
+        if (syncedProfile.hrMax || syncedProfile.hrRest || syncedProfile.lthr) {
+          const rzRaw = localStorage.getItem('garmin_fit_running_zones_prefs_v3');
+          const rzP = rzRaw ? JSON.parse(rzRaw) : {};
+          let rzChanged = false;
+          if (!rzP.hrMax && syncedProfile.hrMax) { rzP.hrMax = syncedProfile.hrMax; rzChanged = true; }
+          if (!rzP.hrRest && syncedProfile.hrRest) { rzP.hrRest = syncedProfile.hrRest; rzChanged = true; }
+          if (!rzP.lthr && syncedProfile.lthr) { rzP.lthr = syncedProfile.lthr; rzChanged = true; }
+          if (rzChanged) {
+            rzP.hrSource = 'Garmin Personal API 同步';
+            localStorage.setItem('garmin_fit_running_zones_prefs_v3', JSON.stringify(rzP));
+            const noteEl = document.getElementById('rzHrSourceNote');
+            if (noteEl) noteEl.textContent = '來源：Garmin Personal API 同步';
+            window.dispatchEvent(new CustomEvent('garmin:hr-prefs-updated'));
+          }
+        }
+      } catch (e) {}
+    }
+
     const dailyRes = dailyPatches.size > 0
       ? await mergeHealthDailyPatches(dailyPatches, Boolean(overwrite), { sourceTag: 'garmin_api', preserveHighPrec: true })
       : { added: 0, updated: 0, skipped: 0 };
@@ -31399,7 +32058,43 @@ getSummarySnapshot: () => {
       dailyUpdated: dailyRes.updated,
       dailySkipped: dailyRes.skipped,
       weightCount,
+      hydrationDays,
+      vo2Days,
+      spo2Days,
+      nutritionDays,
+      profileSynced,
     };
+  }
+
+  function getSyncedProfile() {
+    try {
+      const raw = localStorage.getItem('garmin_user_profile_sync_v1');
+      return raw ? (JSON.parse(raw) || {}) : {};
+    } catch (e) { return {}; }
+  }
+
+  function getLatestVo2Max() {
+    const d = healthState.daily.find((r) => Number.isFinite(r.vo2max_run) || Number.isFinite(r.vo2max_bike)) || null;
+    const prof = getSyncedProfile();
+    if (!d && !Number.isFinite(prof.fitnessAge)) return null;
+    return {
+      date: d ? d.date : (prof.fitnessAgeDate || ''),
+      vo2max_run: d && Number.isFinite(d.vo2max_run) ? d.vo2max_run : null,
+      vo2max_bike: d && Number.isFinite(d.vo2max_bike) ? d.vo2max_bike : null,
+      fitness_age: (d && Number.isFinite(d.fitness_age)) ? d.fitness_age : (Number.isFinite(prof.fitnessAge) ? prof.fitnessAge : null),
+      chronological_age: Number.isFinite(prof.chronologicalAge) ? prof.chronologicalAge : null,
+      achievable_fitness_age: (d && Number.isFinite(d.fitness_age_target)) ? d.fitness_age_target : (Number.isFinite(prof.achievableFitnessAge) ? prof.achievableFitnessAge : null),
+    };
+  }
+
+  function getLatestHydration() {
+    const d = healthState.daily.find((r) => Number.isFinite(r.hydration_ml) && r.hydration_ml > 0) || null;
+    return d ? { date: d.date, hydration_ml: d.hydration_ml, hydration_goal_ml: d.hydration_goal_ml || null } : null;
+  }
+
+  function getLatestSpO2() {
+    const d = healthState.daily.find((r) => Number.isFinite(r.spo2_avg_pct)) || null;
+    return d ? { date: d.date, spo2_avg_pct: d.spo2_avg_pct, spo2_min_pct: d.spo2_min_pct || null, spo2_acclimation_pct: d.spo2_acclimation_pct ?? null } : null;
   }
 
   async function patchDailyFields(dateIso, patchObj) {
@@ -31435,6 +32130,10 @@ getSummarySnapshot: () => {
     getWeightForDate,
     getLatestBp,
     getLatestFtp,
+    getSyncedProfile,
+    getLatestVo2Max,
+    getLatestHydration,
+    getLatestSpO2,
     getStaticCalMedian: () => healthState.staticCalMedian,
     classifyBp,
   };
@@ -38005,7 +38704,7 @@ getSummarySnapshot: () => {
   'use strict';
 
   const GAPI_PREFS_KEY = 'garmin_personal_api_worker_prefs_v1';
-  const WORKER_TEMPLATE_SOURCE = "/**\n * Garmin Connect Personal API \u2014 \u79c1\u4eba\u8f15\u91cf CORS \u4ee3\u7406 (Cloudflare Worker)\n * -----------------------------------------------------------------------------\n * \u5c08\u70ba\u300c\u500b\u4eba\u81ea\u7528\u300d\u8a2d\u8a08\uff0c\u56b4\u683c\u9075\u5faa Garmin Personal API \u500b\u4eba\u689d\u6b3e\uff1a\n * 1. \u50c5\u8f49\u767c\u5b98\u65b9\u552f\u8b80 GET \u7aef\u9ede\u81f3 personal.connectapi.garmin.com\uff08\u6216 .cn\uff09\n * 2. \u652f\u63f4\u5c07 GARMIN_API_KEY \u8207 PROXY_PASSWORD \u5b89\u5168\u8a17\u7ba1\u65bc Cloudflare Secrets\uff0c\n *    \u624b\u6a5f\u700f\u89bd\u5668\u7aef\u5b8c\u5168\u4e0d\u5132\u5b58 Garmin \u539f\u59cb\u91d1\u9470\n * 3. \u8a18\u61b6\u9ad4\u81ea\u52d5\u5feb\u53d6 24 \u5c0f\u6642 Bearer Token\uff08\u5230\u671f\u524d 5 \u5206\u9418\u81ea\u52d5\u7e8c\u63db\uff0c\u9047 401 \u81ea\u52d5\u91cd\u8a66\u4e00\u6b21\uff09\n * 4. \u652f\u63f4 ALLOWED_ORIGINS \u4f86\u6e90\u767d\u540d\u55ae\uff0c\u9632\u6b62\u5916\u4eba\u76dc\u7528\u984d\u5ea6\n *\n * \u3010Cloudflare Dashboard \u74b0\u5883\u8b8a\u6578\u8a2d\u5b9a\uff08Settings -> Variables and Secrets\uff09\u3011\n * - PROXY_PASSWORD   (Secret\uff0c\u5f37\u70c8\u5efa\u8b70)\uff1a\u81ea\u8a02 12 \u5b57\u4ee5\u4e0a\u5bc6\u78bc\uff0c\u624b\u6a5f\u7db2\u9801\u7aef\u9023\u7dda\u6642\u586b\u5165\n * - GARMIN_API_KEY   (Secret\uff0c\u5f37\u70c8\u5efa\u8b70)\uff1aGarmin Connect \u7522\u751f\u7684 GCDC_... \u91d1\u9470\n * - ALLOWED_ORIGINS  (Text\uff0c\u5efa\u8b70\u586b\u5beb)  \uff1a\u5141\u8a31\u547c\u53eb\u7684\u7db2\u9801\u7db2\u57df\uff0c\u591a\u7d44\u7528\u9017\u865f\u5206\u9694\n *                                       \u4f8b\u5982\uff1ahttps://\u4f60\u7684\u5e33\u865f.github.io,https://xxx.pages.dev\n * - GARMIN_REGION    (Text\uff0c\u9078\u586b)      \uff1a\u9810\u8a2d global\uff08\u53f0\u7063/\u570b\u969b\u7248\uff09\uff0c\u4e2d\u570b\u5340\u586b cn\n */\n\nconst GARMIN_HOSTS = {\n  global: 'https://personal.connectapi.garmin.com',\n  cn: 'https://personal.connectapi.garmin.cn',\n};\n\nconst TOKEN_ENDPOINT_PATH = '/personalapitoken-service/personal-api/personal-api-key/token';\n\n// \u50c5\u958b\u653e\u5b98\u65b9\u552f\u8b80\u8cc7\u6599\u7aef\u9ede\u524d\u7db4\uff0c\u675c\u7d55\u4efb\u610f\u7db2\u5740\u8f49\u767c\u98a8\u96aa\nconst ALLOWED_PATH_PREFIXES = [\n  '/activitylist-service/',\n  '/activity-service/',\n  '/download-service/files/activity/',\n  '/usersummary-service/',\n  '/sleep-service/',\n  '/hrv-service/',\n  '/wellness-service/',\n  '/weight-service/',\n  '/metrics-service/',\n  '/nutrition-service/',\n  '/userprofile-service/',\n  '/wellnessactivity-service/',\n];\n\n// Worker Isolate \u8a18\u61b6\u9ad4\u5167 24 \u5c0f\u6642 Bearer Token \u5feb\u53d6\uff08\u4f9d region + key \u6307\u7d0b\u5206\u958b\u5feb\u53d6\uff09\nconst tokenCache = new Map();\n\nfunction resolveRegion(request, env) {\n  const reqRegion = (request.headers.get('X-Garmin-Region') || '').trim().toLowerCase();\n  const envRegion = (env.GARMIN_REGION || 'global').trim().toLowerCase();\n  const r = reqRegion || envRegion;\n  return r === 'cn' ? 'cn' : 'global';\n}\n\nfunction buildCorsHeaders(request, env) {\n  const reqOrigin = request.headers.get('Origin') || '';\n  const rawAllowed = (env.ALLOWED_ORIGINS || '').trim();\n  let allowOrigin = '*';\n  let originAllowed = true;\n\n  if (rawAllowed) {\n    const list = rawAllowed.split(',').map((s) => s.trim().replace(/\\/+$/, '')).filter(Boolean);\n    const cleanOrigin = reqOrigin.replace(/\\/+$/, '');\n    if (cleanOrigin && list.includes(cleanOrigin)) {\n      allowOrigin = reqOrigin;\n    } else if (!reqOrigin) {\n      // \u975e\u700f\u89bd\u5668\u76f4\u63a5\u5065\u5eb7\u6aa2\u67e5\uff08\u4f8b\u5982 curl\uff09\n      allowOrigin = list[0] || '*';\n    } else {\n      allowOrigin = list[0] || 'null';\n      originAllowed = false;\n    }\n  } else if (reqOrigin) {\n    allowOrigin = reqOrigin;\n  }\n\n  return {\n    originAllowed,\n    headers: {\n      'Access-Control-Allow-Origin': allowOrigin,\n      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',\n      'Access-Control-Allow-Headers': 'Authorization, Content-Type, X-Proxy-Secret, X-Garmin-Api-Key, X-Garmin-Region',\n      'Access-Control-Expose-Headers': 'Content-Type, Content-Disposition, Retry-After',\n      'Access-Control-Max-Age': '86400',\n      'Vary': 'Origin',\n    },\n  };\n}\n\nfunction jsonResponse(data, status, corsHeaders) {\n  return new Response(JSON.stringify(data), {\n    status,\n    headers: {\n      'Content-Type': 'application/json; charset=utf-8',\n      'Cache-Control': 'no-store',\n      ...corsHeaders,\n    },\n  });\n}\n\nfunction timingSafeEqual(a, b) {\n  const sa = String(a || '');\n  const sb = String(b || '');\n  const len = Math.max(sa.length, sb.length);\n  let diff = sa.length ^ sb.length;\n  for (let i = 0; i < len; i++) {\n    diff |= (sa.charCodeAt(i) || 0) ^ (sb.charCodeAt(i) || 0);\n  }\n  return diff === 0;\n}\n\nfunction verifyProxyPassword(request, env) {\n  const expected = (env.PROXY_PASSWORD || '').trim();\n  if (!expected) return true;\n  const provided = (request.headers.get('X-Proxy-Secret') || '').trim();\n  return provided.length > 0 && timingSafeEqual(provided, expected);\n}\n\nfunction parseJwtExpiryMs(tokenStr) {\n  try {\n    const parts = String(tokenStr || '').split('.');\n    if (parts.length !== 3) return Date.now() + 23 * 3600 * 1000;\n    let b64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');\n    while (b64.length % 4 !== 0) b64 += '=';\n    const payload = JSON.parse(atob(b64));\n    if (payload && Number.isFinite(payload.exp)) {\n      return payload.exp * 1000;\n    }\n  } catch (e) {\n    // \u975e\u6a19\u6e96 JWT \u6642\u9810\u8a2d 23 \u5c0f\u6642\u6548\u671f\n  }\n  return Date.now() + 23 * 3600 * 1000;\n}\n\nfunction extractTokenText(rawText) {\n  const trimmed = String(rawText || '').trim();\n  if (!trimmed) return '';\n  if (trimmed.startsWith('{')) {\n    try {\n      const parsed = JSON.parse(trimmed);\n      return String(parsed.access_token || parsed.token || parsed.bearerToken || '').trim();\n    } catch (e) {\n      return '';\n    }\n  }\n  return trimmed.replace(/^\"+|\"+$/g, '').trim();\n}\n\nasync function obtainBearerToken(apiKey, region, forceRefresh = false) {\n  const cleanKey = String(apiKey || '').trim();\n  if (!cleanKey) {\n    throw new Error('\u672a\u63d0\u4f9b GARMIN_API_KEY\uff08\u8acb\u65bc Cloudflare Secrets \u8a2d\u5b9a\u6216\u65bc\u524d\u7aef\u586b\u5165\uff09');\n  }\n  const cacheKey = `${region}:${cleanKey.slice(0, 12)}:${cleanKey.length}`;\n  const now = Date.now();\n  const cached = tokenCache.get(cacheKey);\n  // \u5230\u671f\u524d 5 \u5206\u9418\u5167\u81ea\u52d5\u7e8c\u63db\n  if (!forceRefresh && cached && cached.expiresAtMs - now > 5 * 60 * 1000) {\n    return cached;\n  }\n\n  const baseHost = GARMIN_HOSTS[region] || GARMIN_HOSTS.global;\n  const resp = await fetch(`${baseHost}${TOKEN_ENDPOINT_PATH}`, {\n    method: 'POST',\n    headers: {\n      Authorization: `ApiKey ${cleanKey}`,\n      Accept: 'text/plain, application/json',\n    },\n  });\n\n  if (!resp.ok) {\n    const hint = resp.status === 401 || resp.status === 403\n      ? 'Garmin API Key \u7121\u6548\u3001\u683c\u5f0f\u932f\u8aa4\u6216\u5df2\u904e\u671f\uff0c\u8acb\u91cd\u65b0\u81f3 Garmin Connect \u78ba\u8a8d'\n      : `Garmin Token \u4ea4\u63db\u5931\u6557 (HTTP ${resp.status})`;\n    const err = new Error(hint);\n    err.status = resp.status;\n    throw err;\n  }\n\n  const bodyText = await resp.text();\n  const accessToken = extractTokenText(bodyText);\n  if (!accessToken) {\n    throw new Error('Garmin \u56de\u50b3\u4e4b Bearer Token \u70ba\u7a7a');\n  }\n\n  const entry = {\n    accessToken,\n    expiresAtMs: parseJwtExpiryMs(accessToken),\n  };\n  tokenCache.set(cacheKey, entry);\n  return entry;\n}\n\nfunction resolveApiKey(request, env) {\n  const envKey = (env.GARMIN_API_KEY || '').trim();\n  if (envKey) return { apiKey: envKey, fromServer: true };\n  const hdrKey = (request.headers.get('X-Garmin-Api-Key') || '').trim();\n  return { apiKey: hdrKey, fromServer: false };\n}\n\nexport default {\n  async fetch(request, env) {\n    const cors = buildCorsHeaders(request, env);\n\n    // \u8655\u7406\u700f\u89bd\u5668 CORS Preflight\n    if (request.method === 'OPTIONS') {\n      return new Response(null, { status: 204, headers: cors.headers });\n    }\n\n    if (!cors.originAllowed) {\n      return jsonResponse({ ok: false, error: '\u6b64\u4f86\u6e90\u7db2\u57df\u4e0d\u5728 ALLOWED_ORIGINS \u767d\u540d\u55ae\u5167' }, 403, cors.headers);\n    }\n\n    const url = new URL(request.url);\n    const pathname = url.pathname.replace(/\\/+$/, '') || '/';\n    const region = resolveRegion(request, env);\n\n    // \u6240\u6709\u5be6\u969b\u64cd\u4f5c\u7686\u9a57\u8b49 PROXY_PASSWORD\uff08\u82e5\u6709\u8a2d\u5b9a\uff09\n    if (!verifyProxyPassword(request, env)) {\n      return jsonResponse({ ok: false, error: 'Worker \u5b58\u53d6\u5bc6\u78bc\u932f\u8aa4\uff08\u8acb\u6aa2\u67e5 X-Proxy-Secret / PROXY_PASSWORD\uff09' }, 401, cors.headers);\n    }\n\n    // 1. \u5065\u5eb7\u8207\u9023\u7dda\u6e2c\u8a66\u7aef\u9ede\uff1aGET /health\uff08\u5e36 ?verify=1 \u6642\u9806\u4fbf\u5be6\u6e2c Garmin Token \u4ea4\u63db\uff09\n    if (pathname === '/' || pathname === '/health') {\n      const { apiKey, fromServer } = resolveApiKey(request, env);\n      const info = {\n        ok: true,\n        service: 'garmin-personal-api-private-worker',\n        region,\n        proxyProtected: Boolean((env.PROXY_PASSWORD || '').trim()),\n        serverKeyConfigured: fromServer,\n        originRestricted: Boolean((env.ALLOWED_ORIGINS || '').trim()),\n        tokenOk: false,\n        tokenExpiresAt: null,\n      };\n\n      if (url.searchParams.get('verify') === '1') {\n        if (!apiKey) {\n          return jsonResponse({\n            ...info,\n            ok: false,\n            error: 'Worker \u904b\u4f5c\u6b63\u5e38\uff0c\u4f46\u5c1a\u672a\u8a2d\u5b9a GARMIN_API_KEY\uff08\u8acb\u65bc Cloudflare Secrets \u65b0\u589e\uff0c\u6216\u5728\u7db2\u9801\u6b04\u4f4d\u586b\u5165\u5f8c\u518d\u8a66\uff09',\n          }, 400, cors.headers);\n        }\n        try {\n          const tok = await obtainBearerToken(apiKey, region, false);\n          info.tokenOk = true;\n          info.tokenExpiresAt = new Date(tok.expiresAtMs).toISOString();\n        } catch (err) {\n          return jsonResponse({\n            ...info,\n            ok: false,\n            error: err.message || 'Garmin Token \u4ea4\u63db\u5931\u6557',\n          }, err.status || 502, cors.headers);\n        }\n      }\n      return jsonResponse(info, 200, cors.headers);\n    }\n\n    // 2. \u552f\u8b80\u4ee3\u7406\u8f49\u767c\u7aef\u9ede\uff1aGET /api/<garmin-endpoint-path>?<query>\n    if (pathname.startsWith('/api/')) {\n      if (request.method !== 'GET') {\n        return jsonResponse({ ok: false, error: '\u5b89\u5168\u9650\u5236\uff1a\u50c5\u5141\u8a31\u552f\u8b80 GET \u8acb\u6c42' }, 405, cors.headers);\n      }\n\n      const garminPath = pathname.slice(4); // \u4fdd\u7559\u958b\u982d '/'\n      if (garminPath.includes('..') || !ALLOWED_PATH_PREFIXES.some((p) => garminPath.startsWith(p))) {\n        return jsonResponse({ ok: false, error: `\u4e0d\u5141\u8a31\u7684\u7aef\u9ede\u8def\u5f91\uff1a${garminPath}` }, 403, cors.headers);\n      }\n\n      const { apiKey } = resolveApiKey(request, env);\n      const baseHost = GARMIN_HOSTS[region] || GARMIN_HOSTS.global;\n      const upstreamUrl = `${baseHost}${garminPath}${url.search}`;\n\n      const forwardOnce = async (forceRefresh) => {\n        const tok = await obtainBearerToken(apiKey, region, forceRefresh);\n        return fetch(upstreamUrl, {\n          method: 'GET',\n          headers: {\n            Authorization: `Bearer ${tok.accessToken}`,\n            Accept: request.headers.get('Accept') || '*/*',\n          },\n        });\n      };\n\n      try {\n        let upResp = await forwardOnce(false);\n        // \u82e5\u5feb\u53d6\u4e2d\u7684 Bearer Token \u63d0\u524d\u5931\u6548\uff0c\u81ea\u52d5\u5f37\u5236\u5237\u65b0\u91cd\u8a66\u4e00\u6b21\n        if (upResp.status === 401) {\n          upResp = await forwardOnce(true);\n        }\n\n        const outHeaders = new Headers(cors.headers);\n        const ct = upResp.headers.get('Content-Type');\n        if (ct) outHeaders.set('Content-Type', ct);\n        const cd = upResp.headers.get('Content-Disposition');\n        if (cd) outHeaders.set('Content-Disposition', cd);\n        const ra = upResp.headers.get('Retry-After');\n        if (ra) outHeaders.set('Retry-After', ra);\n        outHeaders.set('Cache-Control', 'no-store');\n\n        return new Response(upResp.body, {\n          status: upResp.status,\n          headers: outHeaders,\n        });\n      } catch (err) {\n        return jsonResponse(\n          { ok: false, error: err.message || '\u4ee3\u7406\u9023\u7dda\u81f3 Garmin API \u5931\u6557' },\n          err.status || 502,\n          cors.headers\n        );\n      }\n    }\n\n    return jsonResponse({ ok: false, error: '\u627e\u4e0d\u5230\u8def\u5f91\uff08\u8acb\u4f7f\u7528 /health \u6216 /api/...\uff09' }, 404, cors.headers);\n  },\n};\n";
+  const WORKER_TEMPLATE_SOURCE = "/**\n * Garmin Connect Personal API \u2014 \u79c1\u4eba\u8f15\u91cf CORS \u4ee3\u7406 (Cloudflare Worker)\n * -----------------------------------------------------------------------------\n * \u5c08\u70ba\u300c\u500b\u4eba\u81ea\u7528\u300d\u8a2d\u8a08\uff0c\u56b4\u683c\u9075\u5faa Garmin Personal API \u500b\u4eba\u689d\u6b3e\uff1a\n * 1. \u50c5\u8f49\u767c\u5b98\u65b9\u552f\u8b80 GET \u7aef\u9ede\u81f3 personal.connectapi.garmin.com\uff08\u6216 .cn\uff09\n * 2. \u652f\u63f4\u5c07 GARMIN_API_KEY \u8207 PROXY_PASSWORD \u5b89\u5168\u8a17\u7ba1\u65bc Cloudflare Secrets\uff0c\n *    \u624b\u6a5f\u700f\u89bd\u5668\u7aef\u5b8c\u5168\u4e0d\u5132\u5b58 Garmin \u539f\u59cb\u91d1\u9470\n * 3. \u8a18\u61b6\u9ad4\u81ea\u52d5\u5feb\u53d6 24 \u5c0f\u6642 Bearer Token\uff08\u5230\u671f\u524d 5 \u5206\u9418\u81ea\u52d5\u7e8c\u63db\uff0c\u9047 401 \u81ea\u52d5\u91cd\u8a66\u4e00\u6b21\uff09\n * 4. \u652f\u63f4 ALLOWED_ORIGINS \u4f86\u6e90\u767d\u540d\u55ae\uff0c\u9632\u6b62\u5916\u4eba\u76dc\u7528\u984d\u5ea6\n *\n * \u3010Cloudflare Dashboard \u74b0\u5883\u8b8a\u6578\u8a2d\u5b9a\uff08Settings -> Variables and Secrets\uff09\u3011\n * - PROXY_PASSWORD   (Secret\uff0c\u5f37\u70c8\u5efa\u8b70)\uff1a\u81ea\u8a02 12 \u5b57\u4ee5\u4e0a\u5bc6\u78bc\uff0c\u624b\u6a5f\u7db2\u9801\u7aef\u9023\u7dda\u6642\u586b\u5165\n * - GARMIN_API_KEY   (Secret\uff0c\u5f37\u70c8\u5efa\u8b70)\uff1aGarmin Connect \u7522\u751f\u7684 GCDC_... \u91d1\u9470\n * - ALLOWED_ORIGINS  (Text\uff0c\u5efa\u8b70\u586b\u5beb)  \uff1a\u5141\u8a31\u547c\u53eb\u7684\u7db2\u9801\u7db2\u57df\uff0c\u591a\u7d44\u7528\u9017\u865f\u5206\u9694\n *                                       \u4f8b\u5982\uff1ahttps://\u4f60\u7684\u5e33\u865f.github.io,https://xxx.pages.dev\n * - GARMIN_REGION    (Text\uff0c\u9078\u586b)      \uff1a\u9810\u8a2d global\uff08\u53f0\u7063/\u570b\u969b\u7248\uff09\uff0c\u4e2d\u570b\u5340\u586b cn\n */\n\nconst GARMIN_HOSTS = {\n  global: 'https://personal.connectapi.garmin.com',\n  cn: 'https://personal.connectapi.garmin.cn',\n};\n\nconst TOKEN_ENDPOINT_PATH = '/personalapitoken-service/personal-api/personal-api-key/token';\n\n// \u50c5\u958b\u653e\u5b98\u65b9\u552f\u8b80\u8cc7\u6599\u7aef\u9ede\u524d\u7db4\uff0c\u675c\u7d55\u4efb\u610f\u7db2\u5740\u8f49\u767c\u98a8\u96aa\nconst ALLOWED_PATH_PREFIXES = [\n  '/activitylist-service/',\n  '/activity-service/',\n  '/download-service/files/activity/',\n  '/usersummary-service/',\n  '/sleep-service/',\n  '/hrv-service/',\n  '/wellness-service/',\n  '/weight-service/',\n  '/metrics-service/',\n  '/fitnessage-service/',\n  '/biometric-service/',\n  '/goal-service/',\n  '/nutrition-service/',\n  '/userprofile-service/',\n  '/wellnessactivity-service/',\n];\n\n// Worker Isolate \u8a18\u61b6\u9ad4\u5167 24 \u5c0f\u6642 Bearer Token \u5feb\u53d6\uff08\u4f9d region + key \u6307\u7d0b\u5206\u958b\u5feb\u53d6\uff09\nconst tokenCache = new Map();\n\nfunction resolveRegion(request, env) {\n  const reqRegion = (request.headers.get('X-Garmin-Region') || '').trim().toLowerCase();\n  const envRegion = (env.GARMIN_REGION || 'global').trim().toLowerCase();\n  const r = reqRegion || envRegion;\n  return r === 'cn' ? 'cn' : 'global';\n}\n\nfunction buildCorsHeaders(request, env) {\n  const reqOrigin = request.headers.get('Origin') || '';\n  const rawAllowed = (env.ALLOWED_ORIGINS || '').trim();\n  let allowOrigin = '*';\n  let originAllowed = true;\n\n  if (rawAllowed) {\n    const list = rawAllowed.split(',').map((s) => s.trim().replace(/\\/+$/, '')).filter(Boolean);\n    const cleanOrigin = reqOrigin.replace(/\\/+$/, '');\n    if (cleanOrigin && list.includes(cleanOrigin)) {\n      allowOrigin = reqOrigin;\n    } else if (!reqOrigin) {\n      // \u975e\u700f\u89bd\u5668\u76f4\u63a5\u5065\u5eb7\u6aa2\u67e5\uff08\u4f8b\u5982 curl\uff09\n      allowOrigin = list[0] || '*';\n    } else {\n      allowOrigin = list[0] || 'null';\n      originAllowed = false;\n    }\n  } else if (reqOrigin) {\n    allowOrigin = reqOrigin;\n  }\n\n  return {\n    originAllowed,\n    headers: {\n      'Access-Control-Allow-Origin': allowOrigin,\n      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',\n      'Access-Control-Allow-Headers': 'Authorization, Content-Type, X-Proxy-Secret, X-Garmin-Api-Key, X-Garmin-Region',\n      'Access-Control-Expose-Headers': 'Content-Type, Content-Disposition, Retry-After',\n      'Access-Control-Max-Age': '86400',\n      'Vary': 'Origin',\n    },\n  };\n}\n\nfunction jsonResponse(data, status, corsHeaders) {\n  return new Response(JSON.stringify(data), {\n    status,\n    headers: {\n      'Content-Type': 'application/json; charset=utf-8',\n      'Cache-Control': 'no-store',\n      ...corsHeaders,\n    },\n  });\n}\n\nfunction timingSafeEqual(a, b) {\n  const sa = String(a || '');\n  const sb = String(b || '');\n  const len = Math.max(sa.length, sb.length);\n  let diff = sa.length ^ sb.length;\n  for (let i = 0; i < len; i++) {\n    diff |= (sa.charCodeAt(i) || 0) ^ (sb.charCodeAt(i) || 0);\n  }\n  return diff === 0;\n}\n\nfunction verifyProxyPassword(request, env) {\n  const expected = (env.PROXY_PASSWORD || '').trim();\n  if (!expected) return true;\n  const provided = (request.headers.get('X-Proxy-Secret') || '').trim();\n  return provided.length > 0 && timingSafeEqual(provided, expected);\n}\n\nfunction parseJwtExpiryMs(tokenStr) {\n  try {\n    const parts = String(tokenStr || '').split('.');\n    if (parts.length !== 3) return Date.now() + 23 * 3600 * 1000;\n    let b64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');\n    while (b64.length % 4 !== 0) b64 += '=';\n    const payload = JSON.parse(atob(b64));\n    if (payload && Number.isFinite(payload.exp)) {\n      return payload.exp * 1000;\n    }\n  } catch (e) {\n    // \u975e\u6a19\u6e96 JWT \u6642\u9810\u8a2d 23 \u5c0f\u6642\u6548\u671f\n  }\n  return Date.now() + 23 * 3600 * 1000;\n}\n\nfunction extractTokenText(rawText) {\n  const trimmed = String(rawText || '').trim();\n  if (!trimmed) return '';\n  if (trimmed.startsWith('{')) {\n    try {\n      const parsed = JSON.parse(trimmed);\n      return String(parsed.access_token || parsed.token || parsed.bearerToken || '').trim();\n    } catch (e) {\n      return '';\n    }\n  }\n  return trimmed.replace(/^\"+|\"+$/g, '').trim();\n}\n\nasync function obtainBearerToken(apiKey, region, forceRefresh = false) {\n  const cleanKey = String(apiKey || '').trim();\n  if (!cleanKey) {\n    throw new Error('\u672a\u63d0\u4f9b GARMIN_API_KEY\uff08\u8acb\u65bc Cloudflare Secrets \u8a2d\u5b9a\u6216\u65bc\u524d\u7aef\u586b\u5165\uff09');\n  }\n  const cacheKey = `${region}:${cleanKey.slice(0, 12)}:${cleanKey.length}`;\n  const now = Date.now();\n  const cached = tokenCache.get(cacheKey);\n  // \u5230\u671f\u524d 5 \u5206\u9418\u5167\u81ea\u52d5\u7e8c\u63db\n  if (!forceRefresh && cached && cached.expiresAtMs - now > 5 * 60 * 1000) {\n    return cached;\n  }\n\n  const baseHost = GARMIN_HOSTS[region] || GARMIN_HOSTS.global;\n  const resp = await fetch(`${baseHost}${TOKEN_ENDPOINT_PATH}`, {\n    method: 'POST',\n    headers: {\n      Authorization: `ApiKey ${cleanKey}`,\n      Accept: 'text/plain, application/json',\n    },\n  });\n\n  if (!resp.ok) {\n    const hint = resp.status === 401 || resp.status === 403\n      ? 'Garmin API Key \u7121\u6548\u3001\u683c\u5f0f\u932f\u8aa4\u6216\u5df2\u904e\u671f\uff0c\u8acb\u91cd\u65b0\u81f3 Garmin Connect \u78ba\u8a8d'\n      : `Garmin Token \u4ea4\u63db\u5931\u6557 (HTTP ${resp.status})`;\n    const err = new Error(hint);\n    err.status = resp.status;\n    throw err;\n  }\n\n  const bodyText = await resp.text();\n  const accessToken = extractTokenText(bodyText);\n  if (!accessToken) {\n    throw new Error('Garmin \u56de\u50b3\u4e4b Bearer Token \u70ba\u7a7a');\n  }\n\n  const entry = {\n    accessToken,\n    expiresAtMs: parseJwtExpiryMs(accessToken),\n  };\n  tokenCache.set(cacheKey, entry);\n  return entry;\n}\n\nfunction resolveApiKey(request, env) {\n  const envKey = (env.GARMIN_API_KEY || '').trim();\n  if (envKey) return { apiKey: envKey, fromServer: true };\n  const hdrKey = (request.headers.get('X-Garmin-Api-Key') || '').trim();\n  return { apiKey: hdrKey, fromServer: false };\n}\n\nexport default {\n  async fetch(request, env) {\n    const cors = buildCorsHeaders(request, env);\n\n    // \u8655\u7406\u700f\u89bd\u5668 CORS Preflight\n    if (request.method === 'OPTIONS') {\n      return new Response(null, { status: 204, headers: cors.headers });\n    }\n\n    if (!cors.originAllowed) {\n      return jsonResponse({ ok: false, error: '\u6b64\u4f86\u6e90\u7db2\u57df\u4e0d\u5728 ALLOWED_ORIGINS \u767d\u540d\u55ae\u5167' }, 403, cors.headers);\n    }\n\n    const url = new URL(request.url);\n    const pathname = url.pathname.replace(/\\/+$/, '') || '/';\n    const region = resolveRegion(request, env);\n\n    // \u6240\u6709\u5be6\u969b\u64cd\u4f5c\u7686\u9a57\u8b49 PROXY_PASSWORD\uff08\u82e5\u6709\u8a2d\u5b9a\uff09\n    if (!verifyProxyPassword(request, env)) {\n      return jsonResponse({ ok: false, error: 'Worker \u5b58\u53d6\u5bc6\u78bc\u932f\u8aa4\uff08\u8acb\u6aa2\u67e5 X-Proxy-Secret / PROXY_PASSWORD\uff09' }, 401, cors.headers);\n    }\n\n    // 1. \u5065\u5eb7\u8207\u9023\u7dda\u6e2c\u8a66\u7aef\u9ede\uff1aGET /health\uff08\u5e36 ?verify=1 \u6642\u9806\u4fbf\u5be6\u6e2c Garmin Token \u4ea4\u63db\uff09\n    if (pathname === '/' || pathname === '/health') {\n      const { apiKey, fromServer } = resolveApiKey(request, env);\n      const info = {\n        ok: true,\n        service: 'garmin-personal-api-private-worker',\n        region,\n        proxyProtected: Boolean((env.PROXY_PASSWORD || '').trim()),\n        serverKeyConfigured: fromServer,\n        originRestricted: Boolean((env.ALLOWED_ORIGINS || '').trim()),\n        tokenOk: false,\n        tokenExpiresAt: null,\n      };\n\n      if (url.searchParams.get('verify') === '1') {\n        if (!apiKey) {\n          return jsonResponse({\n            ...info,\n            ok: false,\n            error: 'Worker \u904b\u4f5c\u6b63\u5e38\uff0c\u4f46\u5c1a\u672a\u8a2d\u5b9a GARMIN_API_KEY\uff08\u8acb\u65bc Cloudflare Secrets \u65b0\u589e\uff0c\u6216\u5728\u7db2\u9801\u6b04\u4f4d\u586b\u5165\u5f8c\u518d\u8a66\uff09',\n          }, 400, cors.headers);\n        }\n        try {\n          const tok = await obtainBearerToken(apiKey, region, false);\n          info.tokenOk = true;\n          info.tokenExpiresAt = new Date(tok.expiresAtMs).toISOString();\n        } catch (err) {\n          return jsonResponse({\n            ...info,\n            ok: false,\n            error: err.message || 'Garmin Token \u4ea4\u63db\u5931\u6557',\n          }, err.status || 502, cors.headers);\n        }\n      }\n      return jsonResponse(info, 200, cors.headers);\n    }\n\n    // 2. \u552f\u8b80\u4ee3\u7406\u8f49\u767c\u7aef\u9ede\uff1aGET /api/<garmin-endpoint-path>?<query>\n    if (pathname.startsWith('/api/')) {\n      if (request.method !== 'GET') {\n        return jsonResponse({ ok: false, error: '\u5b89\u5168\u9650\u5236\uff1a\u50c5\u5141\u8a31\u552f\u8b80 GET \u8acb\u6c42' }, 405, cors.headers);\n      }\n\n      const garminPath = pathname.slice(4); // \u4fdd\u7559\u958b\u982d '/'\n      if (garminPath.includes('..') || !ALLOWED_PATH_PREFIXES.some((p) => garminPath.startsWith(p))) {\n        return jsonResponse({ ok: false, error: `\u4e0d\u5141\u8a31\u7684\u7aef\u9ede\u8def\u5f91\uff1a${garminPath}` }, 403, cors.headers);\n      }\n\n      const { apiKey } = resolveApiKey(request, env);\n      const baseHost = GARMIN_HOSTS[region] || GARMIN_HOSTS.global;\n      const upstreamUrl = `${baseHost}${garminPath}${url.search}`;\n\n      const forwardOnce = async (forceRefresh) => {\n        const tok = await obtainBearerToken(apiKey, region, forceRefresh);\n        return fetch(upstreamUrl, {\n          method: 'GET',\n          headers: {\n            Authorization: `Bearer ${tok.accessToken}`,\n            Accept: request.headers.get('Accept') || '*/*',\n          },\n        });\n      };\n\n      try {\n        let upResp = await forwardOnce(false);\n        // \u82e5\u5feb\u53d6\u4e2d\u7684 Bearer Token \u63d0\u524d\u5931\u6548\uff0c\u81ea\u52d5\u5f37\u5236\u5237\u65b0\u91cd\u8a66\u4e00\u6b21\n        if (upResp.status === 401) {\n          upResp = await forwardOnce(true);\n        }\n\n        const outHeaders = new Headers(cors.headers);\n        const ct = upResp.headers.get('Content-Type');\n        if (ct) outHeaders.set('Content-Type', ct);\n        const cd = upResp.headers.get('Content-Disposition');\n        if (cd) outHeaders.set('Content-Disposition', cd);\n        const ra = upResp.headers.get('Retry-After');\n        if (ra) outHeaders.set('Retry-After', ra);\n        outHeaders.set('Cache-Control', 'no-store');\n\n        return new Response(upResp.body, {\n          status: upResp.status,\n          headers: outHeaders,\n        });\n      } catch (err) {\n        return jsonResponse(\n          { ok: false, error: err.message || '\u4ee3\u7406\u9023\u7dda\u81f3 Garmin API \u5931\u6557' },\n          err.status || 502,\n          cors.headers\n        );\n      }\n    }\n\n    return jsonResponse({ ok: false, error: '\u627e\u4e0d\u5230\u8def\u5f91\uff08\u8acb\u4f7f\u7528 /health \u6216 /api/...\uff09' }, 404, cors.headers);\n  },\n};\n";
 
   const gapiPrefs = {
     workerUrl: '',
@@ -38016,6 +38715,7 @@ getSummarySnapshot: () => {
     days: 30,
     syncFit: true,
     syncHealth: true,
+    syncConnectPlus: false,
     serverKeyDetected: false,
     lastSyncAt: '',
   };
@@ -38068,6 +38768,7 @@ getSummarySnapshot: () => {
     daysRange: document.getElementById('gapiDaysRange'),
     syncFit: document.getElementById('gapiSyncFit'),
     syncHealth: document.getElementById('gapiSyncHealth'),
+    syncConnectPlus: document.getElementById('gapiSyncConnectPlus'),
     sessionOnlyKey: document.getElementById('gapiSessionOnlyKey'),
     btnTest: document.getElementById('gapiBtnTest'),
     btnSyncNow: document.getElementById('gapiBtnSyncNow'),
@@ -38087,6 +38788,8 @@ getSummarySnapshot: () => {
   }
 
   let gapiSyncRunning = false;
+  let gapiLastSyncFinishedMs = 0;
+  const GAPI_SYNC_COOLDOWN_MS = 30000;
 
   function cleanWorkerBase(rawUrl) {
     return String(rawUrl || '').trim().replace(/\/+$/, '');
@@ -38127,13 +38830,14 @@ getSummarySnapshot: () => {
     return chunks;
   }
 
-  async function workerFetchWithRetry(pathAndQuery, expectBinary) {
+  async function workerFetchWithRetry(pathAndQuery, expectBinary, opts) {
     const base = cleanWorkerBase(gapiPrefs.workerUrl);
     if (!base || !/^https?:\/\//i.test(base)) {
       throw new Error('請輸入有效的私人 Cloudflare Worker 網址（需以 https:// 開頭）');
     }
     const url = `${base}${pathAndQuery}`;
     const accept = expectBinary ? 'application/octet-stream, application/zip, */*' : 'application/json';
+    const noRetryOn429 = Boolean(opts && opts.noRetryOn429);
 
     for (let attempt = 0; attempt < 2; attempt++) {
       const resp = await fetch(url, {
@@ -38141,11 +38845,19 @@ getSummarySnapshot: () => {
         headers: buildWorkerHeaders({ Accept: accept }),
       });
 
-      if (resp.status === 429 && attempt === 0) {
+      if (resp.status === 429) {
         const ra = Number(resp.headers.get('Retry-After'));
-        const waitMs = Number.isFinite(ra) && ra > 0 ? Math.min(12000, ra * 1000) : 2500;
-        await sleepMs(waitMs);
-        continue;
+        const retrySec = Number.isFinite(ra) && ra > 0 ? Math.round(ra) : 60;
+        if (!noRetryOn429 && attempt === 0) {
+          const waitMs = Math.min(12000, retrySec * 1000);
+          await sleepMs(waitMs);
+          continue;
+        }
+        const err = new Error(`已達到 Garmin 資料同步上限 (HTTP 429)`);
+        err.status = 429;
+        err.isRateLimit = true;
+        err.retryAfterSec = retrySec;
+        throw err;
       }
 
       if (resp.status === 204) {
@@ -38318,6 +39030,7 @@ getSummarySnapshot: () => {
     if (gapiUi.daysRange) gapiPrefs.days = Number(gapiUi.daysRange.value) || 30;
     if (gapiUi.syncFit) gapiPrefs.syncFit = Boolean(gapiUi.syncFit.checked);
     if (gapiUi.syncHealth) gapiPrefs.syncHealth = Boolean(gapiUi.syncHealth.checked);
+    if (gapiUi.syncConnectPlus) gapiPrefs.syncConnectPlus = Boolean(gapiUi.syncConnectPlus.checked);
     if (gapiUi.sessionOnlyKey) gapiPrefs.sessionOnlyKey = Boolean(gapiUi.sessionOnlyKey.checked);
     saveGapiPrefs();
   }
@@ -38334,6 +39047,7 @@ getSummarySnapshot: () => {
     }
     if (gapiUi.syncFit) gapiUi.syncFit.checked = gapiPrefs.syncFit !== false;
     if (gapiUi.syncHealth) gapiUi.syncHealth.checked = gapiPrefs.syncHealth !== false;
+    if (gapiUi.syncConnectPlus) gapiUi.syncConnectPlus.checked = Boolean(gapiPrefs.syncConnectPlus);
     if (gapiUi.sessionOnlyKey) gapiUi.sessionOnlyKey.checked = Boolean(gapiPrefs.sessionOnlyKey);
 
     if (gapiUi.statusPill) {
@@ -38399,7 +39113,17 @@ getSummarySnapshot: () => {
   }
 
   async function runGarminPersonalSync() {
-    if (gapiSyncRunning) return;
+    if (gapiSyncRunning) {
+      showToast('正在同步中，請稍候完成。', 'info');
+      return;
+    }
+    const elapsedSinceLast = Date.now() - gapiLastSyncFinishedMs;
+    if (gapiLastSyncFinishedMs > 0 && elapsedSinceLast < GAPI_SYNC_COOLDOWN_MS) {
+      const waitSec = Math.max(1, Math.ceil((GAPI_SYNC_COOLDOWN_MS - elapsedSinceLast) / 1000));
+      showGapiBanner('warn', `請求過於頻繁，請於 ${waitSec} 秒後再試（避免觸發 Garmin 連線頻率上限）。`);
+      showToast(`請求過於頻繁，請於 ${waitSec} 秒後再試`, 'warn');
+      return;
+    }
     readGapiInputsIntoPrefs();
     if (!cleanWorkerBase(gapiPrefs.workerUrl)) {
       expandGapiSettingsDrawer();
@@ -38591,7 +39315,7 @@ getSummarySnapshot: () => {
           await sleepMs(100);
         }
 
-        setDualProg(93, '3/3 同步體重與體脂紀錄...');
+        setDualProg(84, '3/3 同步體重與體脂紀錄...');
         const wtChunks = buildDateChunks(totalDays, 90);
         for (const ch of wtChunks) {
           try {
@@ -38608,10 +39332,136 @@ getSummarySnapshot: () => {
           await sleepMs(100);
         }
 
+        const dayStepDelayMs = totalDays > 30 ? 500 : (totalDays > 14 ? 280 : 120);
+        const rateLimitHits = [];
+        const recordRateLimit = (label, err) => {
+          const sec = (err && Number.isFinite(err.retryAfterSec) && err.retryAfterSec > 0) ? err.retryAfterSec : 60;
+          rateLimitHits.push({ label, retrySec: sec });
+        };
+        const fmtWaitStr = (sec) => sec >= 90 ? `約 ${Math.ceil(sec / 60)} 分鐘` : `約 ${sec} 秒`;
+
+        const nutritionLogs = [];
+        const hydrationList = [];
+        const maxMetList = [];
+        let fitnessAge = null;
+        const spo2List = [];
+        let userProfile = null;
+        let hrZones = null;
+        let weightGoal = null;
+        let nutEarlyStopped = false;
+
+        setDualProg(86, '3/3 同步個人生理設定、心率區間與體重目標...');
+        try {
+          userProfile = await workerFetchWithRetry('/api/userprofile-service/userprofile/settings', false, { noRetryOn429: true });
+        } catch (e) { if (e && e.isRateLimit) recordRateLimit('個人設定', e); }
+        await sleepMs(100);
+        try {
+          hrZones = await workerFetchWithRetry('/api/biometric-service/heartRateZones/v2', false, { noRetryOn429: true });
+        } catch (e) { if (e && e.isRateLimit) recordRateLimit('心率區間', e); }
+        await sleepMs(100);
+        try {
+          weightGoal = await workerFetchWithRetry(`/api/goal-service/goal/user/effective/weightgoal/${startIso}/${endIso}`, false, { noRetryOn429: true });
+        } catch (e) { if (e && e.isRateLimit) recordRateLimit('體重目標', e); }
+
+        setDualProg(88, '3/3 同步每日飲水量與目標...');
+        const hydChunks = buildDateChunks(totalDays, 28);
+        for (const ch of hydChunks) {
+          try {
+            const res = await workerFetchWithRetry(`/api/usersummary-service/stats/hydration/daily/${ch.startDate}/${ch.endDate}`, false, { noRetryOn429: true });
+            if (Array.isArray(res)) hydrationList.push(...res);
+            else if (res && Array.isArray(res.dailyHydrationList)) hydrationList.push(...res.dailyHydrationList);
+          } catch (e) {
+            if (e && e.isRateLimit) { recordRateLimit('每日飲水', e); break; }
+          }
+          await sleepMs(140);
+        }
+
+        setDualProg(90, '3/3 同步官方 VO2 Max 與體能年齡...');
+        const vo2Chunks = buildDateChunks(totalDays, 28);
+        for (const ch of vo2Chunks) {
+          try {
+            const res = await workerFetchWithRetry(`/api/metrics-service/metrics/maxmet/daily/${ch.startDate}/${ch.endDate}`, false, { noRetryOn429: true });
+            if (Array.isArray(res)) maxMetList.push(...res);
+            else if (res && typeof res === 'object') maxMetList.push(res);
+          } catch (e) {
+            if (e && e.isRateLimit) { recordRateLimit('VO2 Max', e); break; }
+          }
+          await sleepMs(140);
+        }
+        try {
+          fitnessAge = await workerFetchWithRetry(`/api/fitnessage-service/fitnessage/v2/${endIso}`, false, { noRetryOn429: true });
+        } catch (e) { if (e && e.isRateLimit) recordRateLimit('體能年齡', e); }
+
+        setDualProg(92, `3/3 同步血氧 SpO2 與高海拔適應（${totalDays} 天）...`);
+        let spo2EmptyStreak = 0;
+        for (let d = 0; d < totalDays; d++) {
+          const dt = shiftIsoDateLocal(-d);
+          try {
+            const res = await workerFetchWithRetry(`/api/wellness-service/wellness/daily/spo2acclimation/${dt}`, false, { noRetryOn429: true });
+            if (res && typeof res === 'object') {
+              spo2List.push(Object.assign({ calendarDate: dt }, res));
+              spo2EmptyStreak = 0;
+            } else {
+              spo2EmptyStreak++;
+            }
+          } catch (e) {
+            if (e && e.isRateLimit) { recordRateLimit('血氧 SpO2', e); break; }
+            if (e && (e.status === 403 || e.status === 404)) {
+              spo2EmptyStreak++;
+              if (d < 3 && spo2EmptyStreak >= 3) break;
+            }
+          }
+          await sleepMs(dayStepDelayMs);
+        }
+
+        if (gapiPrefs.syncConnectPlus) {
+          setDualProg(95, `3/3 同步官方營養與飲食紀錄（${totalDays} 天）...`);
+          let nutNoPermStreak = 0;
+          for (let d = 0; d < totalDays; d++) {
+            const dt = shiftIsoDateLocal(-d);
+            try {
+              const res = await workerFetchWithRetry(`/api/nutrition-service/food/logs/${dt}`, false, { noRetryOn429: true });
+              if (res && typeof res === 'object') {
+                nutritionLogs.push({ date: dt, payload: res });
+                nutNoPermStreak = 0;
+              }
+            } catch (e) {
+              if (e && e.isRateLimit) { recordRateLimit('官方營養', e); break; }
+              if (e && (e.status === 403 || e.status === 404)) {
+                nutNoPermStreak++;
+                if (d <= 1 && nutNoPermStreak >= 2) {
+                  nutEarlyStopped = true;
+                  break;
+                }
+              }
+            }
+            await sleepMs(dayStepDelayMs);
+          }
+        }
+
         healthRes = await window.GarminHealth.ingestGarminPersonalApiData(
-          { dailySummaries, sleepSummaries, hrvList, bbReports, weightList },
+          {
+            dailySummaries,
+            sleepSummaries,
+            hrvList,
+            bbReports,
+            weightList,
+            nutritionLogs,
+            hydrationList,
+            maxMetList,
+            fitnessAge,
+            spo2List,
+            userProfile,
+            hrZones,
+            weightGoal,
+          },
           overwriteMode
         );
+        if (healthRes) {
+          healthRes.rateLimitHits = rateLimitHits;
+          healthRes.nutEarlyStopped = nutEarlyStopped;
+          healthRes.fmtWaitStr = fmtWaitStr;
+        }
       }
 
       setDualProg(97, '正在更新本機資料庫與綜合儀表板...');
@@ -38632,19 +39482,40 @@ getSummarySnapshot: () => {
       const hlParts = [];
       if (healthRes) {
         const dTot = (healthRes.dailyAdded || 0) + (healthRes.dailyUpdated || 0);
-        if (dTot > 0) hlParts.push(`官方健康日報更新 ${dTot} 天`);
+        if (dTot > 0) hlParts.push(`健康日報 ${dTot} 天`);
         if (healthRes.weightCount > 0) hlParts.push(`體重 ${healthRes.weightCount} 筆`);
+        if (healthRes.nutritionDays > 0) hlParts.push(`營養 ${healthRes.nutritionDays} 天`);
+        if (healthRes.hydrationDays > 0) hlParts.push(`飲水 ${healthRes.hydrationDays} 天`);
+        if (healthRes.vo2Days > 0) hlParts.push(`VO2 Max ${healthRes.vo2Days} 天`);
+        if (healthRes.spo2Days > 0) hlParts.push(`SpO2 ${healthRes.spo2Days} 天`);
+        if (healthRes.profileSynced) hlParts.push('個人設定已同步');
+        if (healthRes.nutEarlyStopped) hlParts.push('營養端點未訂閱已自動略過');
       }
 
-      const msg = `Garmin Personal API 同步完成（${startIso} ~ ${endIso}）：${actParts.join('、')}${hlParts.length > 0 ? `；${hlParts.join('、')}` : ''}。`;
-      showGapiBanner(stats.failed > 0 ? 'warn' : 'success', msg);
-      showToast(`Garmin 官方同步完成：新增 ${stats.added} 筆活動${healthRes ? `、更新 ${(healthRes.dailyAdded || 0) + (healthRes.dailyUpdated || 0)} 天健康` : ''}`, stats.failed > 0 ? 'warn' : 'success');
+      let rateLimitNote = '';
+      if (healthRes && Array.isArray(healthRes.rateLimitHits) && healthRes.rateLimitHits.length > 0) {
+        const maxSec = Math.max(...healthRes.rateLimitHits.map((x) => x.retrySec || 60));
+        const labels = healthRes.rateLimitHits.map((x) => x.label).join('、');
+        const waitTxt = maxSec >= 90 ? `約 ${Math.ceil(maxSec / 60)} 分鐘` : `約 ${maxSec} 秒`;
+        rateLimitNote = ` ⚠ 「${labels}」已達到資料同步上限 (429)，已保留已抓回資料，請間隔 ${waitTxt} 後再試。`;
+      }
+
+      const hasWarn = stats.failed > 0 || Boolean(rateLimitNote);
+      const msg = `Garmin Personal API 同步完成（${startIso} ~ ${endIso}）：${actParts.join('、')}${hlParts.length > 0 ? `；${hlParts.join('、')}` : ''}。${rateLimitNote}`;
+      showGapiBanner(hasWarn ? 'warn' : 'success', msg);
+      showToast(
+        rateLimitNote
+          ? `同步完成（已保留已抓資料），部分端點達上限請稍後再試`
+          : `Garmin 官方同步完成：新增 ${stats.added} 筆活動${healthRes ? `、更新 ${(healthRes.dailyAdded || 0) + (healthRes.dailyUpdated || 0)} 天健康` : ''}`,
+        hasWarn ? 'warn' : 'success'
+      );
     } catch (err) {
       const msg = err && err.message ? err.message : String(err);
       showGapiBanner('error', `Garmin 同步中止：${msg}`);
       showToast(`Garmin 同步失敗：${msg}`, 'error');
     } finally {
       gapiSyncRunning = false;
+      gapiLastSyncFinishedMs = Date.now();
       setGapiProgress(false);
       if (showGlobalProg) setGlobalAsyncProgress('garmin_api', false);
       refreshGapiUiState();
@@ -38732,7 +39603,7 @@ getSummarySnapshot: () => {
         gapiUi.btnToggleKey.textContent = isPwd ? '隱藏' : '顯示';
       });
     }
-    [gapiUi.workerUrl, gapiUi.proxySecret, gapiUi.apiKey, gapiUi.region, gapiUi.daysRange, gapiUi.syncFit, gapiUi.syncHealth, gapiUi.sessionOnlyKey].forEach((el) => {
+    [gapiUi.workerUrl, gapiUi.proxySecret, gapiUi.apiKey, gapiUi.region, gapiUi.daysRange, gapiUi.syncFit, gapiUi.syncHealth, gapiUi.syncConnectPlus, gapiUi.sessionOnlyKey].forEach((el) => {
       if (!el) return;
       el.addEventListener('change', () => {
         const wasSession = Boolean(gapiPrefs.sessionOnlyKey);
@@ -39442,7 +40313,7 @@ getSummarySnapshot: () => {
     return arr.reduce((a, b) => a + b, 0) / arr.length;
   }
 
-  function renderWeightFatSvg(points) {
+  function renderWeightFatSvg(points, weightGoalKg) {
     if (!points || points.length === 0) {
       return '<div class="py-10 text-center text-xs text-slate-400">此區間尚無體重紀錄；可匯入 Garmin 重量.csv 或於「資料匯入」快速補登體重與體脂。</div>';
     }
@@ -39454,6 +40325,7 @@ getSummarySnapshot: () => {
     const wVals = points.map((p) => p.weight).filter(Number.isFinite);
     const maVals = points.map((p) => p.ma7).filter(Number.isFinite);
     const allW = wVals.concat(maVals);
+    if (Number.isFinite(weightGoalKg) && weightGoalKg >= 30 && weightGoalKg <= 200) allW.push(weightGoalKg);
     let wMin = Math.min(...allW);
     let wMax = Math.max(...allW);
     if (wMax - wMin < 1.2) { wMin -= 0.8; wMax += 0.8; }
@@ -39520,10 +40392,15 @@ getSummarySnapshot: () => {
       `<text x="${xOf(idx).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="10" fill="#64748b">${shortMd(points[idx].date)}</text>`
     ).join('');
 
+    const goalLineSvg = (Number.isFinite(weightGoalKg) && weightGoalKg >= wMin && weightGoalKg <= wMax)
+      ? `<line x1="${padL}" y1="${yW(weightGoalKg).toFixed(1)}" x2="${W - padR}" y2="${yW(weightGoalKg).toFixed(1)}" stroke="#059669" stroke-width="1.3" stroke-dasharray="5 3" /><text x="${W - padR - 4}" y="${(yW(weightGoalKg) - 3).toFixed(1)}" text-anchor="end" font-size="9" font-weight="700" fill="#059669">目標 ${weightGoalKg.toFixed(1)}kg</text>`
+      : '';
+
     return `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto min-w-[320px]" role="img" aria-label="體重與體脂趨勢圖">
       ${gridSvg}
       <text x="${padL}" y="11" font-size="9.5" fill="#0369a1" font-weight="600">kg</text>
       ${fatPts.length > 0 ? `<text x="${W - padR}" y="11" text-anchor="end" font-size="9.5" fill="#d97706" font-weight="600">體脂%</text>` : ''}
+      ${goalLineSvg}
       ${fatPath}
       ${n >= 2 ? `<path d="${maPath}" fill="none" stroke="#0284c7" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />` : ''}
       ${rawDots}
@@ -39532,7 +40409,7 @@ getSummarySnapshot: () => {
     </svg>`;
   }
 
-  function renderEnergySvg(daysArr) {
+  function renderEnergySvg(daysArr, nutGoalKcal) {
     if (!daysArr || daysArr.length === 0) {
       return '<div class="py-10 text-center text-xs text-slate-400">此區間尚無每日消耗或營養攝取資料；匯入 Garmin 卡路里／營養 CSV 或同步後即會自動繪製。</div>';
     }
@@ -39543,6 +40420,7 @@ getSummarySnapshot: () => {
 
     const maxVal = Math.max(
       1500,
+      Number.isFinite(nutGoalKcal) ? nutGoalKcal : 0,
       ...daysArr.map((d) => Math.max(d.totalBurn || 0, d.intake || 0))
     ) * 1.12;
     const n = daysArr.length;
@@ -39593,10 +40471,15 @@ getSummarySnapshot: () => {
       return `<text x="${cx.toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="10" fill="#64748b">${shortMd(daysArr[idx].date)}</text>`;
     }).join('');
 
+    const goalKcalSvg = (Number.isFinite(nutGoalKcal) && nutGoalKcal >= 800 && nutGoalKcal <= maxVal)
+      ? `<line x1="${padL}" y1="${yOf(nutGoalKcal).toFixed(1)}" x2="${W - padR}" y2="${yOf(nutGoalKcal).toFixed(1)}" stroke="#d97706" stroke-width="1.3" stroke-dasharray="5 3" /><text x="${W - padR - 4}" y="${(yOf(nutGoalKcal) - 3).toFixed(1)}" text-anchor="end" font-size="9" font-weight="700" fill="#b45309">目標攝取 ${Math.round(nutGoalKcal)} kcal</text>`
+      : '';
+
     return `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto min-w-[320px]" role="img" aria-label="每日熱量消耗與攝取圖">
       ${gridSvg}
       <text x="${padL}" y="11" font-size="9.5" fill="#64748b" font-weight="600">kcal（灰：基礎｜藍：活動｜綠線：攝取）</text>
       ${barsSvg}
+      ${goalKcalSvg}
       ${intakeSvg}
       ${xLabels}
     </svg>`;
@@ -39882,8 +40765,25 @@ getSummarySnapshot: () => {
         </div>
       `;
 
+      const syncedProf = typeof gh.getSyncedProfile === 'function' ? gh.getSyncedProfile() : {};
+      const weightGoalKg = Number.isFinite(syncedProf.weightGoalKg) ? syncedProf.weightGoalKg : null;
+      const nutGoalDay = dailyList.find((d) => Number.isFinite(d.nut_goal_kcal) && d.nut_goal_kcal >= 800);
+      const nutGoalKcal = nutGoalDay ? nutGoalDay.nut_goal_kcal : (Number.isFinite(syncedProf.nutritionGoalKcal) ? syncedProf.nutritionGoalKcal : null);
+      const hydDays = dailyList.filter((d) => {
+        const ms = isoDateMs(d.date);
+        return ms !== null && ms >= cutoffMs && Number.isFinite(d.hydration_ml) && d.hydration_ml > 0;
+      });
+      const avgHydMl = avgArr(hydDays.map((d) => d.hydration_ml));
+      const avgHydGoalMl = avgArr(hydDays.map((d) => d.hydration_goal_ml).filter((v) => Number.isFinite(v) && v > 0));
+      const hydPct = (avgHydMl !== null && avgHydGoalMl !== null && avgHydGoalMl > 0) ? Math.round((avgHydMl / avgHydGoalMl) * 100) : null;
+      const lowHydWorkoutDays = hydDays.filter((d) => {
+        const actK = Number.isFinite(d.cal_active_kcal) ? d.cal_active_kcal : 0;
+        const gMl = Number.isFinite(d.hydration_goal_ml) && d.hydration_goal_ml > 0 ? d.hydration_goal_ml : 2400;
+        return actK >= 500 && d.hydration_ml < gMl * 0.78;
+      });
+
       if (epUi.weightChartWrap) {
-        epUi.weightChartWrap.innerHTML = renderWeightFatSvg(wtWindow);
+        epUi.weightChartWrap.innerHTML = renderWeightFatSvg(wtWindow, weightGoalKg);
       }
       if (epUi.rightChartWrap) {
         if (epState.rightMode === 'bp') {
@@ -39893,8 +40793,15 @@ getSummarySnapshot: () => {
         } else {
           if (epUi.rightTitle) epUi.rightTitle.textContent = '每日熱量消耗與攝取平衡';
           if (epUi.rightSub) epUi.rightSub.textContent = '灰柱為基礎代謝、藍柱為運動活動消耗、綠線為飲食攝取熱量';
-          epUi.rightChartWrap.innerHTML = renderEnergySvg(energyDays);
+          epUi.rightChartWrap.innerHTML = renderEnergySvg(energyDays, nutGoalKcal);
         }
+      }
+
+      if (avgHydMl !== null && epUi.kpiGrid && epUi.kpiGrid.children[1]) {
+        const hydNote = document.createElement('div');
+        hydNote.className = 'text-[11px] font-semibold text-sky-700 pt-1 border-t border-slate-200/80 tabular-nums';
+        hydNote.textContent = `💧 日均飲水 ${Math.round(avgHydMl)} ml${avgHydGoalMl ? ` / 目標 ${Math.round(avgHydGoalMl)} ml（達成率 ${hydPct}%）` : ''}`;
+        epUi.kpiGrid.children[1].appendChild(hydNote);
       }
 
       const notes = [];
@@ -39926,6 +40833,11 @@ getSummarySnapshot: () => {
         } else {
           notes.push(`近 ${epState.days} 天血壓均值 ${Math.round(bpAvgSys)}/${Math.round(bpAvgDia)} mmHg，落在「${bpAvgCat}」區間。`);
         }
+      }
+      if (lowHydWorkoutDays.length > 0) {
+        notes.push(`💧 偵測到 ${lowHydWorkoutDays.length} 天在高運動消耗日飲水量低於目標 78%，運動流汗會額外增加水分流失，高負荷日建議再多補充 500–800 ml 電解質水。`);
+      } else if (hydPct !== null) {
+        notes.push(`💧 近 ${epState.days} 天平均飲水達成率 ${hydPct}%（日均 ${Math.round(avgHydMl)} ml），補水節奏良好。`);
       }
       if (notes.length === 0) {
         notes.push('目前尚未匯入體重、卡路里／營養或血壓紀錄；補齊後此區塊會自動繪製 7 日移動平均趨勢與熱量平衡檢核。');
@@ -46034,6 +46946,7 @@ _testDetectSportBrandLabel: detectSportBrandLabel,
     'garmin_fit_hiking_gpx_prefs_v1',
     'garmin_fit_hiking_gpx_plans_v1',
     'garmin_fit_cycling_analytics_prefs_v1',
+    'garmin_user_profile_sync_v1',
   ];
   const SECRET_PREF_KEYS = new Set([
     'garmin_intervals_icu_sync_prefs_v1',
