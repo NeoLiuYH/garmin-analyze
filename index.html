@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Garmin運動數據分析 V66</title>
+  <title>Garmin運動數據分析 V67</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:ital,wght@0,600;0,700;0,800;0,900;1,800;1,900&family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Oswald:wght@600;700&family=Roboto:wght@500;700;900&display=swap" rel="stylesheet" />
@@ -32,6 +32,13 @@
         }
       }
     };
+  </script>
+  <script>
+    try {
+      if (localStorage.getItem('garmin_theme_mode_v1') === 'dark') {
+        document.documentElement.classList.add('g-dark');
+      }
+    } catch (e) {}
   </script>
   <style>
     .tabular-nums {
@@ -191,6 +198,377 @@
       background-position: center;
       background-repeat: no-repeat;
     }
+
+    /* V67：日／月膠囊切換開關（位於專業模式按鈕旁） */
+    .g-theme-toggle {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 60px;
+      height: 32px;
+      padding: 3px;
+      border-radius: 9999px;
+      background-color: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      cursor: pointer;
+      flex-shrink: 0;
+      user-select: none;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .g-theme-toggle:hover {
+      border-color: #94a3b8;
+    }
+    .g-theme-toggle .g-theme-thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background-color: #ffffff;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.16);
+      transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s ease;
+    }
+    .g-theme-toggle .g-theme-icon {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      transition: color 0.2s ease, opacity 0.2s ease;
+    }
+    .g-theme-toggle .g-theme-icon svg {
+      width: 14px;
+      height: 14px;
+    }
+    .g-theme-toggle .g-theme-sun {
+      color: #d97706;
+    }
+    .g-theme-toggle .g-theme-moon {
+      color: #94a3b8;
+    }
+    html.g-dark .g-theme-toggle {
+      background-color: #0b0e14;
+      border-color: #272c38;
+    }
+    html.g-dark .g-theme-toggle:hover {
+      border-color: #3f4758;
+    }
+    html.g-dark .g-theme-toggle .g-theme-thumb {
+      transform: translateX(28px);
+      background-color: #262933;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+    }
+    html.g-dark .g-theme-toggle .g-theme-sun {
+      color: #9ca3af;
+    }
+    html.g-dark .g-theme-toggle .g-theme-moon {
+      color: #f8fafc;
+    }
+    @media (max-width: 639px) {
+      .g-theme-toggle {
+        width: 54px;
+        height: 30px;
+      }
+      .g-theme-toggle .g-theme-thumb {
+        width: 22px;
+        height: 22px;
+      }
+      .g-theme-toggle .g-theme-icon {
+        width: 22px;
+        height: 22px;
+      }
+      html.g-dark .g-theme-toggle .g-theme-thumb {
+        transform: translateX(24px);
+      }
+    }
+
+    /* =========================================================================
+       V67：全站深色模式 (html.g-dark) 護眼暗色主題系統
+       ========================================================================= */
+    html.g-dark {
+      color-scheme: dark;
+    }
+    html.g-dark body {
+      background-color: #0b1120 !important;
+      color: #e2e8f0 !important;
+    }
+    html.g-dark ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    html.g-dark ::-webkit-scrollbar-thumb {
+      background: #334155;
+    }
+    html.g-dark ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+    html.g-dark header,
+    html.g-dark nav,
+    html.g-dark footer,
+    html.g-dark .g-section-card,
+    html.g-dark .bg-white,
+    html.g-dark .bg-white\/95,
+    html.g-dark .bg-white\/90,
+    html.g-dark .bg-white\/80 {
+      background-color: #111827 !important;
+    }
+    html.g-dark .bg-slate-50,
+    html.g-dark .bg-slate-50\/90,
+    html.g-dark .bg-slate-50\/80,
+    html.g-dark .bg-slate-50\/70,
+    html.g-dark .bg-slate-50\/60,
+    html.g-dark .bg-slate-50\/50,
+    html.g-dark .bg-slate-50\/40 {
+      background-color: #162032 !important;
+    }
+    html.g-dark .bg-slate-100,
+    html.g-dark .bg-slate-100\/80 {
+      background-color: #1e293b !important;
+    }
+    html.g-dark .bg-slate-200,
+    html.g-dark .bg-slate-200\/80 {
+      background-color: #293548 !important;
+    }
+    html.g-dark .hover\:bg-slate-50:hover {
+      background-color: #1a263b !important;
+    }
+    html.g-dark .hover\:bg-slate-100:hover {
+      background-color: #243247 !important;
+    }
+    html.g-dark .hover\:bg-slate-200:hover {
+      background-color: #334155 !important;
+    }
+    html.g-dark .bg-gradient-to-r.from-slate-50,
+    html.g-dark .bg-gradient-to-br.from-slate-50 {
+      background-image: linear-gradient(to right, #162032, #111827, #162032) !important;
+    }
+    /* 文字層級 */
+    html.g-dark .text-slate-950,
+    html.g-dark .text-slate-900 {
+      color: #f8fafc !important;
+    }
+    html.g-dark .text-slate-800 {
+      color: #e2e8f0 !important;
+    }
+    html.g-dark .text-slate-700 {
+      color: #cbd5e1 !important;
+    }
+    html.g-dark .text-slate-600 {
+      color: #94a3b8 !important;
+    }
+    html.g-dark .text-slate-500 {
+      color: #94a3b8 !important;
+    }
+    html.g-dark .text-slate-400 {
+      color: #64748b !important;
+    }
+    /* 邊框與分隔線 */
+    html.g-dark .border-slate-100,
+    html.g-dark .border-slate-200,
+    html.g-dark .border-slate-200\/90,
+    html.g-dark .border-slate-200\/80,
+    html.g-dark .border-slate-200\/70,
+    html.g-dark .border-slate-300,
+    html.g-dark .g-section-card {
+      border-color: #263245 !important;
+    }
+    html.g-dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+    html.g-dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
+      border-color: #243042 !important;
+    }
+    /* 品牌色與語意色塊（柔和高對比暗底） */
+    html.g-dark .bg-brand-50,
+    html.g-dark .bg-brand-50\/80,
+    html.g-dark .bg-brand-50\/70,
+    html.g-dark .bg-sky-50,
+    html.g-dark .bg-sky-50\/65 {
+      background-color: rgba(14, 116, 144, 0.2) !important;
+    }
+    html.g-dark .text-brand-800,
+    html.g-dark .text-brand-700,
+    html.g-dark .text-sky-800,
+    html.g-dark .text-sky-700 {
+      color: #7dd3fc !important;
+    }
+    html.g-dark .border-brand-100,
+    html.g-dark .border-brand-200,
+    html.g-dark .border-sky-200 {
+      border-color: rgba(56, 189, 248, 0.32) !important;
+    }
+    html.g-dark .bg-emerald-50,
+    html.g-dark .bg-emerald-50\/80,
+    html.g-dark .bg-emerald-50\/70,
+    html.g-dark .bg-emerald-50\/65,
+    html.g-dark .g-badge-good {
+      background-color: rgba(16, 185, 129, 0.16) !important;
+    }
+    html.g-dark .text-emerald-950,
+    html.g-dark .text-emerald-900,
+    html.g-dark .text-emerald-800,
+    html.g-dark .text-emerald-700,
+    html.g-dark .g-badge-good {
+      color: #6ee7b7 !important;
+    }
+    html.g-dark .border-emerald-200,
+    html.g-dark .border-emerald-200\/90,
+    html.g-dark .g-badge-good {
+      border-color: rgba(52, 211, 153, 0.34) !important;
+    }
+    html.g-dark .bg-teal-50,
+    html.g-dark .bg-teal-50\/60,
+    html.g-dark .bg-teal-50\/40 {
+      background-color: rgba(20, 184, 166, 0.16) !important;
+    }
+    html.g-dark .text-teal-950,
+    html.g-dark .text-teal-800,
+    html.g-dark .text-teal-700 {
+      color: #5eead4 !important;
+    }
+    html.g-dark .border-teal-100,
+    html.g-dark .border-teal-200 {
+      border-color: rgba(45, 212, 191, 0.32) !important;
+    }
+    html.g-dark .bg-amber-50,
+    html.g-dark .bg-amber-50\/80,
+    html.g-dark .bg-amber-100,
+    html.g-dark .g-badge-caution {
+      background-color: rgba(245, 158, 11, 0.16) !important;
+    }
+    html.g-dark .text-amber-950,
+    html.g-dark .text-amber-900,
+    html.g-dark .text-amber-800,
+    html.g-dark .text-amber-700,
+    html.g-dark .g-badge-caution {
+      color: #fcd34d !important;
+    }
+    html.g-dark .border-amber-200,
+    html.g-dark .border-amber-300,
+    html.g-dark .g-badge-caution {
+      border-color: rgba(251, 191, 36, 0.34) !important;
+    }
+    html.g-dark .bg-rose-50,
+    html.g-dark .bg-rose-50\/75,
+    html.g-dark .bg-red-50,
+    html.g-dark .g-badge-alert {
+      background-color: rgba(244, 63, 94, 0.16) !important;
+    }
+    html.g-dark .text-rose-950,
+    html.g-dark .text-rose-800,
+    html.g-dark .text-rose-700,
+    html.g-dark .text-rose-600,
+    html.g-dark .g-badge-alert {
+      color: #fda4af !important;
+    }
+    html.g-dark .border-rose-200,
+    html.g-dark .g-badge-alert {
+      border-color: rgba(251, 113, 133, 0.34) !important;
+    }
+    html.g-dark .bg-indigo-50,
+    html.g-dark .bg-indigo-50\/65,
+    html.g-dark .bg-indigo-50\/40,
+    html.g-dark .bg-violet-50,
+    html.g-dark .bg-violet-50\/65,
+    html.g-dark .bg-blue-50,
+    html.g-dark .bg-blue-50\/65 {
+      background-color: rgba(99, 102, 241, 0.16) !important;
+    }
+    html.g-dark .text-indigo-950,
+    html.g-dark .text-indigo-800,
+    html.g-dark .text-indigo-700,
+    html.g-dark .text-violet-950,
+    html.g-dark .text-violet-800,
+    html.g-dark .text-violet-700,
+    html.g-dark .text-blue-950,
+    html.g-dark .text-blue-800 {
+      color: #a5b4fc !important;
+    }
+    html.g-dark .border-indigo-100,
+    html.g-dark .border-indigo-200,
+    html.g-dark .border-violet-200,
+    html.g-dark .border-blue-200 {
+      border-color: rgba(129, 140, 248, 0.32) !important;
+    }
+    html.g-dark .bg-orange-50,
+    html.g-dark .bg-orange-50\/70,
+    html.g-dark .bg-fuchsia-50,
+    html.g-dark .bg-fuchsia-50\/65 {
+      background-color: rgba(234, 88, 12, 0.16) !important;
+    }
+    html.g-dark .text-orange-950,
+    html.g-dark .text-orange-800,
+    html.g-dark .text-fuchsia-950,
+    html.g-dark .text-fuchsia-800 {
+      color: #fdba74 !important;
+    }
+    html.g-dark .g-badge-steady {
+      background-color: rgba(14, 165, 233, 0.18) !important;
+      color: #7dd3fc !important;
+      border-color: rgba(56, 189, 248, 0.34) !important;
+    }
+    html.g-dark .g-badge-neutral {
+      background-color: #1e293b !important;
+      color: #cbd5e1 !important;
+      border-color: #334155 !important;
+    }
+    html.g-dark .g-pro-btn-active {
+      background-color: rgba(16, 185, 129, 0.2) !important;
+      color: #6ee7b7 !important;
+      border-color: rgba(52, 211, 153, 0.45) !important;
+    }
+    html.g-dark .g-info-btn {
+      color: #94a3b8;
+      background-color: rgba(30, 41, 59, 0.9);
+      border-color: #475569;
+    }
+    html.g-dark .g-info-btn:hover,
+    html.g-dark .g-info-btn:focus-visible {
+      color: #f8fafc;
+      background-color: #334155;
+      border-color: #64748b;
+    }
+    /* 表單元素與程式碼區塊 */
+    html.g-dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    html.g-dark select,
+    html.g-dark textarea {
+      background-color: #0f172a !important;
+      color: #f1f5f9 !important;
+      border-color: #334155 !important;
+    }
+    html.g-dark input::placeholder,
+    html.g-dark textarea::placeholder {
+      color: #64748b !important;
+    }
+    html.g-dark code {
+      background-color: #1e293b;
+      color: #7dd3fc;
+      padding: 0.05rem 0.28rem;
+      border-radius: 0.25rem;
+    }
+    /* SVG 離線圖表文字與格線暗色適配 */
+    html.g-dark svg text[fill="#0f172a"],
+    html.g-dark svg text[fill="#1e293b"],
+    html.g-dark svg text[fill="#334155"] {
+      fill: #e2e8f0 !important;
+    }
+    html.g-dark svg text[fill="#475569"],
+    html.g-dark svg text[fill="#64748b"] {
+      fill: #94a3b8 !important;
+    }
+    html.g-dark svg line[stroke="#e2e8f0"],
+    html.g-dark svg line[stroke="#cbd5e1"],
+    html.g-dark svg path[stroke="#e2e8f0"],
+    html.g-dark svg circle[stroke="#e2e8f0"],
+    html.g-dark svg polygon[stroke="#e2e8f0"] {
+      stroke: #334155 !important;
+    }
+    html.g-dark svg rect[fill="#ffffff"],
+    html.g-dark svg rect[fill="#f8fafc"],
+    html.g-dark svg rect[fill="#f1f5f9"] {
+      fill: #162032 !important;
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
@@ -213,7 +591,7 @@
             title="點擊查看歷來版本更新說明"
             class="inline-flex items-center gap-0.5 sm:gap-1 px-1.5 sm:px-2 py-0.5 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 text-[11px] sm:text-sm font-bold tracking-tight transition-colors shrink-0 cursor-pointer"
           >
-            <span>V66</span>
+            <span>V67</span>
             <svg id="versionChangelogChevron" class="w-3 h-3 sm:w-3.5 sm:h-3.5 transition-transform duration-150" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
             </svg>
@@ -222,6 +600,29 @@
       </div>
 
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button
+          id="btnThemeToggle"
+          type="button"
+          role="switch"
+          aria-checked="false"
+          aria-label="切換淺色／深色模式"
+          title="切換淺色／深色模式"
+          class="g-theme-toggle"
+        >
+          <span class="g-theme-thumb" aria-hidden="true"></span>
+          <span class="g-theme-icon g-theme-sun" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2.5v2.2M12 19.3v2.2M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2.5 12h2.2M19.3 12h2.2M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56"></path>
+            </svg>
+          </span>
+          <span class="g-theme-icon g-theme-moon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.354 15.354A8.5 8.5 0 018.646 3.646 8.5 8.5 0 1020.354 15.354z"></path>
+            </svg>
+          </span>
+        </button>
+
         <button
           id="btnProMode"
           type="button"
@@ -267,10 +668,10 @@
         <div class="text-xs space-y-2.5">
           <div class="rounded-xl bg-white border border-brand-200 p-3.5 space-y-1.5 shadow-sm">
             <div class="flex items-center justify-between gap-2">
-              <span class="font-bold text-brand-700">V66（目前版本）</span>
+              <span class="font-bold text-brand-700">V67（目前版本）</span>
               <span class="px-1.5 py-0.5 rounded bg-brand-50 text-brand-700 text-[10px] font-bold">最新</span>
             </div>
-            <p class="text-slate-600 leading-relaxed">深度強化資料可靠性、工程護欄與運動科學透明度：將 Garmin Personal API 全部同步端點納入「全域 HTTP 429 斷路器」（一律不再自動重試、嚴格遵循 Retry-After、即時止損並清楚列出未完成端點與區分 403／404／網路錯誤，同步修復進度條單調遞增）、修正活動同步日期區間為精確 <code>-(totalDays - 1)</code>、去重替換改為「先寫入新紀錄再刪除舊鍵」徹底杜絕資料雙失風險；Cloudflare Worker 範本升級為預設強制 <code>PROXY_PASSWORD</code>（除非明確設定 <code>ALLOW_NO_AUTH=1</code>）並改用 Web Crypto SHA-256 雜湊 Token 快取鍵；AI 營養解析於偵測到 <code>[Garmin營養摘要]</code> 時改為嚴格單行解析杜絕說明段數字外溢，新增合法日曆日期檢核與三大營養素換算熱量 &gt;15% 交叉警告；統一 <code>APP_VERSION</code> 常數並為備份還原加入 250 MB 解壓上限與兩階段事前結構驗證；訓練負荷表單明確標示「逐秒精算／均心率估算／游泳代理」可信度標籤，十級百階新增「未校準」年齡性別徽章與個人成長分級基準說明，並建立建置期自動化回歸測試。</p>
+            <p class="text-slate-600 leading-relaxed">大幅提升既有 Garmin 官方數據之匹配精準度與深度利用：修正「官方心率參數自動回填」，只要使用者未手動鎖定（<code>*Manual !== true</code>），心率區間與負荷引擎一律優先採用 Garmin 官方同步之最大心率／靜止心率／LTHR（避免被舊自動估算值蓋回）；新增「近 28 天訓練負荷焦點（低有氧／高有氧／無氧 TE 三態平衡）」卡片與失衡診斷；於恢復準備度導入「夜間呼吸速率 28 天個人基線連 2 晚偏高預警」與呼吸干擾度檢核；於作息一致性卡片新增「實際就寢 vs Garmin 建議就寢時窗（<code>optimal_bedtime_str</code>）偏差」與隔晨睡眠／HRV 對照；於解耦分析新增「活動氣溫三溫帶（&lt;22°C／22–27°C／&gt;27°C）耐熱適應對照」避免高溫漂移誤判退步；同步加入 <code>health_weekly</code> 單日孤兒列自動去重、未分類診斷白名單（FIT Record <code>f100/f101</code> 與 API <code>displayName</code>）、頁首日／月膠囊「淺色／深色護眼主題切換」，以及零效能耗損之外掛影片硬體解碼運算過場（同目錄 <code>eye_intro.mp4</code>，淡進並於分析完成即刻推進瞳孔淡出）。</p>
           </div>
 
           <div class="flex items-center justify-center pt-0.5">
@@ -278,12 +679,12 @@
               id="btnToggleOlderChangelog"
               type="button"
               data-collapse-target="versionChangelogOlder"
-              data-collapse-open="展開更早版本紀錄（V7 – V65）"
+              data-collapse-open="展開更早版本紀錄（V7 – V66）"
               data-collapse-close="收合更早版本紀錄"
               aria-expanded="false"
               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 text-xs font-semibold transition-colors cursor-pointer"
             >
-              <span class="collapse-label">展開更早版本紀錄（V7 – V65）</span>
+              <span class="collapse-label">展開更早版本紀錄（V7 – V66）</span>
               <svg class="collapse-chevron w-3.5 h-3.5 transition-transform duration-150" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
               </svg>
@@ -292,6 +693,10 @@
         </div>
 
         <div id="versionChangelogOlder" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+          <div class="rounded-xl bg-white border border-slate-200 p-3 space-y-1">
+            <div class="font-bold text-slate-800">V66</div>
+            <p class="text-slate-600 leading-relaxed">深度強化資料可靠性、工程護欄與運動科學透明度：將 Garmin Personal API 全部同步端點納入「全域 HTTP 429 斷路器」（一律不再自動重試、嚴格遵循 Retry-After、即時止損並清楚列出未完成端點與區分 403／404／網路錯誤，同步修復進度條單調遞增）、修正活動同步日期區間為精確 <code>-(totalDays - 1)</code>、去重替換改為「先寫入新紀錄再刪除舊鍵」徹底杜絕資料雙失風險；Cloudflare Worker 範本升級為預設強制 <code>PROXY_PASSWORD</code>（除非明確設定 <code>ALLOW_NO_AUTH=1</code>）並改用 Web Crypto SHA-256 雜湊 Token 快取鍵；AI 營養解析於偵測到 <code>[Garmin營養摘要]</code> 時改為嚴格單行解析杜絕說明段數字外溢，新增合法日曆日期檢核與三大營養素換算熱量 &gt;15% 交叉警告；統一 <code>APP_VERSION</code> 常數並為備份還原加入 250 MB 解壓上限與兩階段事前結構驗證；訓練負荷表單明確標示「逐秒精算／均心率估算／游泳代理」可信度標籤，十級百階新增「未校準」年齡性別徽章與個人成長分級基準說明，並建立建置期自動化回歸測試。</p>
+          </div>
           <div class="rounded-xl bg-white border border-slate-200 p-3 space-y-1">
             <div class="font-bold text-slate-800">V65</div>
             <p class="text-slate-600 leading-relaxed">推出未付費使用者專屬「AI 拍照估熱量 ＋ 營養快速補登」（精簡關鍵營養提示詞、雙層容錯解析、相容 Garmin 20 欄《營養_*.csv》匯出匯入與餐點紀錄），並於私人 Cloudflare Worker 與 Garmin Personal API 同步引擎補齊 5 大官方端點：營養飲食（新增預設不勾選之「已訂閱 Connect+」核取方塊與前 2 天 403/404 自動早停）、每日飲水、官方 VO2 Max／體能年齡、SpO2 血氧與高海拔適應、個人生理設定／心率區間／體重目標；同步加入 30/90 天動態請求間隔、遇 429 立即止損並保留已抓資料與重試提示、以及「立即同步」30 秒防連點冷卻保護。全數新資料深度融入既有分析（心率區間／跑姿自動回填與 VO2 Max × VDOT 對照、身體組成目標線與飲水流汗補給、恢復快照與解耦高海拔低氧干擾標記）並完整相容 v2 欄位式 Gzip 備份還原。</p>
@@ -3372,6 +3777,21 @@
             </table>
           </div>
         </div>
+      </div>
+
+      <div id="tlLoadFocusCard" class="hidden bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 space-y-3.5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">近 28 天訓練負荷焦點（Garmin TE 三態平衡）</h3>
+              <span id="tlLoadFocusBadge" class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-bold border bg-slate-100 text-slate-700 border-slate-200">--</span>
+            </div>
+            <p id="tlLoadFocusSub" class="text-xs text-slate-500 mt-0.5">彙整活動之 Garmin 原生有氧／無氧訓練效果（TE），檢視低有氧打底、高有氧強化與無氧刺激是否均衡</p>
+          </div>
+          <span id="tlLoadFocusMeta" class="text-xs font-medium text-slate-500 tabular-nums shrink-0"></span>
+        </div>
+        <div id="tlLoadFocusBars" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+        <p id="tlLoadFocusVerdict" class="text-xs text-slate-700 bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2.5 leading-relaxed"></p>
       </div>
 
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
@@ -6459,10 +6879,10 @@ for (let i = 0; i < arr.length; i++) sum += arr[i];
 return sum / arr.length;
   }
 
-  const APP_VERSION = 'v66';
+  const APP_VERSION = 'v67';
   const MODEL_VERSIONS = Object.freeze({
 appVersion: APP_VERSION,
-trainingLoadEngine: 'tl-authoritative-v66.1',
+trainingLoadEngine: 'tl-authoritative-v67.1',
 acwrConfidence: 'acwr-ewma-v60.1',
 lowerLimbThreeAxis: 'limb-proxy-v60.1',
 bodyPartLoadMap: 'bpl-halflife3.2d-v60.1',
@@ -8350,6 +8770,9 @@ function setGlobalAsyncProgress(owner, visible, label, pct) {
       bar.classList.add('hidden');
       globalAsyncOwner = '';
     }
+    if (window.GarminKineticLoader && typeof window.GarminKineticLoader.onProgress === 'function') {
+      window.GarminKineticLoader.onProgress(owner, false, label, pct);
+    }
     return;
   }
   globalAsyncOwner = owner || 'task';
@@ -8358,6 +8781,9 @@ function setGlobalAsyncProgress(owner, visible, label, pct) {
   if (fillEl) fillEl.style.width = `${safePct}%`;
   if (pctEl) pctEl.textContent = `${safePct}%`;
   bar.classList.remove('hidden');
+  if (window.GarminKineticLoader && typeof window.GarminKineticLoader.onProgress === 'function') {
+    window.GarminKineticLoader.onProgress(owner, true, label, safePct);
+  }
 }
 
 async function dbGetAllSummaries() {
@@ -11016,24 +11442,40 @@ function bindEvents() {
         : '';
 
       const useFormulaMode = prefs.hrSourceMode === 'formula';
-      if (list.length === 0 && derivedHrMeta.hrRestAuto === null) {
+      const syncedOfficialHr = (window.GarminHealth && typeof window.GarminHealth.getSyncedProfile === 'function')
+        ? window.GarminHealth.getSyncedProfile()
+        : null;
+      const offMax = syncedOfficialHr && Number.isFinite(Number(syncedOfficialHr.hrMax)) && Number(syncedOfficialHr.hrMax) >= 130 ? Math.round(Number(syncedOfficialHr.hrMax)) : null;
+      const offRest = syncedOfficialHr && Number.isFinite(Number(syncedOfficialHr.hrRest)) && Number(syncedOfficialHr.hrRest) >= 30 ? Math.round(Number(syncedOfficialHr.hrRest)) : null;
+      const offLthr = syncedOfficialHr && Number.isFinite(Number(syncedOfficialHr.lthr)) && Number(syncedOfficialHr.lthr) >= 110 ? Math.round(Number(syncedOfficialHr.lthr)) : null;
+      if (!useFormulaMode && (offMax !== null || offLthr !== null)) {
+        derivedHrMeta.officialGarminHrUsed = true;
+        if (offMax !== null) derivedHrMeta.hrMax = offMax;
+        if (offLthr !== null) derivedHrMeta.lthr = offLthr;
+      }
+
+      if (list.length === 0 && derivedHrMeta.hrRestAuto === null && offMax === null && offRest === null && offLthr === null) {
         if (!prefs.hrMaxManual) prefs.hrMax = '';
         if (!prefs.lthrManual) prefs.lthr = '';
         if (!prefs.hrRestManual) prefs.hrRest = '';
         prefs.pinnedActivityId = '';
       } else {
         if (!prefs.hrMaxManual) {
-          const targetMax = useFormulaMode ? derivedHrMeta.formulaHrMax : derivedHrMeta.autoHrMax;
+          const targetMax = useFormulaMode
+            ? derivedHrMeta.formulaHrMax
+            : (offMax !== null ? offMax : derivedHrMeta.autoHrMax);
           prefs.hrMax = targetMax !== null ? String(targetMax) : '';
         }
         if (!prefs.lthrManual) {
-          const targetLthr = useFormulaMode ? derivedHrMeta.formulaLthr : derivedHrMeta.lthr;
+          const targetLthr = useFormulaMode
+            ? derivedHrMeta.formulaLthr
+            : (offLthr !== null ? offLthr : derivedHrMeta.lthr);
           prefs.lthr = targetLthr !== null ? String(targetLthr) : '';
         }
         if (!prefs.hrRestManual) {
           const targetRest = useFormulaMode
             ? derivedHrMeta.formulaHrRestStanding
-            : (derivedHrMeta.hrRestAuto !== null ? derivedHrMeta.hrRestAuto : derivedHrMeta.formulaHrRestStanding);
+            : (offRest !== null ? offRest : (derivedHrMeta.hrRestAuto !== null ? derivedHrMeta.hrRestAuto : derivedHrMeta.formulaHrRestStanding));
           prefs.hrRest = targetRest !== null ? String(targetRest) : '';
         }
       }
@@ -15314,6 +15756,16 @@ function bindEvents() {
       return { n: arr.length, dec, iso, pass };
     };
 
+    const tempMatched = filteredRuns
+      .map((item) => {
+        const m = pickPrimaryMetric(item, false);
+        const tVal = Number.isFinite(item.avgTemp)
+          ? item.avgTemp
+          : (Number.isFinite(item.avgTempC) ? item.avgTempC : parseFloat(item.summary && item.summary.avg_temp_c));
+        return { item, m, tempC: Number.isFinite(tVal) && tVal > -15 && tVal < 55 ? tVal : null };
+      })
+      .filter((x) => x.tempC !== null && Number.isFinite(x.m.val));
+
     const dims = [
       {
         title: '整體恢復準備度',
@@ -15344,6 +15796,29 @@ function bindEvents() {
         bList: matched.filter((x) => x.rec.hrvVal !== null && x.rec.hrvBelowBase),
       },
     ];
+
+    if (tempMatched.length >= 4) {
+      const coolBand = tempMatched.filter((x) => x.tempC < 22);
+      const mildBand = tempMatched.filter((x) => x.tempC >= 22 && x.tempC <= 27);
+      const hotBand = tempMatched.filter((x) => x.tempC > 27);
+      dims.push({
+        title: '活動氣溫（耐熱適應）',
+        aLabel: '涼爽／溫和 ≤27°C',
+        bLabel: '偏熱 >27°C',
+        aList: tempMatched.filter((x) => x.tempC <= 27),
+        bList: hotBand,
+        customNote: (() => {
+          const gC = summarizeGrp(coolBand);
+          const gM = summarizeGrp(mildBand);
+          const gH = summarizeGrp(hotBand);
+          const parts = [];
+          if (gC.n > 0) parts.push(`<22°C ${formatSignedPct(gC.dec, 1)}(${gC.n}場)`);
+          if (gM.n > 0) parts.push(`22–27°C ${formatSignedPct(gM.dec, 1)}(${gM.n}場)`);
+          if (gH.n > 0) parts.push(`>27°C ${formatSignedPct(gH.dec, 1)}(${gH.n}場)`);
+          return `三溫帶對照：${parts.join('｜')}；高溫日漂移偏高屬熱負荷代償，勿誤判體能退步`;
+        })(),
+      });
+    }
 
     const primaryDim = dims[0];
     const gA0 = summarizeGrp(primaryDim.aList);
@@ -15383,8 +15858,8 @@ function bindEvents() {
         const dDec = hasBoth && gA.dec !== null && gB.dec !== null ? gB.dec - gA.dec : null;
         const dIso = hasBoth && gA.iso !== null && gB.iso !== null ? gB.iso - gA.iso : null;
         const lowSample = gA.n < 2 || gB.n < 2;
-        let note = '任一組尚無樣本';
-        if (hasBoth) {
+        let note = d.customNote || '任一組尚無樣本';
+        if (!d.customNote && hasBoth) {
           if (lowSample) note = `樣本數偏少（${gA.n} vs ${gB.n} 場），僅供觀察`;
           else if (dDec >= 1.5) note = '恢復不足時心率漂移明顯放大，屬強烈恢復敏感因子';
           else if (dDec >= 0.5) note = '恢復不足時解耦略增，排課時建議適度降速';
@@ -16751,6 +17226,8 @@ function bindEvents() {
           load: res.load,
           method: res.method,
           precisionKind: res.precisionKind || 'avg_hr_est',
+          aerobicTe: parseFloat(s.aerobic_te),
+          anaerobicTe: parseFloat(s.anaerobic_te),
           impactKm: impactRes ? impactRes.impactKm : null,
           impactRatio: impactRes ? impactRes.ratio : null,
           impactMethod: impactRes ? impactRes.method : null,
@@ -17127,6 +17604,8 @@ function bindEvents() {
 
     renderMetricsRatingTable(res, acwrRating, tsbRating, monoRating);
 
+    renderLoadFocusCard(res);
+
     renderActivityLoadTable(res);
 
     renderLoadRecoveryLag(res);
@@ -17356,6 +17835,130 @@ function bindEvents() {
       `
       )
       .join('');
+  }
+
+  function renderLoadFocusCard(res) {
+    const card = document.getElementById('tlLoadFocusCard');
+    const badgeEl = document.getElementById('tlLoadFocusBadge');
+    const metaEl = document.getElementById('tlLoadFocusMeta');
+    const barsEl = document.getElementById('tlLoadFocusBars');
+    const verdictEl = document.getElementById('tlLoadFocusVerdict');
+    if (!card || !barsEl) return;
+
+    const acts = Array.isArray(res && res.activities) ? res.activities : [];
+    const withTe = acts.filter((a) => Number.isFinite(a.aerobicTe) || Number.isFinite(a.anaerobicTe));
+    if (withTe.length < 3) {
+      card.classList.add('hidden');
+      return;
+    }
+    const anchorMs = withTe[0].utcMs;
+    const win28 = withTe.filter((a) => Number.isFinite(a.utcMs) && anchorMs - a.utcMs <= 28 * 86400 * 1000);
+    const sample = win28.length >= 3 ? win28 : withTe.slice(0, 15);
+    const spanLabel = win28.length >= 3 ? '近 28 天' : `最近 ${sample.length} 場`;
+
+    let lowAeroLoad = 0, highAeroLoad = 0, anaeroLoad = 0;
+    let lowCnt = 0, highCnt = 0, anaCnt = 0;
+    sample.forEach((a) => {
+      const ld = Number.isFinite(a.load) && a.load > 0 ? a.load : 10;
+      const ae = Number.isFinite(a.aerobicTe) ? Math.max(0, a.aerobicTe) : 0;
+      const an = Number.isFinite(a.anaerobicTe) ? Math.max(0, a.anaerobicTe) : 0;
+      if (an >= 1.5) {
+        const anShare = clampVal(an / Math.max(1.5, ae + an), 0.25, 0.75);
+        anaeroLoad += ld * anShare;
+        anaCnt++;
+        const rem = ld * (1 - anShare);
+        if (ae >= 3.0) { highAeroLoad += rem; highCnt++; }
+        else { lowAeroLoad += rem; lowCnt++; }
+      } else if (ae >= 3.0) {
+        highAeroLoad += ld;
+        highCnt++;
+      } else {
+        lowAeroLoad += ld;
+        lowCnt++;
+      }
+    });
+    const total = lowAeroLoad + highAeroLoad + anaeroLoad;
+    if (total <= 0) {
+      card.classList.add('hidden');
+      return;
+    }
+    const lowPct = Math.round((lowAeroLoad / total) * 100);
+    const highPct = Math.round((highAeroLoad / total) * 100);
+    const anaPct = Math.max(0, 100 - lowPct - highPct);
+
+    const buckets = [
+      {
+        title: '低有氧基礎',
+        sub: '建議 40%–65%（耐力打底）',
+        pct: lowPct,
+        cnt: lowCnt,
+        load: Math.round(lowAeroLoad),
+        barCls: 'bg-sky-500',
+        status: lowPct < 40 ? '偏低' : (lowPct > 70 ? '偏高' : '達標'),
+        stCls: lowPct < 40 ? 'text-amber-700 bg-amber-50 border-amber-200' : 'text-emerald-700 bg-emerald-50 border-emerald-200',
+      },
+      {
+        title: '高有氧強化',
+        sub: '建議 25%–45%（節奏／閾值）',
+        pct: highPct,
+        cnt: highCnt,
+        load: Math.round(highAeroLoad),
+        barCls: 'bg-amber-500',
+        status: highPct < 20 ? '偏低' : (highPct > 50 ? '偏高' : '達標'),
+        stCls: (highPct < 20 || highPct > 50) ? 'text-amber-700 bg-amber-50 border-amber-200' : 'text-emerald-700 bg-emerald-50 border-emerald-200',
+      },
+      {
+        title: '無氧刺激',
+        sub: '建議 10%–25%（間歇／衝刺）',
+        pct: anaPct,
+        cnt: anaCnt,
+        load: Math.round(anaeroLoad),
+        barCls: 'bg-violet-500',
+        status: anaPct < 8 ? '不足' : (anaPct > 30 ? '偏高' : '達標'),
+        stCls: anaPct < 8 ? 'text-amber-700 bg-amber-50 border-amber-200' : 'text-emerald-700 bg-emerald-50 border-emerald-200',
+      },
+    ];
+
+    let badgeTxt = '三態均衡';
+    let badgeCls = 'bg-emerald-50 text-emerald-700 border-emerald-200';
+    let verdict = `${spanLabel}共納入 ${sample.length} 場含 Garmin TE 活動：低有氧 ${lowPct}%、高有氧 ${highPct}%、無氧 ${anaPct}%，整體耐力與強度刺激分佈均衡。`;
+    if (anaPct < 8 && lowPct >= 40) {
+      badgeTxt = '無氧刺激不足';
+      badgeCls = 'bg-violet-50 text-violet-800 border-violet-200';
+      verdict = `${spanLabel}有氧底蘊穩健（低有氧 ${lowPct}%／高有氧 ${highPct}%），但無氧刺激僅 ${anaPct}%（${anaCnt} 場）；若近期無傷痛，每週可穿插 1 次短間歇、加速跑或爬坡衝刺提升速度上限。`;
+    } else if (lowPct < 40 && highPct > 45) {
+      badgeTxt = '高有氧偏重';
+      badgeCls = 'bg-amber-50 text-amber-800 border-amber-200';
+      verdict = `${spanLabel}高有氧占比達 ${highPct}%、低有氧基礎僅 ${lowPct}%，容易落入「中間強度疲勞區」；建議把 1–2 次課表刻意放慢至 Z2 輕鬆有氧，讓恢復與耐力效率同步提升。`;
+    } else if (lowPct < 35) {
+      badgeTxt = '低有氧基礎不足';
+      badgeCls = 'bg-sky-50 text-sky-800 border-sky-200';
+      verdict = `${spanLabel}低有氧占比偏低（${lowPct}%），建議增加輕鬆區間長距離打底，強化粒線體與微血管密度。`;
+    }
+
+    if (badgeEl) {
+      badgeEl.textContent = badgeTxt;
+      badgeEl.className = `inline-flex px-2 py-0.5 rounded-full text-[11px] font-bold border ${badgeCls}`;
+    }
+    if (metaEl) metaEl.textContent = `${spanLabel} · ${sample.length} 場含 TE 紀錄`;
+    barsEl.innerHTML = buckets.map((b) => `
+      <div class="rounded-xl border border-slate-200/90 bg-slate-50/60 p-3 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold text-slate-800">${b.title}</span>
+          <span class="inline-flex px-1.5 py-0.5 rounded text-[10px] font-bold border ${b.stCls}">${b.status}</span>
+        </div>
+        <div class="flex items-baseline justify-between tabular-nums">
+          <span class="text-xl font-extrabold text-slate-900">${b.pct}%</span>
+          <span class="text-[11px] text-slate-500">${b.cnt} 場 · 負荷 ${b.load}</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-slate-200/80 overflow-hidden">
+          <div class="h-full rounded-full ${b.barCls}" style="width:${Math.max(3, b.pct)}%"></div>
+        </div>
+        <div class="text-[10px] text-slate-500">${b.sub}</div>
+      </div>
+    `).join('');
+    if (verdictEl) verdictEl.textContent = verdict;
+    card.classList.remove('hidden');
   }
 
   function renderActivityLoadTable(res) {
@@ -30375,13 +30978,27 @@ getSummarySnapshot: () => {
     return healthState.ftp.length > 0 ? healthState.ftp[0] : null;
   }
 
+  function dedupeHealthWeeklyRows(rows) {
+    if (!Array.isArray(rows) || rows.length <= 1) return Array.isArray(rows) ? rows : [];
+    const multiDayWeeks = rows.filter((w) => w && w.week_start && w.week_end && w.week_start < w.week_end);
+    if (multiDayWeeks.length === 0) return rows;
+    return rows.filter((w) => {
+      if (!w || !w.week_start) return false;
+      const isSingleDay = !w.week_end || w.week_start === w.week_end;
+      if (!isSingleDay) return true;
+      const covered = multiDayWeeks.some((mw) => mw.week_start <= w.week_start && w.week_start <= mw.week_end);
+      return !covered;
+    });
+  }
+
   async function reloadHealth(dispatchEvt) {
-    const [daily, events, weekly, ftp] = await Promise.all([
+    const [daily, events, rawWeekly, ftp] = await Promise.all([
       dbGetStoreAll('health_daily'),
       dbGetStoreAll('health_events'),
       dbGetStoreAll('health_weekly'),
       dbGetStoreAll('ftp_history'),
     ]);
+    const weekly = dedupeHealthWeeklyRows(rawWeekly);
 
     daily.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
     events.sort((a, b) => (a.timestamp_local < b.timestamp_local ? 1 : a.timestamp_local > b.timestamp_local ? -1 : 0));
@@ -31410,6 +32027,37 @@ getSummarySnapshot: () => {
       }
     }
 
+    let respBase = null;
+    let respDelta = null;
+    let respElevated = false;
+    if (Number.isFinite(rec.resp_avg_brpm) && rec.resp_avg_brpm >= 8 && rec.resp_avg_brpm <= 35) {
+      const respHist = [];
+      for (let d = 1; d <= 28; d++) {
+        const pr = healthState.dailyMap.get(shiftIsoDate(rec.date, -d));
+        if (pr && Number.isFinite(pr.resp_avg_brpm) && pr.resp_avg_brpm >= 8 && pr.resp_avg_brpm <= 35) {
+          respHist.push(pr.resp_avg_brpm);
+        }
+      }
+      if (respHist.length >= 5) {
+        respBase = medianOf(respHist);
+        respDelta = rec.resp_avg_brpm - respBase;
+        const prevElevated = prevRec && Number.isFinite(prevRec.resp_avg_brpm) && (prevRec.resp_avg_brpm - respBase >= 1.5);
+        if (respDelta >= 1.5 && prevElevated) {
+          respElevated = true;
+          score -= 14;
+          redFlags.push(`夜間呼吸連 2 晚偏高 ${rec.resp_avg_brpm.toFixed(1)} brpm（高於 28 日基線 +${respDelta.toFixed(1)}，留意生病／過勞前兆）`);
+        } else if (respDelta >= 1.8) {
+          respElevated = true;
+          score -= 8;
+          warnFlags.push(`夜間呼吸偏高 ${rec.resp_avg_brpm.toFixed(1)} brpm（基線 ${respBase.toFixed(1)}，+${respDelta.toFixed(1)}）`);
+        }
+      }
+    }
+    if (String(rec.sleep_breath_disruption || '').toUpperCase() === 'HIGH') {
+      score -= 8;
+      warnFlags.push('夜間呼吸干擾度偏高 (HIGH)');
+    }
+
     if (Number.isFinite(rec.bb_high)) {
       if (rec.bb_high < 55) {
         score -= 20;
@@ -32086,14 +32734,23 @@ getSummarySnapshot: () => {
           const rzRaw = localStorage.getItem('garmin_fit_running_zones_prefs_v3');
           const rzP = rzRaw ? JSON.parse(rzRaw) : {};
           let rzChanged = false;
-          if (!rzP.hrMax && syncedProfile.hrMax) { rzP.hrMax = syncedProfile.hrMax; rzChanged = true; }
-          if (!rzP.hrRest && syncedProfile.hrRest) { rzP.hrRest = syncedProfile.hrRest; rzChanged = true; }
-          if (!rzP.lthr && syncedProfile.lthr) { rzP.lthr = syncedProfile.lthr; rzChanged = true; }
+          if (!rzP.hrMaxManual && syncedProfile.hrMax && String(rzP.hrMax || '') !== String(syncedProfile.hrMax)) {
+            rzP.hrMax = String(syncedProfile.hrMax);
+            rzChanged = true;
+          }
+          if (!rzP.hrRestManual && syncedProfile.hrRest && String(rzP.hrRest || '') !== String(syncedProfile.hrRest)) {
+            rzP.hrRest = String(syncedProfile.hrRest);
+            rzChanged = true;
+          }
+          if (!rzP.lthrManual && syncedProfile.lthr && String(rzP.lthr || '') !== String(syncedProfile.lthr)) {
+            rzP.lthr = String(syncedProfile.lthr);
+            rzChanged = true;
+          }
           if (rzChanged) {
-            rzP.hrSource = 'Garmin Personal API 同步';
+            rzP.hrSource = 'Garmin Personal API 官方同步';
             localStorage.setItem('garmin_fit_running_zones_prefs_v3', JSON.stringify(rzP));
             const noteEl = document.getElementById('rzHrSourceNote');
-            if (noteEl) noteEl.textContent = '來源：Garmin Personal API 同步';
+            if (noteEl) noteEl.textContent = '來源：Garmin Personal API 官方心率區間';
             window.dispatchEvent(new CustomEvent('garmin:hr-prefs-updated'));
           }
         }
@@ -39896,8 +40553,9 @@ getSummarySnapshot: () => {
     188, 192, 193, 196, 199, 200, 202, 205, 206, 207, 211, 212, 215, 216, 221, 233, 253, 254,
   ]);
   const FIT_USED_RECORD_FIELDS = new Set([
-    0, 1, 2, 3, 4, 5, 6, 7, 13, 29, 39, 41, 42, 53, 73, 78, 83, 85, 87, 90, 107, 135, 136, 137, 138, 140, 141, 143, 145, 253,
+    0, 1, 2, 3, 4, 5, 6, 7, 13, 29, 39, 41, 42, 53, 73, 78, 83, 85, 87, 90, 100, 101, 107, 135, 136, 137, 138, 140, 141, 143, 145, 253,
   ]);
+  const API_IGNORED_META_KEYS = new Set(['displayName', 'userProfileId', 'userProfilePK', 'uuid']);
 
   const uncUi = {
     totalBadge: document.getElementById('uncTotalBadge'),
@@ -40189,7 +40847,7 @@ getSummarySnapshot: () => {
       const obj = arr[i];
       if (!obj || typeof obj !== 'object') continue;
       for (const k of Object.keys(obj)) {
-        if (usedSet.has(k) || unusedMap[k] !== undefined) continue;
+        if (usedSet.has(k) || API_IGNORED_META_KEYS.has(k) || unusedMap[k] !== undefined) continue;
         const v = obj[k];
         if (v === null || v === undefined || v === '') continue;
         unusedMap[k] = compactVal(v);
@@ -41092,6 +41750,273 @@ getSummarySnapshot: () => {
   };
 
   refreshEnergyBodyProfile();
+})();
+  </script>
+
+  <script>
+(function initGarminKineticLoader() {
+  'use strict';
+
+  const VIDEO_SRC = './eye_intro.mp4';
+  const START_DEBOUNCE_MS = 140;
+  const ZOOM_OUT_MS = 850;
+
+  let overlayEl = null;
+  let videoEl = null;
+  let pctEl = null;
+  let videoBroken = false;
+
+  let state = 'idle'; // 'idle' | 'active' | 'zooming'
+  let debounceTimer = 0;
+  let hideTimer = 0;
+  let demoTimer = 0;
+  let isDemoRun = false;
+  let currentOwner = '';
+  let currentPct = 0;
+
+  function prefersReducedMotion() {
+    try {
+      return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function injectStylesOnce() {
+    if (document.getElementById('garminVideoEyeStyle')) return;
+    const st = document.createElement('style');
+    st.id = 'garminVideoEyeStyle';
+    st.textContent = `
+      #garminVideoEyeOverlay {
+        position: fixed;
+        inset: 0;
+        z-index: 9990;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        background: #020306;
+        overflow: hidden;
+        user-select: none;
+        opacity: 0;
+        transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: opacity;
+      }
+      #garminVideoEyeOverlay.is-open {
+        opacity: 1;
+      }
+      #garminVideoEyeOverlay.is-zooming {
+        opacity: 0;
+        transition: opacity 0.85s cubic-bezier(0.32, 0, 0.22, 1);
+        pointer-events: none;
+      }
+      .gve-video-wrap {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transform: scale(1.03);
+        transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: transform;
+      }
+      #garminVideoEyeOverlay.is-open .gve-video-wrap {
+        transform: scale(1);
+      }
+      #garminVideoEyeOverlay.is-zooming .gve-video-wrap {
+        transform: scale(4.2);
+        transition: transform 0.85s cubic-bezier(0.45, 0, 0.2, 1);
+      }
+      .gve-video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .gve-hud {
+        position: fixed;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 9993;
+        pointer-events: none;
+        text-align: center;
+        padding: 12px 18px;
+        border-radius: 9999px;
+        background: radial-gradient(circle, rgba(2, 4, 12, 0.72) 0%, rgba(2, 4, 12, 0) 76%);
+      }
+      .gve-pct {
+        font-family: Consolas, "Courier New", monospace;
+        font-size: clamp(20px, 3vw, 30px);
+        font-weight: 800;
+        color: #f8fafc;
+        letter-spacing: 0.02em;
+        text-shadow: 0 0 14px rgba(253, 230, 138, 0.85);
+      }
+      .gve-skip {
+        position: fixed;
+        right: 18px;
+        bottom: 18px;
+        z-index: 9995;
+        padding: 6px 12px;
+        border-radius: 9999px;
+        font-family: Consolas, monospace;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: rgba(241, 245, 249, 0.88);
+        background: rgba(8, 12, 24, 0.72);
+        border: 1px solid rgba(253, 230, 138, 0.36);
+        cursor: pointer;
+      }
+    `;
+    document.head.appendChild(st);
+  }
+
+  function ensureOverlay() {
+    if (overlayEl) return;
+    injectStylesOnce();
+    overlayEl = document.createElement('div');
+    overlayEl.id = 'garminVideoEyeOverlay';
+    overlayEl.innerHTML = `
+      <div class="gve-video-wrap">
+        <video class="gve-video" id="gveVideo" muted playsinline loop preload="auto"></video>
+      </div>
+      <div class="gve-hud">
+        <div class="gve-pct" id="gvePct">0%</div>
+      </div>
+      <button type="button" class="gve-skip" id="gveSkip">SKIP [ESC]</button>
+    `;
+    document.body.appendChild(overlayEl);
+    videoEl = overlayEl.querySelector('#gveVideo');
+    pctEl = overlayEl.querySelector('#gvePct');
+    videoEl.src = VIDEO_SRC;
+    videoEl.addEventListener('error', () => {
+      videoBroken = true;
+      completeDismiss();
+    });
+    const skipBtn = overlayEl.querySelector('#gveSkip');
+    if (skipBtn) skipBtn.addEventListener('click', forceDismiss);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && state !== 'idle') forceDismiss();
+    });
+  }
+
+  function updatePct(pct) {
+    if (pctEl && Number.isFinite(Number(pct))) {
+      pctEl.textContent = `${Math.max(0, Math.min(100, Math.round(Number(pct))))}%`;
+    }
+  }
+
+  function openEye(pct) {
+    if (videoBroken) return;
+    ensureOverlay();
+    clearTimeout(hideTimer);
+    currentPct = Number.isFinite(Number(pct)) ? pct : 0;
+    updatePct(currentPct);
+
+    if (state === 'idle') {
+      state = 'active';
+      overlayEl.classList.remove('is-zooming', 'is-open');
+      overlayEl.style.display = 'flex';
+      try {
+        videoEl.currentTime = 0;
+        videoEl.play().catch(() => {});
+      } catch (e) {}
+      void overlayEl.offsetWidth;
+      overlayEl.classList.add('is-open');
+    } else if (state === 'zooming') {
+      state = 'active';
+      overlayEl.classList.remove('is-zooming');
+      overlayEl.classList.add('is-open');
+    }
+  }
+
+  function zoomAndDismiss() {
+    if (debounceTimer) {
+      clearTimeout(debounceTimer);
+      debounceTimer = 0;
+    }
+    if (state !== 'active' || !overlayEl) return;
+    state = 'zooming';
+    updatePct(100);
+    overlayEl.classList.add('is-zooming');
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(completeDismiss, ZOOM_OUT_MS);
+  }
+
+  function completeDismiss() {
+    clearTimeout(debounceTimer);
+    clearTimeout(hideTimer);
+    clearInterval(demoTimer);
+    debounceTimer = 0;
+    hideTimer = 0;
+    demoTimer = 0;
+    state = 'idle';
+    isDemoRun = false;
+    if (videoEl) {
+      try { videoEl.pause(); } catch (e) {}
+    }
+    if (overlayEl) {
+      overlayEl.classList.remove('is-open', 'is-zooming');
+      overlayEl.style.display = 'none';
+    }
+  }
+
+  function forceDismiss() {
+    completeDismiss();
+  }
+
+  function onProgress(owner, visible, label, pct) {
+    if (isDemoRun || videoBroken) return;
+    if (prefersReducedMotion()) return;
+    if (visible) {
+      currentOwner = owner || 'task';
+      if (Number.isFinite(Number(pct))) currentPct = pct;
+      if (state === 'idle' && !debounceTimer) {
+        debounceTimer = setTimeout(() => {
+          debounceTimer = 0;
+          openEye(currentPct);
+        }, START_DEBOUNCE_MS);
+      } else if (state === 'active') {
+        updatePct(currentPct);
+      }
+    } else if (!owner || owner === currentOwner || owner === 'global') {
+      zoomAndDismiss();
+    }
+  }
+
+  function runDemo() {
+    if (state !== 'idle') {
+      forceDismiss();
+      return;
+    }
+    videoBroken = false;
+    isDemoRun = true;
+    openEye(0);
+    const startMs = performance.now();
+    const totalMs = 9200;
+    demoTimer = setInterval(() => {
+      const prog = Math.min(1, (performance.now() - startMs) / totalMs);
+      currentPct = Math.round(prog * 100);
+      updatePct(currentPct);
+      if (prog >= 1) {
+        clearInterval(demoTimer);
+        demoTimer = 0;
+        zoomAndDismiss();
+      }
+    }, 120);
+  }
+
+  const demoBtn = document.getElementById('btnTestKinetic');
+  if (demoBtn) demoBtn.addEventListener('click', runDemo);
+
+  window.GarminKineticLoader = {
+    onProgress,
+    runDemo,
+    forceDismiss,
+    getState: () => state,
+  };
 })();
   </script>
 
@@ -42522,6 +43447,32 @@ if (hdrBtn) {
   hdrBtn.addEventListener('click', () => setProMode(!proMode, true));
 }
 
+const THEME_MODE_KEY = 'garmin_theme_mode_v1';
+const applyThemeMode = (mode, persist) => {
+  const isDark = mode === 'dark';
+  document.documentElement.classList.toggle('g-dark', isDark);
+  const tBtn = document.getElementById('btnThemeToggle');
+  if (tBtn) {
+    tBtn.setAttribute('aria-checked', isDark ? 'true' : 'false');
+    tBtn.setAttribute('title', isDark ? '目前為深色模式；點擊切換為淺色模式' : '目前為淺色模式；點擊切換為深色模式');
+  }
+  if (persist) {
+    try { localStorage.setItem(THEME_MODE_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
+  }
+};
+let savedTheme = 'light';
+try {
+  savedTheme = localStorage.getItem(THEME_MODE_KEY) === 'dark' ? 'dark' : 'light';
+} catch (e) {}
+applyThemeMode(savedTheme, false);
+const themeBtn = document.getElementById('btnThemeToggle');
+if (themeBtn) {
+  themeBtn.addEventListener('click', () => {
+    const nextDark = !document.documentElement.classList.contains('g-dark');
+    applyThemeMode(nextDark ? 'dark' : 'light', true);
+  });
+}
+
 const mobNav = document.getElementById('mobileBottomNav');
 if (mobNav) {
   mobNav.addEventListener('click', (e) => {
@@ -42856,6 +43807,33 @@ const irrBb = mean(irregularGroup.map((e) => e.bbHigh).filter(Number.isFinite));
 const regChg = mean(regularGroup.map((e) => e.bbCharge).filter(Number.isFinite));
 const irrChg = mean(irregularGroup.map((e) => e.bbCharge).filter(Number.isFinite));
 
+const optPairs = [];
+let latestOptWindow = '';
+for (let i = 0; i < sleepRows.length; i++) {
+  const r = sleepRows[i];
+  if (!r || !r.optimal_bedtime_str) continue;
+  latestOptWindow = String(r.optimal_bedtime_str);
+  const actMin = parseHmToMin(r.bedtime_str);
+  const optStartStr = String(r.optimal_bedtime_str).split(/[–\-~]/)[0];
+  const optMin = parseHmToMin(optStartStr);
+  if (actMin === null || optMin === null) continue;
+  let dev = actMin - optMin;
+  while (dev > 720) dev -= 1440;
+  while (dev <= -720) dev += 1440;
+  optPairs.push({
+    devMin: dev, // 正值＝晚於建議就寢時間
+    sleepScore: Number.isFinite(r.sleep_score) ? r.sleep_score : null,
+    hrv: Number.isFinite(r.hrv_night_ms) ? r.hrv_night_ms : null,
+  });
+}
+const optAvgDevMin = optPairs.length >= 3 ? Math.round(mean(optPairs.map((x) => x.devMin))) : null;
+const optOnTime = optPairs.filter((x) => x.devMin <= 30);
+const optLate = optPairs.filter((x) => x.devMin > 30);
+const optOnScore = mean(optOnTime.map((x) => x.sleepScore).filter(Number.isFinite));
+const optLateScore = mean(optLate.map((x) => x.sleepScore).filter(Number.isFinite));
+const optOnHrv = mean(optOnTime.map((x) => x.hrv).filter(Number.isFinite));
+const optLateHrv = mean(optLate.map((x) => x.hrv).filter(Number.isFinite));
+
 return {
   hasData: true,
   count: bedEntries.length,
@@ -42880,6 +43858,15 @@ return {
   bbDiff: regBb !== null && irrBb !== null ? irrBb - regBb : null,
   regChg,
   irrChg,
+  optCount: optPairs.length,
+  latestOptWindow,
+  optAvgDevMin,
+  optOnCount: optOnTime.length,
+  optLateCount: optLate.length,
+  optOnScore,
+  optLateScore,
+  optOnHrv,
+  optLateHrv,
   entries: bedEntries,
 };
   }
@@ -43572,6 +44559,20 @@ try {
               </div>
             </div>
           </div>
+
+          ${sc.optCount >= 3 ? `
+          <!-- V67：實際就寢 vs Garmin 建議就寢時窗偏差 -->
+          <div class="rounded-xl border border-teal-100 bg-teal-50/40 p-2.5 space-y-1 text-xs">
+            <div class="flex items-center justify-between gap-1 flex-wrap">
+              <span class="font-bold text-slate-800">Garmin 建議就寢偏差${sc.latestOptWindow ? `（${safeEsc(sc.latestOptWindow)}）` : ''}</span>
+              <span class="text-[10px] font-bold tabular-nums ${sc.optAvgDevMin !== null && sc.optAvgDevMin > 30 ? 'text-amber-700' : 'text-teal-700'}">平均 ${sc.optAvgDevMin >= 0 ? `晚睡 +${sc.optAvgDevMin}` : `提早 ${Math.abs(sc.optAvgDevMin)}`} 分（${sc.optCount} 晚）</span>
+            </div>
+            <div class="text-[11px] text-slate-600 tabular-nums flex items-center justify-between gap-2 flex-wrap">
+              <span>準時入睡（≤+30分，${sc.optOnCount} 晚）：睡眠 ${sc.optOnScore !== null ? Math.round(sc.optOnScore) : '--'} 分 · HRV ${sc.optOnHrv !== null ? Math.round(sc.optOnHrv) : '--'} ms</span>
+              ${sc.optLateCount > 0 ? `<span class="text-amber-800">超時晚睡（${sc.optLateCount} 晚）：睡眠 ${sc.optLateScore !== null ? Math.round(sc.optLateScore) : '--'} 分 · HRV ${sc.optLateHrv !== null ? Math.round(sc.optLateHrv) : '--'} ms</span>` : '<span class="text-emerald-700 font-semibold">全數落在建議時窗內</span>'}
+            </div>
+          </div>
+          ` : ''}
 
           <div class="chart-scroll-wrap overflow-x-auto pt-1">
             ${renderSleepConsistencySvg(sc)}
@@ -47139,6 +48140,7 @@ _testDetectSportBrandLabel: detectSportBrandLabel,
     'garmin_intervals_icu_sync_prefs_v1',
     'garmin_personal_api_worker_prefs_v1',
     'garmin_v57_pro_mode',
+    'garmin_theme_mode_v1',
     'garmin_v57_lifestyle_prefs_v1',
     'garmin_v57_social_overlay_prefs_v1',
     'garmin_v62_route_replay_prefs_v1',
