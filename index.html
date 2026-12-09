@@ -287,24 +287,39 @@
     }
 
     /* =========================================================================
-       V67：全站深色模式 (html.g-dark) 護眼暗色主題系統
+       V67：全站深色模式 (html.g-dark) — OKLCH 感知等亮度 × 色彩恆常性中性碳黑系統
+       1. 中性極低彩度碳黑三階表面 (#111317 -> #181b21 -> #20242c)，消除深藍偏色干擾
+       2. 柔白主文字 (#e8ecf2) 防暗底眩光 (Halation)，確保 WCAG AA >= 4.5:1
+       3. 全語意色降飽和等感知亮度 (L~76%, C~0.09) 搭配 0.09-0.11 輕透面紗，視覺溫潤協調
        ========================================================================= */
     html.g-dark {
       color-scheme: dark;
+      --dm-canvas: #111317;
+      --dm-surface: #181b21;
+      --dm-surface-2: #20242c;
+      --dm-surface-3: #282d37;
+      --dm-border: rgba(255, 255, 255, 0.085);
+      --dm-border-strong: rgba(255, 255, 255, 0.14);
+      --dm-ink-1: #e8ecf2;
+      --dm-ink-2: #c5cdd9;
+      --dm-ink-3: #99a3b4;
+      --dm-ink-4: #788294;
     }
     html.g-dark body {
-      background-color: #0b1120 !important;
-      color: #e2e8f0 !important;
+      background-color: var(--dm-canvas) !important;
+      color: var(--dm-ink-1) !important;
     }
     html.g-dark ::-webkit-scrollbar-track {
-      background: #0f172a;
+      background: #14171c;
     }
     html.g-dark ::-webkit-scrollbar-thumb {
-      background: #334155;
+      background: #323844;
     }
     html.g-dark ::-webkit-scrollbar-thumb:hover {
-      background: #475569;
+      background: #464e5e;
     }
+
+    /* 基礎卡片、導覽列與白底透明度變體（保留 bg-white/15..30 供深色橫幅透底膠囊使用） */
     html.g-dark header,
     html.g-dark nav,
     html.g-dark footer,
@@ -312,262 +327,340 @@
     html.g-dark .bg-white,
     html.g-dark .bg-white\/95,
     html.g-dark .bg-white\/90,
-    html.g-dark .bg-white\/80 {
-      background-color: #111827 !important;
+    html.g-dark .bg-white\/85,
+    html.g-dark .bg-white\/80,
+    html.g-dark .bg-white\/75,
+    html.g-dark .bg-white\/70 {
+      background-color: var(--dm-surface) !important;
     }
-    html.g-dark .bg-slate-50,
-    html.g-dark .bg-slate-50\/90,
-    html.g-dark .bg-slate-50\/80,
-    html.g-dark .bg-slate-50\/70,
-    html.g-dark .bg-slate-50\/60,
-    html.g-dark .bg-slate-50\/50,
-    html.g-dark .bg-slate-50\/40 {
-      background-color: #162032 !important;
+    html.g-dark [class*="bg-slate-50"] {
+      background-color: var(--dm-surface-2) !important;
     }
-    html.g-dark .bg-slate-100,
-    html.g-dark .bg-slate-100\/80 {
-      background-color: #1e293b !important;
+    html.g-dark [class*="bg-slate-100"] {
+      background-color: var(--dm-surface-3) !important;
     }
-    html.g-dark .bg-slate-200,
-    html.g-dark .bg-slate-200\/80 {
-      background-color: #293548 !important;
+    html.g-dark [class*="bg-slate-200"] {
+      background-color: #303642 !important;
     }
     html.g-dark .hover\:bg-slate-50:hover {
-      background-color: #1a263b !important;
+      background-color: #222730 !important;
     }
     html.g-dark .hover\:bg-slate-100:hover {
-      background-color: #243247 !important;
+      background-color: #2a303b !important;
     }
     html.g-dark .hover\:bg-slate-200:hover {
-      background-color: #334155 !important;
+      background-color: #353c4a !important;
     }
-    html.g-dark .bg-gradient-to-r.from-slate-50,
-    html.g-dark .bg-gradient-to-br.from-slate-50 {
-      background-image: linear-gradient(to right, #162032, #111827, #162032) !important;
+    html.g-dark .hover\:bg-brand-50:hover,
+    html.g-dark .hover\:bg-brand-50\/40:hover {
+      background-color: rgba(124, 183, 232, 0.14) !important;
     }
-    /* 文字層級 */
+    html.g-dark .hover\:bg-brand-100:hover {
+      background-color: rgba(124, 183, 232, 0.20) !important;
+    }
+
+    /* 淺色漸層轉為沉穩中性碳黑微漸層 */
+    html.g-dark [class*="from-slate-50"],
+    html.g-dark [class*="via-white"] {
+      background-image: linear-gradient(135deg, #1d2128 0%, #181b21 55%, #1d2128 100%) !important;
+    }
+    html.g-dark [class*="from-emerald-50"] {
+      background-image: linear-gradient(135deg, rgba(107, 199, 164, 0.11) 0%, rgba(94, 196, 184, 0.06) 100%) !important;
+    }
+    html.g-dark [class*="from-amber-50"] {
+      background-image: linear-gradient(135deg, rgba(223, 186, 106, 0.12) 0%, rgba(224, 155, 106, 0.07) 100%) !important;
+    }
+
+    /* 文字層級（柔白無眩光，中性灰階層次清晰） */
+    html.g-dark .text-black,
     html.g-dark .text-slate-950,
     html.g-dark .text-slate-900 {
-      color: #f8fafc !important;
+      color: var(--dm-ink-1) !important;
     }
     html.g-dark .text-slate-800 {
-      color: #e2e8f0 !important;
+      color: #dce2ec !important;
     }
     html.g-dark .text-slate-700 {
-      color: #cbd5e1 !important;
+      color: var(--dm-ink-2) !important;
     }
     html.g-dark .text-slate-600 {
-      color: #94a3b8 !important;
+      color: #adb6c5 !important;
     }
     html.g-dark .text-slate-500 {
-      color: #94a3b8 !important;
+      color: var(--dm-ink-3) !important;
     }
     html.g-dark .text-slate-400 {
-      color: #64748b !important;
+      color: var(--dm-ink-4) !important;
     }
-    /* 邊框與分隔線 */
-    html.g-dark .border-slate-100,
-    html.g-dark .border-slate-200,
-    html.g-dark .border-slate-200\/90,
-    html.g-dark .border-slate-200\/80,
-    html.g-dark .border-slate-200\/70,
-    html.g-dark .border-slate-300,
+    html.g-dark .hover\:text-slate-800:hover,
+    html.g-dark .hover\:text-slate-900:hover {
+      color: #f4f7fb !important;
+    }
+    html.g-dark .hover\:text-brand-700:hover {
+      color: #8cc2ee !important;
+    }
+
+    /* 細緻中性髮絲線邊框與分隔線 */
+    html.g-dark [class*="border-slate-100"],
+    html.g-dark [class*="border-slate-200"],
+    html.g-dark [class*="border-slate-300"],
     html.g-dark .g-section-card {
-      border-color: #263245 !important;
+      border-color: var(--dm-border) !important;
     }
     html.g-dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
     html.g-dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
-      border-color: #243042 !important;
+      border-color: rgba(255, 255, 255, 0.065) !important;
     }
-    /* 品牌色與語意色塊（柔和高對比暗底） */
-    html.g-dark .bg-brand-50,
-    html.g-dark .bg-brand-50\/80,
-    html.g-dark .bg-brand-50\/70,
-    html.g-dark .bg-sky-50,
-    html.g-dark .bg-sky-50\/65 {
-      background-color: rgba(14, 116, 144, 0.2) !important;
+
+    /* 品牌／天藍／青色（霧藍 #7cb7e8，輕透 0.10 底面） */
+    html.g-dark [class*="bg-brand-50"],
+    html.g-dark [class*="bg-brand-100"],
+    html.g-dark [class*="bg-brand-200"],
+    html.g-dark [class*="bg-sky-50"],
+    html.g-dark [class*="bg-sky-100"],
+    html.g-dark [class*="bg-sky-200"],
+    html.g-dark [class*="bg-cyan-50"] {
+      background-color: rgba(124, 183, 232, 0.10) !important;
     }
+    html.g-dark .text-brand-950,
+    html.g-dark .text-brand-900,
     html.g-dark .text-brand-800,
     html.g-dark .text-brand-700,
+    html.g-dark .text-brand-600,
+    html.g-dark .text-sky-950,
+    html.g-dark .text-sky-900,
     html.g-dark .text-sky-800,
-    html.g-dark .text-sky-700 {
-      color: #7dd3fc !important;
+    html.g-dark .text-sky-700,
+    html.g-dark .text-sky-600,
+    html.g-dark .text-cyan-800,
+    html.g-dark .text-cyan-700 {
+      color: #7cb7e8 !important;
     }
-    html.g-dark .border-brand-100,
-    html.g-dark .border-brand-200,
-    html.g-dark .border-sky-200 {
-      border-color: rgba(56, 189, 248, 0.32) !important;
+    html.g-dark [class*="border-brand-100"],
+    html.g-dark [class*="border-brand-200"],
+    html.g-dark [class*="border-sky-200"],
+    html.g-dark [class*="border-cyan-200"] {
+      border-color: rgba(124, 183, 232, 0.24) !important;
     }
-    html.g-dark .bg-emerald-50,
-    html.g-dark .bg-emerald-50\/80,
-    html.g-dark .bg-emerald-50\/70,
-    html.g-dark .bg-emerald-50\/65,
+
+    /* 翠綠／青綠（鼠尾草綠 #6bc7a4，沉穩恢復感） */
+    html.g-dark [class*="bg-emerald-50"],
+    html.g-dark [class*="bg-emerald-100"],
+    html.g-dark [class*="bg-emerald-200"],
     html.g-dark .g-badge-good {
-      background-color: rgba(16, 185, 129, 0.16) !important;
+      background-color: rgba(107, 199, 164, 0.10) !important;
     }
     html.g-dark .text-emerald-950,
     html.g-dark .text-emerald-900,
     html.g-dark .text-emerald-800,
     html.g-dark .text-emerald-700,
+    html.g-dark .text-emerald-600,
     html.g-dark .g-badge-good {
-      color: #6ee7b7 !important;
+      color: #6bc7a4 !important;
     }
-    html.g-dark .border-emerald-200,
-    html.g-dark .border-emerald-200\/90,
+    html.g-dark [class*="border-emerald-200"],
     html.g-dark .g-badge-good {
-      border-color: rgba(52, 211, 153, 0.34) !important;
+      border-color: rgba(107, 199, 164, 0.24) !important;
     }
-    html.g-dark .bg-teal-50,
-    html.g-dark .bg-teal-50\/60,
-    html.g-dark .bg-teal-50\/40 {
-      background-color: rgba(20, 184, 166, 0.16) !important;
+    html.g-dark [class*="bg-teal-50"],
+    html.g-dark [class*="bg-teal-100"] {
+      background-color: rgba(94, 196, 184, 0.10) !important;
     }
     html.g-dark .text-teal-950,
+    html.g-dark .text-teal-900,
     html.g-dark .text-teal-800,
-    html.g-dark .text-teal-700 {
-      color: #5eead4 !important;
+    html.g-dark .text-teal-700,
+    html.g-dark .text-teal-600 {
+      color: #66c2b8 !important;
     }
-    html.g-dark .border-teal-100,
-    html.g-dark .border-teal-200 {
-      border-color: rgba(45, 212, 191, 0.32) !important;
+    html.g-dark [class*="border-teal-100"],
+    html.g-dark [class*="border-teal-200"] {
+      border-color: rgba(102, 194, 184, 0.24) !important;
     }
-    html.g-dark .bg-amber-50,
-    html.g-dark .bg-amber-50\/80,
-    html.g-dark .bg-amber-100,
+
+    /* 琥珀／橘色（溫潤沙金 #dfba6a 與陶橘 #e09b6a，不刺眼） */
+    html.g-dark [class*="bg-amber-50"],
+    html.g-dark [class*="bg-amber-100"],
+    html.g-dark [class*="bg-amber-200"],
     html.g-dark .g-badge-caution {
-      background-color: rgba(245, 158, 11, 0.16) !important;
+      background-color: rgba(223, 186, 106, 0.10) !important;
     }
     html.g-dark .text-amber-950,
     html.g-dark .text-amber-900,
     html.g-dark .text-amber-800,
     html.g-dark .text-amber-700,
+    html.g-dark .text-amber-600,
     html.g-dark .g-badge-caution {
-      color: #fcd34d !important;
+      color: #dfba6a !important;
     }
-    html.g-dark .border-amber-200,
-    html.g-dark .border-amber-300,
+    html.g-dark [class*="border-amber-200"],
+    html.g-dark [class*="border-amber-300"],
     html.g-dark .g-badge-caution {
-      border-color: rgba(251, 191, 36, 0.34) !important;
+      border-color: rgba(223, 186, 106, 0.26) !important;
     }
-    html.g-dark .bg-rose-50,
-    html.g-dark .bg-rose-50\/75,
-    html.g-dark .bg-red-50,
+    html.g-dark [class*="bg-orange-50"],
+    html.g-dark [class*="bg-orange-100"] {
+      background-color: rgba(224, 155, 106, 0.10) !important;
+    }
+    html.g-dark .text-orange-950,
+    html.g-dark .text-orange-900,
+    html.g-dark .text-orange-800,
+    html.g-dark .text-orange-700,
+    html.g-dark .text-orange-600 {
+      color: #e09b6a !important;
+    }
+    html.g-dark [class*="border-orange-200"] {
+      border-color: rgba(224, 155, 106, 0.25) !important;
+    }
+
+    /* 玫瑰紅／警示（柔霧珊瑚 #e58b96） */
+    html.g-dark [class*="bg-rose-50"],
+    html.g-dark [class*="bg-rose-100"],
+    html.g-dark [class*="bg-red-50"],
     html.g-dark .g-badge-alert {
-      background-color: rgba(244, 63, 94, 0.16) !important;
+      background-color: rgba(229, 139, 150, 0.11) !important;
     }
     html.g-dark .text-rose-950,
+    html.g-dark .text-rose-900,
     html.g-dark .text-rose-800,
     html.g-dark .text-rose-700,
     html.g-dark .text-rose-600,
+    html.g-dark .text-red-700,
     html.g-dark .g-badge-alert {
-      color: #fda4af !important;
+      color: #e58b96 !important;
     }
-    html.g-dark .border-rose-200,
+    html.g-dark [class*="border-rose-200"],
+    html.g-dark [class*="border-red-200"],
     html.g-dark .g-badge-alert {
-      border-color: rgba(251, 113, 133, 0.34) !important;
+      border-color: rgba(229, 139, 150, 0.26) !important;
     }
-    html.g-dark .bg-indigo-50,
-    html.g-dark .bg-indigo-50\/65,
-    html.g-dark .bg-indigo-50\/40,
-    html.g-dark .bg-violet-50,
-    html.g-dark .bg-violet-50\/65,
-    html.g-dark .bg-blue-50,
-    html.g-dark .bg-blue-50\/65 {
-      background-color: rgba(99, 102, 241, 0.16) !important;
+
+    /* 靛藍／藍／紫羅蘭／洋紅（淡鳶尾 #a9a6e8 與柔紫 #cf9de6） */
+    html.g-dark [class*="bg-indigo-50"],
+    html.g-dark [class*="bg-indigo-100"],
+    html.g-dark [class*="bg-violet-50"],
+    html.g-dark [class*="bg-violet-100"],
+    html.g-dark [class*="bg-blue-50"],
+    html.g-dark [class*="bg-blue-100"] {
+      background-color: rgba(169, 166, 232, 0.10) !important;
     }
     html.g-dark .text-indigo-950,
+    html.g-dark .text-indigo-900,
     html.g-dark .text-indigo-800,
     html.g-dark .text-indigo-700,
+    html.g-dark .text-indigo-600,
     html.g-dark .text-violet-950,
+    html.g-dark .text-violet-900,
     html.g-dark .text-violet-800,
     html.g-dark .text-violet-700,
     html.g-dark .text-blue-950,
-    html.g-dark .text-blue-800 {
-      color: #a5b4fc !important;
+    html.g-dark .text-blue-900,
+    html.g-dark .text-blue-800,
+    html.g-dark .text-blue-700 {
+      color: #a9a6e8 !important;
     }
-    html.g-dark .border-indigo-100,
-    html.g-dark .border-indigo-200,
-    html.g-dark .border-violet-200,
-    html.g-dark .border-blue-200 {
-      border-color: rgba(129, 140, 248, 0.32) !important;
+    html.g-dark [class*="border-indigo-100"],
+    html.g-dark [class*="border-indigo-200"],
+    html.g-dark [class*="border-violet-200"],
+    html.g-dark [class*="border-blue-200"] {
+      border-color: rgba(169, 166, 232, 0.24) !important;
     }
-    html.g-dark .bg-orange-50,
-    html.g-dark .bg-orange-50\/70,
-    html.g-dark .bg-fuchsia-50,
-    html.g-dark .bg-fuchsia-50\/65 {
-      background-color: rgba(234, 88, 12, 0.16) !important;
+    html.g-dark [class*="bg-fuchsia-50"] {
+      background-color: rgba(207, 157, 230, 0.10) !important;
     }
-    html.g-dark .text-orange-950,
-    html.g-dark .text-orange-800,
     html.g-dark .text-fuchsia-950,
-    html.g-dark .text-fuchsia-800 {
-      color: #fdba74 !important;
+    html.g-dark .text-fuchsia-800,
+    html.g-dark .text-fuchsia-700 {
+      color: #cf9de6 !important;
     }
+    html.g-dark [class*="border-fuchsia-200"] {
+      border-color: rgba(207, 157, 230, 0.24) !important;
+    }
+
     html.g-dark .g-badge-steady {
-      background-color: rgba(14, 165, 233, 0.18) !important;
-      color: #7dd3fc !important;
-      border-color: rgba(56, 189, 248, 0.34) !important;
+      background-color: rgba(124, 183, 232, 0.11) !important;
+      color: #7cb7e8 !important;
+      border-color: rgba(124, 183, 232, 0.24) !important;
     }
     html.g-dark .g-badge-neutral {
-      background-color: #1e293b !important;
-      color: #cbd5e1 !important;
-      border-color: #334155 !important;
+      background-color: var(--dm-surface-3) !important;
+      color: var(--dm-ink-2) !important;
+      border-color: var(--dm-border-strong) !important;
     }
     html.g-dark .g-pro-btn-active {
-      background-color: rgba(16, 185, 129, 0.2) !important;
-      color: #6ee7b7 !important;
-      border-color: rgba(52, 211, 153, 0.45) !important;
+      background-color: rgba(107, 199, 164, 0.14) !important;
+      color: #6bc7a4 !important;
+      border-color: rgba(107, 199, 164, 0.34) !important;
     }
     html.g-dark .g-info-btn {
-      color: #94a3b8;
-      background-color: rgba(30, 41, 59, 0.9);
-      border-color: #475569;
+      color: var(--dm-ink-3);
+      background-color: #242933;
+      border-color: rgba(255, 255, 255, 0.14);
     }
     html.g-dark .g-info-btn:hover,
     html.g-dark .g-info-btn:focus-visible {
-      color: #f8fafc;
-      background-color: #334155;
-      border-color: #64748b;
+      color: var(--dm-ink-1);
+      background-color: #303642;
+      border-color: rgba(255, 255, 255, 0.24);
     }
+
+    /* 實心深色按鈕上維持純白高對比文字 */
+    html.g-dark .text-white {
+      color: #f8fafc !important;
+    }
+
     /* 表單元素與程式碼區塊 */
     html.g-dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
     html.g-dark select,
     html.g-dark textarea {
-      background-color: #0f172a !important;
-      color: #f1f5f9 !important;
-      border-color: #334155 !important;
+      background-color: #13161b !important;
+      color: var(--dm-ink-1) !important;
+      border-color: rgba(255, 255, 255, 0.14) !important;
     }
     html.g-dark input::placeholder,
     html.g-dark textarea::placeholder {
-      color: #64748b !important;
+      color: var(--dm-ink-4) !important;
     }
     html.g-dark code {
-      background-color: #1e293b;
-      color: #7dd3fc;
+      background-color: #242933;
+      color: #7cb7e8;
       padding: 0.05rem 0.28rem;
       border-radius: 0.25rem;
     }
-    /* SVG 離線圖表文字與格線暗色適配 */
+
+    /* SVG 離線圖表文字、格線與折線暗色協調適配 */
     html.g-dark svg text[fill="#0f172a"],
     html.g-dark svg text[fill="#1e293b"],
-    html.g-dark svg text[fill="#334155"] {
-      fill: #e2e8f0 !important;
+    html.g-dark svg text[fill="#334155"],
+    html.g-dark svg text[fill="#0c4a6e"],
+    html.g-dark svg text[fill="#0369a1"] {
+      fill: #dce2ec !important;
     }
     html.g-dark svg text[fill="#475569"],
     html.g-dark svg text[fill="#64748b"] {
-      fill: #94a3b8 !important;
+      fill: #a7b1c2 !important;
+    }
+    html.g-dark svg text[fill="#94a3b8"] {
+      fill: #8590a2 !important;
     }
     html.g-dark svg line[stroke="#e2e8f0"],
     html.g-dark svg line[stroke="#cbd5e1"],
+    html.g-dark svg line[stroke="#f1f5f9"],
     html.g-dark svg path[stroke="#e2e8f0"],
     html.g-dark svg circle[stroke="#e2e8f0"],
     html.g-dark svg polygon[stroke="#e2e8f0"] {
-      stroke: #334155 !important;
+      stroke: rgba(255, 255, 255, 0.11) !important;
     }
     html.g-dark svg rect[fill="#ffffff"],
     html.g-dark svg rect[fill="#f8fafc"],
     html.g-dark svg rect[fill="#f1f5f9"] {
-      fill: #162032 !important;
+      fill: #20242c !important;
+    }
+    html.g-dark svg polyline[stroke="#0f172a"],
+    html.g-dark svg path[stroke="#0f172a"],
+    html.g-dark svg polyline[stroke="#1e293b"],
+    html.g-dark svg path[stroke="#1e293b"] {
+      stroke: #e8ecf2 !important;
     }
   </style>
 </head>
@@ -671,7 +764,7 @@
               <span class="font-bold text-brand-700">V67（目前版本）</span>
               <span class="px-1.5 py-0.5 rounded bg-brand-50 text-brand-700 text-[10px] font-bold">最新</span>
             </div>
-            <p class="text-slate-600 leading-relaxed">大幅提升既有 Garmin 官方數據之匹配精準度與深度利用：修正「官方心率參數自動回填」，只要使用者未手動鎖定（<code>*Manual !== true</code>），心率區間與負荷引擎一律優先採用 Garmin 官方同步之最大心率／靜止心率／LTHR（避免被舊自動估算值蓋回）；新增「近 28 天訓練負荷焦點（低有氧／高有氧／無氧 TE 三態平衡）」卡片與失衡診斷；於恢復準備度導入「夜間呼吸速率 28 天個人基線連 2 晚偏高預警」與呼吸干擾度檢核；於作息一致性卡片新增「實際就寢 vs Garmin 建議就寢時窗（<code>optimal_bedtime_str</code>）偏差」與隔晨睡眠／HRV 對照；於解耦分析新增「活動氣溫三溫帶（&lt;22°C／22–27°C／&gt;27°C）耐熱適應對照」避免高溫漂移誤判退步；同步加入 <code>health_weekly</code> 單日孤兒列自動去重、未分類診斷白名單（FIT Record <code>f100/f101</code> 與 API <code>displayName</code>）、頁首日／月膠囊「淺色／深色護眼主題切換」，以及零效能耗損之外掛影片硬體解碼運算過場（同目錄 <code>eye_intro.mp4</code>，淡進並於分析完成即刻推進瞳孔淡出）。</p>
+            <p class="text-slate-600 leading-relaxed">大幅提升既有 Garmin 官方數據之匹配精準度與深度利用：修正「官方心率參數自動回填」，只要使用者未手動鎖定（<code>*Manual !== true</code>），心率區間與負荷引擎一律優先採用 Garmin 官方同步之最大心率／靜止心率／LTHR（避免被舊自動估算值蓋回）；新增「近 28 天訓練負荷焦點（低有氧／高有氧／無氧 TE 三態平衡）」卡片與失衡診斷；於恢復準備度導入「夜間呼吸速率 28 天個人基線連 2 晚偏高預警」與呼吸干擾度檢核；於作息一致性卡片新增「實際就寢 vs Garmin 建議就寢時窗（<code>optimal_bedtime_str</code>）偏差」與隔晨睡眠／HRV 對照；於解耦分析新增「活動氣溫三溫帶（&lt;22°C／22–27°C／&gt;27°C）耐熱適應對照」避免高溫漂移誤判退步；同步加入 <code>health_weekly</code> 單日孤兒列自動去重、未分類診斷白名單（FIT Record <code>f100/f101</code> 與 API <code>displayName</code>），以及頁首日／月膠囊「淺色／深色護眼主題切換」。</p>
           </div>
 
           <div class="flex items-center justify-center pt-0.5">
@@ -8770,9 +8863,6 @@ function setGlobalAsyncProgress(owner, visible, label, pct) {
       bar.classList.add('hidden');
       globalAsyncOwner = '';
     }
-    if (window.GarminKineticLoader && typeof window.GarminKineticLoader.onProgress === 'function') {
-      window.GarminKineticLoader.onProgress(owner, false, label, pct);
-    }
     return;
   }
   globalAsyncOwner = owner || 'task';
@@ -8781,9 +8871,6 @@ function setGlobalAsyncProgress(owner, visible, label, pct) {
   if (fillEl) fillEl.style.width = `${safePct}%`;
   if (pctEl) pctEl.textContent = `${safePct}%`;
   bar.classList.remove('hidden');
-  if (window.GarminKineticLoader && typeof window.GarminKineticLoader.onProgress === 'function') {
-    window.GarminKineticLoader.onProgress(owner, true, label, safePct);
-  }
 }
 
 async function dbGetAllSummaries() {
@@ -41750,273 +41837,6 @@ getSummarySnapshot: () => {
   };
 
   refreshEnergyBodyProfile();
-})();
-  </script>
-
-  <script>
-(function initGarminKineticLoader() {
-  'use strict';
-
-  const VIDEO_SRC = './eye_intro.mp4';
-  const START_DEBOUNCE_MS = 140;
-  const ZOOM_OUT_MS = 850;
-
-  let overlayEl = null;
-  let videoEl = null;
-  let pctEl = null;
-  let videoBroken = false;
-
-  let state = 'idle'; // 'idle' | 'active' | 'zooming'
-  let debounceTimer = 0;
-  let hideTimer = 0;
-  let demoTimer = 0;
-  let isDemoRun = false;
-  let currentOwner = '';
-  let currentPct = 0;
-
-  function prefersReducedMotion() {
-    try {
-      return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    } catch (e) {
-      return false;
-    }
-  }
-
-  function injectStylesOnce() {
-    if (document.getElementById('garminVideoEyeStyle')) return;
-    const st = document.createElement('style');
-    st.id = 'garminVideoEyeStyle';
-    st.textContent = `
-      #garminVideoEyeOverlay {
-        position: fixed;
-        inset: 0;
-        z-index: 9990;
-        display: none;
-        align-items: center;
-        justify-content: center;
-        background: #020306;
-        overflow: hidden;
-        user-select: none;
-        opacity: 0;
-        transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-        will-change: opacity;
-      }
-      #garminVideoEyeOverlay.is-open {
-        opacity: 1;
-      }
-      #garminVideoEyeOverlay.is-zooming {
-        opacity: 0;
-        transition: opacity 0.85s cubic-bezier(0.32, 0, 0.22, 1);
-        pointer-events: none;
-      }
-      .gve-video-wrap {
-        position: relative;
-        width: 100%;
-        height: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transform: scale(1.03);
-        transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-        will-change: transform;
-      }
-      #garminVideoEyeOverlay.is-open .gve-video-wrap {
-        transform: scale(1);
-      }
-      #garminVideoEyeOverlay.is-zooming .gve-video-wrap {
-        transform: scale(4.2);
-        transition: transform 0.85s cubic-bezier(0.45, 0, 0.2, 1);
-      }
-      .gve-video {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-      }
-      .gve-hud {
-        position: fixed;
-        left: 50%;
-        top: 50%;
-        transform: translate(-50%, -50%);
-        z-index: 9993;
-        pointer-events: none;
-        text-align: center;
-        padding: 12px 18px;
-        border-radius: 9999px;
-        background: radial-gradient(circle, rgba(2, 4, 12, 0.72) 0%, rgba(2, 4, 12, 0) 76%);
-      }
-      .gve-pct {
-        font-family: Consolas, "Courier New", monospace;
-        font-size: clamp(20px, 3vw, 30px);
-        font-weight: 800;
-        color: #f8fafc;
-        letter-spacing: 0.02em;
-        text-shadow: 0 0 14px rgba(253, 230, 138, 0.85);
-      }
-      .gve-skip {
-        position: fixed;
-        right: 18px;
-        bottom: 18px;
-        z-index: 9995;
-        padding: 6px 12px;
-        border-radius: 9999px;
-        font-family: Consolas, monospace;
-        font-size: 11px;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        color: rgba(241, 245, 249, 0.88);
-        background: rgba(8, 12, 24, 0.72);
-        border: 1px solid rgba(253, 230, 138, 0.36);
-        cursor: pointer;
-      }
-    `;
-    document.head.appendChild(st);
-  }
-
-  function ensureOverlay() {
-    if (overlayEl) return;
-    injectStylesOnce();
-    overlayEl = document.createElement('div');
-    overlayEl.id = 'garminVideoEyeOverlay';
-    overlayEl.innerHTML = `
-      <div class="gve-video-wrap">
-        <video class="gve-video" id="gveVideo" muted playsinline loop preload="auto"></video>
-      </div>
-      <div class="gve-hud">
-        <div class="gve-pct" id="gvePct">0%</div>
-      </div>
-      <button type="button" class="gve-skip" id="gveSkip">SKIP [ESC]</button>
-    `;
-    document.body.appendChild(overlayEl);
-    videoEl = overlayEl.querySelector('#gveVideo');
-    pctEl = overlayEl.querySelector('#gvePct');
-    videoEl.src = VIDEO_SRC;
-    videoEl.addEventListener('error', () => {
-      videoBroken = true;
-      completeDismiss();
-    });
-    const skipBtn = overlayEl.querySelector('#gveSkip');
-    if (skipBtn) skipBtn.addEventListener('click', forceDismiss);
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && state !== 'idle') forceDismiss();
-    });
-  }
-
-  function updatePct(pct) {
-    if (pctEl && Number.isFinite(Number(pct))) {
-      pctEl.textContent = `${Math.max(0, Math.min(100, Math.round(Number(pct))))}%`;
-    }
-  }
-
-  function openEye(pct) {
-    if (videoBroken) return;
-    ensureOverlay();
-    clearTimeout(hideTimer);
-    currentPct = Number.isFinite(Number(pct)) ? pct : 0;
-    updatePct(currentPct);
-
-    if (state === 'idle') {
-      state = 'active';
-      overlayEl.classList.remove('is-zooming', 'is-open');
-      overlayEl.style.display = 'flex';
-      try {
-        videoEl.currentTime = 0;
-        videoEl.play().catch(() => {});
-      } catch (e) {}
-      void overlayEl.offsetWidth;
-      overlayEl.classList.add('is-open');
-    } else if (state === 'zooming') {
-      state = 'active';
-      overlayEl.classList.remove('is-zooming');
-      overlayEl.classList.add('is-open');
-    }
-  }
-
-  function zoomAndDismiss() {
-    if (debounceTimer) {
-      clearTimeout(debounceTimer);
-      debounceTimer = 0;
-    }
-    if (state !== 'active' || !overlayEl) return;
-    state = 'zooming';
-    updatePct(100);
-    overlayEl.classList.add('is-zooming');
-    clearTimeout(hideTimer);
-    hideTimer = setTimeout(completeDismiss, ZOOM_OUT_MS);
-  }
-
-  function completeDismiss() {
-    clearTimeout(debounceTimer);
-    clearTimeout(hideTimer);
-    clearInterval(demoTimer);
-    debounceTimer = 0;
-    hideTimer = 0;
-    demoTimer = 0;
-    state = 'idle';
-    isDemoRun = false;
-    if (videoEl) {
-      try { videoEl.pause(); } catch (e) {}
-    }
-    if (overlayEl) {
-      overlayEl.classList.remove('is-open', 'is-zooming');
-      overlayEl.style.display = 'none';
-    }
-  }
-
-  function forceDismiss() {
-    completeDismiss();
-  }
-
-  function onProgress(owner, visible, label, pct) {
-    if (isDemoRun || videoBroken) return;
-    if (prefersReducedMotion()) return;
-    if (visible) {
-      currentOwner = owner || 'task';
-      if (Number.isFinite(Number(pct))) currentPct = pct;
-      if (state === 'idle' && !debounceTimer) {
-        debounceTimer = setTimeout(() => {
-          debounceTimer = 0;
-          openEye(currentPct);
-        }, START_DEBOUNCE_MS);
-      } else if (state === 'active') {
-        updatePct(currentPct);
-      }
-    } else if (!owner || owner === currentOwner || owner === 'global') {
-      zoomAndDismiss();
-    }
-  }
-
-  function runDemo() {
-    if (state !== 'idle') {
-      forceDismiss();
-      return;
-    }
-    videoBroken = false;
-    isDemoRun = true;
-    openEye(0);
-    const startMs = performance.now();
-    const totalMs = 9200;
-    demoTimer = setInterval(() => {
-      const prog = Math.min(1, (performance.now() - startMs) / totalMs);
-      currentPct = Math.round(prog * 100);
-      updatePct(currentPct);
-      if (prog >= 1) {
-        clearInterval(demoTimer);
-        demoTimer = 0;
-        zoomAndDismiss();
-      }
-    }, 120);
-  }
-
-  const demoBtn = document.getElementById('btnTestKinetic');
-  if (demoBtn) demoBtn.addEventListener('click', runDemo);
-
-  window.GarminKineticLoader = {
-    onProgress,
-    runDemo,
-    forceDismiss,
-    getState: () => state,
-  };
 })();
   </script>
 
