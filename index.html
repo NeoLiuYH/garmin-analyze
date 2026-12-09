@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Garmin運動數據分析 V68</title>
+  <title>Garmin運動數據分析 V69</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:ital,wght@0,600;0,700;0,800;0,900;1,800;1,900&family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Oswald:wght@600;700&family=Roboto:wght@500;700;900&display=swap" rel="stylesheet" />
@@ -744,7 +744,7 @@
             title="點擊查看歷來版本更新說明"
             class="inline-flex items-center gap-0.5 sm:gap-1 px-1.5 sm:px-2 py-0.5 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 text-[11px] sm:text-sm font-bold tracking-tight transition-colors shrink-0 cursor-pointer"
           >
-            <span>V68</span>
+            <span>V69</span>
             <svg id="versionChangelogChevron" class="w-3 h-3 sm:w-3.5 sm:h-3.5 transition-transform duration-150" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
             </svg>
@@ -821,10 +821,10 @@
         <div class="text-xs space-y-2.5">
           <div class="rounded-xl bg-white border border-brand-200 p-3.5 space-y-1.5 shadow-sm">
             <div class="flex items-center justify-between gap-2">
-              <span class="font-bold text-brand-700">V68（目前版本）</span>
+              <span class="font-bold text-brand-700">V69（目前版本）</span>
               <span class="px-1.5 py-0.5 rounded bg-brand-50 text-brand-700 text-[10px] font-bold">最新</span>
             </div>
-            <p class="text-slate-600 leading-relaxed">新增「跑步專項課表辨識（結構化間歇／漸速負配速／乳酸閾值節奏）」、「間歇課表逐趟拆解與 VO2max 達標診斷」與「同日多場串聯訓練偵測」，並依 OKLCH 色彩恆常性全面精修深色模式：改用 15 秒平滑速度雙門檻波段引擎精準辨識動態慢跑恢復之結構化間歇跑（如 5×2 分鐘最大攝氧量間歇），於心率區間分頁自動展開逐趟配速、均／峰值心率、組間 60 秒心率恢復（HRR60）、功率、步頻、配速衰減率與 Z5b 有效滯留秒數診斷；自動偵測同日串聯課表（特別標記「先肌力再高強度間歇」前導疲勞干擾與排序建議）；解耦分析同步識別間歇跑與漸速跑避免誤判漂移。深色模式全面導入中性碳黑三階表面與等感知亮度降飽和語意色，修正心率 Z1–Z5 區間條被誤暗化問題，並將全站 SVG 淺色區域帶（活力圖、心率時間軸、ACWR、暖身遮罩、五維跑姿雷達五邊形與熱量灰柱）統一升級為低干擾暗色透光層。</p>
+            <p class="text-slate-600 leading-relaxed">全面升級「肌力／徒手循環訓練辨識與動作明細分析」及「全站活動下拉選單預設最新日期」：修正 Garmin API 同步合併 FIT 時 <code>activityName</code>（如「無跳躍全身肌力訓練」）被通用 <code>有氧運動</code> 覆蓋問題，並將肌力關鍵字與動作組數分類優先序提升至 <code>cardio_training</code> 之前；新增 Garmin Personal API <code>exerciseSets</code> 端點自動嘗試同步（具 403/404 自動早停與全域 429 保護）以及「Garmin 活動動作明細 CSV（<code>activity_*.csv</code>）」直接匯入解析器，自動掛載組數、次數、秒數並於綜合儀表板顯示「下肢臀腿／核心穩定／上肢推拉／暖身伸展」肌群拆解與恢復建議；全站所有非智慧自動之活動下拉選單（心率分布、解耦分析、跑姿分析、單車分析、資料品質、地形爬升、3D 軌跡重播、社群貼圖疊加）統一預設選取最新日期活動。</p>
           </div>
 
           <div class="flex items-center justify-center pt-0.5">
@@ -837,7 +837,7 @@
               aria-expanded="false"
               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 text-xs font-semibold transition-colors cursor-pointer"
             >
-              <span class="collapse-label">展開更早版本紀錄（V7 – V67）</span>
+              <span class="collapse-label">展開更早版本紀錄（V7 – V68）</span>
               <svg class="collapse-chevron w-3.5 h-3.5 transition-transform duration-150" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
               </svg>
@@ -846,6 +846,10 @@
         </div>
 
         <div id="versionChangelogOlder" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+          <div class="rounded-xl bg-white border border-slate-200 p-3 space-y-1">
+            <div class="font-bold text-slate-800">V68</div>
+            <p class="text-slate-600 leading-relaxed">新增跑步專項課表辨識（結構化間歇／漸速負配速／乳酸閾值節奏）、間歇課表逐趟拆解（含 HRR60 與 VO2max 達標診斷）、同日多場串聯前導疲勞提醒，並修正深色模式心率 Z1–Z5 區間條變灰與 11 處 SVG 淺色底帶。</p>
+          </div>
           <div class="rounded-xl bg-white border border-slate-200 p-3 space-y-1">
             <div class="font-bold text-slate-800">V67</div>
             <p class="text-slate-600 leading-relaxed">大幅提升既有 Garmin 官方數據之匹配精準度與深度利用：修正「官方心率參數自動回填」，只要使用者未手動鎖定（<code>*Manual !== true</code>），心率區間與負荷引擎一律優先採用 Garmin 官方同步之最大心率／靜止心率／LTHR（避免被舊自動估算值蓋回）；新增「近 28 天訓練負荷焦點（低有氧／高有氧／無氧 TE 三態平衡）」卡片與失衡診斷；於恢復準備度導入「夜間呼吸速率 28 天個人基線連 2 晚偏高預警」與呼吸干擾度檢核；於作息一致性卡片新增「實際就寢 vs Garmin 建議就寢時窗（<code>optimal_bedtime_str</code>）偏差」與隔晨睡眠／HRV 對照；於解耦分析新增「活動氣溫三溫帶（&lt;22°C／22–27°C／&gt;27°C）耐熱適應對照」避免高溫漂移誤判退步；同步加入 <code>health_weekly</code> 單日孤兒列自動去重、未分類診斷白名單（FIT Record <code>f100/f101</code> 與 API <code>displayName</code>），以及頁首日／月膠囊「淺色／深色護眼主題切換」。</p>
@@ -6414,8 +6418,9 @@ other: {
 if (!row) return 'other';
 const sp = String(row.sport || '').toLowerCase().trim();
 const sub = String(row.sub_sport || '').toLowerCase().trim();
+const actName = String(row.activity_name || '').toLowerCase().trim();
 const prof = String(row.sport_profile_name || '').toLowerCase().trim();
-const txt = `${sp} ${sub} ${prof}`;
+const txt = `${sp} ${sub} ${actName} ${prof}`;
 
 if (sp === '67' || /meditat|冥想|正念/.test(txt)) return 'meditation';
 if (sub === '62' || /breath|呼吸/.test(txt)) return 'breathwork';
@@ -6423,8 +6428,12 @@ if (sp === 'swimming' || sp === '5' || sub === '17' || sub === '18' || /swim|ope
 if (sp === 'alpine_skiing' || sp === '13' || sp === 'snowboarding' || sp === '14' || sp === 'cross_country_skiing' || sp === '12' || /ski|snowboard|滑雪|單板|雙板|雪地/.test(txt)) return 'snow_sports';
 if (sp === 'basketball' || sp === '6' || sp === 'soccer' || sp === '7' || sp === 'tennis' || sp === '8' || /basket|soccer|football|tennis|badminton|pickleball|volleyball|table_tennis|squash|golf|籃球|足球|網球|羽球|羽毛球|桌球|乒乓|排球|匹克球|壁球|棒球|壘球|高爾夫/.test(txt)) return 'ball_sports';
 if (sp === 'rowing' || sp === '15' || sub === 'indoor_rowing' || sub === '14' || /rowing|kayak|paddle|sup|surf|canoe|划船|划槳|立槳|獨木舟|龍舟|衝浪/.test(txt)) return 'water_paddle';
+if (
+  sub === 'strength_training' || sub === '20' ||
+  /strength|肌力|重訓|核心|體能鍛鍊|壺鈴|瑜珈|瑜伽|皮拉提斯|yoga|pilates|bodyweight|fitness_equipment/.test(txt) ||
+  (Array.isArray(row.exercise_sets) && row.exercise_sets.length >= 3)
+) return 'strength';
 if (sub === 'hiit' || sub === '58' || sub === 'cardio_training' || sub === '26' || sub === 'elliptical' || sub === '15' || sub === 'stair_climbing' || sub === '16' || /hiit|tabata|cardio|aerobics|elliptical|stair_climb|jump_rope|boxing|有氧操|間歇體能|心肺訓練|橢圓機|登階機|跳繩|拳擊/.test(txt)) return 'hiit_cardio';
-if (sub === 'strength_training' || sub === '20' || /strength|肌力|重訓|核心|體能鍛鍊|壺鈴|瑜珈|瑜伽|皮拉提斯|yoga|pilates|fitness_equipment/.test(txt)) return 'strength';
 if (sp === 'running' || sp === '1' || /run|跑|馬拉松|jog|treadmill/.test(txt)) return 'running';
 if (sp === 'hiking' || sp === '17' || sp === 'mountaineering' || sp === '16' || /hik|mount|climb|trek|山|健行|登山|縱走|古道/.test(txt)) return 'hiking';
 if (sp === 'cycling' || sp === '2' || sp === 'e_biking' || sp === '21' || /cycl|bik|ride|gravel|mtb|車|騎|單車|電輔/.test(txt)) return 'cycling';
@@ -6522,7 +6531,7 @@ return cat === 'meditation' || cat === 'breathwork';
 if (!row) return '運動紀錄';
 const cat = classifySport(row);
 const sub = String(row.sub_sport || '').toLowerCase();
-const prof = String(row.sport_profile_name || '').trim();
+const prof = String(row.activity_name || row.sport_profile_name || '').trim();
 if (cat === 'running') {
   if (isTreadmillActivity(row)) return '室內跑步機';
   if (sub === 'trail' || /trail|越野/.test(`${sub} ${prof.toLowerCase()}`)) return '越野跑';
@@ -6535,7 +6544,7 @@ if (cat === 'cycling') {
 }
 if (cat === 'hiking') return prof && !/^hiking$|^健行$/i.test(prof) ? prof : '登山健行';
 if (cat === 'walking') return prof && !/^walking$|^步行$|^走路$/i.test(prof) ? prof : '健走步行';
-if (cat === 'strength') return prof && !/^training$|^肌力訓練$/i.test(prof) ? prof : '肌力訓練';
+if (cat === 'strength') return prof && !/^training$|^肌力訓練$|^有氧運動$|^indoor_cardio$|^cardio_training$/i.test(prof) ? prof : '肌力訓練';
 if (cat === 'swimming') return prof && !/^swimming$|^游泳$/i.test(prof) ? prof : '游泳訓練';
 if (cat === 'ball_sports') return prof || '球類運動';
 if (cat === 'snow_sports') return prof || '滑雪運動';
@@ -7036,7 +7045,7 @@ for (let i = 0; i < arr.length; i++) sum += arr[i];
 return sum / arr.length;
   }
 
-  const APP_VERSION = 'v68';
+  const APP_VERSION = 'v69';
   const MODEL_VERSIONS = Object.freeze({
 appVersion: APP_VERSION,
 trainingLoadEngine: 'tl-authoritative-v68.1',
@@ -8156,6 +8165,147 @@ return {
 };
   }
 
+  function parseDurationMmSs(raw) {
+const s = String(raw || '').trim();
+if (!s || s === '--') return 0;
+const parts = s.split(':').map((x) => Number(x));
+if (parts.some((x) => !Number.isFinite(x))) return 0;
+if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+if (parts.length === 2) return parts[0] * 60 + parts[1];
+return parts[0] || 0;
+  }
+
+  function classifyExerciseRegion(name) {
+const t = String(name || '').toLowerCase();
+if (/暖身|伸展|拉筋|warm|stretch|cool|mobility/.test(t)) return 'mobility';
+if (/深蹲|弓步|分腿|硬舉|腿推|股四頭|大腿|臀|小腿|踢腿|滑步|squat|lunge|deadlift|leg|glute|calf|hip|skater|shuffle/.test(t)) return 'lower';
+if (/棒式|捲腹|側腹|舉膝|俄羅斯轉體|拳擊收腹|交互伸展|腹|核心|plank|crunch|sit_up|twist|core|abs|knee_raise|mountain_climber|dead_bug|bird_dog/.test(t)) return 'core';
+if (/伏地挺身|推舉|胸|背|划船|引體|肩|手臂|二頭|三頭|飛鳥|push_up|press|row|pull|curl|tricep|bicep|shoulder|arm|chest|dip/.test(t)) return 'upper';
+return 'core';
+  }
+
+  function summarizeExerciseSets(sets) {
+const list = Array.isArray(sets) ? sets.filter((s) => s && s.name) : [];
+if (list.length === 0) return null;
+let totalReps = 0;
+let totalWorkSec = 0;
+let totalRestSec = 0;
+const regionCounts = { lower: 0, core: 0, upper: 0, mobility: 0 };
+const byName = new Map();
+
+for (let i = 0; i < list.length; i++) {
+  const s = list[i];
+  const reps = Number(s.reps) || 0;
+  const dur = Number(s.durationSec) || 0;
+  const rest = Number(s.restSec) || 0;
+  totalReps += reps;
+  totalWorkSec += dur;
+  totalRestSec += rest;
+  const reg = s.region || classifyExerciseRegion(s.name);
+  regionCounts[reg] = (regionCounts[reg] || 0) + 1;
+
+  const cur = byName.get(s.name) || { name: s.name, sets: 0, reps: 0, durationSec: 0, region: reg };
+  cur.sets += 1;
+  cur.reps += reps;
+  cur.durationSec += dur;
+  byName.set(s.name, cur);
+}
+
+const totalSets = list.length;
+const activeSets = totalSets - regionCounts.mobility;
+const activeDenom = Math.max(1, activeSets);
+const regions = [
+  { key: 'lower', label: '下肢臀腿', sets: regionCounts.lower, pct: Math.round((regionCounts.lower / activeDenom) * 100), color: 'bg-rose-500' },
+  { key: 'core', label: '核心穩定', sets: regionCounts.core, pct: Math.round((regionCounts.core / activeDenom) * 100), color: 'bg-amber-500' },
+  { key: 'upper', label: '上肢推拉', sets: regionCounts.upper, pct: Math.round((regionCounts.upper / activeDenom) * 100), color: 'bg-sky-500' },
+  { key: 'mobility', label: '暖身伸展', sets: regionCounts.mobility, pct: Math.round((regionCounts.mobility / Math.max(1, totalSets)) * 100), color: 'bg-emerald-500' },
+];
+const rankedWork = regions.filter((r) => r.key !== 'mobility' && r.sets > 0).sort((a, b) => b.sets - a.sets);
+const primaryLabel = rankedWork.slice(0, 2).map((r) => `${r.label} ${r.pct}%`).join(' ＋ ') || '綜合肌力';
+const topExercises = Array.from(byName.values())
+  .filter((x) => x.region !== 'mobility')
+  .sort((a, b) => b.sets - a.sets || b.reps - a.reps || b.durationSec - a.durationSec)
+  .slice(0, 8);
+
+const workMin = Math.floor(totalWorkSec / 60);
+const workRem = Math.round(totalWorkSec % 60);
+const workStr = `${workMin}:${String(workRem).padStart(2, '0')}`;
+const lowerHeavy = regionCounts.lower >= Math.max(6, Math.round(activeSets * 0.3));
+const coachingNote = `共 ${totalSets} 組動作（主訓練 ${activeSets} 組｜累計 ${totalReps} 次＋計時 ${workStr}），訓練重心為「${primaryLabel}」。${lowerHeavy ? '下肢負荷佔比較高，建議 24–36 小時內跑步以輕鬆跑為主，避免疊加高強度間歇或長下坡。' : '以核心與全身循環為主，隔日可正常銜接有氧輕鬆跑。'}`;
+
+return {
+  totalSets,
+  activeSets,
+  totalReps,
+  totalWorkSec: Math.round(totalWorkSec),
+  totalRestSec: Math.round(totalRestSec),
+  regions,
+  primaryLabel,
+  topExercises,
+  coachingNote,
+};
+  }
+
+  function parseGarminExerciseSetsCsv(records, headers) {
+if (!Array.isArray(records) || records.length === 0) return [];
+const sets = [];
+for (let i = 0; i < records.length; i++) {
+  const r = records[i] || {};
+  const name = String(r['運動名稱'] || r['Exercise Name'] || r['exercise_name'] || '').trim();
+  if (!name) continue;
+  const setNo = Number(r['組數'] || r['Set'] || (i + 1)) || (i + 1);
+  const durationSec = parseDurationMmSs(r['時間'] || r['Time'] || r['duration']);
+  const restSec = parseDurationMmSs(r['休息'] || r['Rest'] || r['rest']);
+  const reps = Number(String(r['次數'] || r['Reps'] || '').replace(/[^\d.]/g, '')) || 0;
+  const weightRaw = String(r['重量'] || r['Weight'] || '').trim();
+  const volumeRaw = String(r['總重量'] || r['Volume'] || '').trim();
+  sets.push({
+    setNo,
+    name,
+    durationSec,
+    restSec,
+    reps,
+    weight: weightRaw && weightRaw !== '--' ? weightRaw : '',
+    volume: volumeRaw && volumeRaw !== '--' ? volumeRaw : '',
+    region: classifyExerciseRegion(name),
+  });
+}
+return sets;
+  }
+
+  function normalizeGarminApiExerciseSets(payload) {
+const rawList = Array.isArray(payload)
+  ? payload
+  : (payload && Array.isArray(payload.exerciseSets) ? payload.exerciseSets : []);
+if (rawList.length === 0) return [];
+const sets = [];
+let idx = 0;
+for (let i = 0; i < rawList.length; i++) {
+  const s = rawList[i] || {};
+  if (String(s.setType || '').toUpperCase() === 'REST') continue;
+  const exList = Array.isArray(s.exercises) ? s.exercises : [];
+  const topEx = exList[0] || {};
+  const rawName = String(topEx.name || topEx.category || s.category || '').trim();
+  if (!rawName) continue;
+  idx++;
+  const prettyName = rawName.replace(/_/g, ' ');
+  const weightKg = Number.isFinite(Number(s.weight)) && Number(s.weight) > 0
+    ? `${(Number(s.weight) / 1000).toFixed(1)} kg`
+    : '體重';
+  sets.push({
+    setNo: idx,
+    name: prettyName,
+    durationSec: Number.isFinite(Number(s.duration)) ? Math.round(Number(s.duration)) : 0,
+    restSec: 0,
+    reps: Number.isFinite(Number(s.repetitionCount)) ? Number(s.repetitionCount) : 0,
+    weight: weightKg,
+    volume: '',
+    region: classifyExerciseRegion(prettyName),
+  });
+}
+return sets;
+  }
+
   window.GarminShared = {
 APP_VERSION,
 MODEL_VERSIONS,
@@ -8188,6 +8338,9 @@ computeDataCompleteness,
 runV60SelfDiagnostics,
 analyzeRunningWorkoutStructure,
 detectSameDayStackedSessions,
+parseGarminExerciseSetsCsv,
+normalizeGarminApiExerciseSets,
+summarizeExerciseSets,
   };
 })();
   </script>
@@ -10125,6 +10278,74 @@ async function ingestExistingCsv(csvText, fileName, overwrite, stats, batchAncho
   const headerSet = new Set(headers);
   const isSummaryCsv = headerSet.has('activity_id') && (headerSet.has('start_time_utc') || headerSet.has('distance_km') || headerSet.has('timer_time_sec'));
   const isDetailCsv = headerSet.has('activity_id') && (headerSet.has('timestamp_utc') || headerSet.has('elapsed_sec') || headerSet.has('heart_rate_bpm'));
+  const isExerciseSetsCsv = (headerSet.has('組數') && headerSet.has('運動名稱')) || (headerSet.has('Set') && headerSet.has('Exercise Name'));
+
+  if (isExerciseSetsCsv && window.GarminShared && typeof window.GarminShared.parseGarminExerciseSetsCsv === 'function') {
+    const sets = window.GarminShared.parseGarminExerciseSetsCsv(records, headers);
+    const exSummary = typeof window.GarminShared.summarizeExerciseSets === 'function'
+      ? window.GarminShared.summarizeExerciseSets(sets)
+      : null;
+    if (sets.length === 0 || !exSummary) {
+      appendLog(`[略過] 動作明細 CSV 無有效動作列: ${fileName}`, 'skip');
+      return;
+    }
+    const idMatch = String(fileName || '').match(/(?:activity[_-]?)(\d{6,})/i) || String(fileName || '').match(/(\d{8,})/);
+    const extractedId = idMatch ? idMatch[1] : '';
+    let targetRow = extractedId ? state.summaryMap.get(extractedId) : null;
+    if (!targetRow && extractedId) {
+      for (const row of state.summaryMap.values()) {
+        if (String(row.activity_id || '') === extractedId || String(row.source_file || '').includes(extractedId)) {
+          targetRow = row;
+          break;
+        }
+      }
+    }
+    if (targetRow) {
+      targetRow.exercise_sets = sets;
+      targetRow.exercise_summary = exSummary;
+      if (!targetRow.activity_name && /^有氧運動$|^indoor_cardio$|^cardio_training$/i.test(String(targetRow.sport_profile_name || '').trim())) {
+        targetRow.sport_profile_name = '肌力訓練';
+      }
+      await dbPutActivity(targetRow, null);
+      state.summaryMap.set(targetRow.activity_id, targetRow);
+      stats.updated++;
+      appendLog(`[肌力動作明細] ${fileName}：已掛載 ${sets.length} 組動作至活動 ${targetRow.activity_id}（${exSummary.primaryLabel}）`, 'add');
+    } else {
+      const newId = extractedId || `ex_${Date.now()}`;
+      const todayIso = batchAnchorDate || new Date().toISOString().slice(0, 10);
+      const estSec = Math.max(60, (exSummary.totalWorkSec || 0) + (exSummary.totalRestSec || 0));
+      const created = {
+        activity_id: newId,
+        source_file: `garmin-csv:exercise-sets:${fileName}`,
+        date_local: todayIso,
+        start_time_local: `${todayIso} 18:00:00`,
+        start_time_utc: '',
+        sport: 'training',
+        sub_sport: 'strength_training',
+        activity_name: '肌力訓練（動作明細匯入）',
+        sport_profile_name: '肌力訓練',
+        elapsed_time_sec: estSec,
+        timer_time_sec: estSec,
+        timer_time_hms: formatHms(estSec),
+        distance_km: '',
+        avg_speed_kmh: '',
+        max_speed_kmh: '',
+        avg_pace_min_km: '',
+        calories_kcal: '',
+        avg_hr_bpm: '',
+        max_hr_bpm: '',
+        avg_cadence: '',
+        max_cadence: '',
+        exercise_sets: sets,
+        exercise_summary: exSummary,
+      };
+      await dbPutActivity(created, null);
+      state.summaryMap.set(newId, created);
+      stats.added++;
+      appendLog(`[肌力動作明細] ${fileName}：已建立肌力活動 ${newId} 並載入 ${sets.length} 組動作（${exSummary.primaryLabel}）`, 'add');
+    }
+    return;
+  }
 
   if (isSummaryCsv) {
     if (window.GarminUnclassifiedInbox) {
@@ -10834,6 +11055,7 @@ function bindEvents() {
   };
 
   const prefs = loadPrefs();
+  prefs.hrDistActivityId = ''; // V69：單場心率分布預設選取最新日期跑步（基準選單仍保留智慧自動）
   const activityOverrides = loadOverrides(); // { [activityId]: { terrain?, effort? } }
   const detailQualityCache = new Map();      // activityId -> { count, metrics }
 
@@ -14377,7 +14599,7 @@ function bindEvents() {
     sync: syncWithClear,
     syncIfNeeded: syncIfNeededRz,
     focusActivity: focusActivityRz,
-    reloadPrefs: reloadRzPrefsFromStorage,
+    reloadPrefs: () => { reloadRzPrefsFromStorage(); prefs.hrDistActivityId = ''; },
     markDirty: () => { rzDirty = true; detailQualityCache.clear(); },
     isReady: () => !rzDirty && rzSyncedOnce,
     switchTab,
@@ -14404,6 +14626,7 @@ function bindEvents() {
   };
 
   const adPrefs = loadAdPrefs();
+  adPrefs.selectedActivityId = ''; // V69：每次開啟預設選取最新日期活動
   let computedRuns = [];
   let computedRides = [];
   let lastTotalSummaryCnt = 0;
@@ -16811,7 +17034,7 @@ function bindEvents() {
     sync: syncAd,
     syncIfNeeded: syncIfNeededAd,
     focusActivity: focusActivityAd,
-    reloadPrefs: () => { Object.assign(adPrefs, loadAdPrefs()); adDirty = true; },
+    reloadPrefs: () => { Object.assign(adPrefs, loadAdPrefs()); adPrefs.selectedActivityId = ''; adDirty = true; },
     markDirty: () => { adDirty = true; },
     isReady: () => !adDirty && adSyncedOnce,
     getReportText: getDecouplingReportText,
@@ -19518,6 +19741,7 @@ function bindEvents() {
   };
 
   const rdPrefs = loadRdPrefs();
+  rdPrefs.selectedActivityId = ''; // V69：每次開啟預設選取最新日期活動
   let dynamicsRuns = [];
   let avgSummary = null;
   let selectedFatigue = null;
@@ -22567,7 +22791,7 @@ function bindEvents() {
     sync: syncRd,
     syncIfNeeded: syncIfNeededRd,
     focusActivity: focusActivityRd,
-    reloadPrefs: () => { Object.assign(rdPrefs, loadRdPrefs()); if (rdUi && rdUi.heightCm && rdPrefs.heightCm) rdUi.heightCm.value = rdPrefs.heightCm; rdDirty = true; },
+    reloadPrefs: () => { Object.assign(rdPrefs, loadRdPrefs()); rdPrefs.selectedActivityId = ''; if (rdUi && rdUi.heightCm && rdPrefs.heightCm) rdUi.heightCm.value = rdPrefs.heightCm; rdDirty = true; },
     markDirty: () => { rdDirty = true; },
     isReady: () => !rdDirty && rdSyncedOnce,
     getReportText: getDynamicsReportText,
@@ -22635,6 +22859,7 @@ selectedActivityId: '',
   ];
 
   let cyPrefs = loadCyPrefs();
+  cyPrefs.selectedActivityId = ''; // V69：每次開啟預設選取最新日期活動
   let allBikeRides = [];
   let cachedAllSummaries = [];
   let cyRunId = 0;
@@ -24315,7 +24540,7 @@ sync: async (list, forceClear) => {
 syncIfNeeded: syncIfNeededCy,
 focusActivity: focusActivityCy,
 updateUnlockVisibility,
-reloadPrefs: () => { Object.assign(cyPrefs, loadCyPrefs()); cyDirty = true; },
+reloadPrefs: () => { Object.assign(cyPrefs, loadCyPrefs()); cyPrefs.selectedActivityId = ''; cyDirty = true; },
 markDirty: () => { cyDirty = true; },
 isReady: () => !cyDirty && cySyncedOnce,
 getReportText: getCyclingReportText,
@@ -24340,6 +24565,7 @@ _testComputeMMP: computeMmpFromPower1Hz,
   };
 
   const dqPrefs = loadDqPrefs();
+  dqPrefs.selectedActivityId = ''; // V69：每次開啟預設選取最新日期活動
   let auditedActivities = [];
   let scopedActivities = [];
   let dqRunId = 0;
@@ -26042,7 +26268,7 @@ _testComputeMMP: computeMmpFromPower1Hz,
     sync: syncDq,
     syncIfNeeded: syncIfNeededDq,
     focusActivity: focusActivityDq,
-    reloadPrefs: () => { Object.assign(dqPrefs, loadDqPrefs()); dqDirty = true; },
+    reloadPrefs: () => { Object.assign(dqPrefs, loadDqPrefs()); dqPrefs.selectedActivityId = ''; dqDirty = true; },
     markDirty: () => { dqDirty = true; },
     isReady: () => !dqDirty && dqSyncedOnce,
     getReportText: getQualityReportText,
@@ -26084,6 +26310,7 @@ _testComputeMMP: computeMmpFromPower1Hz,
   ];
 
   const elPrefs = loadElPrefs();
+  elPrefs.selectedActivityId = ''; // V69：每次開啟預設選取最新日期活動
   let analyzedList = [];
   let scopedList = [];
   let elRunId = 0;
@@ -26963,8 +27190,7 @@ _testComputeMMP: computeMmpFromPower1Hz,
       .join('');
 
     if (!scopedList.some((a) => a.activityId === elPrefs.selectedActivityId)) {
-      const hillyFirst = scopedList.find((a) => a.totalAscent >= 50) || scopedList[0];
-      elPrefs.selectedActivityId = hillyFirst.activityId;
+      elPrefs.selectedActivityId = scopedList[0].activityId;
       saveElPrefs();
     }
     elUi.activitySelect.value = elPrefs.selectedActivityId;
@@ -28043,7 +28269,7 @@ _testComputeMMP: computeMmpFromPower1Hz,
       saveElPrefs();
       applyScopeAndRenderEl(analyzedList.length);
     },
-    reloadPrefs: () => { Object.assign(elPrefs, loadElPrefs()); elDirty = true; },
+    reloadPrefs: () => { Object.assign(elPrefs, loadElPrefs()); elPrefs.selectedActivityId = ''; elDirty = true; },
     markDirty: () => { elDirty = true; },
     isReady: () => !elDirty && elSyncedOnce,
     getReportText: getElevationReportText,
@@ -36296,6 +36522,34 @@ getSummarySnapshot: () => {
       }
     }
 
+    let exerciseSetsCardHtml = '';
+    if (p && p.row && Array.isArray(p.row.exercise_sets) && p.row.exercise_sets.length > 0 && window.GarminShared && typeof window.GarminShared.summarizeExerciseSets === 'function') {
+      const exSum = p.row.exercise_summary || window.GarminShared.summarizeExerciseSets(p.row.exercise_sets);
+      if (exSum) {
+        const regionBars = exSum.regions.filter((r) => r.sets > 0).map((r) => `
+          <div class="rounded-lg border border-slate-200 bg-white/80 px-2.5 py-1.5 flex items-center justify-between gap-2 text-[11px]">
+            <span class="inline-flex items-center gap-1.5 font-semibold text-slate-700"><span class="w-2 h-2 rounded-full ${r.color}"></span>${escapeHtml(r.label)}</span>
+            <span class="font-bold text-slate-900 tabular-nums">${r.sets} 組${r.key !== 'mobility' ? ` (${r.pct}%)` : ''}</span>
+          </div>
+        `).join('');
+        const topChips = exSum.topExercises.map((ex) => {
+          const det = ex.reps > 0 ? `${ex.reps}次` : (ex.durationSec > 0 ? `${Math.floor(ex.durationSec / 60)}:${String(ex.durationSec % 60).padStart(2, '0')}` : '');
+          return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white border border-slate-200 text-[11px] text-slate-700 tabular-nums"><strong class="text-slate-900">${escapeHtml(ex.name)}</strong> × ${ex.sets}組${det ? `（${det}）` : ''}</span>`;
+        }).join('');
+        exerciseSetsCardHtml = `
+          <div id="ovExerciseSetsCard" class="rounded-xl border border-indigo-200 bg-indigo-50/40 p-3.5 space-y-2.5 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="font-bold text-indigo-950">💪 肌力／循環動作與肌群拆解（共 ${exSum.totalSets} 組｜主訓練 ${exSum.activeSets} 組）</div>
+              <span class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-800 border border-indigo-200">${escapeHtml(exSum.primaryLabel)}</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">${regionBars}</div>
+            <div class="flex flex-wrap gap-1.5">${topChips}</div>
+            <div class="text-[11px] text-slate-700 leading-relaxed">${escapeHtml(exSum.coachingNote)}</div>
+          </div>
+        `;
+      }
+    }
+
     ovUi.todayActBody.innerHTML = `
       <div class="flex items-center gap-2 flex-wrap">
         <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-brand-50 text-brand-800 border border-brand-200 text-xs font-bold">${escapeHtml(p.sportName)}</span>
@@ -36335,6 +36589,8 @@ getSummarySnapshot: () => {
       ${extraDayHtml}
 
       ${stackedBannerHtml}
+
+      ${exerciseSetsCardHtml}
 
       <div class="rounded-xl border px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed ${verdictTone}">
         <span class="font-bold">單場點評：</span>${escapeHtml(verdictText)}
@@ -40221,6 +40477,7 @@ getSummarySnapshot: () => {
       start_time_utc: startUtc,
       sport,
       sub_sport: subSport,
+      activity_name: String(act.activityName || '').trim(),
       sport_profile_name: String(act.activityName || typeKey),
       elapsed_time_sec: roundVal(elapsedSec, 2),
       timer_time_sec: roundVal(timerSec, 2),
@@ -40473,6 +40730,42 @@ getSummarySnapshot: () => {
       }
 
       const totalActs = allActs.length;
+      const isGenericProfileName = (nm) => {
+        const s = String(nm || '').trim();
+        return !s || /^(有氧運動|跑步|騎乘|自行車|其他|肌力訓練|健行|步行|游泳|training|generic|running|cycling|indoor_cardio|cardio_training|strength_training)$/i.test(s);
+      };
+      let exerciseSetsEarlyStopped = false;
+      let exerciseSets403Count = 0;
+
+      const maybeFetchExerciseSets = async (targetSummary, actIdStr) => {
+        if (exerciseSetsEarlyStopped || rateLimitState.hit || !targetSummary) return;
+        const cat = (window.GarminShared && typeof window.GarminShared.classifySport === 'function')
+          ? window.GarminShared.classifySport(targetSummary)
+          : '';
+        if (cat !== 'strength' && cat !== 'hiit_cardio') return;
+        if (Array.isArray(targetSummary.exercise_sets) && targetSummary.exercise_sets.length > 0) return;
+        try {
+          const exData = await workerFetchWithRetry(`/api/activity-service/activity/${encodeURIComponent(actIdStr)}/exerciseSets`, false, { noRetryOn429: true });
+          const sets = (window.GarminShared && typeof window.GarminShared.normalizeGarminApiExerciseSets === 'function')
+            ? window.GarminShared.normalizeGarminApiExerciseSets(exData)
+            : [];
+          if (sets.length > 0) {
+            targetSummary.exercise_sets = sets;
+            if (typeof window.GarminShared.summarizeExerciseSets === 'function') {
+              targetSummary.exercise_summary = window.GarminShared.summarizeExerciseSets(sets);
+            }
+            exerciseSets403Count = 0;
+          }
+        } catch (exErr) {
+          if (exErr && exErr.isRateLimit) {
+            markRateLimit('肌力動作明細 (exerciseSets)', exErr);
+          } else if (exErr && (exErr.status === 403 || exErr.status === 404)) {
+            exerciseSets403Count++;
+            if (exerciseSets403Count >= 2) exerciseSetsEarlyStopped = true;
+          }
+        }
+      };
+
       for (let i = 0; i < totalActs; i++) {
         const act = allActs[i];
         if (!act || !act.activityId) continue;
@@ -40488,6 +40781,24 @@ getSummarySnapshot: () => {
             const exKind = getActivitySourceKind(dup.existingRow);
             const exDetailCnt = state.detailCountMap.get(dup.matchedId) || 0;
             if ((exKind === 'garmin_fit' || exKind === 'garmin_api_fit') && (exDetailCnt >= 10 || !gapiPrefs.syncFit) && !overwriteMode) {
+              const apiNm = String(act.activityName || '').trim();
+              let patchedMeta = false;
+              if (apiNm && (!dup.existingRow.activity_name || isGenericProfileName(dup.existingRow.sport_profile_name))) {
+                dup.existingRow.activity_name = apiNm;
+                if (isGenericProfileName(dup.existingRow.sport_profile_name)) {
+                  dup.existingRow.sport_profile_name = apiNm;
+                }
+                patchedMeta = true;
+              }
+              const hadSets = Array.isArray(dup.existingRow.exercise_sets) && dup.existingRow.exercise_sets.length > 0;
+              if (!hadSets) {
+                await maybeFetchExerciseSets(dup.existingRow, actId);
+                if (Array.isArray(dup.existingRow.exercise_sets) && dup.existingRow.exercise_sets.length > 0) patchedMeta = true;
+              }
+              if (patchedMeta) {
+                await dbPutActivity(dup.existingRow, null);
+                state.summaryMap.set(dup.matchedId, dup.existingRow);
+              }
               stats.skippedNative++;
               continue;
             }
@@ -40503,8 +40814,12 @@ getSummarySnapshot: () => {
               if (fitBytes) {
                 const parsed = parseFitActivity(fitBytes, `garmin-api:fit:${actId}`);
                 parsed.summaryRow.activity_id = actId;
-                if (!parsed.summaryRow.sport_profile_name && act.activityName) {
-                  parsed.summaryRow.sport_profile_name = String(act.activityName);
+                const apiNm = String(act.activityName || '').trim();
+                if (apiNm) {
+                  parsed.summaryRow.activity_name = apiNm;
+                  if (isGenericProfileName(parsed.summaryRow.sport_profile_name)) {
+                    parsed.summaryRow.sport_profile_name = apiNm;
+                  }
                 }
                 for (let r = 0; r < parsed.detailRows.length; r++) {
                   parsed.detailRows[r].activity_id = actId;
@@ -40524,6 +40839,13 @@ getSummarySnapshot: () => {
           if (!finalSummary) {
             finalSummary = probeSummary;
             stats.jsonFallback++;
+          }
+
+          if (dup && dup.existingRow && Array.isArray(dup.existingRow.exercise_sets) && dup.existingRow.exercise_sets.length > 0) {
+            finalSummary.exercise_sets = dup.existingRow.exercise_sets;
+            finalSummary.exercise_summary = dup.existingRow.exercise_summary || (window.GarminShared && window.GarminShared.summarizeExerciseSets ? window.GarminShared.summarizeExerciseSets(dup.existingRow.exercise_sets) : null);
+          } else {
+            await maybeFetchExerciseSets(finalSummary, actId);
           }
 
           await dbPutActivity(finalSummary, finalDetails.length > 0 ? finalDetails : null);
@@ -45990,8 +46312,7 @@ sel.innerHTML = html;
 
 let targetId = preferredActId || ssState.selectedActivityId;
 if (!targetId || !filtered.some((r) => String(r.activity_id) === String(targetId))) {
-  const firstGps = filtered.find(isLikelyOutdoorWithGps);
-  targetId = firstGps ? String(firstGps.activity_id) : String(filtered[0].activity_id);
+  targetId = String(filtered[0].activity_id);
 }
 sel.value = targetId;
 loadSelectedActivityTrack(targetId);
@@ -47957,6 +48278,14 @@ sel.innerHTML = `<option value="">-- 使用右側 3D 範例或上傳 GPX --</opt
 
 if (prevVal && Array.from(sel.options).some((o) => o.value === prevVal)) {
   sel.value = prevVal;
+} else if (gpsActivities.length > 0) {
+  const latestId = String(gpsActivities[0].activity_id || '');
+  if (latestId) {
+    sel.value = latestId;
+    if (!rpState.track || rpState.track.isDemo) {
+      loadActivityFromDb(latestId);
+    }
+  }
 }
 if (hint) {
   if (all.length === 0) {
