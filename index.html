@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Garmin運動數據分析 V67</title>
+  <title>Garmin運動數據分析 V68</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:ital,wght@0,600;0,700;0,800;0,900;1,800;1,900&family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Oswald:wght@600;700&family=Roboto:wght@500;700;900&display=swap" rel="stylesheet" />
@@ -333,13 +333,16 @@
     html.g-dark .bg-white\/70 {
       background-color: var(--dm-surface) !important;
     }
-    html.g-dark [class*="bg-slate-50"] {
+    html.g-dark .bg-slate-50,
+    html.g-dark [class*="bg-slate-50/"] {
       background-color: var(--dm-surface-2) !important;
     }
-    html.g-dark [class*="bg-slate-100"] {
+    html.g-dark .bg-slate-100,
+    html.g-dark [class*="bg-slate-100/"] {
       background-color: var(--dm-surface-3) !important;
     }
-    html.g-dark [class*="bg-slate-200"] {
+    html.g-dark .bg-slate-200,
+    html.g-dark [class*="bg-slate-200/"] {
       background-color: #303642 !important;
     }
     html.g-dark .hover\:bg-slate-50:hover {
@@ -412,14 +415,21 @@
       border-color: rgba(255, 255, 255, 0.065) !important;
     }
 
-    /* 品牌／天藍／青色（霧藍 #7cb7e8，輕透 0.10 底面） */
-    html.g-dark [class*="bg-brand-50"],
-    html.g-dark [class*="bg-brand-100"],
-    html.g-dark [class*="bg-brand-200"],
-    html.g-dark [class*="bg-sky-50"],
-    html.g-dark [class*="bg-sky-100"],
-    html.g-dark [class*="bg-sky-200"],
-    html.g-dark [class*="bg-cyan-50"] {
+    /* 品牌／天藍／青色（霧藍 #7cb7e8，精確匹配 -50/-100/-200 不誤傷 -500 實色條） */
+    html.g-dark .bg-brand-50,
+    html.g-dark [class*="bg-brand-50/"],
+    html.g-dark .bg-brand-100,
+    html.g-dark [class*="bg-brand-100/"],
+    html.g-dark .bg-brand-200,
+    html.g-dark [class*="bg-brand-200/"],
+    html.g-dark .bg-sky-50,
+    html.g-dark [class*="bg-sky-50/"],
+    html.g-dark .bg-sky-100,
+    html.g-dark [class*="bg-sky-100/"],
+    html.g-dark .bg-sky-200,
+    html.g-dark [class*="bg-sky-200/"],
+    html.g-dark .bg-cyan-50,
+    html.g-dark [class*="bg-cyan-50/"] {
       background-color: rgba(124, 183, 232, 0.10) !important;
     }
     html.g-dark .text-brand-950,
@@ -443,10 +453,13 @@
       border-color: rgba(124, 183, 232, 0.24) !important;
     }
 
-    /* 翠綠／青綠（鼠尾草綠 #6bc7a4，沉穩恢復感） */
-    html.g-dark [class*="bg-emerald-50"],
-    html.g-dark [class*="bg-emerald-100"],
-    html.g-dark [class*="bg-emerald-200"],
+    /* 翠綠／青綠（鼠尾草綠 #6bc7a4，精確匹配 -50/-100/-200 不誤傷 bg-emerald-500） */
+    html.g-dark .bg-emerald-50,
+    html.g-dark [class*="bg-emerald-50/"],
+    html.g-dark .bg-emerald-100,
+    html.g-dark [class*="bg-emerald-100/"],
+    html.g-dark .bg-emerald-200,
+    html.g-dark [class*="bg-emerald-200/"],
     html.g-dark .g-badge-good {
       background-color: rgba(107, 199, 164, 0.10) !important;
     }
@@ -462,8 +475,10 @@
     html.g-dark .g-badge-good {
       border-color: rgba(107, 199, 164, 0.24) !important;
     }
-    html.g-dark [class*="bg-teal-50"],
-    html.g-dark [class*="bg-teal-100"] {
+    html.g-dark .bg-teal-50,
+    html.g-dark [class*="bg-teal-50/"],
+    html.g-dark .bg-teal-100,
+    html.g-dark [class*="bg-teal-100/"] {
       background-color: rgba(94, 196, 184, 0.10) !important;
     }
     html.g-dark .text-teal-950,
@@ -478,10 +493,13 @@
       border-color: rgba(102, 194, 184, 0.24) !important;
     }
 
-    /* 琥珀／橘色（溫潤沙金 #dfba6a 與陶橘 #e09b6a，不刺眼） */
-    html.g-dark [class*="bg-amber-50"],
-    html.g-dark [class*="bg-amber-100"],
-    html.g-dark [class*="bg-amber-200"],
+    /* 琥珀／橘色（溫潤沙金 #dfba6a 與陶橘 #e09b6a，不誤傷 bg-amber-500） */
+    html.g-dark .bg-amber-50,
+    html.g-dark [class*="bg-amber-50/"],
+    html.g-dark .bg-amber-100,
+    html.g-dark [class*="bg-amber-100/"],
+    html.g-dark .bg-amber-200,
+    html.g-dark [class*="bg-amber-200/"],
     html.g-dark .g-badge-caution {
       background-color: rgba(223, 186, 106, 0.10) !important;
     }
@@ -498,8 +516,10 @@
     html.g-dark .g-badge-caution {
       border-color: rgba(223, 186, 106, 0.26) !important;
     }
-    html.g-dark [class*="bg-orange-50"],
-    html.g-dark [class*="bg-orange-100"] {
+    html.g-dark .bg-orange-50,
+    html.g-dark [class*="bg-orange-50/"],
+    html.g-dark .bg-orange-100,
+    html.g-dark [class*="bg-orange-100/"] {
       background-color: rgba(224, 155, 106, 0.10) !important;
     }
     html.g-dark .text-orange-950,
@@ -513,10 +533,13 @@
       border-color: rgba(224, 155, 106, 0.25) !important;
     }
 
-    /* 玫瑰紅／警示（柔霧珊瑚 #e58b96） */
-    html.g-dark [class*="bg-rose-50"],
-    html.g-dark [class*="bg-rose-100"],
-    html.g-dark [class*="bg-red-50"],
+    /* 玫瑰紅／警示（柔霧珊瑚 #e58b96，不誤傷 bg-rose-500） */
+    html.g-dark .bg-rose-50,
+    html.g-dark [class*="bg-rose-50/"],
+    html.g-dark .bg-rose-100,
+    html.g-dark [class*="bg-rose-100/"],
+    html.g-dark .bg-red-50,
+    html.g-dark [class*="bg-red-50/"],
     html.g-dark .g-badge-alert {
       background-color: rgba(229, 139, 150, 0.11) !important;
     }
@@ -535,13 +558,19 @@
       border-color: rgba(229, 139, 150, 0.26) !important;
     }
 
-    /* 靛藍／藍／紫羅蘭／洋紅（淡鳶尾 #a9a6e8 與柔紫 #cf9de6） */
-    html.g-dark [class*="bg-indigo-50"],
-    html.g-dark [class*="bg-indigo-100"],
-    html.g-dark [class*="bg-violet-50"],
-    html.g-dark [class*="bg-violet-100"],
-    html.g-dark [class*="bg-blue-50"],
-    html.g-dark [class*="bg-blue-100"] {
+    /* 靛藍／藍／紫羅蘭／洋紅（不誤傷 -500 實色條） */
+    html.g-dark .bg-indigo-50,
+    html.g-dark [class*="bg-indigo-50/"],
+    html.g-dark .bg-indigo-100,
+    html.g-dark [class*="bg-indigo-100/"],
+    html.g-dark .bg-violet-50,
+    html.g-dark [class*="bg-violet-50/"],
+    html.g-dark .bg-violet-100,
+    html.g-dark [class*="bg-violet-100/"],
+    html.g-dark .bg-blue-50,
+    html.g-dark [class*="bg-blue-50/"],
+    html.g-dark .bg-blue-100,
+    html.g-dark [class*="bg-blue-100/"] {
       background-color: rgba(169, 166, 232, 0.10) !important;
     }
     html.g-dark .text-indigo-950,
@@ -565,7 +594,8 @@
     html.g-dark [class*="border-blue-200"] {
       border-color: rgba(169, 166, 232, 0.24) !important;
     }
-    html.g-dark [class*="bg-fuchsia-50"] {
+    html.g-dark .bg-fuchsia-50,
+    html.g-dark [class*="bg-fuchsia-50/"] {
       background-color: rgba(207, 157, 230, 0.10) !important;
     }
     html.g-dark .text-fuchsia-950,
@@ -651,10 +681,40 @@
     html.g-dark svg polygon[stroke="#e2e8f0"] {
       stroke: rgba(255, 255, 255, 0.11) !important;
     }
+    /* SVG 離線圖表：淺色區域背景帶、白色雷達五邊形、暖身遮罩與亮灰柱體全面暗色柔和適配 */
     html.g-dark svg rect[fill="#ffffff"],
     html.g-dark svg rect[fill="#f8fafc"],
-    html.g-dark svg rect[fill="#f1f5f9"] {
+    html.g-dark svg rect[fill="#f1f5f9"],
+    html.g-dark svg polygon[fill="#ffffff"],
+    html.g-dark svg polygon[fill="#f8fafc"],
+    html.g-dark svg polygon[fill="#f1f5f9"] {
       fill: #20242c !important;
+    }
+    html.g-dark svg rect[fill="#ecfdf5"],
+    html.g-dark svg rect[fill="#d1fae5"],
+    html.g-dark svg rect[fill="#dcfce7"] {
+      fill: rgba(107, 199, 164, 0.11) !important;
+    }
+    html.g-dark svg rect[fill="#fffbeb"],
+    html.g-dark svg rect[fill="#fef3c7"],
+    html.g-dark svg rect[fill="#fde68a"] {
+      fill: rgba(223, 186, 106, 0.11) !important;
+    }
+    html.g-dark svg rect[fill="#fff1f2"],
+    html.g-dark svg rect[fill="#ffe4e6"],
+    html.g-dark svg rect[fill="#fecdd3"] {
+      fill: rgba(229, 139, 150, 0.12) !important;
+    }
+    html.g-dark svg rect[fill="#f0f9ff"],
+    html.g-dark svg rect[fill="#bae6fd"] {
+      fill: rgba(124, 183, 232, 0.11) !important;
+    }
+    html.g-dark svg rect[fill="#ddd6fe"] {
+      fill: rgba(169, 166, 232, 0.14) !important;
+    }
+    html.g-dark svg rect[fill="#cbd5e1"],
+    html.g-dark svg rect[fill="#e2e8f0"] {
+      fill: #394150 !important;
     }
     html.g-dark svg polyline[stroke="#0f172a"],
     html.g-dark svg path[stroke="#0f172a"],
@@ -684,7 +744,7 @@
             title="點擊查看歷來版本更新說明"
             class="inline-flex items-center gap-0.5 sm:gap-1 px-1.5 sm:px-2 py-0.5 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 text-[11px] sm:text-sm font-bold tracking-tight transition-colors shrink-0 cursor-pointer"
           >
-            <span>V67</span>
+            <span>V68</span>
             <svg id="versionChangelogChevron" class="w-3 h-3 sm:w-3.5 sm:h-3.5 transition-transform duration-150" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
             </svg>
@@ -761,10 +821,10 @@
         <div class="text-xs space-y-2.5">
           <div class="rounded-xl bg-white border border-brand-200 p-3.5 space-y-1.5 shadow-sm">
             <div class="flex items-center justify-between gap-2">
-              <span class="font-bold text-brand-700">V67（目前版本）</span>
+              <span class="font-bold text-brand-700">V68（目前版本）</span>
               <span class="px-1.5 py-0.5 rounded bg-brand-50 text-brand-700 text-[10px] font-bold">最新</span>
             </div>
-            <p class="text-slate-600 leading-relaxed">大幅提升既有 Garmin 官方數據之匹配精準度與深度利用：修正「官方心率參數自動回填」，只要使用者未手動鎖定（<code>*Manual !== true</code>），心率區間與負荷引擎一律優先採用 Garmin 官方同步之最大心率／靜止心率／LTHR（避免被舊自動估算值蓋回）；新增「近 28 天訓練負荷焦點（低有氧／高有氧／無氧 TE 三態平衡）」卡片與失衡診斷；於恢復準備度導入「夜間呼吸速率 28 天個人基線連 2 晚偏高預警」與呼吸干擾度檢核；於作息一致性卡片新增「實際就寢 vs Garmin 建議就寢時窗（<code>optimal_bedtime_str</code>）偏差」與隔晨睡眠／HRV 對照；於解耦分析新增「活動氣溫三溫帶（&lt;22°C／22–27°C／&gt;27°C）耐熱適應對照」避免高溫漂移誤判退步；同步加入 <code>health_weekly</code> 單日孤兒列自動去重、未分類診斷白名單（FIT Record <code>f100/f101</code> 與 API <code>displayName</code>），以及頁首日／月膠囊「淺色／深色護眼主題切換」。</p>
+            <p class="text-slate-600 leading-relaxed">新增「跑步專項課表辨識（結構化間歇／漸速負配速／乳酸閾值節奏）」、「間歇課表逐趟拆解與 VO2max 達標診斷」與「同日多場串聯訓練偵測」，並依 OKLCH 色彩恆常性全面精修深色模式：改用 15 秒平滑速度雙門檻波段引擎精準辨識動態慢跑恢復之結構化間歇跑（如 5×2 分鐘最大攝氧量間歇），於心率區間分頁自動展開逐趟配速、均／峰值心率、組間 60 秒心率恢復（HRR60）、功率、步頻、配速衰減率與 Z5b 有效滯留秒數診斷；自動偵測同日串聯課表（特別標記「先肌力再高強度間歇」前導疲勞干擾與排序建議）；解耦分析同步識別間歇跑與漸速跑避免誤判漂移。深色模式全面導入中性碳黑三階表面與等感知亮度降飽和語意色，修正心率 Z1–Z5 區間條被誤暗化問題，並將全站 SVG 淺色區域帶（活力圖、心率時間軸、ACWR、暖身遮罩、五維跑姿雷達五邊形與熱量灰柱）統一升級為低干擾暗色透光層。</p>
           </div>
 
           <div class="flex items-center justify-center pt-0.5">
@@ -772,12 +832,12 @@
               id="btnToggleOlderChangelog"
               type="button"
               data-collapse-target="versionChangelogOlder"
-              data-collapse-open="展開更早版本紀錄（V7 – V66）"
+              data-collapse-open="展開更早版本紀錄（V7 – V67）"
               data-collapse-close="收合更早版本紀錄"
               aria-expanded="false"
               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 text-xs font-semibold transition-colors cursor-pointer"
             >
-              <span class="collapse-label">展開更早版本紀錄（V7 – V66）</span>
+              <span class="collapse-label">展開更早版本紀錄（V7 – V67）</span>
               <svg class="collapse-chevron w-3.5 h-3.5 transition-transform duration-150" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
               </svg>
@@ -786,6 +846,10 @@
         </div>
 
         <div id="versionChangelogOlder" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+          <div class="rounded-xl bg-white border border-slate-200 p-3 space-y-1">
+            <div class="font-bold text-slate-800">V67</div>
+            <p class="text-slate-600 leading-relaxed">大幅提升既有 Garmin 官方數據之匹配精準度與深度利用：修正「官方心率參數自動回填」，只要使用者未手動鎖定（<code>*Manual !== true</code>），心率區間與負荷引擎一律優先採用 Garmin 官方同步之最大心率／靜止心率／LTHR（避免被舊自動估算值蓋回）；新增「近 28 天訓練負荷焦點（低有氧／高有氧／無氧 TE 三態平衡）」卡片與失衡診斷；於恢復準備度導入「夜間呼吸速率 28 天個人基線連 2 晚偏高預警」與呼吸干擾度檢核；於作息一致性卡片新增「實際就寢 vs Garmin 建議就寢時窗（<code>optimal_bedtime_str</code>）偏差」與隔晨睡眠／HRV 對照；於解耦分析新增「活動氣溫三溫帶（&lt;22°C／22–27°C／&gt;27°C）耐熱適應對照」避免高溫漂移誤判退步；同步加入 <code>health_weekly</code> 單日孤兒列自動去重、未分類診斷白名單（FIT Record <code>f100/f101</code> 與 API <code>displayName</code>），以及頁首日／月膠囊「淺色／深色護眼主題切換」。</p>
+          </div>
           <div class="rounded-xl bg-white border border-slate-200 p-3 space-y-1">
             <div class="font-bold text-slate-800">V66</div>
             <p class="text-slate-600 leading-relaxed">深度強化資料可靠性、工程護欄與運動科學透明度：將 Garmin Personal API 全部同步端點納入「全域 HTTP 429 斷路器」（一律不再自動重試、嚴格遵循 Retry-After、即時止損並清楚列出未完成端點與區分 403／404／網路錯誤，同步修復進度條單調遞增）、修正活動同步日期區間為精確 <code>-(totalDays - 1)</code>、去重替換改為「先寫入新紀錄再刪除舊鍵」徹底杜絕資料雙失風險；Cloudflare Worker 範本升級為預設強制 <code>PROXY_PASSWORD</code>（除非明確設定 <code>ALLOW_NO_AUTH=1</code>）並改用 Web Crypto SHA-256 雜湊 Token 快取鍵；AI 營養解析於偵測到 <code>[Garmin營養摘要]</code> 時改為嚴格單行解析杜絕說明段數字外溢，新增合法日曆日期檢核與三大營養素換算熱量 &gt;15% 交叉警告；統一 <code>APP_VERSION</code> 常數並為備份還原加入 250 MB 解壓上限與兩階段事前結構驗證；訓練負荷表單明確標示「逐秒精算／均心率估算／游泳代理」可信度標籤，十級百階新增「未校準」年齡性別徽章與個人成長分級基準說明，並建立建置期自動化回歸測試。</p>
@@ -6972,10 +7036,10 @@ for (let i = 0; i < arr.length; i++) sum += arr[i];
 return sum / arr.length;
   }
 
-  const APP_VERSION = 'v67';
+  const APP_VERSION = 'v68';
   const MODEL_VERSIONS = Object.freeze({
 appVersion: APP_VERSION,
-trainingLoadEngine: 'tl-authoritative-v67.1',
+trainingLoadEngine: 'tl-authoritative-v68.1',
 acwrConfidence: 'acwr-ewma-v60.1',
 lowerLimbThreeAxis: 'limb-proxy-v60.1',
 bodyPartLoadMap: 'bpl-halflife3.2d-v60.1',
@@ -7832,6 +7896,266 @@ getSwimHrStateSummary,
 runSelfDiagnostics: runV60SelfDiagnostics,
   };
 
+  function formatPaceKmh(kmh) {
+if (!Number.isFinite(kmh) || kmh <= 1.5) return '--';
+const secPerKm = Math.round(3600 / kmh);
+const m = Math.floor(secPerKm / 60);
+const s = secPerKm % 60;
+return `${m}:${String(s).padStart(2, '0')}/km`;
+  }
+
+  function analyzeRunningWorkoutStructure(detailRows, summary, hrRef) {
+if (!Array.isArray(detailRows) || detailRows.length < 180) return null;
+const n = detailRows.length;
+const sp = new Array(n);
+const hr = new Array(n);
+const pw = new Array(n);
+const cd = new Array(n);
+const movingSp = [];
+
+for (let i = 0; i < n; i++) {
+  const r = detailRows[i] || {};
+  const sv = Number(r.speed_kmh);
+  const hv = Number(r.heart_rate_bpm);
+  const pv = Number(r.power_w);
+  const cv = Number(r.cadence);
+  sp[i] = Number.isFinite(sv) && sv >= 0 && sv <= 35 ? sv : 0;
+  hr[i] = Number.isFinite(hv) && hv >= 40 && hv <= 230 ? hv : 0;
+  pw[i] = Number.isFinite(pv) && pv > 0 && pv < 1200 ? pv : 0;
+  cd[i] = Number.isFinite(cv) && cv > 60 && cv < 260 ? cv : 0;
+  if (sp[i] >= 4.0) movingSp.push(sp[i]);
+}
+if (movingSp.length < 120) return null;
+
+const sm = new Array(n);
+let winSum = 0;
+let winCnt = 0;
+for (let i = 0; i < Math.min(8, n); i++) { winSum += sp[i]; winCnt++; }
+for (let i = 0; i < n; i++) {
+  if (i + 7 < n && i > 0) { winSum += sp[i + 7]; winCnt++; }
+  if (i - 8 >= 0) { winSum -= sp[i - 8]; winCnt--; }
+  sm[i] = winCnt > 0 ? winSum / winCnt : sp[i];
+}
+
+const smMov = sm.filter((v) => v >= 4.0).sort((a, b) => a - b);
+if (smMov.length < 90) return null;
+const p35 = smMov[Math.floor(smMov.length * 0.35)];
+const p85 = smMov[Math.floor(smMov.length * 0.85)];
+const ratio = p35 > 0 ? p85 / p35 : 1.0;
+
+const half = Math.floor(movingSp.length / 2);
+let sum1 = 0, sum2 = 0;
+for (let i = 0; i < half; i++) sum1 += movingSp[i];
+for (let i = half; i < movingSp.length; i++) sum2 += movingSp[i];
+const sp1 = sum1 / Math.max(1, half);
+const sp2 = sum2 / Math.max(1, movingSp.length - half);
+const negSplitPct = sp1 > 0 ? ((sp2 - sp1) / sp1) * 100 : 0;
+
+const hrMax = hrRef && Number.isFinite(Number(hrRef.hrMax)) && Number(hrRef.hrMax) >= 130 ? Number(hrRef.hrMax) : null;
+const lthr = hrRef && Number.isFinite(Number(hrRef.lthr)) && Number(hrRef.lthr) >= 110 ? Number(hrRef.lthr) : null;
+const lthrFloor = lthr || (hrMax ? Math.round(hrMax * 0.88) : 165);
+const z5bFloor = Math.max(lthr ? lthr + 3 : 0, hrMax ? Math.round(hrMax * 0.90) : 170);
+
+let lthrSec = 0;
+let z5bSec = 0;
+for (let i = 0; i < n; i++) {
+  if (hr[i] >= lthrFloor) lthrSec++;
+  if (hr[i] >= z5bFloor) z5bSec++;
+}
+
+const rawBouts = [];
+if (ratio >= 1.18) {
+  const hiTh = p35 + (p85 - p35) * 0.58;
+  const loTh = p35 + (p85 - p35) * 0.38;
+  let inWork = false;
+  let st = 0;
+  for (let i = 0; i < n; i++) {
+    if (!inWork && sm[i] >= hiTh) {
+      inWork = true;
+      st = i;
+    } else if (inWork && sm[i] < loTh) {
+      const dur = i - st;
+      if (dur >= 25 && dur <= 480) rawBouts.push({ st, en: i });
+      inWork = false;
+    }
+  }
+  if (inWork) {
+    const dur = n - st;
+    if (dur >= 25 && dur <= 480) rawBouts.push({ st, en: n });
+  }
+}
+
+if (rawBouts.length >= 3) {
+  const bouts = rawBouts.map((b, idx) => {
+    const durSec = b.en - b.st;
+    let sSum = 0, hSum = 0, hCnt = 0, hMax = 0, pSum = 0, pCnt = 0, cSum = 0, cCnt = 0;
+    for (let i = b.st; i < b.en; i++) {
+      sSum += sp[i];
+      if (hr[i] > 0) { hSum += hr[i]; hCnt++; if (hr[i] > hMax) hMax = hr[i]; }
+      if (pw[i] > 0) { pSum += pw[i]; pCnt++; }
+      if (cd[i] > 0) { cSum += cd[i]; cCnt++; }
+    }
+    let hrr60Drop = null;
+    if (hMax > 0 && b.en + 25 < n) {
+      let minRec = hMax;
+      const recEnd = Math.min(n, b.en + 60);
+      for (let i = b.en; i < recEnd; i++) {
+        if (hr[i] > 40 && hr[i] < minRec) minRec = hr[i];
+      }
+      if (minRec < hMax) hrr60Drop = Math.round(hMax - minRec);
+    }
+    const avgSpeedKmh = sSum / Math.max(1, durSec);
+    return {
+      idx: idx + 1,
+      startSec: b.st,
+      endSec: b.en,
+      durSec,
+      avgSpeedKmh,
+      paceStr: formatPaceKmh(avgSpeedKmh),
+      avgHr: hCnt > 0 ? Math.round(hSum / hCnt) : null,
+      maxHr: hMax > 0 ? Math.round(hMax) : null,
+      hrr60Drop,
+      avgPowerW: pCnt > 0 ? Math.round(pSum / pCnt) : null,
+      avgCadence: cCnt > 0 ? Math.round(cSum / cCnt) : null,
+    };
+  });
+
+  const avgDurSec = Math.round(bouts.reduce((s, b) => s + b.durSec, 0) / bouts.length);
+  const avgWorkKmh = bouts.reduce((s, b) => s + b.avgSpeedKmh, 0) / bouts.length;
+  const midB = Math.max(1, Math.floor(bouts.length / 2));
+  const firstKmh = bouts.slice(0, midB).reduce((s, b) => s + b.avgSpeedKmh, 0) / midB;
+  const lastKmh = bouts.slice(bouts.length - midB).reduce((s, b) => s + b.avgSpeedKmh, 0) / midB;
+  const fadePct = firstKmh > 0 ? Number((((firstKmh - lastKmh) / firstKmh) * 100).toFixed(1)) : 0;
+  const durLabel = avgDurSec >= 90 ? `${Math.round(avgDurSec / 60)}分` : `${avgDurSec}秒`;
+  const shortTag = `${bouts.length}×${durLabel} 間歇`;
+
+  let stimulusLabel = 'VO2max 有效達標';
+  let stimulusTone = 'good';
+  let coachingVerdict = `偵測到 ${bouts.length} 趟結構化間歇（均配速 ${formatPaceKmh(avgWorkKmh)}、配速衰減 ${fadePct >= 0 ? '+' : ''}${fadePct}%），於 VO2max 區間（≥${z5bFloor} bpm）累積 ${Math.round(z5bSec / 60 * 10) / 10} 分鐘，高強度心肺刺激充分。`;
+  if (z5bSec < 90) {
+    stimulusLabel = '偏閾值巡航（Z5b 偏短）';
+    stimulusTone = 'warn';
+    coachingVerdict = `偵測到 ${bouts.length} 趟間歇（均配速 ${formatPaceKmh(avgWorkKmh)}、衰減 ${fadePct}%），但峰值心率大多貼近 LTHR（${lthrFloor} bpm），真正進入 VO2max（≥${z5bFloor} bpm）僅 ${z5bSec} 秒，實質偏「乳酸閾值巡航間歇」。下次欲強刺激最大攝氧量，可將主課表提速 8–12 秒/km，或將單趟拉長至 2.5–3 分鐘。`;
+  } else if (fadePct > 5.0) {
+    stimulusLabel = '前快後掉（配速衰減）';
+    stimulusTone = 'warn';
+    coachingVerdict = `偵測到 ${bouts.length} 趟間歇，後半趟配速衰減達 ${fadePct}%，顯示前 2 趟起速略衝；下次前兩趟保守 5–8 秒/km 較能維持全課表高品質輸出。`;
+  }
+
+  return {
+    kind: 'interval',
+    shortTag,
+    label: '結構化間歇跑',
+    bouts,
+    boutCount: bouts.length,
+    avgDurSec,
+    avgPaceStr: formatPaceKmh(avgWorkKmh),
+    fadePct,
+    lthrFloor,
+    z5bFloor,
+    lthrSec,
+    z5bSec,
+    ratio: Number(ratio.toFixed(2)),
+    stimulusLabel,
+    stimulusTone,
+    coachingVerdict,
+  };
+}
+
+const timerSec = Number(summary && summary.timer_time_sec) || n;
+if (negSplitPct >= 6.0 && timerSec >= 900) {
+  return {
+    kind: 'progression',
+    shortTag: `漸速跑 (+${negSplitPct.toFixed(0)}%)`,
+    label: '漸速／負配速跑',
+    negSplitPct: Number(negSplitPct.toFixed(1)),
+    lthrSec,
+    z5bSec,
+    coachingVerdict: `後半程配速較前半程主動提升 +${negSplitPct.toFixed(1)}%，屬於高品質漸速跑（Progression Run）；後半段心率上升主要反映主動提速，非體能退步。`,
+  };
+}
+
+if (lthrSec >= 300) {
+  return {
+    kind: 'tempo',
+    shortTag: '閾值節奏跑',
+    label: '乳酸閾值節奏跑',
+    lthrSec,
+    z5bSec,
+    lthrFloor,
+    coachingVerdict: `本場累計 ${Math.round(lthrSec / 60)} 分鐘穩定停留在乳酸閾值帶（≥${lthrFloor} bpm），有效拉升耐酸巡航能力。`,
+  };
+}
+
+return {
+  kind: 'steady',
+  shortTag: '穩態跑',
+  label: '連續穩態跑',
+  lthrSec,
+  z5bSec,
+};
+  }
+
+  function detectSameDayStackedSessions(targetSummary, allSummaries) {
+if (!targetSummary || !Array.isArray(allSummaries) || allSummaries.length < 2) return null;
+const targetDate = String(targetSummary.date_local || targetSummary.start_time_local || '').slice(0, 10);
+if (!/^\d{4}-\d{2}-\d{2}$/.test(targetDate)) return null;
+const targetId = String(targetSummary.activity_id || '');
+const targetStartMs = parseLocalEpochMs(targetSummary.start_time_local || targetDate);
+
+const sameDay = allSummaries
+  .filter((s) => {
+    if (!s || isMindfulActivity(s)) return false;
+    const d = String(s.date_local || s.start_time_local || '').slice(0, 10);
+    return d === targetDate;
+  })
+  .map((s) => {
+    const stMs = parseLocalEpochMs(s.start_time_local || targetDate) || 0;
+    const durSec = Number(s.elapsed_time_sec || s.timer_time_sec) || 0;
+    return {
+      row: s,
+      id: String(s.activity_id || ''),
+      cat: classifySport(s),
+      label: s.sport_profile_name || getStandardSportLabel(classifySport(s)),
+      startMs: stMs,
+      endMs: stMs + durSec * 1000,
+      durMin: Math.round((Number(s.timer_time_sec) || durSec) / 60),
+    };
+  })
+  .sort((a, b) => a.startMs - b.startMs);
+
+if (sameDay.length < 2) return null;
+const preceding = sameDay.filter((x) => x.id !== targetId && targetStartMs && x.startMs < targetStartMs);
+const prevStrength = preceding.find((x) => x.cat === 'strength');
+const targetCat = classifySport(targetSummary);
+const gapFromLastMin = preceding.length > 0 && targetStartMs
+  ? Math.max(0, Math.round((targetStartMs - preceding[preceding.length - 1].endMs) / 60000))
+  : null;
+
+let strengthBeforeRun = false;
+let coachingNote = `同日串聯課表（${sameDay.map((x) => `${x.label} ${x.durMin}分`).join(' → ')}）`;
+if (prevStrength && targetCat === 'running' && targetStartMs) {
+  const gapStrMin = Math.max(0, Math.round((targetStartMs - prevStrength.endMs) / 60000));
+  if (gapStrMin <= 240) {
+    strengthBeforeRun = true;
+    coachingNote = `前導疲勞提醒：開跑前約 ${gapStrMin} 分鐘剛完成 ${prevStrength.durMin} 分鐘${prevStrength.label}，局部肌糖原與神經徵召已有預先消耗；若本場為主強度間歇／VO2max 跑，下次建議將「高強度跑排在肌力之前」（或間隔 ≥6 小時），先肌力後跑則較適合接 Z2 輕鬆有氧。`;
+  }
+} else if (preceding.length > 0 && gapFromLastMin !== null && gapFromLastMin <= 240) {
+  const lastP = preceding[preceding.length - 1];
+  coachingNote = `同日連續串聯：本場前約 ${gapFromLastMin} 分鐘已完成 ${lastP.durMin} 分鐘${lastP.label}（${sameDay.map((x) => `${x.label} ${x.durMin}分`).join(' → ')}），評估心率與配速時請納入前導疲勞。`;
+}
+
+return {
+  count: sameDay.length,
+  chainText: sameDay.map((x) => `${x.label}(${x.durMin}分)`).join(' → '),
+  precedingCount: preceding.length,
+  gapFromLastMin,
+  strengthBeforeRun,
+  coachingNote,
+  sessions: sameDay,
+};
+  }
+
   window.GarminShared = {
 APP_VERSION,
 MODEL_VERSIONS,
@@ -7862,6 +8186,8 @@ computeBodyPartLoadMap,
 computeMuscleRadarMultiWindow,
 computeDataCompleteness,
 runV60SelfDiagnostics,
+analyzeRunningWorkoutStructure,
+detectSameDayStackedSessions,
   };
 })();
   </script>
@@ -10914,6 +11240,14 @@ function bindEvents() {
       startStandingHr = Math.round(standPool[Math.floor(standPool.length * 0.2)]);
     }
 
+    let workoutStructure = null;
+    if (window.GarminShared && typeof window.GarminShared.analyzeRunningWorkoutStructure === 'function') {
+      workoutStructure = window.GarminShared.analyzeRunningWorkoutStructure(detailRows, null, {
+        hrMax: parseNumOrNull(prefs.hrMax),
+        lthr: parseNumOrNull(prefs.lthr),
+      });
+    }
+
     return {
       hasGps: gpsCount >= Math.min(20, detailRows.length * 0.2),
       pausePct,
@@ -10922,6 +11256,7 @@ function bindEvents() {
       movingSecEst: movingCount,
       hrSeries,
       startStandingHr,
+      workoutStructure,
     };
   }
 
@@ -11023,7 +11358,11 @@ function bindEvents() {
     const isHeavyStops = stopPct > 12;
     const isMildStops = stopPct >= 5 && stopPct <= 12;
     const isWalkRun = walkPct >= 15;
-    const isVariable = paceCvPct !== null && paceCvPct >= 16 && !isWalkRun;
+    const ws = run.detailQ ? run.detailQ.workoutStructure : null;
+    const isStructuredInterval = Boolean(ws && ws.kind === 'interval');
+    const isProgressionRun = Boolean(ws && ws.kind === 'progression');
+    const isTempoRun = Boolean(ws && ws.kind === 'tempo');
+    const isVariable = isStructuredInterval || (paceCvPct !== null && paceCvPct >= 16 && !isWalkRun);
     const netDownPerKm =
       run.distKm > 0 && run.ascentM !== null && run.descentM !== null
         ? (run.descentM - run.ascentM) / run.distKm
@@ -11036,11 +11375,14 @@ function bindEvents() {
         : timerSec;
 
     const flags = [];
+    if (isStructuredInterval) flags.push({ text: `⚡ ${ws.shortTag}`, severity: 'warn' });
+    else if (isProgressionRun) flags.push({ text: `📈 ${ws.shortTag}`, severity: 'good' });
+    else if (isTempoRun) flags.push({ text: `🔥 ${ws.shortTag}`, severity: 'good' });
     if (isDownhillAided) flags.push({ text: '淨下坡輔助(易虛高)', severity: 'warn' });
     if (isHeavyStops) flags.push({ text: `紅綠燈/暫停 ${stopPct.toFixed(0)}%`, severity: 'bad' });
     else if (isMildStops) flags.push({ text: `暫停 ${stopPct.toFixed(0)}%`, severity: 'warn' });
     if (isWalkRun) flags.push({ text: `疑似跑走交替 (${walkPct.toFixed(0)}%)`, severity: 'bad' });
-    else if (isVariable) flags.push({ text: `變速/間歇 (CV ${paceCvPct.toFixed(0)}%)`, severity: 'warn' });
+    else if (!isStructuredInterval && isVariable) flags.push({ text: `變速/間歇 (CV ${paceCvPct.toFixed(0)}%)`, severity: 'warn' });
     if (flags.length === 0) flags.push({ text: '連續穩態', severity: 'good' });
 
     const daysAgo =
@@ -12854,6 +13196,86 @@ function bindEvents() {
 
       ui.hrDistAlertTitle.textContent = `目標區間控管評級 ${compGrade}（目標內 ${dist.inTargetPct.toFixed(1)}% ｜ 超標 ${formatMmSs(dist.overSec)}）`;
       ui.hrDistAlertText.textContent = illusionNote + driftNote;
+    }
+
+    let ivWrap = document.getElementById('rzIntervalBreakdownWrap');
+    if (!ivWrap && ui.hrDistAlertBox && ui.hrDistAlertBox.parentElement) {
+      ivWrap = document.createElement('div');
+      ivWrap.id = 'rzIntervalBreakdownWrap';
+      ui.hrDistAlertBox.insertAdjacentElement('afterend', ivWrap);
+    }
+    if (ivWrap) {
+      const ws = selRun && selRun.detailQ ? selRun.detailQ.workoutStructure : null;
+      const allSums = typeof state !== 'undefined' && state && state.summaryMap ? Array.from(state.summaryMap.values()) : [];
+      const stacked = selRun && selRun.row && window.GarminShared && typeof window.GarminShared.detectSameDayStackedSessions === 'function'
+        ? window.GarminShared.detectSameDayStackedSessions(selRun.row, allSums)
+        : null;
+      let blocksHtml = '';
+
+      if (ws && ws.kind === 'interval' && Array.isArray(ws.bouts) && ws.bouts.length >= 3) {
+        const stCls = ws.stimulusTone === 'good'
+          ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+          : 'bg-amber-50 text-amber-800 border-amber-200';
+        const rowsHtml = ws.bouts.map((b) => `
+          <tr class="hover:bg-slate-50">
+            <td class="px-3 py-2 font-bold text-slate-800 whitespace-nowrap">第 ${b.idx} 趟</td>
+            <td class="px-3 py-2 text-right tabular-nums text-slate-700">${formatMmSs(b.durSec)}</td>
+            <td class="px-3 py-2 text-right tabular-nums font-bold text-brand-700">${escapeHtml(b.paceStr)}</td>
+            <td class="px-3 py-2 text-right tabular-nums text-slate-700">${b.avgHr !== null ? b.avgHr : '--'} / <span class="${b.maxHr !== null && b.maxHr >= ws.z5bFloor ? 'text-rose-700 font-bold' : 'text-slate-900 font-semibold'}">${b.maxHr !== null ? b.maxHr : '--'}</span></td>
+            <td class="px-3 py-2 text-right tabular-nums text-slate-600">${b.hrr60Drop !== null ? `-${b.hrr60Drop} bpm` : '--'}</td>
+            <td class="px-3 py-2 text-right tabular-nums text-slate-600">${b.avgPowerW !== null ? `${b.avgPowerW} W` : '--'}</td>
+            <td class="px-3 py-2 text-right tabular-nums text-slate-600">${b.avgCadence !== null ? `${b.avgCadence} spm` : '--'}</td>
+          </tr>
+        `).join('');
+        blocksHtml += `
+          <div class="rounded-2xl border border-indigo-200 bg-indigo-50/40 p-4 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-sm font-bold text-slate-900">⚡ 間歇課表逐趟拆解（${escapeHtml(ws.shortTag)}）</span>
+                <span class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-bold border ${stCls}">${escapeHtml(ws.stimulusLabel)}</span>
+              </div>
+              <span class="text-xs font-medium text-slate-600 tabular-nums">均配速 ${escapeHtml(ws.avgPaceStr)} ｜ 衰減 ${ws.fadePct >= 0 ? '+' : ''}${ws.fadePct}% ｜ Z5b (≥${ws.z5bFloor} bpm) 累積 ${ws.z5bSec}s</span>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+              <table class="min-w-full divide-y divide-slate-200 text-xs">
+                <thead class="bg-slate-50 text-slate-600 font-semibold">
+                  <tr>
+                    <th class="px-3 py-2 text-left whitespace-nowrap">趟次</th>
+                    <th class="px-3 py-2 text-right whitespace-nowrap">時長</th>
+                    <th class="px-3 py-2 text-right whitespace-nowrap">區間配速</th>
+                    <th class="px-3 py-2 text-right whitespace-nowrap">均 / 峰值心率</th>
+                    <th class="px-3 py-2 text-right whitespace-nowrap">60s 心率恢復</th>
+                    <th class="px-3 py-2 text-right whitespace-nowrap">均功率</th>
+                    <th class="px-3 py-2 text-right whitespace-nowrap">均步頻</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">${rowsHtml}</tbody>
+              </table>
+            </div>
+            <p class="text-xs text-slate-700 leading-relaxed">${escapeHtml(ws.coachingVerdict)}</p>
+          </div>
+        `;
+      } else if (ws && (ws.kind === 'progression' || ws.kind === 'tempo') && ws.coachingVerdict) {
+        blocksHtml += `
+          <div class="rounded-xl border border-emerald-200 bg-emerald-50/50 px-4 py-2.5 text-xs text-slate-700 leading-relaxed">
+            <span class="font-bold text-emerald-800">${ws.kind === 'progression' ? '📈' : '🔥'} ${escapeHtml(ws.shortTag)}：</span>${escapeHtml(ws.coachingVerdict)}
+          </div>
+        `;
+      }
+
+      if (stacked && stacked.precedingCount > 0) {
+        const stBox = stacked.strengthBeforeRun
+          ? 'border-amber-200 bg-amber-50/70 text-amber-950'
+          : 'border-sky-200 bg-sky-50/60 text-sky-950';
+        blocksHtml += `
+          <div class="rounded-xl border px-4 py-2.5 text-xs leading-relaxed ${stBox}">
+            <span class="font-bold">🔗 同日串聯訓練偵測（${escapeHtml(stacked.chainText)}）：</span>${escapeHtml(stacked.coachingNote)}
+          </div>
+        `;
+      }
+
+      ivWrap.innerHTML = blocksHtml;
+      ivWrap.className = blocksHtml ? 'space-y-3' : 'hidden';
     }
 
     ui.hrDistStackedBars.innerHTML = [
@@ -14768,11 +15190,20 @@ function bindEvents() {
       }
     }
 
+    const workoutStructure = (!isBike && window.GarminShared && typeof window.GarminShared.analyzeRunningWorkoutStructure === 'function')
+      ? window.GarminShared.analyzeRunningWorkoutStructure(detailRows, summary, null)
+      : null;
     const outDeltaPct = cleanStats.hasPower ? cleanStats.pwrChangePct : cleanStats.spdChangePct;
     const absOutDelta = Number.isFinite(outDeltaPct) ? Math.abs(outDeltaPct) : 0;
     let pacingLevel = 'low';
     let pacingSummary = `前後半段輸出穩定（變動 ${formatSignedPct(outDeltaPct, 1)}，CV ${cleanStats.spdCvPct.toFixed(1)}%）`;
-    if (cleanStats.spdCvPct > 13.5 || absOutDelta > 8) {
+    if (workoutStructure && workoutStructure.kind === 'interval') {
+      pacingLevel = 'high';
+      pacingSummary = `結構化間歇課表（${workoutStructure.shortTag}，速度變異 CV ${cleanStats.spdCvPct.toFixed(1)}%），非定速穩態跑，有氧解耦率不適用`;
+    } else if (workoutStructure && workoutStructure.kind === 'progression') {
+      pacingLevel = 'high';
+      pacingSummary = `漸速／負配速跑（後半程主動提速 +${Number(workoutStructure.negSplitPct || 0).toFixed(1)}%），心率上升屬刻意提速`;
+    } else if (cleanStats.spdCvPct > 13.5 || absOutDelta > 8) {
       pacingLevel = 'high';
       pacingSummary = cleanStats.spdCvPct > 13.5
         ? `變速／間歇課表（速度變異 CV ${cleanStats.spdCvPct.toFixed(1)}%），非定速穩態跑`
@@ -35850,6 +36281,21 @@ getSummarySnapshot: () => {
       `;
     }
 
+    let stackedBannerHtml = '';
+    if (window.GarminShared && typeof window.GarminShared.detectSameDayStackedSessions === 'function' && p && p.row) {
+      const stacked = window.GarminShared.detectSameDayStackedSessions(p.row, allSummaries);
+      if (stacked && stacked.precedingCount > 0) {
+        const stCls = stacked.strengthBeforeRun
+          ? 'border-amber-200 bg-amber-50/70 text-amber-950'
+          : 'border-sky-200 bg-sky-50/60 text-sky-950';
+        stackedBannerHtml = `
+          <div class="rounded-xl border px-3.5 py-2.5 text-xs leading-relaxed ${stCls}">
+            <span class="font-bold">🔗 同日串聯課表提醒：</span>${escapeHtml(stacked.coachingNote)}
+          </div>
+        `;
+      }
+    }
+
     ovUi.todayActBody.innerHTML = `
       <div class="flex items-center gap-2 flex-wrap">
         <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-brand-50 text-brand-800 border border-brand-200 text-xs font-bold">${escapeHtml(p.sportName)}</span>
@@ -35887,6 +36333,8 @@ getSummarySnapshot: () => {
       </div>
 
       ${extraDayHtml}
+
+      ${stackedBannerHtml}
 
       <div class="rounded-xl border px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed ${verdictTone}">
         <span class="font-bold">單場點評：</span>${escapeHtml(verdictText)}
