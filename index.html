@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Garmin運動數據分析 V69</title>
+  <title>Garmin運動數據分析 V72</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:ital,wght@0,600;0,700;0,800;0,900;1,800;1,900&family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Oswald:wght@600;700&family=Roboto:wght@500;700;900&display=swap" rel="stylesheet" />
@@ -141,6 +141,10 @@
     body:not(.g-pro-mode) #elTabElevation,
     body:not(.g-pro-mode) #dqTabQuality,
     body:not(.g-pro-mode) .g-pro-only {
+      display: none !important;
+    }
+    /* V70：無對應運動資料時自動鎖定隱藏進階專業分頁（不受 className 重設影響） */
+    [data-tab-locked="1"] {
       display: none !important;
     }
     .g-pro-btn-active {
@@ -744,7 +748,7 @@
             title="點擊查看歷來版本更新說明"
             class="inline-flex items-center gap-0.5 sm:gap-1 px-1.5 sm:px-2 py-0.5 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 text-[11px] sm:text-sm font-bold tracking-tight transition-colors shrink-0 cursor-pointer"
           >
-            <span>V69</span>
+            <span>V72</span>
             <svg id="versionChangelogChevron" class="w-3 h-3 sm:w-3.5 sm:h-3.5 transition-transform duration-150" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
             </svg>
@@ -821,10 +825,10 @@
         <div class="text-xs space-y-2.5">
           <div class="rounded-xl bg-white border border-brand-200 p-3.5 space-y-1.5 shadow-sm">
             <div class="flex items-center justify-between gap-2">
-              <span class="font-bold text-brand-700">V69（目前版本）</span>
+              <span class="font-bold text-brand-700">V72（目前版本）</span>
               <span class="px-1.5 py-0.5 rounded bg-brand-50 text-brand-700 text-[10px] font-bold">最新</span>
             </div>
-            <p class="text-slate-600 leading-relaxed">全面升級「肌力／徒手循環訓練辨識與動作明細分析」及「全站活動下拉選單預設最新日期」：修正 Garmin API 同步合併 FIT 時 <code>activityName</code>（如「無跳躍全身肌力訓練」）被通用 <code>有氧運動</code> 覆蓋問題，並將肌力關鍵字與動作組數分類優先序提升至 <code>cardio_training</code> 之前；新增 Garmin Personal API <code>exerciseSets</code> 端點自動嘗試同步（具 403/404 自動早停與全域 429 保護）以及「Garmin 活動動作明細 CSV（<code>activity_*.csv</code>）」直接匯入解析器，自動掛載組數、次數、秒數並於綜合儀表板顯示「下肢臀腿／核心穩定／上肢推拉／暖身伸展」肌群拆解與恢復建議；全站所有非智慧自動之活動下拉選單（心率分布、解耦分析、跑姿分析、單車分析、資料品質、地形爬升、3D 軌跡重播、社群貼圖疊加）統一預設選取最新日期活動。</p>
+            <p class="text-slate-600 leading-relaxed">完成單一運動漸進累積與跨運動交叉匯入全面排查優化：於「二、訓練適應與改善方向」補齊「⚡ 有氧運動」專屬分頁；統一將步行紀錄標準名稱由「健走／健走步行」校正為「步行」避免誤判；「數據品質」篩選按鈕改為動態生成，僅顯示「全部」與實際具有紀錄的運動類別（隱藏無資料按鈕）；「訓練負荷」在無跑步紀錄時不再顯示多餘的「跑步專項 CTL 0.0」。</p>
           </div>
 
           <div class="flex items-center justify-center pt-0.5">
@@ -837,7 +841,7 @@
               aria-expanded="false"
               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 text-xs font-semibold transition-colors cursor-pointer"
             >
-              <span class="collapse-label">展開更早版本紀錄（V7 – V68）</span>
+              <span class="collapse-label">展開更早版本紀錄（V7 – V71）</span>
               <svg class="collapse-chevron w-3.5 h-3.5 transition-transform duration-150" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
               </svg>
@@ -846,6 +850,18 @@
         </div>
 
         <div id="versionChangelogOlder" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+          <div class="rounded-xl bg-white border border-slate-200 p-3 space-y-1">
+            <div class="font-bold text-slate-800">V71</div>
+            <p class="text-slate-600 leading-relaxed">升級心率區間支援所有含心率運動（非跑步自動切換純心率模式）、修正真實今日日期比對、移除預設跑者用語「起跑前」、新增首次運動強度初評與精簡專業模式提示。</p>
+          </div>
+          <div class="rounded-xl bg-white border border-slate-200 p-3 space-y-1">
+            <div class="font-bold text-slate-800">V70</div>
+            <p class="text-slate-600 leading-relaxed">專業模式分頁改為資料驅動自動鎖定，並全面修正空資料庫與單筆室內活動（肌力／有氧）下之神經恢復、單日退化 ACWR、活力圖、久坐評分、數據品質心率差值與社群去背疊圖預設。</p>
+          </div>
+          <div class="rounded-xl bg-white border border-slate-200 p-3 space-y-1">
+            <div class="font-bold text-slate-800">V69</div>
+            <p class="text-slate-600 leading-relaxed">修正 Garmin API 同步合併 FIT 時保留 <code>activityName</code>、肌力分類優先於 <code>cardio_training</code>，新增 <code>exerciseSets</code> API 同步與動作明細 CSV（<code>activity_*.csv</code>）解析及四區肌群拆解卡，並將全站非智慧自動活動下拉選單預設為最新日期。</p>
+          </div>
           <div class="rounded-xl bg-white border border-slate-200 p-3 space-y-1">
             <div class="font-bold text-slate-800">V68</div>
             <p class="text-slate-600 leading-relaxed">新增跑步專項課表辨識（結構化間歇／漸速負配速／乳酸閾值節奏）、間歇課表逐趟拆解（含 HRR60 與 VO2max 達標診斷）、同日多場串聯前導疲勞提醒，並修正深色模式心率 Z1–Z5 區間條變灰與 11 處 SVG 淺色底帶。</p>
@@ -1035,6 +1051,14 @@
         <span>社群分享</span>
         <span class="inline-flex px-1.5 py-0.5 rounded text-[10px] font-bold bg-orange-50 text-orange-600 border border-orange-200">9:16</span>
       </button>
+      <button
+        id="stTabStrength"
+        type="button"
+        class="py-3 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap transition-colors flex items-center gap-1.5"
+      >
+        <span>肌力訓練</span>
+        <span class="inline-flex px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">4套</span>
+      </button>
     </div>
   </nav>
 
@@ -1064,7 +1088,7 @@
         <button
           id="ovBtnIcuSync"
           type="button"
-          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm"
+          class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm"
         >
           <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" />
@@ -1074,7 +1098,7 @@
         <button
           id="ovBtnGapiSync"
           type="button"
-          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm"
+          class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm"
         >
           <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
@@ -3016,7 +3040,7 @@
       </div>
     </div>
 
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+    <div id="rzRunAuditSection" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
       <div class="px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
         <div>
           <div class="flex items-center gap-2 flex-wrap">
@@ -5022,7 +5046,7 @@
             <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
               <div class="text-[11px] font-semibold text-slate-600">停頓 / 時間斷層</div>
               <div id="dqCountGap" class="mt-1 text-xl sm:text-2xl font-bold text-slate-800 tabular-nums">0 件</div>
-              <div class="text-[10px] text-slate-500 mt-0.5">紅綠燈暫停或掉點</div>
+              <div class="text-[10px] text-slate-500 mt-0.5">暫停、停等或訊號中斷</div>
             </div>
           </div>
 
@@ -6106,6 +6130,8 @@
     </div>
   </section>
 
+  <section id="stPanelStrength" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6"></section>
+
   <footer class="bg-white border-t border-slate-200 mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col lg:flex-row lg:items-start lg:justify-between gap-2 text-xs text-slate-500 leading-relaxed">
       <p class="lg:max-w-[46%]">免責聲明：本工具之運動負荷、局部疲勞與恢復分析屬經驗模型推估，僅供個人訓練參考，非屬專業醫療診斷或實測組織檢測；執行課表前請結合主觀體感與疼痛訊號自行評估風險。</p>
@@ -6261,6 +6287,7 @@
         目前：精簡模式（點此開啟專業模式）
       </button>
       <div class="grid grid-cols-2 gap-2">
+        <button type="button" data-mob-goto="strength" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-semibold"><span>💪 肌力訓練（4套）</span><span>&rarr;</span></button>
         <button type="button" data-mob-goto="analysis" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-semibold"><span>❤️ 心率區間</span><span>&rarr;</span></button>
         <button type="button" data-mob-goto="load" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-semibold"><span>📈 訓練負荷</span><span>&rarr;</span></button>
         <button type="button" data-mob-goto="decoupling" class="g-pro-only flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-semibold"><span>🫀 解耦分析</span><span class="text-[10px] text-indigo-600">專業</span></button>
@@ -6543,7 +6570,7 @@ if (cat === 'cycling') {
   return prof && !/^cycling$|^自行車$/i.test(prof) ? prof : '單車騎乘';
 }
 if (cat === 'hiking') return prof && !/^hiking$|^健行$/i.test(prof) ? prof : '登山健行';
-if (cat === 'walking') return prof && !/^walking$|^步行$|^走路$/i.test(prof) ? prof : '健走步行';
+if (cat === 'walking') return prof && !/^walking$|^步行$|^走路$/i.test(prof) ? prof : '步行';
 if (cat === 'strength') return prof && !/^training$|^肌力訓練$|^有氧運動$|^indoor_cardio$|^cardio_training$/i.test(prof) ? prof : '肌力訓練';
 if (cat === 'swimming') return prof && !/^swimming$|^游泳$/i.test(prof) ? prof : '游泳訓練';
 if (cat === 'ball_sports') return prof || '球類運動';
@@ -7045,7 +7072,7 @@ for (let i = 0; i < arr.length; i++) sum += arr[i];
 return sum / arr.length;
   }
 
-  const APP_VERSION = 'v69';
+  const APP_VERSION = 'v72';
   const MODEL_VERSIONS = Object.freeze({
 appVersion: APP_VERSION,
 trainingLoadEngine: 'tl-authoritative-v68.1',
@@ -7624,7 +7651,7 @@ const SPORT_NAMES = {
   water_paddle: '划船',
   ball_sports: '球類',
   snow_sports: '滑雪',
-  walking: '健走',
+  walking: '步行',
 };
 const MUSCLES = [
   { key: 'quads',    label: '股四頭肌',   fullLabel: '股四頭肌',           dailyCap: 15.0, allSports: ['running', 'hiking', 'cycling', 'strength', 'ball_sports', 'snow_sports', 'swimming'] },
@@ -11061,6 +11088,8 @@ function bindEvents() {
 
   let allImportedActivities = [];
   let runningActivities = [];
+  let allHrActivities = [];
+  let applyZoneViewStateRef = null;
   let derivedHrMeta = {
     hrMax: null,
     hrMaxDate: '',
@@ -11966,6 +11995,11 @@ function bindEvents() {
       formulaHrRestDetail = `依過往跑步有氧能力 (VDOT ${p75Vdot.toFixed(1)}) 推估站立心率`;
     }
 
+    if (formulaHrRestStanding !== null && (formulaHrRestStanding > 78 || formulaHrRestStanding < 38)) {
+      formulaHrRestStanding = null;
+      formulaHrRestDetail = '起跑段心率偏高，不適合作為靜止心率（建議匯入 Garmin 健康日報）';
+    }
+
     const calcLthrForMax = (refMax, labelPrefix) => {
       if (bestLongAvgHr !== null) {
         let v = Math.round(bestLongAvgHr * 0.95);
@@ -12083,6 +12117,57 @@ function bindEvents() {
 
       rawRuns.sort((a, b) => (a.startTime < b.startTime ? 1 : a.startTime > b.startTime ? -1 : 0));
 
+      const runById = new Map(rawRuns.map((r) => [r.activityId, r]));
+      const allHrList = [];
+      for (let i = 0; i < list.length; i++) {
+        const row = list[i];
+        if (!row) continue;
+        const actId = String(row.activity_id || '');
+        if (runById.has(actId)) {
+          const rr = runById.get(actId);
+          rr.sportLabel = (window.GarminShared && window.GarminShared.getStandardSportLabel) ? window.GarminShared.getStandardSportLabel(row) : '跑步';
+          rr.isRunning = true;
+          allHrList.push(rr);
+          continue;
+        }
+        const avgHr = parseFloat(row.avg_hr_bpm);
+        const recCnt =
+          typeof state !== 'undefined' && state.detailCountMap && state.detailCountMap.has(actId)
+            ? state.detailCountMap.get(actId)
+            : Number(row.record_count || 0);
+        if (!Number.isFinite(avgHr) && recCnt < 30) continue;
+        const distKm = parseFloat(row.distance_km);
+        const timerSec = parseFloat(row.timer_time_sec);
+        const elapsedSec = parseFloat(row.elapsed_time_sec);
+        const maxHr = parseFloat(row.max_hr_bpm);
+        const dateStr = row.date_local || (row.start_time_local ? String(row.start_time_local).slice(0, 10) : '');
+        const detailQ = recCnt >= 30 ? await getDetailQualityCached(actId, recCnt) : null;
+        if (myRunId !== rzRunId) return;
+        allHrList.push({
+          row,
+          activityId: actId,
+          date: dateStr,
+          utcMs: parseDateUtcMs(dateStr),
+          startTime: row.start_time_local || dateStr,
+          distKm: Number.isFinite(distKm) ? distKm : null,
+          timerSec: Number.isFinite(timerSec) ? timerSec : null,
+          elapsedSec: Number.isFinite(elapsedSec) ? elapsedSec : null,
+          paceSec: null,
+          avgHr: Number.isFinite(avgHr) ? avgHr : null,
+          maxHr: Number.isFinite(maxHr) ? maxHr : null,
+          ascentM: null,
+          descentM: null,
+          vdot: null,
+          detailQ,
+          isRunning: false,
+          sportLabel: (window.GarminShared && window.GarminShared.getStandardSportLabel)
+            ? window.GarminShared.getStandardSportLabel(row)
+            : (row.sport_profile_name || row.sport || '運動'),
+        });
+      }
+      allHrList.sort((a, b) => (a.startTime < b.startTime ? 1 : a.startTime > b.startTime ? -1 : 0));
+      allHrActivities = allHrList;
+
       const healthRhr = window.GarminHealth && typeof window.GarminHealth.getRestingHrSummary === 'function'
         ? window.GarminHealth.getRestingHrSummary()
         : null;
@@ -12093,19 +12178,25 @@ function bindEvents() {
         : '';
 
       const useFormulaMode = prefs.hrSourceMode === 'formula';
-      const syncedOfficialHr = (window.GarminHealth && typeof window.GarminHealth.getSyncedProfile === 'function')
+      const hasHealthDaily = Boolean(window.GarminHealth && typeof window.GarminHealth.getDailyList === 'function' && window.GarminHealth.getDailyList().length > 0);
+      const hasAnyImportedData = list.length > 0 || hasHealthDaily || derivedHrMeta.hrRestAuto !== null;
+      const syncedOfficialHr = (hasAnyImportedData && window.GarminHealth && typeof window.GarminHealth.getSyncedProfile === 'function')
         ? window.GarminHealth.getSyncedProfile()
         : null;
       const offMax = syncedOfficialHr && Number.isFinite(Number(syncedOfficialHr.hrMax)) && Number(syncedOfficialHr.hrMax) >= 130 ? Math.round(Number(syncedOfficialHr.hrMax)) : null;
       const offRest = syncedOfficialHr && Number.isFinite(Number(syncedOfficialHr.hrRest)) && Number(syncedOfficialHr.hrRest) >= 30 ? Math.round(Number(syncedOfficialHr.hrRest)) : null;
       const offLthr = syncedOfficialHr && Number.isFinite(Number(syncedOfficialHr.lthr)) && Number(syncedOfficialHr.lthr) >= 110 ? Math.round(Number(syncedOfficialHr.lthr)) : null;
-      if (!useFormulaMode && (offMax !== null || offLthr !== null)) {
+      if (!useFormulaMode && hasAnyImportedData && (offMax !== null || offLthr !== null)) {
         derivedHrMeta.officialGarminHrUsed = true;
         if (offMax !== null) derivedHrMeta.hrMax = offMax;
         if (offLthr !== null) derivedHrMeta.lthr = offLthr;
       }
 
-      if (list.length === 0 && derivedHrMeta.hrRestAuto === null && offMax === null && offRest === null && offLthr === null) {
+      if (!hasAnyImportedData) {
+        derivedHrMeta.officialGarminHrUsed = false;
+        derivedHrMeta.hrMax = null;
+        derivedHrMeta.lthr = null;
+        derivedHrMeta.hrRestAuto = null;
         if (!prefs.hrMaxManual) prefs.hrMax = '';
         if (!prefs.lthrManual) prefs.lthr = '';
         if (!prefs.hrRestManual) prefs.hrRest = '';
@@ -12338,8 +12429,37 @@ function bindEvents() {
     const baseline = selectBaselineActivity(evaluatedRuns);
 
     const hasRuns = evaluatedRuns.length > 0;
-    ui.noDataBanner.classList.toggle('hidden', hasRuns);
+    const hasHrActs = allHrActivities.length > 0;
+    const hasAnyHrInput = hrMax !== null || lthr !== null || hrRest !== null;
+    ui.noDataBanner.classList.toggle('hidden', hasRuns || hasHrActs);
     ui.dataStatusBar.classList.toggle('hidden', !hasRuns);
+    const rzUnifiedZoneCard = document.getElementById('rzUnifiedZoneCard');
+    const rzHrDistCard = document.getElementById('rzHrDistCard');
+    const rzHrAggBox = document.getElementById('rzHrAggBox');
+    const rzTrendSection = document.getElementById('rzTrendSection');
+    const rzRunAuditSection = document.getElementById('rzRunAuditSection');
+    if (rzUnifiedZoneCard) rzUnifiedZoneCard.classList.toggle('hidden', !hasRuns && !hasHrActs && !hasAnyHrInput);
+    if (rzHrDistCard) rzHrDistCard.classList.toggle('hidden', !hasRuns && !hasHrActs);
+    if (rzHrAggBox) rzHrAggBox.classList.toggle('hidden', !hasRuns && !hasHrActs);
+    if (rzTrendSection) rzTrendSection.classList.toggle('hidden', !hasRuns);
+    if (rzRunAuditSection) rzRunAuditSection.classList.toggle('hidden', !hasRuns);
+
+    if (!hasRuns && hasHrActs) {
+      if (!prefs.zoneViewCompare && (!Array.isArray(prefs.zoneViews) || prefs.zoneViews[0] !== 'hr')) {
+        prefs.zoneViews = ['hr'];
+        if (typeof applyZoneViewStateRef === 'function') applyZoneViewStateRef();
+      }
+      if (ui.zoneHubHint) {
+        const types = Array.from(new Set(allHrActivities.map((x) => x.sportLabel || '運動'))).slice(0, 3).join('、');
+        ui.zoneHubHint.textContent = `目前為全運動心率模式（${types}）｜匯入跑步紀錄後將自動解鎖配速五區間 (E–R) 與 VDOT 跑力`;
+      }
+    } else if (hasRuns && typeof applyZoneViewStateRef === 'function') {
+      applyZoneViewStateRef();
+    }
+    const hrDistLbl = document.querySelector('label[for="rzHrDistSelect"]');
+    if (hrDistLbl) {
+      hrDistLbl.textContent = hasRuns ? '選擇單場跑步（含逐秒心率明細）' : '選擇單場活動（含逐秒心率明細）';
+    }
 
     if (!hasRuns) {
       if (allImportedActivities.length === 0) {
@@ -12389,9 +12509,13 @@ function bindEvents() {
 
     if (ui.hrSourceModeBadge) {
       const anyManual = Boolean(prefs.hrMaxManual || prefs.hrRestManual || prefs.lthrManual);
+      const hasAnyHrData = hrMax !== null || hrRest !== null || lthr !== null;
       let mLabel = 'Garmin 自動帶入';
       let mCls = 'bg-brand-50 text-brand-700 border-brand-200';
-      if (anyManual) {
+      if (!hasRuns && allImportedActivities.length === 0 && !anyManual && !hasAnyHrData) {
+        mLabel = '待匯入數據';
+        mCls = 'bg-slate-100 text-slate-600 border-slate-200';
+      } else if (anyManual) {
         mLabel = '使用者自訂';
         mCls = 'bg-amber-50 text-amber-800 border-amber-200';
       } else if (prefs.hrSourceMode === 'formula') {
@@ -12534,7 +12658,8 @@ function bindEvents() {
           ? (frielZones ? 'Joe Friel LTHR' : null)
           : (karvZones ? 'Karvonen HRR（與綜合儀表板同步）' : frielZones ? 'Joe Friel LTHR' : null);
 
-    const hrDistResult = renderHrDistributionSection(evaluatedRuns, activeHrZones, activeHrModeLabel);
+    const hrSourcePool = evaluatedRuns.length > 0 ? evaluatedRuns : allHrActivities;
+    const hrDistResult = renderHrDistributionSection(hrSourcePool, activeHrZones, activeHrModeLabel);
     renderSpectrum(activeHrZones, activeHrModeLabel, paceZones, baseline.selected);
     renderRunAudit(evaluatedRuns, activeHrZones, paceZones, baseline.selected ? baseline.selected.activityId : '', hrDistResult.distMap);
 
@@ -13319,7 +13444,7 @@ function bindEvents() {
     ui.hrDistSelect.innerHTML = runsWithHrDetail
       .map((r) => {
         const d = distMap.get(r.activityId);
-        const distTxt = r.distKm !== null ? `${r.distKm.toFixed(2)} km` : '--';
+        const distTxt = r.distKm !== null && r.distKm >= 0.05 ? `${r.distKm.toFixed(2)} km` : (r.sportLabel || '室內訓練');
         const domTxt = d ? `主停留 Z${d.dominantLevel} (${Math.round(d.dominantPct)}%)` : '';
         const label = `${r.date} | ${distTxt} | ${formatMmSs(d ? d.totalSec : r.timerSec)} | 均心率 ${r.avgHr !== null ? Math.round(r.avgHr) : '--'} bpm | ${domTxt}`;
         return `<option value="${escapeHtml(r.activityId)}">${escapeHtml(label)}</option>`;
@@ -14001,6 +14126,7 @@ function bindEvents() {
     const isElevation = target === 'elevation';
     const isQuality = target === 'quality';
     const isShare = target === 'share';
+    const isStrength = target === 'strength';
 
     if ((isDecoupling || isDynamics || isCycling || isElevation || isQuality) && window.GarminGlossaryMode && typeof window.GarminGlossaryMode.isProMode === 'function' && !window.GarminGlossaryMode.isProMode()) {
       window.GarminGlossaryMode.setProMode(true, false);
@@ -14022,6 +14148,8 @@ function bindEvents() {
     const dqTab = document.getElementById('dqTabQuality');
     const ssPanel = document.getElementById('ssPanelShare');
     const ssTab = document.getElementById('ssTabShare');
+    const stPanel = document.getElementById('stPanelStrength');
+    const stTab = document.getElementById('stTabStrength');
 
     if (ovPanel) ovPanel.classList.toggle('hidden', !isDashboard);
     if (importMain) importMain.classList.toggle('hidden', !isImport);
@@ -14033,6 +14161,7 @@ function bindEvents() {
     if (elPanel) elPanel.classList.toggle('hidden', !isElevation);
     if (dqPanel) dqPanel.classList.toggle('hidden', !isQuality);
     if (ssPanel) ssPanel.classList.toggle('hidden', !isShare);
+    if (stPanel) stPanel.classList.toggle('hidden', !isStrength);
 
     const activeBase = 'py-3 text-sm font-semibold border-b-2 border-brand-600 text-brand-700 whitespace-nowrap transition-colors';
     const idleBase = 'py-3 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap transition-colors';
@@ -14055,6 +14184,7 @@ function bindEvents() {
     if (elTab) elTab.className = (isElevation ? activeBase : idleBase) + ' flex items-center gap-1.5';
     if (dqTab) dqTab.className = (isQuality ? activeBase : idleBase) + ' flex items-center gap-1.5';
     if (ssTab) ssTab.className = (isShare ? activeBase : idleBase) + ' flex items-center gap-1.5';
+    if (stTab) stTab.className = (isStrength ? activeBase : idleBase) + ' flex items-center gap-1.5';
     if (window.GarminApp) window.GarminApp.activeTab = target;
     window.dispatchEvent(new CustomEvent('garmin:tab-changed', { detail: { tab: target } }));
     if (window.scrollY > 80) window.scrollTo({ top: 0, behavior: 'auto' });
@@ -14195,6 +14325,8 @@ function bindEvents() {
     ui.btnGoImport.addEventListener('click', () => switchTab('import'));
     const ssTab = document.getElementById('ssTabShare');
     if (ssTab) ssTab.addEventListener('click', () => switchTab('share'));
+    const stTab = document.getElementById('stTabStrength');
+    if (stTab) stTab.addEventListener('click', () => switchTab('strength'));
 
     ui.hrMax.addEventListener('input', () => {
       prefs.hrMax = ui.hrMax.value;
@@ -14389,6 +14521,7 @@ function bindEvents() {
           : `目前檢視：${names}（點選上方按鈕切換，或開啟「雙表對照」同時比較 2 套公式）`;
       }
     }
+    applyZoneViewStateRef = applyZoneViewState;
 
     ui.zviewBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -18049,7 +18182,7 @@ function bindEvents() {
           ewma28 = load * lamC + ewma28 * (1 - lamC);
         }
 
-        const acwr = ewma28 > 0.05 ? ewma7 / ewma28 : null;
+        const acwr = (dIdx >= 6 && ewma28 > 0.05) ? ewma7 / ewma28 : null;
         const point = {
           date: dateStr,
           utcMs: curMs,
@@ -18267,8 +18400,10 @@ function bindEvents() {
       : null;
     const latestTolTag = latestTol && latestTol.is_estimated ? '公式推導跑步耐受度' : '跑步耐受度';
 
-    let basePresc = '明日負荷建議：維持每週負荷增幅不超過 10%，並穿插輕鬆恢復日。';
-    if (res.tomorrowMaxSweet !== null && res.tomorrowRedLine !== null && latest.ewma28 >= 2) {
+    let basePresc = res.totalDays < 7
+      ? `歷史紀錄跨度不足 7 天（目前累積 ${res.totalDays} 天），持續記錄滿 1 週後將自動啟用 ACWR 負荷安全帶與明日參考負荷範圍。`
+      : '明日負荷建議：維持每週負荷增幅不超過 10%，並穿插輕鬆恢復日。';
+    if (res.totalDays >= 7 && Number.isFinite(latest.acwr) && res.tomorrowMaxSweet !== null && res.tomorrowRedLine !== null && latest.ewma28 >= 2) {
       const unit = activeModel.unit;
       const minS = Math.round(res.tomorrowMinSweet || 0);
       const maxS = Math.round(res.tomorrowMaxSweet);
@@ -18306,7 +18441,7 @@ function bindEvents() {
     tlUi.kpiCtl.textContent = latest.ctl.toFixed(1);
     const ctl7Ago = res.timeline.length >= 8 ? res.timeline[res.timeline.length - 8].ctl : res.timeline[0].ctl;
     const ctlDelta = latest.ctl - ctl7Ago;
-    tlUi.kpiCtlSub.textContent = tlPrefs.sportScope !== 'running' && Number.isFinite(latest.runCtl)
+    tlUi.kpiCtlSub.textContent = tlPrefs.sportScope !== 'running' && Number.isFinite(latest.runCtl) && latest.runCtl > 0.05
       ? `近7天 ${ctlDelta >= 0 ? '+' : ''}${ctlDelta.toFixed(1)} ｜ 跑步專項 CTL ${latest.runCtl.toFixed(1)}`
       : `體能近 7 天 ${ctlDelta >= 0 ? '+' : ''}${ctlDelta.toFixed(1)} ${activeModel.unit}`;
 
@@ -18314,9 +18449,9 @@ function bindEvents() {
     if (tlUi.kpiAtlSub) tlUi.kpiAtlSub.textContent = `7 天平均日負荷（${activeModel.unit}/日）`;
 
     tlUi.kpiTsb.textContent = `${latest.tsb >= 0 ? '+' : ''}${latest.tsb.toFixed(1)}`;
-    tlUi.kpiTsbGrade.textContent = tsbRating.grade;
-    tlUi.kpiTsbGrade.className = `inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold border ${tsbRating.badgeCls}`;
-    tlUi.kpiTsbSub.textContent = tsbRating.label;
+    tlUi.kpiTsbGrade.textContent = res.totalDays >= 7 ? tsbRating.grade : '累積中';
+    tlUi.kpiTsbGrade.className = `inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold border ${res.totalDays >= 7 ? tsbRating.badgeCls : 'bg-slate-100 text-slate-600 border-slate-200'}`;
+    tlUi.kpiTsbSub.textContent = res.totalDays >= 7 ? tsbRating.label : '需累積 ≥ 7 天建立狀態基準';
 
     tlUi.kpiWeekLoad.textContent = `${Math.round(weekLoad)} ${activeModel.unit}`;
     tlUi.kpiWeekWow.textContent =
@@ -18436,7 +18571,7 @@ function bindEvents() {
   function renderAcwrSvg(points) {
     const validPts = points.filter((p) => Number.isFinite(p.acwr));
     if (points.length < 2 || validPts.length < 2) {
-      tlUi.acwrSvgWrap.innerHTML = '<div class="py-8 text-center text-xs text-slate-500">資料天數不足，待累積 2 天以上有效負荷後自動繪製 ACWR 軌跡圖。</div>';
+      tlUi.acwrSvgWrap.innerHTML = '<div class="py-8 text-center text-xs text-slate-500">歷史紀錄跨度不足 7 天，累積滿 1 週後將自動繪製 ACWR 軌跡圖。</div>';
       return;
     }
 
@@ -19548,16 +19683,17 @@ function bindEvents() {
       modelKey: r.activeModel.model,
       modelLabel: r.activeModel.label,
       unit: r.activeModel.unit,
-      acwr: latest.acwr,
-      acwrGrade: acwrRating.grade,
-      acwrConfText: acwrRating.confText || '',
+      acwr: r.totalDays >= 7 ? latest.acwr : null,
+      insufficientBase: r.totalDays < 7 || r.activities.length < 2,
+      acwrGrade: r.totalDays >= 7 ? acwrRating.grade : '基期累積中',
+      acwrConfText: r.totalDays >= 7 ? (acwrRating.confText || '') : '需累積 ≥ 7 天建立長期負荷基準',
       ctl: latest.ctl,
       atl: latest.atl,
       tsb: latest.tsb,
       runCtl: Number.isFinite(latest.runCtl) ? latest.runCtl : null,
       runAtl: Number.isFinite(latest.runAtl) ? latest.runAtl : null,
       runTsb: Number.isFinite(latest.runTsb) ? latest.runTsb : null,
-      tsbLabel: tsbRating.label,
+      tsbLabel: r.totalDays >= 7 ? tsbRating.label : '基期建立中',
       ewma7: latest.ewma7,
       ewma28: latest.ewma28,
       weekLoad: r.weekLoad,
@@ -19654,7 +19790,7 @@ function bindEvents() {
           ewma7 = L * lamA + ewma7 * (1 - lamA);
           ewma28 = L * lamC + ewma28 * (1 - lamC);
         }
-        const acwr = ewma28 > 0.05 ? ewma7 / ewma28 : null;
+        const acwr = (dIdx >= 6 && ewma28 > 0.05) ? ewma7 / ewma28 : null;
         timeline.push({ date: dStr, load: L, ctl, atl, tsb: ctl - atl, runCtl, runAtl, runTsb: runCtl - runAtl, ewma7, ewma28, acwr });
       }
 
@@ -24662,14 +24798,24 @@ _testComputeMMP: computeMmpFromPower1Hz,
   }
 
   const DQ_SCOPE_LABELS = {
-    running: '跑步',
-    walking: '走路',
-    hiking: '健行',
-    cycling: '單車',
     all: '全部活動',
+    running: '跑步',
+    cycling: '單車',
+    hiking: '健行',
+    walking: '步行',
+    hiit_cardio: '有氧運動',
+    strength: '肌力訓練',
+    swimming: '游泳',
+    ball_sports: '球類',
+    water_paddle: '划船',
+    snow_sports: '滑雪',
+    other: '其他',
   };
 
   function classifySportCategoryDq(row) {
+    if (window.GarminShared && typeof window.GarminShared.classifySport === 'function') {
+      return window.GarminShared.classifySport(row);
+    }
     const sp = String(row.sport || '').toLowerCase().trim();
     const sub = String(row.sub_sport || '').toLowerCase().trim();
     const prof = String(row.sport_profile_name || '').toLowerCase().trim();
@@ -25053,7 +25199,7 @@ _testComputeMMP: computeMmpFromPower1Hz,
               '心率',
               'artifact',
               jumpVal > 0 ? '心率瞬時尖刺（測量誤差）' : '心率瞬間驟降（接觸不良）',
-              `${Math.round(p0.hr)} -> ${Math.round(p1.hr)} bpm（變化 ${jumpVal > 0 ? '+' : ''}${Math.round(jumpVal)} bpm）`,
+              `${Math.round(p1.hr - jumpVal)} -> ${Math.round(p1.hr)} bpm（變化 ${jumpVal > 0 ? '+' : ''}${Math.round(jumpVal)} bpm）`,
               isBounceBack
                 ? '數秒內即回彈至原本水準，典型手腕彎曲壓迫或感測位移尖刺，非真實心臟反應。'
                 : '單秒變化幅度超出生理極限，屬感測接觸不良或光學重鎖雜訊。'
@@ -25076,7 +25222,7 @@ _testComputeMMP: computeMmpFromPower1Hz,
             '心率',
             'artifact',
             jumpVal > 0 ? '心率突然飆升（測量誤差）' : '心率瞬間驟降（接觸不良）',
-            `${Math.round(p0.hr)} -> ${Math.round(p1.hr)} bpm（變化 ${jumpVal > 0 ? '+' : ''}${Math.round(jumpVal)} bpm）`,
+            `${Math.round(p1.hr - jumpVal)} -> ${Math.round(p1.hr)} bpm（變化 ${jumpVal > 0 ? '+' : ''}${Math.round(jumpVal)} bpm）`,
             isBounceBack
               ? '數秒內即回彈至原本水準，典型光學感測位移或胸帶靜電尖刺，非真實心臟反應。'
               : '配速、功率與坡度皆未同步劇變卻發生垂直跳動，屬感測接觸不良或光學重鎖雜訊。'
@@ -25540,7 +25686,31 @@ _testComputeMMP: computeMmpFromPower1Hz,
   }
 
   function applyScopeAndRenderDq(totalSummariesCount) {
-    if (!DQ_SCOPE_LABELS[dqPrefs.sportScope]) dqPrefs.sportScope = 'all';
+    const dqScopeOrder = ['running', 'cycling', 'hiking', 'walking', 'hiit_cardio', 'strength', 'swimming', 'ball_sports', 'water_paddle', 'snow_sports', 'other'];
+    const presentSet = new Set(auditedActivities.map((a) => a.sportCategory).filter(Boolean));
+    const visibleScopes = ['all', ...dqScopeOrder.filter((k) => presentSet.has(k))];
+    if (!visibleScopes.includes(dqPrefs.sportScope)) {
+      dqPrefs.sportScope = 'all';
+    }
+    if (dqUi.sportScope) {
+      dqUi.sportScope.innerHTML = visibleScopes
+        .map((k) => `<option value="${k}">${escapeHtml(DQ_SCOPE_LABELS[k] || k)}</option>`)
+        .join('');
+      dqUi.sportScope.value = dqPrefs.sportScope;
+    }
+    if (dqUi.sportScopeTabs) {
+      dqUi.sportScopeTabs.innerHTML = visibleScopes
+        .map((k) => {
+          const on = k === dqPrefs.sportScope;
+          const cls = on
+            ? 'dq-scope-tab px-2.5 py-1.5 rounded-md font-semibold bg-brand-600 text-white shadow-sm transition-colors cursor-pointer'
+            : 'dq-scope-tab px-2.5 py-1.5 rounded-md font-semibold text-slate-600 hover:bg-white transition-colors cursor-pointer';
+          const lbl = k === 'all' ? '全部' : (DQ_SCOPE_LABELS[k] || k);
+          return `<button type="button" data-dq-scope="${k}" class="${cls}">${escapeHtml(lbl)}</button>`;
+        })
+        .join('');
+    }
+
     scopedActivities =
       dqPrefs.sportScope === 'all'
         ? auditedActivities
@@ -26005,7 +26175,7 @@ _testComputeMMP: computeMmpFromPower1Hz,
       engBox.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 class="text-sm sm:text-base font-bold text-slate-900">V60 模型版本治理、資料完整度與自動化一致性自檢</h3>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900">模型版本治理、資料完整度與自動化一致性自檢</h3>
             <p class="text-xs text-slate-500 mt-0.5">追蹤全庫「實測 vs 推估 vs 缺失」欄位覆蓋比例，並即時驗證跨模組單一資料來源與數學一致性</p>
           </div>
           <span class="inline-flex px-2.5 py-1 rounded-full text-xs font-bold border ${diag.allPassed ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-rose-50 text-rose-700 border-rose-200'}">自檢通過 ${diag.passed} / ${diag.total} 項</span>
@@ -26424,7 +26594,7 @@ _testComputeMMP: computeMmpFromPower1Hz,
 
   const EL_SCOPE_LABELS = {
     running: '跑步',
-    walking: '走路',
+    walking: '步行',
     hiking: '健行',
     cycling: '單車',
     snow_sports: '滑雪',
@@ -34722,7 +34892,7 @@ getSummarySnapshot: () => {
     const hasRhr = rec && Number.isFinite(rec.rhr_bpm);
     const hasSleepHrFallback = !hasRhr && rec && Number.isFinite(rec.sleep_avg_hr_bpm);
     const hasTemp = rec && Number.isFinite(rec.skin_temp_delta_c);
-    const hasAcwr = tlSnap && Number.isFinite(tlSnap.acwr);
+    const hasAcwr = Boolean(tlSnap && Number.isFinite(tlSnap.acwr) && !tlSnap.insufficientBase);
     const hasTsb = tlSnap && Number.isFinite(tlSnap.tsb);
     const envAltM = rec && Number.isFinite(rec.avg_env_altitude_m) ? rec.avg_env_altitude_m : null;
     const isHighAltStay = envAltM !== null && envAltM >= 1600;
@@ -34796,17 +34966,17 @@ getSummarySnapshot: () => {
       pct: null, tone: 'slate', sub: '缺少 HRV、睡眠品質或壓力紀錄，尚未確認神經恢復',
       tags: [],
     };
-    const hrvVal = recSnap && recSnap.hrvVal !== null ? recSnap.hrvVal : (rec && Number.isFinite(rec.hrv_night_ms) ? rec.hrv_night_ms : null);
-    const hrvLowBound = recSnap && recSnap.hrvLow !== null ? recSnap.hrvLow : (rec && Number.isFinite(rec.hrv_baseline_low) ? rec.hrv_baseline_low : null);
-    const hrvStatusStr = rec && (rec.hrv_status_label || rec.hrv_status) ? String(rec.hrv_status_label || rec.hrv_status) : '';
+    const hrvVal = recSnap && Number.isFinite(recSnap.hrvVal) ? recSnap.hrvVal : (rec && Number.isFinite(rec.hrv_night_ms) ? rec.hrv_night_ms : null);
+    const hrvLowBound = recSnap && Number.isFinite(recSnap.hrvLow) ? recSnap.hrvLow : (rec && Number.isFinite(rec.hrv_baseline_low) ? rec.hrv_baseline_low : null);
+    const hrvStatusStr = rec && (rec.hrv_status_label || rec.hrv_status) ? String(rec.hrv_status_label || rec.hrv_status).trim() : '';
     const hrvStatusPoor = /低|不平衡|失衡|poor|low|unbalanced/i.test(hrvStatusStr);
-    const hasSlpScore = rec && Number.isFinite(rec.sleep_score);
+    const hasSlpScore = Boolean(rec && Number.isFinite(rec.sleep_score));
     const stressRef = recSnap && recSnap.prevRec && Number.isFinite(recSnap.prevRec.stress_avg)
       ? recSnap.prevRec.stress_avg
       : (rec && Number.isFinite(rec.stress_avg) ? rec.stress_avg : null);
     const stressIsPrev = Boolean(recSnap && recSnap.prevRec && Number.isFinite(recSnap.prevRec.stress_avg));
 
-    if (hrvVal !== null || hasSlpScore || stressRef !== null || hrvStatusStr) {
+    if (Number.isFinite(hrvVal) || hasSlpScore || Number.isFinite(stressRef) || (hrvStatusStr && hrvStatusStr !== '--')) {
       let hrvRed = false, hrvWarn = false;
       if (hrvVal !== null) {
         if (hrvLowBound !== null && hrvVal < hrvLowBound) {
@@ -36071,7 +36241,7 @@ getSummarySnapshot: () => {
     if (cat === 'running') return prof || '戶外跑步';
     if (cat === 'cycling') return prof || '單車騎乘';
     if (cat === 'hiking') return prof || '登山健行';
-    if (cat === 'walking') return prof || '健走／步行';
+    if (cat === 'walking') return prof && !/^walking$|^步行$|^走路$/i.test(prof) ? prof : '步行';
     if (cat === 'strength') return prof || '肌力／核心訓練';
     if (cat === 'swimming') return prof || '游泳訓練';
     if (cat === 'ball_sports') return prof || '球類運動';
@@ -36277,8 +36447,12 @@ getSummarySnapshot: () => {
     const totalSec = enriched.reduce((s, x) => s + (x.sec || 0), 0);
     const totalLoad = enriched.reduce((s, x) => s + (Number.isFinite(x.load) ? x.load : 0), 0);
     const latestActMs = parseIsoMs(latestActDate);
-    const daysAgo = refNowMs !== null && latestActMs !== null ? Math.max(0, Math.round((refNowMs - latestActMs) / 86400000)) : 0;
-    const isRefDateWorkout = !isMindfulOnly && Boolean(refNowDate && latestActDate === refNowDate);
+    const _nowD = new Date();
+    const wallTodayIso = `${_nowD.getFullYear()}-${String(_nowD.getMonth() + 1).padStart(2, '0')}-${String(_nowD.getDate()).padStart(2, '0')}`;
+    const wallTodayMs = parseIsoMs(wallTodayIso);
+    const effectiveNowMs = wallTodayMs !== null ? Math.max(wallTodayMs, refNowMs || 0) : refNowMs;
+    const daysAgo = effectiveNowMs !== null && latestActMs !== null ? Math.max(0, Math.round((effectiveNowMs - latestActMs) / 86400000)) : 0;
+    const isRefDateWorkout = !isMindfulOnly && Boolean(latestActDate && latestActDate === wallTodayIso);
 
     return {
       hasWorkouts: true,
@@ -36335,7 +36509,7 @@ getSummarySnapshot: () => {
     }
 
     const pMs = parseIsoMs(p.date);
-    const catShortMap = { running: '跑步', cycling: '單車', hiking: '健行', walking: '健走', swimming: '游泳', strength: '重訓' };
+    const catShortMap = { running: '跑步', cycling: '單車', hiking: '健行', walking: '步行', swimming: '游泳', strength: '重訓', hiit_cardio: '有氧運動' };
     const catShort = catShortMap[p.cat] || '同類運動';
     const peer30 = [];
     if (pMs !== null) {
@@ -36483,13 +36657,32 @@ getSummarySnapshot: () => {
     }
 
     let verdictText = '';
-    for (let i = 0; i < clauses.length; i++) {
-      const sep = verdictText ? '；' : '';
-      const candidate = verdictText + sep + clauses[i];
-      if (candidate.length + 1 <= 100) verdictText = candidate;
-      else break;
+    if (allSummaries.length <= 2) {
+      const aerTe = parseFloat(p.row && p.row.aerobic_te);
+      const anaTe = parseFloat(p.row && p.row.anaerobic_te);
+      const hasTe = Number.isFinite(aerTe) || Number.isFinite(anaTe);
+      let estIntensity = '輕中強度';
+      if ((Number.isFinite(aerTe) && aerTe >= 3.5) || (Number.isFinite(anaTe) && anaTe >= 3.0)) {
+        estIntensity = '偏高強度刺激';
+      } else if ((Number.isFinite(aerTe) && aerTe >= 2.0) || (Number.isFinite(anaTe) && anaTe >= 2.0)) {
+        estIntensity = '中等有效刺激（含間歇／無氧成分）';
+      } else if (p.avgHr !== null && p.avgHr < 115) {
+        estIntensity = '偏輕鬆強度';
+      }
+      const teStr = hasTe
+        ? `手錶訓練效果（有氧 TE ${Number.isFinite(aerTe) ? aerTe.toFixed(1) : '--'}／無氧 TE ${Number.isFinite(anaTe) ? anaTe.toFixed(1) : '--'}）`
+        : `均心率 ${p.avgHr !== null ? Math.round(p.avgHr) + ' bpm' : '--'}`;
+      verdictText = `首次紀錄強度初評：依${teStr}初步歸類為「${estIntensity}」；因尚無個人長期基期與實測最大心率，建議對照主觀體感——若隔日輕鬆無痠痛可維持節奏，若疲倦或明顯痠痛請先休 1–2 天。`;
+    } else {
+      verdictText = '';
+      for (let i = 0; i < clauses.length; i++) {
+        const sep = verdictText ? '；' : '';
+        const candidate = verdictText + sep + clauses[i];
+        if (candidate.length + 1 <= 100) verdictText = candidate;
+        else break;
+      }
+      verdictText = verdictText ? `${verdictText}。` : '本趟訓練節奏穩健，練後做好補水伸展即可銜接下次課表。';
     }
-    verdictText = verdictText ? `${verdictText}。` : '本趟訓練節奏穩健，練後做好補水伸展即可銜接下次課表。';
 
     let extraDayHtml = '';
     if (cnt > 1) {
@@ -36620,8 +36813,8 @@ getSummarySnapshot: () => {
     if (ovUi.btnCopyPlain) ovUi.btnCopyPlain.disabled = !hasActivities && !hasHealth;
 
     if (!hasActivities && !hasHealth) {
-      if (ovUi.btnIcuSync) ovUi.btnIcuSync.classList.remove('hidden');
-      if (ovUi.btnGapiSync) ovUi.btnGapiSync.classList.remove('hidden');
+      if (ovUi.btnIcuSync) ovUi.btnIcuSync.classList.add('hidden');
+      if (ovUi.btnGapiSync) ovUi.btnGapiSync.classList.add('hidden');
       ovUi.noDataBanner.classList.remove('hidden');
       ovUi.mainContent.classList.add('hidden');
       ovUi.statusBadge.textContent = '待匯入';
@@ -36928,6 +37121,16 @@ getSummarySnapshot: () => {
       hBadgeCls = 'bg-sky-100 text-sky-800 border-sky-300';
       hStroke = '#0284c7'; hTrack = '#bae6fd';
       tabPillCls = 'bg-sky-50 text-sky-700 border border-sky-200';
+    } else if (fourDimsList.every((d) => d.level === 'nodata')) {
+      heroTier = 'nodata';
+      hBadge = '資料累積中';
+      hTitle = '生理與負荷基期累積中（尚待建立四維基準）';
+      hDesc = '目前尚未匯入睡眠、HRV、靜止心率或足量訓練歷史，四維恢復尚無足夠依據。';
+      hAction = '匯入健康日報或累積多筆運動紀錄後，系統將自動啟用心肺、神經、肌肉與能量四維短板準備度評分。';
+      hBoxCls = 'bg-slate-50 border-slate-200 text-slate-800';
+      hBadgeCls = 'bg-slate-100 text-slate-600 border-slate-200';
+      hStroke = '#64748b'; hTrack = '#cbd5e1';
+      tabPillCls = 'bg-slate-100 text-slate-600 border border-slate-200';
     } else {
       heroTier = 'peak';
       hBadge = '狀態絕佳';
@@ -36968,7 +37171,7 @@ getSummarySnapshot: () => {
       const pAct = todayBundle.primary;
       const cntTxt = todayBundle.dayActs.length > 1 ? ` ${todayBundle.dayActs.length} 筆運動` : ` ${pAct.sportName}`;
       const optBedNote = latestDay && latestDay.optimal_bedtime_str ? `（理想就寢時窗 ${latestDay.optimal_bedtime_str}）` : '';
-      hTitle = `今日已完成${cntTxt}（起跑前屬${hBadgePre}），現在進入修復階段`;
+      hTitle = `今日已完成${cntTxt}（練前屬${hBadgePre}），現在進入修復階段`;
       if (heroTier === 'rest' || heroTier === 'easy') {
         if (pAct.isHighIntensity) {
           hAction = `運動後與明日建議：今天在恢復日完成了高強度訓練，今晚務必補水、補足蛋白質並提早入睡${optBedNote}；明天優先純休息或極輕鬆伸展。`;
@@ -37002,7 +37205,7 @@ getSummarySnapshot: () => {
 
     let breakdownLine = '';
     if (isTodayWorkoutDone) {
-      breakdownLine = '此分數為起跑前準備度，今日運動消耗將於明晨生理數據反映。';
+      breakdownLine = '此分數為練前準備度，今日運動消耗將於明晨生理數據反映。';
     } else if (heroScore < rawHeroBeforeClamp && bottleneckName) {
       breakdownLine = `因${bottleneckName}略低，今日總分已適度保守調整。`;
     } else if (lowDimCount > 0 || cautionDimCount > 0) {
@@ -37012,8 +37215,8 @@ getSummarySnapshot: () => {
     ovUi.statusBadge.textContent = isTodayWorkoutDone ? '今日已練完' : hBadge;
     ovUi.statusBadge.className = `inline-flex items-center px-1.5 py-0.5 rounded-full text-[11px] font-semibold tabular-nums ${tabPillCls}`;
     ovUi.heroBanner.className = `rounded-2xl border p-5 sm:p-6 shadow-sm space-y-4 ${hBoxCls}`;
-    ovUi.heroRingWrap.innerHTML = renderHeroRingSvg(heroScore, hStroke, hTrack, isTodayWorkoutDone ? '起跑前準備' : '今日綜合狀態');
-    ovUi.heroBadge.textContent = isTodayWorkoutDone ? `起跑前：${hBadgePre}` : hBadge;
+    ovUi.heroRingWrap.innerHTML = renderHeroRingSvg(heroScore, hStroke, hTrack, isTodayWorkoutDone ? '練前準備度' : '今日綜合狀態');
+    ovUi.heroBadge.textContent = isTodayWorkoutDone ? `練前：${hBadgePre}` : hBadge;
     ovUi.heroBadge.className = `inline-flex px-3 py-1 rounded-full text-xs font-bold border ${hBadgeCls}`;
     if (ovUi.heroDoneBadge) {
       if (isTodayWorkoutDone) {
@@ -37729,7 +37932,7 @@ getSummarySnapshot: () => {
 
     lastPlainReport = [
       '=== 個人運動與健康完整分析報告 ===',
-      `資料基準日：${refNowDate || latestHealthDate || latestActDate || '--'} ｜ 今日綜合狀態：${heroScore} 分（${isTodayWorkoutDone ? '起跑前：' + hBadgePre + '／今日已練完' : hBadge}）`,
+      `資料基準日：${refNowDate || latestHealthDate || latestActDate || '--'} ｜ 今日綜合狀態：${heroScore} 分（${isTodayWorkoutDone ? '練前：' + hBadgePre + '／今日已練完' : hBadge}）`,
       `今日一句話：${hTitle}`,
       breakdownLine,
       heroPillItems.length > 0 ? `關鍵訊號：${heroPillItems.map((p) => p.text).join('、')}` : '',
@@ -37843,13 +38046,17 @@ getSummarySnapshot: () => {
     }
 
     const validVit = chartPts.filter((p) => p.vitality !== null);
-    let fBadge = `近 ${spanDays} 天活力走勢：平穩`;
-    let fBadgeCls = 'bg-emerald-50 text-emerald-700 border-emerald-200';
-    let fBoxCls = 'bg-emerald-50/60 border-emerald-200 text-emerald-950';
-    let fTitle = '近期身體恢復穩定，節奏控制良好';
-    let fText = `近 ${spanDays} 天活力大多穩在綠色安心區，目前訓練與休息節奏配合順手。`;
+    const activeLoadDays = chartPts.filter((p) => Number.isFinite(p.load) && p.load > 0).length;
+    const hasEnoughVit = validVit.length >= 2 && (Boolean(ctx.useHealthCurve) || activeLoadDays >= 2);
+    let fBadge = hasEnoughVit ? `近 ${spanDays} 天活力走勢：平穩` : '資料累積中';
+    let fBadgeCls = hasEnoughVit ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-slate-100 text-slate-600 border-slate-200';
+    let fBoxCls = hasEnoughVit ? 'bg-emerald-50/60 border-emerald-200 text-emerald-950' : 'bg-slate-50 border-slate-200 text-slate-700';
+    let fTitle = hasEnoughVit ? '近期身體恢復穩定，節奏控制良好' : '活力趨勢資料累積中（需至少 2 天紀錄）';
+    let fText = hasEnoughVit
+      ? `近 ${spanDays} 天活力大多穩在綠色安心區，目前訓練與休息節奏配合順手。`
+      : '目前尚不足 2 天可比對的健康或運動活力資料，持續匯入 2 天以上紀錄後將自動繪製趨勢並產出恢復判讀。';
 
-    if (validVit.length >= 2) {
+    if (hasEnoughVit) {
       const latest = validVit[validVit.length - 1];
       const prevDay = validVit[validVit.length - 2];
       const last3 = validVit.slice(-3);
@@ -38093,15 +38300,16 @@ getSummarySnapshot: () => {
     const nowRef = Number.isFinite(refNowMs) ? refNowMs : (Number.isFinite(latestActMs) ? latestActMs : Date.now());
 
     const SPORT_CATALOG = [
-      { key: 'running',      icon: '🏃', label: '跑步',   steady: true,  target30: 10 },
-      { key: 'cycling',      icon: '🚴', label: '單車',   steady: true,  target30: 8 },
-      { key: 'hiking',       icon: '🏔️', label: '健行',   steady: true,  target30: 4 },
-      { key: 'walking',      icon: '🚶', label: '健走',   steady: true,  target30: 12 },
-      { key: 'swimming',     icon: '🏊', label: '游泳',   steady: true,  target30: 6 },
-      { key: 'strength',     icon: '🏋️', label: '重訓',   steady: false, target30: 8 },
-      { key: 'ball_sports',  icon: '🏸', label: '球類',   steady: false, target30: 6 },
-      { key: 'water_paddle', icon: '🚣', label: '划船',   steady: true,  target30: 6 },
-      { key: 'snow_sports',  icon: '⛷️', label: '滑雪',   steady: false, target30: 4 },
+      { key: 'running',      icon: '🏃', label: '跑步',     steady: true,  target30: 10 },
+      { key: 'cycling',      icon: '🚴', label: '單車',     steady: true,  target30: 8 },
+      { key: 'hiking',       icon: '🏔️', label: '健行',     steady: true,  target30: 4 },
+      { key: 'walking',      icon: '🚶', label: '步行',     steady: true,  target30: 12 },
+      { key: 'hiit_cardio',  icon: '⚡', label: '有氧運動', steady: false, target30: 8 },
+      { key: 'swimming',     icon: '🏊', label: '游泳',     steady: true,  target30: 6 },
+      { key: 'strength',     icon: '🏋️', label: '肌力',     steady: false, target30: 8 },
+      { key: 'ball_sports',  icon: '🏸', label: '球類',     steady: false, target30: 6 },
+      { key: 'water_paddle', icon: '🚣', label: '划船',     steady: true,  target30: 6 },
+      { key: 'snow_sports',  icon: '⛷️', label: '滑雪',     steady: false, target30: 4 },
     ];
 
     const sportMetaMap = new Map();
@@ -38246,16 +38454,17 @@ getSummarySnapshot: () => {
         `<button type="button" data-ov-open-rank-table="${tableKey}" aria-label="查看${escapeHtml(labelTxt)}階級對照表" title="查看${escapeHtml(labelTxt)}階級對照表" class="inline-flex items-center justify-center w-4 h-4 rounded-full text-[11px] font-bold text-slate-400 hover:text-brand-700 hover:bg-brand-50 border border-slate-300 hover:border-brand-300 transition-colors cursor-pointer shrink-0">i</button>`;
 
       const uncalBadge = !rankState.profileCalibrated
-        ? `<span title="目前使用預設值（男・39歲），調整性別／年齡或同步 Garmin 個人設定後將自動校準分齡基準" class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200 mr-1">未校準</span>`
+        ? `<span title="請選擇性別與年齡，或同步 Garmin 個人設定以校準分齡基準" class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200 mr-1">尚未設定</span>`
         : '';
       const inlineProfileBar = `
         <div class="inline-flex items-center gap-1 text-[11px] text-slate-500">
           ${uncalBadge}
           <select data-ov-inline-gender class="text-[11px] font-semibold text-slate-700 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-md px-1.5 py-0.5 focus:outline-none cursor-pointer">
-            <option value="male"${rGender !== 'female' ? ' selected' : ''}>男</option>
-            <option value="female"${rGender === 'female' ? ' selected' : ''}>女</option>
+            ${!rankState.profileCalibrated ? '<option value="" disabled selected>性別</option>' : ''}
+            <option value="male"${rankState.profileCalibrated && rGender !== 'female' ? ' selected' : ''}>男</option>
+            <option value="female"${rankState.profileCalibrated && rGender === 'female' ? ' selected' : ''}>女</option>
           </select>
-          <input data-ov-inline-age type="number" min="15" max="85" step="1" value="${rAge}" aria-label="對標年齡" class="w-11 text-center text-[11px] font-semibold text-slate-700 bg-slate-50 border border-slate-200 rounded-md px-1 py-0.5 tabular-nums focus:outline-none focus:ring-1 focus:ring-brand-500" />
+          <input data-ov-inline-age type="number" min="15" max="85" step="1" value="${rankState.profileCalibrated ? rAge : ''}" placeholder="年齡" aria-label="對標年齡" class="w-12 text-center text-[11px] font-semibold text-slate-700 bg-slate-50 border border-slate-200 rounded-md px-1 py-0.5 tabular-nums focus:outline-none focus:ring-1 focus:ring-brand-500" />
           <span>歲</span>
         </div>
       `;
@@ -38529,7 +38738,7 @@ getSummarySnapshot: () => {
         const avgMin = scoped30.length > 0 ? Math.round((hr30 * 60) / scoped30.length) : 0;
         const avgLd = avgNum(scoped30, (s) => computeSingleActivityLoadOv(s, hrP, rankState.gender, null, 'TRIMP').load);
         const pctGoal = clampNum(Math.round((scoped30.length / target30) * 100), 0, 100);
-        const statusObj = freshness === 'stale'
+        const statusObj = (freshness === 'stale' && (scopeDaysAgo === null || scopeDaysAgo > 14))
           ? { label: '久未執行', cls: 'bg-slate-100 text-slate-600 border-slate-200', bar: 'bg-slate-400', goal: `已 ${scopeDaysAgo} 天未進行${activeLabel}，建議先安排 1 次輕鬆暖身重新找回節奏。` }
           : scoped30.length >= target30
             ? { label: '規律達標', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200', bar: 'bg-emerald-500', goal: `本月已完成 ${scoped30.length} 次，達到建議規律門檻（${target30} 次/月），維持穩定節奏即可！` }
@@ -38619,10 +38828,13 @@ getSummarySnapshot: () => {
         scorecards.push({ title: '有氧續航撐得住嗎？', tag: '待累積長課', tone: 'slate', desc: '完成 25 分鐘以上穩定有氧運動後，系統會自動檢核後半段心率漂移率。' });
       }
 
+      const hasPhysioRec = Boolean(recSnap && recSnap.hasData);
       const hrStatusOk = heroReds.length === 0 && heroTier !== 'rest';
-      scorecards.push(hrStatusOk
-        ? { title: '身體吸收效率好嗎？', tag: '吸收良好', tone: 'green', desc: '近期睡眠與生理指標未見連續紅燈，顯示目前總負荷在身體可消化範圍內。' }
-        : { title: '身體吸收效率好嗎？', tag: '消化偏慢', tone: 'amber', desc: '近期恢復指標出現疲勞訊號，建議把休息與睡眠放進課表，讓訓練真正轉化成進步。' });
+      scorecards.push(!hasPhysioRec
+        ? { title: '身體吸收效率好嗎？', tag: '待匯入健康', tone: 'slate', desc: '尚未匯入睡眠、HRV 或靜止心率數據，匯入健康日報後將自動評估身體是否順利吸收訓練負荷。' }
+        : (hrStatusOk
+          ? { title: '身體吸收效率好嗎？', tag: '吸收良好', tone: 'green', desc: '近期睡眠與生理指標未見連續紅燈，顯示目前總負荷在身體可消化範圍內。' }
+          : { title: '身體吸收效率好嗎？', tag: '消化偏慢', tone: 'amber', desc: '近期恢復指標出現疲勞訊號，建議把休息與睡眠放進課表，讓訓練真正轉化成進步。' }));
     } else if (activeKey === 'running') {
       if (rdSnap && rdSnap.matchedPaceHrDelta !== null) {
         const d = rdSnap.matchedPaceHrDelta;
@@ -38859,18 +39071,27 @@ getSummarySnapshot: () => {
 
     const actions = [];
     if (freshness === 'stale') {
-      actions.push({
-        prio: '重啟建議',
-        tone: 'slate',
-        title: `已 ${scopeDaysAgo} 天未進行${activeLabel}，重啟先從輕鬆暖身起步`,
-        desc: `由於近期樣本較舊，原本的強度判定參考價值已降低；下次重啟${activeLabel}建議先縮短至平時 60%–70% 時間、以輕鬆有氧為主，讓肌腱與動作模式順利銜接。`,
-      });
-      actions.push({
-        prio: '觀察重點',
-        tone: 'brand',
-        title: `重啟後累積 2–3 次，系統將自動恢復即時趨勢追蹤`,
-        desc: `完成 2 到 3 次${activeLabel}後，本區會自動切換回活躍高參考模式並更新專屬改善方向。`,
-      });
+      if (scopeDaysAgo !== null && scopeDaysAgo <= 3) {
+        actions.push({
+          prio: '資料累積中',
+          tone: 'slate',
+          title: `目前僅累積 ${scoped30.length} 筆${activeLabel}紀錄，持續記錄即可解鎖趨勢對比`,
+          desc: `尚不足以進行前後期進步對比；建議持續匯入 1–2 週運動與健康日報，系統會自動建立個人化基準與強弱項改善建議。`,
+        });
+      } else {
+        actions.push({
+          prio: '重啟建議',
+          tone: 'slate',
+          title: `已 ${scopeDaysAgo} 天未進行${activeLabel}，重啟先從輕鬆暖身起步`,
+          desc: `由於近期樣本較舊，原本的強度判定參考價值已降低；下次重啟${activeLabel}建議先縮短至平時 60%–70% 時間、以輕鬆有氧為主，讓肌腱與動作模式順利銜接。`,
+        });
+        actions.push({
+          prio: '觀察重點',
+          tone: 'brand',
+          title: `重啟後累積 2–3 次，系統將自動恢復即時趨勢追蹤`,
+          desc: `完成 2 到 3 次${activeLabel}後，本區會自動切換回活躍高參考模式並更新專屬改善方向。`,
+        });
+      }
     } else {
       if (recSnap && recSnap.hasData && recSnap.level === 'poor') {
         actions.push({
@@ -43913,8 +44134,64 @@ for (let i = 0; i < candidates.length; i++) {
 }
   }
 
+  function updateDataDrivenTabVisibility() {
+const summaries = (typeof state !== 'undefined' && Array.isArray(state.summaries)) ? state.summaries : [];
+const classify = (window.GarminShared && typeof window.GarminShared.classifySport === 'function')
+  ? window.GarminShared.classifySport
+  : null;
+const hasAnyAct = summaries.length > 0;
+let hasRunning = false;
+let hasCycling = false;
+let hasOutdoorGpsOrElev = false;
+for (let i = 0; i < summaries.length; i++) {
+  const s = summaries[i];
+  if (!s) continue;
+  const cat = classify ? classify(s) : String(s.sport || '').toLowerCase();
+  if (cat === 'running') hasRunning = true;
+  if (cat === 'cycling') hasCycling = true;
+  const dKm = parseFloat(s.distance_km);
+  const asc = parseFloat(s.total_ascent_m);
+  if ((Number.isFinite(dKm) && dKm >= 0.2) || (Number.isFinite(asc) && asc >= 5)) {
+    hasOutdoorGpsOrElev = true;
+  }
+}
+
+const lockMap = {
+  decoupling: !(hasRunning || hasCycling),
+  dynamics: !hasRunning,
+  cycling: !hasCycling,
+  elevation: !hasOutdoorGpsOrElev,
+  quality: !hasAnyAct,
+};
+
+const setLock = (el, locked) => {
+  if (!el) return;
+  if (locked) el.setAttribute('data-tab-locked', '1');
+  else el.removeAttribute('data-tab-locked');
+};
+
+setLock(document.getElementById('adTabDecoupling'), lockMap.decoupling);
+setLock(document.getElementById('rdTabDynamics'), lockMap.dynamics);
+setLock(document.getElementById('cyTabCycling'), lockMap.cycling);
+setLock(document.getElementById('elTabElevation'), lockMap.elevation);
+setLock(document.getElementById('dqTabQuality'), lockMap.quality);
+
+Object.keys(lockMap).forEach((k) => {
+  document.querySelectorAll(`#mobileMoreSheet button[data-mob-goto="${k}"]`).forEach((b) => setLock(b, lockMap[k]));
+});
+
+const curTab = window.GarminApp && window.GarminApp.activeTab;
+if (curTab && lockMap[curTab]) {
+  if (window.RunningZoneModule && typeof window.RunningZoneModule.switchTab === 'function') {
+    window.RunningZoneModule.switchTab('dashboard');
+  }
+}
+return lockMap;
+  }
+
   function applyProModeUi(notifyToast) {
 document.body.classList.toggle('g-pro-mode', proMode);
+updateDataDrivenTabVisibility();
 
 const hdrBtn = document.getElementById('btnProMode');
 const hdrPill = document.getElementById('proModePill');
@@ -43952,8 +44229,8 @@ if (!proMode && proTabs.includes(curTab)) {
 if (notifyToast && typeof showToast === 'function') {
   showToast(
     proMode
-      ? '已開啟「專業模式」：已展開進階專項分析分頁（有單車紀錄時自動解鎖單車專項）。'
-      : '已切回「精簡模式」：隱藏進階技術分頁，保留清爽核心畫面（全站 ⓘ 名詞小卡皆可隨時點擊）。',
+      ? '已開啟「專業模式」：已展開進階專項分析分頁'
+      : '已關閉「專業模式」：隱藏進階技術分頁',
     'info'
   );
 }
@@ -43969,7 +44246,7 @@ applyProModeUi(notifyToast);
 
   function syncMobileNavHighlight(activeTab) {
 const tab = activeTab || (window.GarminApp && window.GarminApp.activeTab) || 'dashboard';
-const moreTabs = ['analysis', 'decoupling', 'dynamics', 'cycling', 'elevation', 'quality'];
+const moreTabs = ['strength', 'analysis', 'decoupling', 'dynamics', 'cycling', 'elevation', 'quality'];
 const btns = document.querySelectorAll('#mobileBottomNav button[data-mob-tab]');
 btns.forEach((b) => {
   const target = b.getAttribute('data-mob-tab');
@@ -44117,6 +44394,7 @@ if (typeof MutationObserver !== 'undefined') {
 }
 ['garmin:data-updated', 'garmin:health-updated', 'garmin:tab-changed'].forEach((ev) => {
   window.addEventListener(ev, () => {
+    updateDataDrivenTabVisibility();
     scheduleScan();
     syncMobileNavHighlight();
   });
@@ -44821,6 +45099,10 @@ for (let i = 0; i < sortedDates.length; i++) {
     }
     standHrsList.push(clamp(Math.round(estStand * 10) / 10, 3, 14));
   }
+}
+
+if (stepList.length === 0 && dailyWindow.length === 0) {
+  return { hasData: false };
 }
 
 const avgSteps = stepList.length > 0 ? Math.round(mean(stepList)) : 0;
@@ -46261,6 +46543,18 @@ try {
   ssState.gpsPoints = extractCleanGpsPoints(rows);
   if (ssState.gpsPoints.length >= 2) {
     ssState.useDemoTrack = false;
+  } else {
+    const curRow = (typeof state !== 'undefined' && state.summaryMap) ? state.summaryMap.get(ssState.selectedActivityId) : null;
+    const dKm = curRow ? parseFloat(curRow.distance_km) : NaN;
+    if (curRow && (!Number.isFinite(dKm) || dKm < 0.1)) {
+      ssPrefs.trackEnabled = false;
+      ssPrefs.metrics.distance = false;
+      ssPrefs.metrics.pace_speed = false;
+      ssPrefs.metrics.duration = true;
+      if (Number.isFinite(parseFloat(curRow.avg_hr_bpm))) ssPrefs.metrics.hr = true;
+      if (Number.isFinite(parseFloat(curRow.calories_kcal))) ssPrefs.metrics.calories = true;
+      syncControlsFromPrefs();
+    }
   }
 } catch (e) {
   ssState.gpsPoints = [];
@@ -48705,6 +48999,2301 @@ reloadPrefs: () => {
 _testParseGpx: parseUploadedGpxXml,
 _testIsGpsOutdoorSummary: isGpsOutdoorSummary,
 _testDetectSportBrandLabel: detectSportBrandLabel,
+  };
+})();
+  </script>
+
+  <script>
+/* ============================================================================
+ * Garmin 運動數據分析 V72 — 肌力訓練分頁模組（4 組徒手全身訓練 + 跟練播放器 + Garmin 編輯清單）
+ * ============================================================================ */
+(function () {
+  'use strict';
+
+  const WORKOUTS = [
+  {
+"title": "徒手全身訓練1",
+"durationMin": 20,
+"equipment": [
+  "徒手訓練",
+  "長椅"
+],
+"phases": [
+  {
+    "id": "warmup",
+    "title": "一、暖身（Warm-up）",
+    "badge": "3 個動作 · 約 2 分鐘",
+    "desc": "喚醒肩關節、胸椎旋轉活動度與臀部核心穩定，為主要肌力訓練做好準備。",
+    "rounds": 1,
+    "exercises": [
+      {
+        "id": "ex01",
+        "order": 1,
+        "part": "暖身",
+        "name": "手臂繞環",
+        "en": "Arm Circles",
+        "garminZh": "手臂迴旋",
+        "garminEn": "Arm Circles",
+        "garminAlt": "肩部伸展 (Shoulder Stretch) / 暖身 (Warm Up)",
+        "prescription": "1 組 · 30 秒",
+        "mode": "time",
+        "sets": 1,
+        "seconds": 30,
+        "perSide": false,
+        "equipment": [
+          "徒手訓練"
+        ],
+        "video": "strava_clips/01_手臂繞環.mp4",
+        "muscleImg": "strava_clips/muscles/01_手臂繞環_muscle.png",
+        "muscles": [
+          "肩膀"
+        ],
+        "summary": "一項動態熱身動作，有助於放鬆肩關節、啟動三角肌、上背部與肩袖肌群。",
+        "steps": [
+          "站姿挺直，雙腳與髖同寬，收緊核心。",
+          "雙臂向兩側平舉至與肩同高，掌心朝下。",
+          "以肩關節帶動（而非軀幹），做小幅而有控制的向前繞環。",
+          "保持手臂打直，逐漸加大繞環的幅度。",
+          "做 10 到 15 次後，反方向做相同次數的向後繞環。"
+        ],
+        "tip": "保持雙肩放鬆下沉，不要聳肩，避免手肘關節鎖死。"
+      },
+      {
+        "id": "ex02",
+        "order": 2,
+        "part": "暖身",
+        "name": "四足跪姿穿掌",
+        "en": "Quadruped Thread the Needle",
+        "garminZh": "胸椎旋轉",
+        "garminEn": "Thoracic Rotation",
+        "garminAlt": "四足跪姿搖擺 (Quadruped Rocking)",
+        "prescription": "1 組 · 每側 20 秒",
+        "mode": "time",
+        "sets": 1,
+        "seconds": 20,
+        "perSide": true,
+        "equipment": [
+          "徒手訓練"
+        ],
+        "video": "strava_clips/02_四足跪姿穿掌.mp4",
+        "muscleImg": "strava_clips/muscles/02_四足跪姿穿掌_muscle.png",
+        "muscles": [
+          "腹肌",
+          "闊背肌",
+          "肩膀",
+          "下背部"
+        ],
+        "summary": "四足跪姿下進行的胸椎旋轉活動度訓練，可打開上背與肩膀。",
+        "steps": [
+          "四足跪姿起始，雙手在肩膀正下方，膝蓋在髖部正下方。",
+          "將一手放在頭部後方。",
+          "手肘向下旋轉，並從另一手臂下方的空隙穿過。",
+          "反向做出開展動作，讓手肘朝天花板方向抬起。",
+          "旋轉時視線跟著手肘移動。"
+        ],
+        "tip": "由上背帶動，讓髖部保持不動且水平。"
+      },
+      {
+        "id": "ex03",
+        "order": 3,
+        "part": "暖身",
+        "name": "橋式",
+        "en": "Glute Bridge",
+        "garminZh": "抬臀（橋式）",
+        "garminEn": "Hip Raise",
+        "garminAlt": "臀橋 (Glute Bridge)",
+        "prescription": "1 組 · 30 秒",
+        "mode": "time",
+        "sets": 1,
+        "seconds": 30,
+        "perSide": false,
+        "equipment": [
+          "徒手訓練"
+        ],
+        "video": "strava_clips/03_橋式.mp4",
+        "muscleImg": "strava_clips/muscles/03_橋式_muscle.png",
+        "muscles": [
+          "臀肌",
+          "腿後腱"
+        ],
+        "summary": "針對臀肌進行訓練，臀肌是穩定髖關節與骨盆，也是步伐發力的重要來源。",
+        "steps": [
+          "平躺仰臥，雙臂放在身體兩側，膝蓋彎曲，雙腳平踏地面。",
+          "用力將臀部推離地面。",
+          "在最高點夾緊臀部肌肉。",
+          "緩緩放下。",
+          "重複動作。"
+        ],
+        "tip": "雙腳離身體越近，對臀肌的刺激越強；若雙腳離身體越遠，發力則會轉移到大腿後側（膕旁肌）。每一下動作在最高點都要停頓。"
+      }
+    ]
+  },
+  {
+    "id": "main1",
+    "title": "二、主要訓練 · 第 1 部分",
+    "badge": "下肢多關節 · 3 組",
+    "desc": "建立下半身主要肌群發力與髖膝穩定基礎。",
+    "rounds": 1,
+    "exercises": [
+      {
+        "id": "ex04",
+        "order": 4,
+        "part": "主要訓練 · 第 1 部分",
+        "name": "深蹲",
+        "en": "Bodyweight Squat",
+        "garminZh": "徒手深蹲",
+        "garminEn": "Air Squat",
+        "garminAlt": "深蹲 (Squat)",
+        "prescription": "3 組 · 10 次",
+        "mode": "reps",
+        "sets": 3,
+        "reps": 10,
+        "perSide": false,
+        "equipment": [
+          "徒手訓練"
+        ],
+        "video": "strava_clips/04_深蹲.mp4",
+        "muscleImg": "strava_clips/muscles/04_深蹲_muscle.png",
+        "muscles": [
+          "臀肌",
+          "腿後腱",
+          "四頭肌"
+        ],
+        "summary": "廣泛啟動下半身肌群，包括臀大肌、膕旁肌、股四頭肌與小腿肌群。",
+        "steps": [
+          "雙腳站距略寬於髖部，腳尖微微向外。",
+          "彎曲膝蓋，將臀部往地面方向下沉。",
+          "在脊椎開始拱起之前，盡可能降低。",
+          "以腳跟發力站起。",
+          "重複動作。"
+        ],
+        "tip": "保持雙腳平貼地面，將大約八成體重承載在腳跟上。如果腳跟離地，可以在腳底墊一塊小槓片或幾本雜誌。"
+      }
+    ]
+  },
+  {
+    "id": "main2",
+    "title": "二、主要訓練 · 第 2 部分",
+    "badge": "上肢推力 · 3 組",
+    "desc": "強化胸大肌、前肩與肱三頭肌，同時訓練軀幹抗塌陷穩定性。",
+    "rounds": 1,
+    "exercises": [
+      {
+        "id": "ex05",
+        "order": 5,
+        "part": "主要訓練 · 第 2 部分",
+        "name": "改良式伏地挺身",
+        "en": "Modified (Kneeling) Push-up",
+        "garminZh": "跪姿伏地挺身",
+        "garminEn": "Kneeling Push-up",
+        "garminAlt": "伏地挺身 (Push-up)",
+        "prescription": "3 組 · 8 次",
+        "mode": "reps",
+        "sets": 3,
+        "reps": 8,
+        "perSide": false,
+        "equipment": [
+          "徒手訓練"
+        ],
+        "video": "strava_clips/05_改良式伏地挺身.mp4",
+        "muscleImg": "strava_clips/muscles/05_改良式伏地挺身_muscle.png",
+        "muscles": [
+          "胸部",
+          "肩膀",
+          "三頭肌"
+        ],
+        "summary": "以跪姿進行的改良式伏地挺身，針對胸肌、前肩與三頭肌進行訓練。",
+        "steps": [
+          "跪在墊子上，雙腳併攏置於身後。",
+          "雙掌平貼地面，約與肩同寬，手指朝前。",
+          "重心前移，讓肩膀位於雙手正上方。身體應從膝蓋到頭頂呈一直線。",
+          "收緊核心，彎曲手肘將胸口朝地面下放，手肘與身體維持約 45 度並收於身側。",
+          "下放至胸口輕觸地面。",
+          "以胸肌發力並伸直手臂推回。"
+        ],
+        "tip": "別讓下背下沉，也別讓臀部翹起，整個動作過程都要維持軀幹穩固。"
+      }
+    ]
+  },
+  {
+    "id": "main3",
+    "title": "二、主要訓練 · 第 3 部分（重複 3 次循環）",
+    "badge": "單腳力量 × 核心穩定 · 循環 3 輪",
+    "desc": "依序完成「後腳抬高分腿蹲」與「死蟲式」為 1 輪，共重複 3 輪。",
+    "rounds": 3,
+    "exercises": [
+      {
+        "id": "ex06",
+        "order": 6,
+        "part": "主要訓練 · 第 3 部分（重複 3 次）",
+        "name": "後腳抬高分腿蹲",
+        "en": "Bulgarian Split Squat",
+        "garminZh": "單腿分腿深蹲",
+        "garminEn": "Single-leg Split Squat",
+        "garminAlt": "保加利亞分腿蹲 (Bulgarian Split Squat)",
+        "prescription": "1 組 · 每側 8 次（× 3 輪）",
+        "mode": "reps",
+        "sets": 1,
+        "reps": 8,
+        "perSide": true,
+        "equipment": [
+          "長椅"
+        ],
+        "video": "strava_clips/06_後腳抬高分腿蹲.mp4",
+        "muscleImg": "strava_clips/muscles/06_後腳抬高分腿蹲_muscle.png",
+        "muscles": [
+          "臀肌",
+          "腿後腱",
+          "四頭肌"
+        ],
+        "summary": "又稱保加利亞分腿蹲的單側訓練，針對股四頭肌、臀肌與核心肌群，同時挑戰平衡能力。",
+        "steps": [
+          "站在長凳或跳箱前方約一個跨步的距離，將後腳放在上面，腳踝跨過邊緣。",
+          "前腳掌平踏地面，位於髖部正下方。",
+          "雙腿彎曲，讓後腳膝蓋朝地面下沉。",
+          "前腳膝蓋方向與腳尖一致，軀幹保持挺直。",
+          "以前腳發力回到起始位置。"
+        ],
+        "tip": "若沒有跳箱或長凳，可用椅子或階梯代替。想提高難度，可雙手各握一顆啞鈴，或在胸前抱一個重量。"
+      },
+      {
+        "id": "ex07",
+        "order": 7,
+        "part": "主要訓練 · 第 3 部分（重複 3 次）",
+        "name": "死蟲式",
+        "en": "Dead Bug",
+        "garminZh": "死蟲式",
+        "garminEn": "Dead Bug",
+        "garminAlt": "屈腿手腳交互伸展 (Dead Bug)",
+        "prescription": "1 組 · 10 次（× 3 輪）",
+        "mode": "reps",
+        "sets": 1,
+        "reps": 10,
+        "perSide": false,
+        "equipment": [
+          "徒手訓練"
+        ],
+        "video": "strava_clips/07_死蟲式.mp4",
+        "muscleImg": "strava_clips/muscles/07_死蟲式_muscle.png",
+        "muscles": [
+          "腹肌"
+        ],
+        "summary": "透過對側（異側手臂與腿部）模式模擬跑步姿態，強化核心、脊柱及背部肌群。",
+        "steps": [
+          "平躺仰臥，抬起雙腿，使身體與大腿呈 90 度，大腿與小腿再呈 90 度。",
+          "雙臂向上伸直，與身體呈 90 度。",
+          "將下背部下壓貼地，填平腰部自然的空隙。",
+          "將對側的手臂與腿向外伸展延長，下降至略高於地面。",
+          "收回後，換另一側重複。"
+        ],
+        "tip": "這是一個需要緩慢、受控進行的動作。訓練效果來自肌肉的阻抗時間，盲目加快速度並不會帶來更好的效果。"
+      }
+    ]
+  },
+  {
+    "id": "cooldown",
+    "title": "三、緩和運動（Cool-down）",
+    "badge": "3 個靜態伸展 · 約 2 分鐘",
+    "desc": "訓練後針對股四頭肌、髖屈肌與肩後側進行靜態伸展，幫助降低張力並加速恢復。",
+    "rounds": 1,
+    "exercises": [
+      {
+        "id": "ex08",
+        "order": 8,
+        "part": "緩和運動",
+        "name": "站姿股四頭肌伸展",
+        "en": "Standing Quad Stretch",
+        "garminZh": "股四頭肌伸展",
+        "garminEn": "Quad Stretch",
+        "garminAlt": "髖屈肌與股四頭肌伸展 (Hip Flexor and Quad Stretch)",
+        "prescription": "1 組 · 每側 20 秒",
+        "mode": "time",
+        "sets": 1,
+        "seconds": 20,
+        "perSide": true,
+        "equipment": [
+          "徒手訓練"
+        ],
+        "video": "strava_clips/08_站姿股四頭肌伸展.mp4",
+        "muscleImg": "strava_clips/muscles/08_站姿股四頭肌伸展_muscle.png",
+        "muscles": [
+          "四頭肌",
+          "腹肌"
+        ],
+        "summary": "一套針對股四頭肌的靜態伸展動作。",
+        "steps": [
+          "站姿挺直，將一側膝蓋向後彎曲，把腳跟帶向臀部。",
+          "拉腳的過程中，讓膝蓋保持在髖部正下方。",
+          "夾緊臀部，感受大腿前側的伸展。"
+        ],
+        "tip": "全程收緊核心與臀部肌肉，以防止腰部過度反弓受力。"
+      },
+      {
+        "id": "ex09",
+        "order": 9,
+        "part": "緩和運動",
+        "name": "跪姿髖屈肌伸展",
+        "en": "Kneeling Hip Flexor Stretch",
+        "garminZh": "弓步髖屈肌伸展",
+        "garminEn": "Lunging Hip Flexor Stretch",
+        "garminAlt": "髖屈肌與股四頭肌伸展 (Hip Flexor and Quad Stretch)",
+        "prescription": "1 組 · 每側 20 秒",
+        "mode": "time",
+        "sets": 1,
+        "seconds": 20,
+        "perSide": true,
+        "equipment": [
+          "徒手訓練"
+        ],
+        "video": "strava_clips/09_跪姿髖屈肌伸展.mp4",
+        "muscleImg": "strava_clips/muscles/09_跪姿髖屈肌伸展_muscle.png",
+        "muscles": [
+          "腹肌",
+          "四頭肌",
+          "臀肌"
+        ],
+        "summary": "靜態伸展，針對髖屈肌（含腰大肌與股直肌），可改善跑者常見的髖部緊繃問題。",
+        "steps": [
+          "跪在地面，一膝著地，另一腳平踏在身前地面，呈 90 度。",
+          "將髖部向前旋轉，骨盆略微後收。",
+          "重心向前移，直到後側髖部前方感受到伸展。",
+          "維持姿勢，並保持穩定呼吸。"
+        ],
+        "tip": "伸展時收緊後腿的臀部，可加深髖屈肌的伸展，避免下背部過度拱起。"
+      },
+      {
+        "id": "ex10",
+        "order": 10,
+        "part": "緩和運動",
+        "name": "橫向肩部伸展",
+        "en": "Cross-Body Shoulder Stretch",
+        "garminZh": "肩部伸展",
+        "garminEn": "Shoulder Stretch",
+        "garminAlt": "上下肩部伸展 (Over-under Shoulder Stretch)",
+        "prescription": "1 組 · 每側 20 秒",
+        "mode": "time",
+        "sets": 1,
+        "seconds": 20,
+        "perSide": true,
+        "equipment": [
+          "徒手訓練"
+        ],
+        "video": "strava_clips/10_橫向肩部伸展.mp4",
+        "muscleImg": "strava_clips/muscles/10_橫向肩部伸展_muscle.png",
+        "muscles": [
+          "肩膀",
+          "僧帽肌"
+        ],
+        "summary": "針對肩膀後側的後三角肌與旋轉肌群所做的靜態伸展。",
+        "steps": [
+          "站姿或坐姿皆可，身體保持挺直。",
+          "一手橫過胸前伸直，高度與肩同高。",
+          "以另一手或前臂輕輕將該手臂壓向胸口。",
+          "維持至肩膀後側感受到伸展。"
+        ],
+        "tip": "保持肩膀放鬆下沉，避免聳肩。拉伸時不要過度用力，以免關節不適。"
+      }
+    ]
+  }
+],
+"equipmentText": "徒手、長椅（或椅子）",
+"key": "w1",
+"shortTag": "全身基礎",
+"focus": "全身協調・基礎肌力"
+  },
+  {
+"title": "徒手全身訓練2",
+"durationMin": 20,
+"equipment": [
+  "徒手訓練"
+],
+"equipmentText": "純徒手訓練（可搭階梯）",
+"phases": [
+  {
+    "id": "warmup",
+    "title": "一、暖身（Warm-up）",
+    "badge": "3 個動作 · 約 2 分鐘",
+    "desc": "動態打開髖關節、胸椎旋轉活動度並喚醒小腿與踝關節穩定。",
+    "rounds": 1,
+    "exercises": [
+      {
+        "id": "w2_ex01",
+        "order": 1,
+        "part": "暖身",
+        "name": "世界最強伸展",
+        "en": "World's Greatest Stretch",
+        "garminZh": "弓步脊椎扭轉伸展",
+        "garminEn": "Lunge with Spinal Twist Stretch",
+        "garminAlt": "腹股溝伸展 (Groiners)",
+        "prescription": "1 組 · 每側 20 秒",
+        "mode": "time",
+        "sets": 1,
+        "seconds": 20,
+        "perSide": true,
+        "equipment": [
+          "徒手訓練"
+        ],
+        "video": "strava_clips_2/01_世界最強伸展.mp4",
+        "muscleImg": "strava_clips_2/muscles/01_世界最強伸展_muscle.png",
+        "muscles": [
+          "腿後腱",
+          "內收肌",
+          "臀肌",
+          "四頭肌",
+          "腹肌",
+          "闊背肌",
+          "肩膀"
+        ],
+        "summary": "動態的全身伸展，可打開髖部、腿後肌群與胸椎。",
+        "steps": [
+          "向前跨出成深弓步，前腳掌平踏地面。",
+          "雙手撐在前腳內側的地面上。",
+          "後腳膝蓋略微下沉，讓髖部沉入伸展。",
+          "旋轉軀幹，將內側手臂朝天花板方向向上延伸。",
+          "將手放回地面，再將髖部向後推，把前腳伸直。"
+        ],
+        "tip": "動作放慢，在每個位置搭配呼吸，不要急著做完。"
+      },
+      {
+        "id": "w2_ex02",
+        "order": 2,
+        "part": "暖身",
+        "name": "90/90 髖部轉動",
+        "en": "90/90 Hip Switches",
+        "garminZh": "90/90 伸展",
+        "garminEn": "90/90 Stretch",
+        "garminAlt": "暖身 (Warm Up)",
+        "prescription": "1 組 · 30 秒",
+        "mode": "time",
+        "sets": 1,
+        "seconds": 30,
+        "perSide": false,
+        "equipment": [
+          "徒手訓練"
+        ],
+        "video": "strava_clips_2/02_9090髖部轉動.mp4",
+        "muscleImg": "strava_clips_2/muscles/02_9090髖部轉動_muscle.png",
+        "muscles": [
+          "臀肌",
+          "外展肌",
+          "內收肌",
+          "下背部"
+        ],
+        "summary": "髖關節活動度訓練，結合內外旋轉，提升關節活動範圍。",
+        "steps": [
+          "坐在地面，雙腿彎曲約 90 度，雙腳置於身前。",
+          "必要時可用雙手在身後支撐。",
+          "將雙膝一起轉向一側，朝地面下放。",
+          "停頓後，再將雙膝轉向另一側。",
+          "以受控的方式持續左右轉動。"
+        ],
+        "tip": "雙腳離身體越遠，動作越輕鬆；越靠近則難度越高。"
+      },
+      {
+        "id": "w2_ex03",
+        "order": 3,
+        "part": "暖身",
+        "name": "負重步行提踵",
+        "en": "Tip-Toe Calf Walk",
+        "garminZh": "提踵",
+        "garminEn": "Calf Raise",
+        "garminAlt": "站姿提踵 (Standing Calf Raise)",
+        "prescription": "1 組 · 30 秒",
+        "mode": "time",
+        "sets": 1,
+        "seconds": 30,
+        "perSide": false,
+        "equipment": [
+          "徒手訓練"
+        ],
+        "video": "strava_clips_2/03_負重步行提踵.mp4",
+        "muscleImg": "strava_clips_2/muscles/03_負重步行提踵_muscle.png",
+        "muscles": [
+          "小腿肌"
+        ],
+        "summary": "透過行走啟動小腿肌群，同時提升小腿肌耐力與踝關節穩定度。",
+        "steps": [
+          "站姿挺直，雙腳與髖同寬。",
+          "踮起前腳掌，將腳跟盡可能抬高。",
+          "維持踮起的姿勢，以小而有控制的步伐向前行走。",
+          "雙腿保持打直（但不鎖死），並收緊核心。",
+          "行走時勿讓腳跟觸地。",
+          "目標為 10 到 15 步，接著放下腳跟休息。"
+        ],
+        "tip": "步幅要小而穩，動作過快會削弱訓練效果。"
+      }
+    ]
+  },
+  {
+    "id": "main1",
+    "title": "二、主要訓練 · 第 1 部分",
+    "badge": "單腳下肢控制 · 3 組",
+    "desc": "透過向後跨步弓箭步強化股四頭肌、臀肌與單腳平衡能力。",
+    "rounds": 1,
+    "exercises": [
+      {
+        "id": "w2_ex04",
+        "order": 4,
+        "part": "主要訓練 · 第 1 部分",
+        "name": "反向分腿蹲",
+        "en": "Reverse Lunge",
+        "garminZh": "反向弓箭步",
+        "garminEn": "Reverse Lunge",
+        "garminAlt": "徒手弓箭步 (Lunge) / 分腿蹲 (Split Squat)",
+        "prescription": "3 組 · 每側 8 次",
+        "mode": "reps",
+        "sets": 3,
+        "reps": 8,
+        "perSide": true,
+        "equipment": [
+          "徒手訓練"
+        ],
+        "video": "strava_clips_2/04_反向分腿蹲.mp4",
+        "muscleImg": "strava_clips_2/muscles/04_反向分腿蹲_muscle.png",
+        "muscles": [
+          "臀肌",
+          "腿後腱",
+          "四頭肌"
+        ],
+        "summary": "單側下肢訓練，針對股四頭肌、臀肌與腿後肌群，同時挑戰單腳平衡與控制能力。",
+        "steps": [
+          "雙腳併攏站立，雙手自然垂放身側。",
+          "一腳向後跨，後腳膝蓋朝地面下沉。",
+          "雙膝皆以 90 度為目標，前腳膝蓋保持在腳踝正上方。",
+          "軀幹保持挺直，肩膀後收。",
+          "以前腳發力回到站姿。"
+        ],
+        "tip": "重點放在平衡與控制，而不是跨得多後面。短而穩定的弓步，比又長又晃的更有效。"
+      }
+    ]
+  },
+  {
+    "id": "main2",
+    "title": "二、主要訓練 · 第 2 部分",
+    "badge": "下肢基礎力量 · 3 組",
+    "desc": "建立下半身多關節協同發力與深蹲活動度。",
+    "rounds": 1,
+    "exercises": [
+      {
+        "id": "w2_ex05",
+        "order": 5,
+        "part": "主要訓練 · 第 2 部分",
+        "name": "深蹲",
+        "en": "Bodyweight Squat",
+        "garminZh": "徒手深蹲",
+        "garminEn": "Air Squat",
+        "garminAlt": "深蹲 (Squat)",
+        "prescription": "3 組 · 8–12 次",
+        "mode": "reps",
+        "sets": 3,
+        "reps": 10,
+        "repsLabel": "8–12",
+        "perSide": false,
+        "equipment": [
+          "徒手訓練"
+        ],
+        "video": "strava_clips_2/05_深蹲.mp4",
+        "muscleImg": "strava_clips_2/muscles/05_深蹲_muscle.png",
+        "muscles": [
+          "臀肌",
+          "腿後腱",
+          "四頭肌"
+        ],
+        "summary": "廣泛啟動下半身肌群，包括臀大肌、膕旁肌、股四頭肌與小腿肌群。",
+        "steps": [
+          "雙腳站距略寬於髖部，腳尖微微向外。",
+          "彎曲膝蓋，將臀部往地面方向下沉。",
+          "在脊椎開始拱起之前，盡可能降低。",
+          "以腳跟發力站起。",
+          "重複動作。"
+        ],
+        "tip": "保持雙腳平貼地面，將大約八成體重承載在腳跟上。如果腳跟離地，可以在腳底墊一塊小槓片或幾本雜誌。"
+      }
+    ]
+  },
+  {
+    "id": "main3",
+    "title": "二、主要訓練 · 第 3 部分（重複 3 次循環）",
+    "badge": "單側臀肌 × 小腿推蹬 · 循環 3 輪",
+    "desc": "依序完成「單腿橋式」與「站姿提踵」為 1 輪，共重複 3 輪。",
+    "rounds": 3,
+    "exercises": [
+      {
+        "id": "w2_ex06",
+        "order": 6,
+        "part": "主要訓練 · 第 3 部分（重複 3 次）",
+        "name": "單腿橋式",
+        "en": "Single-leg Glute Bridge",
+        "garminZh": "單腿抬臀（單腿橋式）",
+        "garminEn": "Single-leg Hip Raise",
+        "garminAlt": "抬臀 (Hip Raise)",
+        "prescription": "1 組 · 每側 8 次（× 3 輪）",
+        "mode": "reps",
+        "sets": 1,
+        "reps": 8,
+        "perSide": true,
+        "equipment": [
+          "徒手訓練"
+        ],
+        "video": "strava_clips_2/06_單腿橋式.mp4",
+        "muscleImg": "strava_clips_2/muscles/06_單腿橋式_muscle.png",
+        "muscles": [
+          "臀肌",
+          "腿後腱"
+        ],
+        "summary": "針對單側臀肌的訓練，幫你找出並改善左右力量不平衡的問題。",
+        "steps": [
+          "平躺仰臥，雙臂放在身體兩側，膝蓋彎曲，雙腳平踏地面。",
+          "將一條腿向上伸直，保持雙膝對齊。",
+          "以踏地的那條腿發力，用力將臀部推離地面。",
+          "緩緩放下。",
+          "完成該側次數後，換邊進行。"
+        ],
+        "tip": "每次在動作最高點稍作停頓。踩地的腳離身體越近，臀部肌群鍛鍊效果越好。"
+      },
+      {
+        "id": "w2_ex07",
+        "order": 7,
+        "part": "主要訓練 · 第 3 部分（重複 3 次）",
+        "name": "站姿提踵",
+        "en": "Standing Calf Raise",
+        "garminZh": "提踵",
+        "garminEn": "Calf Raise",
+        "garminAlt": "三向提踵 (3-way Calf Raise)",
+        "prescription": "1 組 · 8 次（× 3 輪）",
+        "mode": "reps",
+        "sets": 1,
+        "reps": 8,
+        "perSide": false,
+        "equipment": [
+          "徒手訓練"
+        ],
+        "video": "strava_clips_2/07_站姿提踵.mp4",
+        "muscleImg": "strava_clips_2/muscles/07_站姿提踵_muscle.png",
+        "muscles": [
+          "小腿肌"
+        ],
+        "summary": "主要鍛鍊腓腸肌，同時活化比目魚肌，這兩塊肌肉共同支撐踝關節屈曲，讓你在跑步推蹬時動力充沛。",
+        "steps": [
+          "將雙腳踩在階梯上，使腳趾關節對齊階梯邊緣。",
+          "將腳跟下沉，感受小腿的伸展。",
+          "用力將腳跟向上推起，踮起腳尖。",
+          "重複動作，做滿完整的活動範圍。"
+        ],
+        "tip": "保持腳踝與雙腳和雙腿在同一條線上，腳踝不要向外翻。可視需要扶住固定物來保持平衡。"
+      }
+    ]
+  },
+  {
+    "id": "cooldown",
+    "title": "三、緩和運動（Cool-down）",
+    "badge": "3 個靜態伸展 · 約 2 分鐘",
+    "desc": "針對股四頭肌、臀部梨狀肌與膕旁肌進行靜態伸展，釋放下肢緊繃。",
+    "rounds": 1,
+    "exercises": [
+      {
+        "id": "w2_ex08",
+        "order": 8,
+        "part": "緩和運動",
+        "name": "側躺股四頭肌伸展",
+        "en": "Side-Lying Quad Stretch",
+        "garminZh": "股四頭肌伸展",
+        "garminEn": "Quad Stretch",
+        "garminAlt": "髖屈肌與股四頭肌伸展 (Hip Flexor and Quad Stretch)",
+        "prescription": "1 組 · 每側 20 秒",
+        "mode": "time",
+        "sets": 1,
+        "seconds": 20,
+        "perSide": true,
+        "equipment": [
+          "徒手訓練"
+        ],
+        "video": "strava_clips_2/08_側躺股四頭肌伸展.mp4",
+        "muscleImg": "strava_clips_2/muscles/08_側躺股四頭肌伸展_muscle.png",
+        "muscles": [
+          "四頭肌",
+          "腹肌"
+        ],
+        "summary": "側躺進行的靜態伸展，針對股四頭肌。",
+        "steps": [
+          "側躺在瑜珈墊上，下方腿微彎以保持穩定。",
+          "以下方手臂或枕頭支撐頭部。",
+          "將上方腿向後彎曲，以同側手抓住腳踝。",
+          "輕輕將腳跟拉向尾骨，直到大腿前側感受到伸展。",
+          "讓兩側髖部保持上下對齊。"
+        ],
+        "tip": "不要讓上方髖部向前翻轉。核心收緊，上方膝蓋保持筆直朝前，與身體呈一直線。"
+      },
+      {
+        "id": "w2_ex09",
+        "order": 9,
+        "part": "緩和運動",
+        "name": "鴿式",
+        "en": "Pigeon Pose Stretch",
+        "garminZh": "鴿式伸展",
+        "garminEn": "Pigeon Pose Stretch",
+        "garminAlt": "梨狀肌伸展 (Piriformis Stretch)",
+        "prescription": "1 組 · 每側 20 秒",
+        "mode": "time",
+        "sets": 1,
+        "seconds": 20,
+        "perSide": true,
+        "equipment": [
+          "徒手訓練"
+        ],
+        "video": "strava_clips_2/09_鴿式.mp4",
+        "muscleImg": "strava_clips_2/muscles/09_鴿式_muscle.png",
+        "muscles": [
+          "臀肌",
+          "外展肌",
+          "內收肌"
+        ],
+        "summary": "源自瑜珈的伸展動作，針對髖部、臀肌與梨狀肌，有助緩解髖部外側的緊繃。",
+        "steps": [
+          "在墊子上以四足跪姿起始。",
+          "將一膝向前並橫過身體帶出，放在地面上讓小腿呈對角。",
+          "另一腳向後伸直。",
+          "以雙手支撐，將髖部朝地面下沉。",
+          "維持姿勢，並保持穩定呼吸。"
+        ],
+        "tip": "若髖部無法舒適碰地，可在下方墊一條折疊毛巾或軟墊。"
+      },
+      {
+        "id": "w2_ex10",
+        "order": 10,
+        "part": "緩和運動",
+        "name": "仰臥腿後肌伸展",
+        "en": "Supine Hamstring Stretch",
+        "garminZh": "大腿後側伸展",
+        "garminEn": "Hamstring Stretch",
+        "garminAlt": "站姿大腿後側伸展 (Standing Hamstring Stretch)",
+        "prescription": "1 組 · 每側 20 秒",
+        "mode": "time",
+        "sets": 1,
+        "seconds": 20,
+        "perSide": true,
+        "equipment": [
+          "徒手訓練"
+        ],
+        "video": "strava_clips_2/10_仰臥腿後肌伸展.mp4",
+        "muscleImg": "strava_clips_2/muscles/10_仰臥腿後肌伸展_muscle.png",
+        "muscles": [
+          "腿後腱",
+          "臀肌"
+        ],
+        "summary": "一種仰臥進行的靜態伸展，在確保脊椎獲得支撐的同時，針對膕旁肌進行伸展。",
+        "steps": [
+          "平躺仰臥，雙腿伸直，頭部與肩膀放鬆貼地。",
+          "將一腿朝天花板方向抬起，另一腿保持平貼地面。",
+          "雙手扶住大腿或小腿後側，也可用毛巾繞過腳掌以增加可及範圍。",
+          "輕輕將腿拉向身體，直到大腿後側感受到伸展。",
+          "將腿放下。"
+        ],
+        "tip": "翹腳尖（往小腿方向勾），可將拉伸感進一步延伸到小腿。全程保持兩側髖部平貼地面。"
+      }
+    ]
+  }
+],
+"key": "w2",
+"shortTag": "下肢強化",
+"focus": "臀腿單腳・踝膝穩定"
+  },
+  {
+"title": "徒手全身訓練3",
+"durationMin": 20,
+"equipment": [
+  "徒手訓練",
+  "椅子／牆面"
+],
+"equipmentText": "徒手、牆面、椅子（或長椅）",
+"phases": [
+  {
+    "id": "warmup",
+    "title": "一、暖身（Warm-up）",
+    "badge": "3 個動作 · 約 2 分鐘",
+    "desc": "喚醒肩關節活動度、肩胛穩定與側向核心支撐，為上肢推撐與核心訓練暖機。",
+    "rounds": 1,
+    "exercises": [
+      {
+        "id": "w3_ex01",
+        "order": 1,
+        "part": "暖身",
+        "name": "手臂繞環",
+        "en": "Arm Circles",
+        "garminZh": "手臂迴旋",
+        "garminEn": "Arm Circles",
+        "garminAlt": "肩部伸展 (Shoulder Stretch) / 暖身 (Warm Up)",
+        "prescription": "1 組 · 30 秒",
+        "mode": "time",
+        "sets": 1,
+        "seconds": 30,
+        "perSide": false,
+        "equipment": [
+          "徒手訓練"
+        ],
+        "video": "strava_clips/01_手臂繞環.mp4",
+        "muscleImg": "strava_clips/muscles/01_手臂繞環_muscle.png",
+        "muscles": [
+          "肩膀"
+        ],
+        "summary": "一項動態熱身動作，有助於放鬆肩關節、啟動三角肌、上背部與肩袖肌群。",
+        "steps": [
+          "站姿挺直，雙腳與髖同寬，收緊核心。",
+          "雙臂向兩側平舉至與肩同高，掌心朝下。",
+          "以肩關節帶動（而非軀幹），做小幅而有控制的向前繞環。",
+          "保持手臂打直，逐漸加大繞環的幅度。",
+          "做 10 到 15 次後，反方向做相同次數的向後繞環。"
+        ],
+        "tip": "保持雙肩放鬆下沉，不要聳肩，避免手肘關節鎖死。"
+      },
+      {
+        "id": "w3_ex02",
+        "order": 2,
+        "part": "暖身",
+        "name": "靠牆滑動",
+        "en": "Wall Slide",
+        "garminZh": "靠牆滑動",
+        "garminEn": "Wall Slide",
+        "garminAlt": "肩胛後收 (Scapular Retraction)",
+        "prescription": "1 組 · 30 秒",
+        "mode": "time",
+        "sets": 1,
+        "seconds": 30,
+        "perSide": false,
+        "equipment": [
+          "徒手訓練"
+        ],
+        "video": "strava_clips_3/02_靠牆滑動.mp4",
+        "muscleImg": "strava_clips_3/muscles/02_靠牆滑動_muscle.png",
+        "muscles": [
+          "肩膀",
+          "僧帽肌"
+        ],
+        "summary": "一套肩關節活動度與肩胛骨穩定度的訓練動作，主要針對下斜方肌、前鋸肌與肩袖肌群。",
+        "steps": [
+          "背靠牆站立，雙腳距離牆面約 15 到 30 公分。",
+          "將下背部、上背部與頭部貼緊牆面，輕輕收下巴。",
+          "將雙臂抬成「球門柱」姿勢：上臂與肩同高，手肘彎曲呈 90 度。",
+          "將手背、手腕與前臂貼緊牆面。",
+          "穩定核心，緩緩將雙臂向上滑動，讓手肘、前臂與雙手全程貼牆。",
+          "在維持貼牆的前提下，盡量向上滑到最高處。",
+          "在最高點稍作停頓，再有控制地滑回球門柱姿勢。"
+        ],
+        "tip": "如果上移時感覺下背部脫離牆面，請減少手臂上滑的幅度。全程務必確保所有規定的部位都緊貼牆壁。"
+      },
+      {
+        "id": "w3_ex03",
+        "order": 3,
+        "part": "暖身",
+        "name": "側棒式",
+        "en": "Side Plank",
+        "garminZh": "側棒式",
+        "garminEn": "Side Plank",
+        "garminAlt": "棒式 (Plank)",
+        "prescription": "1 組 · 每側 20 秒",
+        "mode": "time",
+        "sets": 1,
+        "seconds": 20,
+        "perSide": true,
+        "equipment": [
+          "徒手訓練"
+        ],
+        "video": "strava_clips_3/03_側棒式.mp4",
+        "muscleImg": "strava_clips_3/muscles/03_側棒式_muscle.png",
+        "muscles": [
+          "腹肌"
+        ],
+        "summary": "靜態支撐訓練，針對側向核心肌群（含腹斜肌與髖外展肌群），同時建立肩部穩定性。",
+        "steps": [
+          "側躺，雙腿上下疊放。",
+          "前臂撐地，手肘位於肩膀正下方。",
+          "將髖部抬離地面，讓身體從頭到腳呈一直線。",
+          "上方手臂可貼放於身側，或向天花板方向舉起。",
+          "依指定時間撐住，並保持穩定呼吸。"
+        ],
+        "tip": "全程讓髖部保持抬高——別讓它往地面下沉。雙腳可上下疊放或前後錯開，錯開會更穩定。"
+      }
+    ]
+  },
+  {
+    "id": "main1",
+    "title": "二、主要訓練 · 第 1 部分",
+    "badge": "上肢水平推力 · 3 組",
+    "desc": "以跪姿伏地挺身穩固胸肌、前肩與三頭肌基礎推力。",
+    "rounds": 1,
+    "exercises": [
+      {
+        "id": "w3_ex04",
+        "order": 4,
+        "part": "主要訓練 · 第 1 部分",
+        "name": "改良式伏地挺身",
+        "en": "Modified (Kneeling) Push-up",
+        "garminZh": "跪姿伏地挺身",
+        "garminEn": "Kneeling Push-up",
+        "garminAlt": "伏地挺身 (Push-up)",
+        "prescription": "3 組 · 8–10 次",
+        "mode": "reps",
+        "sets": 3,
+        "reps": 9,
+        "repsLabel": "8–10",
+        "perSide": false,
+        "equipment": [
+          "徒手訓練"
+        ],
+        "video": "strava_clips/05_改良式伏地挺身.mp4",
+        "muscleImg": "strava_clips/muscles/05_改良式伏地挺身_muscle.png",
+        "muscles": [
+          "胸部",
+          "肩膀",
+          "三頭肌"
+        ],
+        "summary": "以跪姿進行的改良式伏地挺身，針對胸肌、前肩與三頭肌進行訓練。",
+        "steps": [
+          "跪在墊子上，雙腳併攏置於身後。",
+          "雙掌平貼地面，約與肩同寬，手指朝前。",
+          "重心前移，讓肩膀位於雙手正上方。身體應從膝蓋到頭頂呈一直線。",
+          "收緊核心，彎曲手肘將胸口朝地面下放，手肘與身體維持約 45 度並收於身側。",
+          "下放至胸口輕觸地面。",
+          "以胸肌發力並伸直手臂推回。"
+        ],
+        "tip": "別讓下背下沉，也別讓臀部翹起，整個動作過程都要維持軀幹穩固。"
+      }
+    ]
+  },
+  {
+    "id": "main2",
+    "title": "二、主要訓練 · 第 2 部分",
+    "badge": "手臂後側推撐 · 3 組",
+    "desc": "利用椅子或階梯邊緣強化肱三頭肌與前肩支撐力。",
+    "rounds": 1,
+    "exercises": [
+      {
+        "id": "w3_ex05",
+        "order": 5,
+        "part": "主要訓練 · 第 2 部分",
+        "name": "三頭肌撐體",
+        "en": "Bench Dip",
+        "garminZh": "板凳撐體",
+        "garminEn": "Bench Dip",
+        "garminAlt": "三頭肌撐體 (Triceps Dip)",
+        "prescription": "3 組 · 8 次",
+        "mode": "reps",
+        "sets": 3,
+        "reps": 8,
+        "perSide": false,
+        "equipment": [
+          "徒手訓練"
+        ],
+        "video": "strava_clips_3/05_三頭肌撐體.mp4",
+        "muscleImg": "strava_clips_3/muscles/05_三頭肌撐體_muscle.png",
+        "muscles": [
+          "肩膀",
+          "三頭肌"
+        ],
+        "summary": "利用抬高的支撐面，鍛鍊肱三頭肌、胸部和肩膀。",
+        "steps": [
+          "背對一個高起的平台（長凳、椅子、階梯或箱子皆可），雙手與肩同寬握住邊緣。",
+          "從手臂打直開始，彎曲手肘至約 90 度，讓臀部下降。",
+          "以胸部、肩膀與三頭肌發力，回到手臂打直的姿勢。",
+          "重複動作。"
+        ],
+        "tip": "全程保持後背緊貼平台。雙腳離平台越遠，動作難度越大。"
+      }
+    ]
+  },
+  {
+    "id": "main3",
+    "title": "二、主要訓練 · 第 3 部分（超級組 × 3 輪）",
+    "badge": "後鏈背伸 × 對角核心 · 超級組 3 輪",
+    "desc": "依序完成「背部伸展」與「對角碰趾」為 1 輪超級組，共重複 3 輪。",
+    "rounds": 3,
+    "exercises": [
+      {
+        "id": "w3_ex06",
+        "order": 6,
+        "part": "主要訓練 · 第 3 部分（超級組 × 3 輪）",
+        "name": "背部伸展",
+        "en": "Back Extension",
+        "garminZh": "背部伸展（超人式）",
+        "garminEn": "Hyperextension",
+        "garminAlt": "對側手腳背部伸展 (Back Extension with Opposite Arm and Leg Reach)",
+        "prescription": "1 組 · 10 次（× 3 輪）",
+        "mode": "reps",
+        "sets": 1,
+        "reps": 10,
+        "perSide": false,
+        "equipment": [
+          "徒手訓練"
+        ],
+        "video": "strava_clips_3/06_背部伸展.mp4",
+        "muscleImg": "strava_clips_3/muscles/06_背部伸展_muscle.png",
+        "muscles": [
+          "臀肌",
+          "腿後腱",
+          "下背部"
+        ],
+        "summary": "強化下背部肌群，重點鍛鍊豎脊肌，同時帶動頸部肌肉與多裂肌等較小的穩定肌群參與發力。",
+        "steps": [
+          "臉朝下俯臥在地板上，指尖輕觸太陽穴。",
+          "吐氣，將頭部與胸部抬離地面。",
+          "在最高點稍作停頓。",
+          "有控制地緩緩放下。",
+          "全程讓雙腳貼地，以加強下背部肌群的訓練。"
+        ],
+        "tip": "若要增加難度（進階），可在挺身到最高點時將雙臂向前伸直，然後再放下還原，這能增加肌肉的阻抗時間（時間負荷）。"
+      },
+      {
+        "id": "w3_ex07",
+        "order": 7,
+        "part": "主要訓練 · 第 3 部分（超級組 × 3 輪）",
+        "name": "對角碰趾",
+        "en": "Diagonal Toe Touch",
+        "garminZh": "交替 V 字捲腹",
+        "garminEn": "Alternating V-up",
+        "garminAlt": "屈膝 V 字起坐 (Bent-knee V-up) / 交叉捲腹 (Cross Crunch)",
+        "prescription": "1 組 · 16 次（× 3 輪）",
+        "mode": "reps",
+        "sets": 1,
+        "reps": 16,
+        "perSide": false,
+        "equipment": [
+          "徒手訓練"
+        ],
+        "video": "strava_clips_3/07_對角碰趾.mp4",
+        "muscleImg": "strava_clips_3/muscles/07_對角碰趾_muscle.png",
+        "muscles": [
+          "腹肌"
+        ],
+        "summary": "沿對角線方向活動身體，在鍛鍊核心的同時伸展膕旁肌。",
+        "steps": [
+          "仰臥在地板上，雙臂向頭頂上方伸展，雙腿伸直。",
+          "抬起一條腿，同時舉起對側手臂，讓兩者相碰。",
+          "碰觸腳趾後，放回起始位置。",
+          "換另一側重複，每次交替進行。"
+        ],
+        "tip": "全程保持單腿伸直，充分伸展膕旁肌。每做完一次，讓腳跟和手碰觸地面，完全回到起始姿勢。"
+      }
+    ]
+  },
+  {
+    "id": "cooldown",
+    "title": "三、緩和運動（Cool-down）",
+    "badge": "3 個靜態伸展 · 約 2 分鐘",
+    "desc": "放鬆手臂三頭肌、腹部前鏈與闊背肌，幫助上肢與脊椎恢復彈性。",
+    "rounds": 1,
+    "exercises": [
+      {
+        "id": "w3_ex08",
+        "order": 8,
+        "part": "緩和運動",
+        "name": "過頭三頭肌伸展",
+        "en": "Overhead Triceps Stretch",
+        "garminZh": "三頭肌伸展",
+        "garminEn": "Triceps Stretch",
+        "garminAlt": "肩部伸展 (Shoulder Stretch)",
+        "prescription": "1 組 · 每側 20 秒",
+        "mode": "time",
+        "sets": 1,
+        "seconds": 20,
+        "perSide": true,
+        "equipment": [
+          "徒手訓練"
+        ],
+        "video": "strava_clips_3/08_過頭三頭肌伸展.mp4",
+        "muscleImg": "strava_clips_3/muscles/08_過頭三頭肌伸展_muscle.png",
+        "muscles": [
+          "肩膀",
+          "三頭肌"
+        ],
+        "summary": "針對三頭肌（尤其是跨過肩關節的長頭）的靜態伸展。",
+        "steps": [
+          "站姿或坐姿皆可，身體保持挺直。",
+          "將一手舉過頭頂並彎曲手肘，讓手掌放到頭部後方。",
+          "以另一手輕輕將該手肘再向後或向下推。",
+          "維持至上臂後側感受到伸展。"
+        ],
+        "tip": "向上伸展時，保持核心繃緊，避免下背部拱起。"
+      },
+      {
+        "id": "w3_ex09",
+        "order": 9,
+        "part": "緩和運動",
+        "name": "眼鏡蛇式伸展",
+        "en": "Cobra Stretch",
+        "garminZh": "眼鏡蛇伸展",
+        "garminEn": "Cobra Stretch",
+        "garminAlt": "腹部伸展 (Abdominal Stretch)",
+        "prescription": "1 組 · 30 秒",
+        "mode": "time",
+        "sets": 1,
+        "seconds": 30,
+        "perSide": false,
+        "equipment": [
+          "徒手訓練"
+        ],
+        "video": "strava_clips_3/09_眼鏡蛇式伸展.mp4",
+        "muscleImg": "strava_clips_3/muscles/09_眼鏡蛇式伸展_muscle.png",
+        "muscles": [
+          "腹肌",
+          "下背部",
+          "肩膀"
+        ],
+        "summary": "活動度訓練，伸展腹部與髖屈肌同時延展脊柱，有助於平衡跑步時的身體前傾。",
+        "steps": [
+          "臉朝下俯臥在地板上，雙掌平貼在肩膀兩側的地面。",
+          "雙腿保持伸直，髖部壓向地面。",
+          "以雙手推地將胸口撐離地面，在舒適範圍內伸直手臂。",
+          "維持姿勢做一到兩次呼吸。",
+          "有控制地放回。"
+        ],
+        "tip": "脊椎不感到勉強即可，不必追求大幅後彎。"
+      },
+      {
+        "id": "w3_ex10",
+        "order": 10,
+        "part": "緩和運動",
+        "name": "嬰兒式背闊肌伸展",
+        "en": "Child's Pose Lat Stretch",
+        "garminZh": "嬰兒式伸展",
+        "garminEn": "Child's Pose Stretch",
+        "garminAlt": "闊背肌伸展 (Lat Stretch)",
+        "prescription": "1 組 · 每側 20 秒",
+        "mode": "time",
+        "sets": 1,
+        "seconds": 20,
+        "perSide": true,
+        "equipment": [
+          "徒手訓練"
+        ],
+        "video": "strava_clips_3/10_嬰兒式背闊肌伸展.mp4",
+        "muscleImg": "strava_clips_3/muscles/10_嬰兒式背闊肌伸展_muscle.png",
+        "muscles": [
+          "闊背肌",
+          "下背部",
+          "肩膀"
+        ],
+        "summary": "跪姿伸展，可伸展背闊肌、肩膀與脊椎。",
+        "steps": [
+          "跪姿，臀部向後坐向腳跟。",
+          "雙臂向前伸展貼放地面。",
+          "雙手一起略微移向一側，讓伸展集中在該側背闊肌。",
+          "將胸口朝地面下壓。",
+          "維持姿勢，並穩定呼吸融入伸展。"
+        ],
+        "tip": "讓臀部持續向後坐向腳跟，以加深伸展。"
+      }
+    ]
+  }
+],
+"key": "w3",
+"shortTag": "上肢核心",
+"focus": "推撐肌力・核心穩定"
+  },
+  {
+"title": "徒手全身訓練4",
+"durationMin": 20,
+"equipment": [
+  "徒手訓練"
+],
+"equipmentText": "純徒手訓練（HIIT 循環）",
+"phases": [
+  {
+    "id": "warmup",
+    "title": "一、暖身（Warm-up）",
+    "badge": "3 個動作 · 約 1.5 分鐘",
+    "desc": "喚醒腿後鏈離心控制、肩關節活動度與踝關節彈性回彈，為高強度循環暖機。",
+    "rounds": 1,
+    "exercises": [
+      {
+        "id": "w4_ex01",
+        "order": 1,
+        "part": "暖身",
+        "name": "腿後肌走出",
+        "en": "Hamstring Walkout",
+        "garminZh": "抬臀（橋式走出）",
+        "garminEn": "Hip Raise",
+        "garminAlt": "臀橋 (Glute Bridge)",
+        "prescription": "1 組 · 30 秒",
+        "mode": "time",
+        "sets": 1,
+        "seconds": 30,
+        "perSide": false,
+        "equipment": [
+          "徒手訓練"
+        ],
+        "video": "strava_clips_4/01_腿後肌走出.mp4",
+        "muscleImg": "strava_clips_4/muscles/01_腿後肌走出_muscle.png",
+        "muscles": [
+          "腿後腱"
+        ],
+        "summary": "臀橋姿勢下逐步向前移動雙腳的自重訓練，持續增加腿後肌群負荷，有效提升離心力量。",
+        "steps": [
+          "仰臥，膝蓋彎曲，雙腳平踏地面。",
+          "將髖部頂成臀橋姿勢並維持住。",
+          "髖部保持高位，雙腳一步一步緩緩向外走出。",
+          "在髖部不落地的前提下盡量走遠。",
+          "將雙腳一步步走回起始位置。",
+          "將髖部放下。"
+        ],
+        "tip": "步伐要小而緩慢。若髖部下沉，就代表走太遠了。"
+      },
+      {
+        "id": "w4_ex02",
+        "order": 2,
+        "part": "暖身",
+        "name": "肩部繞環",
+        "en": "Shoulder Circles",
+        "garminZh": "肩部繞環",
+        "garminEn": "Shoulder Circles",
+        "garminAlt": "手臂迴旋 (Arm Circles)",
+        "prescription": "1 組 · 30 秒",
+        "mode": "time",
+        "sets": 1,
+        "seconds": 30,
+        "perSide": false,
+        "equipment": [
+          "徒手訓練"
+        ],
+        "video": "strava_clips_4/02_肩部繞環.mp4",
+        "muscleImg": "strava_clips_4/muscles/02_肩部繞環_muscle.png",
+        "muscles": [
+          "肩膀",
+          "僧帽肌"
+        ],
+        "summary": "動態暖身，可放鬆肩關節並喚醒三角肌、旋轉肌群與上背。",
+        "steps": [
+          "站姿挺直，雙腳與肩同寬，雙臂放鬆垂放身側。",
+          "將雙肩朝耳朵方向聳起。",
+          "以流暢的圓形軌跡向後繞環：上、後、下、前。",
+          "向後繞環 10 次。",
+          "反方向向前繞環 10 次：上、前、下、後。"
+        ],
+        "tip": "全程保持頸部放鬆。動作應由肩關節帶動，而非軀幹。"
+      },
+      {
+        "id": "w4_ex03",
+        "order": 3,
+        "part": "暖身",
+        "name": "彈簧跳",
+        "en": "Pogo Jumps",
+        "garminZh": "原地快跳／提踵跳",
+        "garminEn": "Jump Rope / Calf Raise",
+        "garminAlt": "暖身 (Warm Up)",
+        "prescription": "1 組 · 20 秒",
+        "mode": "time",
+        "sets": 1,
+        "seconds": 20,
+        "perSide": false,
+        "equipment": [
+          "徒手訓練"
+        ],
+        "video": "strava_clips_4/03_彈簧跳.mp4",
+        "muscleImg": "strava_clips_4/muscles/03_彈簧跳_muscle.png",
+        "muscles": [
+          "小腿肌"
+        ],
+        "summary": "透過快速、最小觸地時間的跳躍發展小腿與阿基里斯腱反應性力量與剛性的增強式訓練。",
+        "steps": [
+          "雙腳與髖同寬站立，雙臂垂放身側或略向前。",
+          "以快速、踝關節緊繃的方式垂直彈跳，膝蓋大致保持打直。",
+          "以前腳掌落地，並立即彈起接續下一跳。",
+          "盡量縮短雙腳的觸地時間。",
+          "身體保持挺直，雙臂不動或以小幅擺動輔助。"
+        ],
+        "tip": "把自己想成彈簧單高蹺——力量來自踝關節的緊繃與阿基里斯腱的回彈，而不是靠膝蓋深彎。"
+      }
+    ]
+  },
+  {
+    "id": "main1",
+    "title": "二、主要訓練 · 第 1 部分（重複 3 次循環）",
+    "badge": "心肺爆發 × 核心循環 · 3 輪",
+    "desc": "依序完成「深蹲」、「提膝」與「登山者式」為 1 輪，共重複 3 輪。",
+    "rounds": 3,
+    "exercises": [
+      {
+        "id": "w4_ex04",
+        "order": 4,
+        "part": "主要訓練 · 第 1 部分（重複 3 次）",
+        "name": "深蹲",
+        "en": "Bodyweight Squat",
+        "garminZh": "徒手深蹲",
+        "garminEn": "Air Squat",
+        "garminAlt": "深蹲 (Squat)",
+        "prescription": "1 組 · 30 秒（× 3 輪）",
+        "mode": "time",
+        "sets": 1,
+        "seconds": 30,
+        "perSide": false,
+        "equipment": [
+          "徒手訓練"
+        ],
+        "video": "strava_clips/04_深蹲.mp4",
+        "muscleImg": "strava_clips/muscles/04_深蹲_muscle.png",
+        "muscles": [
+          "臀肌",
+          "腿後腱",
+          "四頭肌"
+        ],
+        "summary": "廣泛啟動下半身肌群，包括臀大肌、膕旁肌、股四頭肌與小腿肌群。",
+        "steps": [
+          "雙腳站距略寬於髖部，腳尖微微向外。",
+          "彎曲膝蓋，將臀部往地面方向下沉。",
+          "在脊椎開始拱起之前，盡可能降低。",
+          "以腳跟發力站起。",
+          "重複動作。"
+        ],
+        "tip": "保持雙腳平貼地面，將大約八成體重承載在腳跟上。如果腳跟離地，可以在腳底墊一塊小槓片或幾本雜誌。"
+      },
+      {
+        "id": "w4_ex05",
+        "order": 5,
+        "part": "主要訓練 · 第 1 部分（重複 3 次）",
+        "name": "提膝",
+        "en": "Split Squat Knee Drive",
+        "garminZh": "舉膝（弓步提膝）",
+        "garminEn": "Walking High Knees",
+        "garminAlt": "開放式舉膝 (High Knees)",
+        "prescription": "1 組 · 30 秒（× 3 輪）",
+        "mode": "time",
+        "sets": 1,
+        "seconds": 30,
+        "perSide": false,
+        "equipment": [
+          "徒手訓練"
+        ],
+        "video": "strava_clips_4/05_提膝.mp4",
+        "muscleImg": "strava_clips_4/muscles/05_提膝_muscle.png",
+        "muscles": [
+          "四頭肌",
+          "腹肌",
+          "臀肌"
+        ],
+        "summary": "從分腿蹲姿勢快速提膝的單項原地增強式訓練，發展髖屈爆發力。",
+        "steps": [
+          "以大跨距弓步起始，雙腳平行朝前。",
+          "後腳膝蓋爆發性向上向前推起，朝胸口方向帶。",
+          "讓這股衝勁帶著身體略微向上。",
+          "有控制地落回弓步姿勢。"
+        ],
+        "tip": "收緊核心，才能在單腳快速發力時保持平衡。抬膝越快、越有爆發力，對跑步的轉移效果就越好。"
+      },
+      {
+        "id": "w4_ex06",
+        "order": 6,
+        "part": "主要訓練 · 第 1 部分（重複 3 次）",
+        "name": "登山者式",
+        "en": "Mountain Climber",
+        "garminZh": "登山者式",
+        "garminEn": "Mountain Climber",
+        "garminAlt": "交叉登山者式 (Cross-body Mountain Climber)",
+        "prescription": "1 組 · 30 秒（× 3 輪）",
+        "mode": "time",
+        "sets": 1,
+        "seconds": 30,
+        "perSide": false,
+        "equipment": [
+          "徒手訓練"
+        ],
+        "video": "strava_clips_4/06_登山者式.mp4",
+        "muscleImg": "strava_clips_4/muscles/06_登山者式_muscle.png",
+        "muscles": [
+          "腹肌",
+          "肩膀"
+        ],
+        "summary": "一項能同時提升心肺強度的核心訓練。",
+        "steps": [
+          "擺出伏地挺身姿勢，從頭到腳呈一直線，手腕位於肩膀正下方。",
+          "將一膝向前帶向同側手肘。",
+          "收回起始位置，換另一側重複。",
+          "持續交替進行，全程保持髖部穩定水平。"
+        ],
+        "tip": "儘量減少臀部晃動。加快速度時不要讓髖部上抬或塌向地面。"
+      }
+    ]
+  },
+  {
+    "id": "main2",
+    "title": "二、主要訓練 · 第 2 部分（重複 3 次循環）",
+    "badge": "側向穩定 × 臀腹耐力 · 3 輪",
+    "desc": "依序完成「側分腿蹲」、「橋式」與「捲腹」為 1 輪，共重複 3 輪。",
+    "rounds": 3,
+    "exercises": [
+      {
+        "id": "w4_ex07",
+        "order": 7,
+        "part": "主要訓練 · 第 2 部分（重複 3 次）",
+        "name": "側分腿蹲",
+        "en": "Side Lunge",
+        "garminZh": "側弓箭步",
+        "garminEn": "Side Lunge",
+        "garminAlt": "側向滑步弓箭步 (Sliding Lateral Lunge)",
+        "prescription": "1 組 · 每側 20 秒（× 3 輪）",
+        "mode": "time",
+        "sets": 1,
+        "seconds": 20,
+        "perSide": true,
+        "equipment": [
+          "徒手訓練"
+        ],
+        "video": "strava_clips_4/07_側分腿蹲.mp4",
+        "muscleImg": "strava_clips/muscles/04_深蹲_muscle.png",
+        "muscles": [
+          "四頭肌",
+          "內收肌",
+          "臀肌"
+        ],
+        "summary": "針對大腿內側、股四頭肌與臀肌的側向下肢訓練，同時改善髖關節活動度。",
+        "steps": [
+          "雙腳併攏站立。",
+          "一腳向側邊跨出成寬站姿。",
+          "彎曲跨出的腿，臀部向後向下坐，另一腿保持伸直。",
+          "腳掌保持平貼地面，膝蓋方向與腳尖一致。",
+          "以彎曲的那條腿發力推回站姿。"
+        ],
+        "tip": "向側邊跨步時，軀幹保持挺直、視線向前。不要讓胸口往地面塌下去。"
+      },
+      {
+        "id": "w4_ex08",
+        "order": 8,
+        "part": "主要訓練 · 第 2 部分（重複 3 次）",
+        "name": "橋式",
+        "en": "Glute Bridge",
+        "garminZh": "抬臀（橋式）",
+        "garminEn": "Hip Raise",
+        "garminAlt": "臀橋 (Glute Bridge)",
+        "prescription": "1 組 · 30 秒（× 3 輪）",
+        "mode": "time",
+        "sets": 1,
+        "seconds": 30,
+        "perSide": false,
+        "equipment": [
+          "徒手訓練"
+        ],
+        "video": "strava_clips/03_橋式.mp4",
+        "muscleImg": "strava_clips/muscles/03_橋式_muscle.png",
+        "muscles": [
+          "臀肌",
+          "腿後腱"
+        ],
+        "summary": "針對臀肌進行訓練，臀肌是穩定髖關節與骨盆，也是步伐發力的重要來源。",
+        "steps": [
+          "平躺仰臥，雙臂放在身體兩側，膝蓋彎曲，雙腳平踏地面。",
+          "用力將臀部推離地面。",
+          "在最高點夾緊臀部肌肉。",
+          "緩緩放下。",
+          "重複動作。"
+        ],
+        "tip": "雙腳離身體越近，對臀肌的刺激越強；若雙腳離身體越遠，發力則會轉移到大腿後側（膕旁肌）。每一下動作在最高點都要停頓。"
+      },
+      {
+        "id": "w4_ex09",
+        "order": 9,
+        "part": "主要訓練 · 第 2 部分（重複 3 次）",
+        "name": "捲腹",
+        "en": "Crunch",
+        "garminZh": "捲腹",
+        "garminEn": "Crunch",
+        "garminAlt": "仰臥起坐 (Sit-up)",
+        "prescription": "1 組 · 30 秒（× 3 輪）",
+        "mode": "time",
+        "sets": 1,
+        "seconds": 30,
+        "perSide": false,
+        "equipment": [
+          "徒手訓練"
+        ],
+        "video": "strava_clips_4/09_捲腹.mp4",
+        "muscleImg": "strava_clips_4/muscles/09_捲腹_muscle.png",
+        "muscles": [
+          "腹肌"
+        ],
+        "summary": "主要透過控制精準的短程動作，針對性地刺激腹直肌。",
+        "steps": [
+          "仰臥，膝蓋彎曲，雙腳平踏地面，約與髖同寬。",
+          "指尖輕放在耳後，或雙手交叉於胸前。",
+          "收緊核心，收縮腹部肌肉，將上背部捲離地面。",
+          "抬起至肩胛骨離地即可。",
+          "在最高點稍作停頓，再緩緩放下。"
+        ],
+        "tip": "雙手切勿用力拉扯頸部。下巴與胸口之間要保留約一個拳頭的空隙，以確保頸椎處於中立位置。"
+      }
+    ]
+  },
+  {
+    "id": "cooldown",
+    "title": "三、緩和運動（Cool-down）",
+    "badge": "3 個靜態伸展 · 約 2 分鐘",
+    "desc": "透過仰臥扭轉與前後側大腿伸展，降低心率並放鬆腰背與腿部肌群。",
+    "rounds": 1,
+    "exercises": [
+      {
+        "id": "w4_ex10",
+        "order": 10,
+        "part": "緩和運動",
+        "name": "仰臥脊椎扭轉",
+        "en": "Lying Spinal Twist Stretch",
+        "garminZh": "仰臥脊椎扭轉伸展",
+        "garminEn": "Lying Spinal Twist Stretch",
+        "garminAlt": "弓步脊椎扭轉伸展 (Lunge with Spinal Twist Stretch)",
+        "prescription": "1 組 · 每側 20 秒",
+        "mode": "time",
+        "sets": 1,
+        "seconds": 20,
+        "perSide": true,
+        "equipment": [
+          "徒手訓練"
+        ],
+        "video": "strava_clips_4/10_仰臥脊椎扭轉.mp4",
+        "muscleImg": "strava_clips_4/muscles/10_仰臥脊椎扭轉_muscle.png",
+        "muscles": [
+          "下背部",
+          "臀肌",
+          "腹肌"
+        ],
+        "summary": "仰臥的脊椎活動度伸展，可旋轉下背並打開胸部與髖部，釋放胸腰段的緊繃。",
+        "steps": [
+          "平躺仰臥，雙臂往兩側伸出到肩膀高度。",
+          "彎曲一側膝蓋，把它橫過身體帶向另一側的地面。",
+          "必要時用對側的手輕輕把膝蓋往下壓。",
+          "兩邊肩膀都保持平貼地面。",
+          "維持這個姿勢，呼吸保持平穩。",
+          "把腿帶回中間。"
+        ],
+        "tip": "全程保持雙肩平貼地面。若肩膀明顯抬起，請減少扭轉幅度。"
+      },
+      {
+        "id": "w4_ex11",
+        "order": 11,
+        "part": "緩和運動",
+        "name": "坐姿腿後肌伸展",
+        "en": "Seated Hamstring Stretch",
+        "garminZh": "大腿後側伸展",
+        "garminEn": "Hamstring Stretch",
+        "garminAlt": "站姿大腿後側伸展 (Standing Hamstring Stretch)",
+        "prescription": "1 組 · 每側 20 秒",
+        "mode": "time",
+        "sets": 1,
+        "seconds": 20,
+        "perSide": true,
+        "equipment": [
+          "徒手訓練"
+        ],
+        "video": "strava_clips_4/11_坐姿腿後肌伸展.mp4",
+        "muscleImg": "strava_clips_4/muscles/11_坐姿腿後肌伸展_muscle.png",
+        "muscles": [
+          "腿後腱",
+          "下背部"
+        ],
+        "summary": "靜態伸展，可伸展腿後肌群與下背。",
+        "steps": [
+          "坐在地面，一腿向前伸直，另一腿收回。",
+          "背部保持挺直，胸口抬起。",
+          "從髖部向前屈體，雙手朝伸直的腳掌方向延伸。",
+          "當腿後側感受到舒適的伸展時即停住。",
+          "維持姿勢，並保持穩定呼吸。"
+        ],
+        "tip": "以胸口帶領前傾，而不是靠拱背來構得更遠。"
+      },
+      {
+        "id": "w4_ex12",
+        "order": 12,
+        "part": "緩和運動",
+        "name": "站姿股四頭肌伸展",
+        "en": "Standing Quad Stretch",
+        "garminZh": "股四頭肌伸展",
+        "garminEn": "Quad Stretch",
+        "garminAlt": "髖屈肌與股四頭肌伸展 (Hip Flexor and Quad Stretch)",
+        "prescription": "1 組 · 每側 20 秒",
+        "mode": "time",
+        "sets": 1,
+        "seconds": 20,
+        "perSide": true,
+        "equipment": [
+          "徒手訓練"
+        ],
+        "video": "strava_clips/08_站姿股四頭肌伸展.mp4",
+        "muscleImg": "strava_clips/muscles/08_站姿股四頭肌伸展_muscle.png",
+        "muscles": [
+          "四頭肌",
+          "腹肌"
+        ],
+        "summary": "一套針對股四頭肌的靜態伸展動作。",
+        "steps": [
+          "站姿挺直，將一側膝蓋向後彎曲，把腳跟帶向臀部。",
+          "拉腳的過程中，讓膝蓋保持在髖部正下方。",
+          "夾緊臀部，感受大腿前側的伸展。"
+        ],
+        "tip": "全程收緊核心與臀部肌肉，以防止腰部過度反弓受力。"
+      }
+    ]
+  }
+],
+"key": "w4",
+"shortTag": "HIIT 循環",
+"focus": "心肺爆發・限時循環"
+  }
+];
+  let activeKey = 'w1';
+  let garminViewMode = 'expanded';
+  let playlist = [];
+  let curIdx = 0;
+  let remainSec = 0;
+  let paused = false;
+  let timerHandle = null;
+  let initialized = false;
+
+  function escHtml(s) {
+return String(s == null ? '' : s)
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function getActiveWorkout() {
+return WORKOUTS.find(w => w.key === activeKey) || WORKOUTS[0];
+  }
+
+  function getAllExercises(w) {
+return (w && w.phases ? w.phases : []).flatMap(p => p.exercises || []);
+  }
+
+  function getTotalSets(w) {
+return (w && w.phases ? w.phases : []).reduce(
+  (acc, p) => acc + (p.rounds || 1) * (p.exercises || []).reduce((a, e) => a + (e.sets || 1), 0),
+  0
+);
+  }
+
+  function fmtMmSs(sec) {
+const m = Math.floor(sec / 60);
+const s = sec % 60;
+return `${m}:${String(s).padStart(2, '0')}`;
+  }
+
+  function fmtTime(sec) {
+const m = Math.floor(sec / 60);
+const s = sec % 60;
+return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  }
+
+  function beep(freq = 880, dur = 0.12) {
+try {
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = 'sine';
+  osc.frequency.value = freq;
+  gain.gain.setValueAtTime(0.12, ctx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+  osc.connect(gain); gain.connect(ctx.destination);
+  osc.start(); osc.stop(ctx.currentTime + dur);
+} catch (e) {}
+  }
+
+  function injectStyles() {
+if (document.getElementById('stWorkoutModuleStyles')) return;
+const style = document.createElement('style');
+style.id = 'stWorkoutModuleStyles';
+style.textContent = `
+  .st-selector-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  @media (min-width: 768px) { .st-selector-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } }
+  .st-sel-card {
+    text-align: left; border-radius: 14px; padding: 12px 14px; cursor: pointer;
+    border: 1.5px solid #e2e8f0; background: #ffffff; transition: all .15s;
+  }
+  .st-sel-card:hover { border-color: #fc4c02; }
+  .st-sel-card.active {
+    border-color: #fc4c02; background: linear-gradient(135deg, rgba(252,76,2,0.10), rgba(252,76,2,0.03));
+    box-shadow: 0 4px 14px rgba(252,76,2,0.14);
+  }
+  [data-theme="dark"] .st-sel-card { background: #151922; border-color: #272f3f; color: #f3f5f8; }
+  [data-theme="dark"] .st-sel-card.active { border-color: #fc4c02; background: linear-gradient(135deg, rgba(252,76,2,0.22), #151922); }
+
+  .st-ex-card {
+    border-radius: 16px; border: 1px solid #e2e8f0; background: #ffffff; overflow: hidden;
+  }
+  [data-theme="dark"] .st-ex-card { background: #151922; border-color: #272f3f; }
+  .st-ex-grid { display: grid; grid-template-columns: 1fr; }
+  @media (min-width: 820px) { .st-ex-grid { grid-template-columns: 310px 1fr; } }
+  .st-ex-media { background: #000; display: flex; flex-direction: column; border-bottom: 1px solid #e2e8f0; }
+  @media (min-width: 820px) { .st-ex-media { border-bottom: none; border-right: 1px solid #e2e8f0; justify-content: space-between; } }
+  [data-theme="dark"] .st-ex-media { border-color: #272f3f; }
+  .st-ex-video { width: 100%; aspect-ratio: 600 / 392; max-height: 230px; object-fit: contain; background: #000; display: block; cursor: pointer; }
+  .st-muscle-wrap { background: #14161b; border-top: 1px solid #222733; padding: 8px 10px; text-align: center; }
+  .st-muscle-wrap img { width: 100%; max-height: 124px; object-fit: contain; border-radius: 8px; display: block; margin: 0 auto; }
+  .st-m-tag { display: inline-block; background: rgba(252,76,2,0.16); color: #ff8e5c; padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 11px; }
+  .st-tip-box { background: rgba(245,158,11,0.10); border-left: 3px solid #f59e0b; border-radius: 0 10px 10px 0; padding: 9px 11px; font-size: 12.5px; color: #92400e; }
+  [data-theme="dark"] .st-tip-box { color: #fde68a; background: rgba(245,158,11,0.12); }
+
+  /* Full-screen mobile-first guided player */
+  #stPlayerOverlay {
+    position: fixed; inset: 0; background: #080a0f; color: #f3f5f8; z-index: 9999;
+    display: none; flex-direction: column; height: 100dvh;
+  }
+  #stPlayerOverlay.open { display: flex; }
+  .st-pl-top {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 10px;
+    border-bottom: 1px solid #272f3f; background: #11151d; flex-shrink: 0;
+  }
+  .st-pl-scroll { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .st-pl-main { max-width: 820px; width: 100%; margin: 0 auto; padding: 12px 14px 24px; display: flex; flex-direction: column; gap: 12px; }
+  .st-pl-stage { background: #000; border: 1px solid #272f3f; border-radius: 16px; overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center; }
+  .st-pl-stage video { width: 100%; aspect-ratio: 600 / 392; max-height: 36dvh; object-fit: contain; display: block; background: #000; }
+  .st-pl-pill { position: absolute; top: 10px; left: 10px; background: rgba(252,76,2,0.92); color: #fff; font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+  .st-pl-pill.rest { background: rgba(34,197,94,0.92); }
+  .st-pl-hud { background: #151922; border: 1px solid #272f3f; border-radius: 14px; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .st-pl-timer { font-size: clamp(34px, 9vw, 48px); font-weight: 900; font-variant-numeric: tabular-nums; color: #fc4c02; line-height: 1; }
+  .st-pl-timer.rest { color: #22c55e; }
+  .st-pl-details { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 720px) { .st-pl-details { grid-template-columns: 1.35fr 1fr; } }
+  .st-pl-card { background: #151922; border: 1px solid #272f3f; border-radius: 14px; padding: 12px 14px; }
+  .st-pl-card img { width: 100%; max-height: 150px; object-fit: contain; border-radius: 10px; background: #1a1c22; }
+  .st-pl-bottom-wrap { background: #11151d; border-top: 1px solid #272f3f; flex-shrink: 0; }
+  .st-pl-bottom {
+    display: grid; grid-template-columns: 1fr 1.1fr 1.4fr; gap: 8px; max-width: 820px; width: 100%; margin: 0 auto;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+  }
+  .st-btn-dark {
+    border: 1px solid #334155; background: #1c222e; color: #f8fafc; min-height: 48px;
+    border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer; padding: 8px 10px;
+  }
+  .st-btn-accent {
+    border: 1px solid #fc4c02; background: #fc4c02; color: #fff; min-height: 48px;
+    border-radius: 12px; font-size: 14.5px; font-weight: 800; cursor: pointer; padding: 8px 12px;
+  }
+
+  /* Garmin Edit Modal */
+  #stGarminModal {
+    position: fixed; inset: 0; background: rgba(5, 8, 13, 0.82); z-index: 10000;
+    display: none; align-items: flex-end; justify-content: center; padding: 0;
+  }
+  @media (min-width: 680px) { #stGarminModal { align-items: center; padding: 20px; } }
+  #stGarminModal.open { display: flex; }
+  .st-modal-box {
+    background: #151922; color: #f3f5f8; border: 1px solid #272f3f;
+    border-radius: 18px 18px 0 0; width: 100%; max-width: 920px; max-height: 88dvh;
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  @media (min-width: 680px) { .st-modal-box { border-radius: 18px; } }
+  .st-g-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 540px; }
+  .st-g-table th { background: #1b2230; color: #cbd5e1; text-align: left; padding: 10px; font-weight: 700; border-bottom: 1px solid #272f3f; white-space: nowrap; }
+  .st-g-table td { padding: 10px; border-bottom: 1px solid #202736; vertical-align: top; }
+  .st-g-pill { display: inline-block; background: #1f2937; border: 1px solid #334155; border-radius: 6px; padding: 2px 7px; font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; }
+`;
+document.head.appendChild(style);
+  }
+
+  function ensureOverlays() {
+if (!document.getElementById('stPlayerOverlay')) {
+  const div = document.createElement('div');
+  div.id = 'stPlayerOverlay';
+  div.innerHTML = `
+    <div class="st-pl-top">
+      <div style="min-width:0;">
+        <div id="stPlStepMeta" style="font-size:11.5px;color:#98a3b5;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
+        <div id="stPlTitle" style="font-size:17px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
+      </div>
+      <button id="stBtnClosePlayer" type="button" class="st-btn-dark" style="min-height:38px;padding:6px 12px;font-size:13px;flex-shrink:0;">✕ 結束</button>
+    </div>
+    <div class="st-pl-scroll">
+      <div class="st-pl-main">
+        <div class="st-pl-stage">
+          <span class="st-pl-pill" id="stPlPhasePill">WORK 訓練中</span>
+          <video id="stPlVideo" autoplay loop muted playsinline></video>
+        </div>
+        <div class="st-pl-hud">
+          <div>
+            <div id="stPlTargetLabel" style="font-size:12px;color:#98a3b5;font-weight:700;"></div>
+            <div id="stPlNextHint" style="font-size:12.5px;color:#cbd5e1;margin-top:4px;"></div>
+          </div>
+          <div class="st-pl-timer" id="stPlTimer">00:30</div>
+        </div>
+        <div class="st-pl-details">
+          <div class="st-pl-card">
+            <h4 style="margin:0 0 8px;font-size:13.5px;color:#ff8b59;font-weight:800;">📋 動作步驟與訣竅</h4>
+            <ol id="stPlSteps" style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;"></ol>
+            <div id="stPlTip" style="margin-top:10px;background:rgba(245,158,11,0.12);border-left:3px solid #f59e0b;border-radius:0 10px 10px 0;padding:9px 11px;font-size:12.5px;color:#fde68a;"></div>
+          </div>
+          <div class="st-pl-card">
+            <h4 style="margin:0 0 8px;font-size:13.5px;color:#ff8b59;font-weight:800;">🎯 目標肌群</h4>
+            <img id="stPlMuscleImg" alt="目標肌群圖解" />
+            <div id="stPlMuscleTags" style="margin-top:8px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="st-pl-bottom-wrap">
+      <div class="st-pl-bottom" id="stPlBottomBar">
+        <button id="stBtnPrevStep" type="button" class="st-btn-dark">⏮ 上一步</button>
+        <button id="stBtnTogglePause" type="button" class="st-btn-dark">⏸ 暫停</button>
+        <button id="stBtnNextStep" type="button" class="st-btn-accent">完成 / 下一組 ⏭</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(div);
+
+  document.getElementById('stBtnClosePlayer').onclick = closePlayer;
+  document.getElementById('stBtnTogglePause').onclick = () => {
+    paused = !paused;
+    document.getElementById('stBtnTogglePause').textContent = paused ? '▶ 繼續' : '⏸ 暫停';
+  };
+  document.getElementById('stBtnNextStep').onclick = () => { curIdx++; renderPlayerStep(); };
+  document.getElementById('stBtnPrevStep').onclick = () => { if (curIdx > 0) curIdx--; renderPlayerStep(); };
+}
+
+if (!document.getElementById('stGarminModal')) {
+  const m = document.createElement('div');
+  m.id = 'stGarminModal';
+  m.innerHTML = `
+    <div class="st-modal-box">
+      <div style="padding:14px 16px;border-bottom:1px solid #272f3f;display:flex;justify-content:space-between;align-items:center;gap:10px;background:#11151d;">
+        <div>
+          <div id="stGarminModalTitle" style="font-size:16px;font-weight:900;">📋 Garmin 編輯活動對照清單</div>
+          <div style="font-size:12px;color:#98a3b5;">已對應 Garmin Connect 內建中英文名稱（運動名稱｜時間｜休息｜次數｜重量）</div>
+        </div>
+        <button id="stBtnCloseGarmin" type="button" class="st-btn-dark" style="min-height:36px;padding:5px 12px;font-size:13px;">✕ 關閉</button>
+      </div>
+      <div style="padding:14px 16px 20px;overflow-y:auto;-webkit-overflow-scrolling:touch;">
+        <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+          <button id="stTabGarminExpanded" type="button" class="st-btn-accent" style="min-height:36px;padding:6px 12px;font-size:13px;">展開逐組清單（對齊 Garmin 編輯頁）</button>
+          <button id="stTabGarminCompact" type="button" class="st-btn-dark" style="min-height:36px;padding:6px 12px;font-size:13px;">精簡總覽</button>
+        </div>
+        <div style="overflow-x:auto;border:1px solid #272f3f;border-radius:12px;">
+          <table class="st-g-table">
+            <thead>
+              <tr>
+                <th style="width:40px;">#</th>
+                <th>運動名稱（Garmin 中英文）</th>
+                <th>時間</th>
+                <th>休息</th>
+                <th>次數</th>
+                <th>重量</th>
+              </tr>
+            </thead>
+            <tbody id="stGarminTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(m);
+  m.onclick = (e) => { if (e.target.id === 'stGarminModal') closeGarminModal(); };
+  document.getElementById('stBtnCloseGarmin').onclick = closeGarminModal;
+  document.getElementById('stTabGarminExpanded').onclick = () => {
+    garminViewMode = 'expanded';
+    syncGarminTabStyles();
+    renderGarminTable();
+  };
+  document.getElementById('stTabGarminCompact').onclick = () => {
+    garminViewMode = 'compact';
+    syncGarminTabStyles();
+    renderGarminTable();
+  };
+}
+  }
+
+  function syncGarminTabStyles() {
+const bExp = document.getElementById('stTabGarminExpanded');
+const bCmp = document.getElementById('stTabGarminCompact');
+if (!bExp || !bCmp) return;
+bExp.className = garminViewMode === 'expanded' ? 'st-btn-accent' : 'st-btn-dark';
+bCmp.className = garminViewMode === 'compact' ? 'st-btn-accent' : 'st-btn-dark';
+bExp.style.cssText = 'min-height:36px;padding:6px 12px;font-size:13px;';
+bCmp.style.cssText = 'min-height:36px;padding:6px 12px;font-size:13px;';
+  }
+
+  function getRestSec() {
+const sel = document.getElementById('stRestSecSelect');
+return sel ? (parseInt(sel.value, 10) || 20) : 20;
+  }
+
+  function renderGarminTable() {
+const w = getActiveWorkout();
+const allEx = getAllExercises(w);
+const restSec = getRestSec();
+const tbody = document.getElementById('stGarminTableBody');
+const titleEl = document.getElementById('stGarminModalTitle');
+if (titleEl) titleEl.textContent = `📋 ${w.title} — Garmin 編輯活動對照清單`;
+if (!tbody) return;
+tbody.innerHTML = '';
+
+const rows = [];
+if (garminViewMode === 'compact') {
+  allEx.forEach(ex => {
+    const isRound3 = (ex.part || '').includes('重複 3 次') || (ex.part || '').includes('3 輪');
+    const totalSets = isRound3 ? 3 : (ex.sets || 1);
+    const timeText = ex.mode === 'time'
+      ? (totalSets > 1
+          ? (ex.perSide ? `${totalSets}組 × 每側${ex.seconds}秒` : `${totalSets}組 × ${ex.seconds}秒`)
+          : (ex.perSide ? `${fmtMmSs(ex.seconds * 2)} (每側${ex.seconds}秒)` : fmtMmSs(ex.seconds)))
+      : '--';
+    const repsText = ex.mode === 'reps'
+      ? (ex.perSide ? `${totalSets}組 × 每側${ex.repsLabel || ex.reps}次` : `${totalSets}組 × ${ex.repsLabel || ex.reps}次`)
+      : '--';
+    rows.push({ idx: ex.order, ex, note: ex.part, time: timeText, rest: fmtMmSs(restSec), reps: repsText, weight: '-- (徒手)' });
+  });
+} else {
+  let seq = 1;
+  (w.phases || []).forEach(phase => {
+    const rounds = phase.rounds || 1;
+    for (let r = 1; r <= rounds; r++) {
+      (phase.exercises || []).forEach(ex => {
+        const sets = ex.sets || 1;
+        for (let s = 1; s <= sets; s++) {
+          const sub = [];
+          if (rounds > 1) sub.push(`第 ${r}/${rounds} 輪`);
+          if (sets > 1) sub.push(`第 ${s}/${sets} 組`);
+          if (ex.perSide) sub.push('雙側合計');
+          rows.push({
+            idx: seq++,
+            ex,
+            note: sub.join(' · ') || phase.title,
+            time: ex.mode === 'time' ? fmtMmSs(ex.perSide ? ex.seconds * 2 : ex.seconds) : '--',
+            rest: fmtMmSs(restSec),
+            reps: ex.mode === 'reps' ? (ex.perSide ? `${ex.reps * 2} (每側${ex.reps})` : `${ex.repsLabel || ex.reps}`) : '--',
+            weight: '--'
+          });
+        }
+      });
+    }
+  });
+  if (rows.length) rows[rows.length - 1].rest = '--';
+}
+
+rows.forEach(r => {
+  const tr = document.createElement('tr');
+  const diffNote = r.ex.garminZh !== r.ex.name ? `原菜單：${r.ex.name}｜` : '';
+  tr.innerHTML = `
+    <td style="color:#98a3b5;font-weight:700;">${r.idx}</td>
+    <td>
+      <div style="font-weight:800;color:#f8fafc;font-size:13.5px;">${escHtml(r.ex.garminZh)}</div>
+      <div style="color:#93c5fd;font-size:12px;font-weight:600;">${escHtml(r.ex.garminEn)}</div>
+      <div style="color:#98a3b5;font-size:11.5px;margin-top:2px;">${escHtml(diffNote)}備選：${escHtml(r.ex.garminAlt)}</div>
+      <div style="color:#64748b;font-size:11.5px;">${escHtml(r.note)}</div>
+    </td>
+    <td><span class="st-g-pill">${escHtml(r.time)}</span></td>
+    <td><span class="st-g-pill">${escHtml(r.rest)}</span></td>
+    <td><span class="st-g-pill">${escHtml(r.reps)}</span></td>
+    <td style="color:#98a3b5;white-space:nowrap;">${escHtml(r.weight)}</td>
+  `;
+  tbody.appendChild(tr);
+});
+  }
+
+  function openGarminModal() {
+ensureOverlays();
+syncGarminTabStyles();
+renderGarminTable();
+document.getElementById('stGarminModal').classList.add('open');
+  }
+
+  function closeGarminModal() {
+const m = document.getElementById('stGarminModal');
+if (m) m.classList.remove('open');
+  }
+
+  function buildPlaylist(w) {
+const restSec = getRestSec();
+const items = [];
+(w.phases || []).forEach(phase => {
+  const rounds = phase.rounds || 1;
+  for (let r = 1; r <= rounds; r++) {
+    (phase.exercises || []).forEach(ex => {
+      const sets = ex.sets || 1;
+      for (let s = 1; s <= sets; s++) {
+        const sides = ex.perSide ? ['左側', '右側'] : [null];
+        sides.forEach((side, sideIdx) => {
+          const labelParts = [phase.title];
+          if (rounds > 1) labelParts.push(`第 ${r}/${rounds} 輪`);
+          if (sets > 1) labelParts.push(`第 ${s}/${sets} 組`);
+          if (side) labelParts.push(side);
+          items.push({
+            type: 'work',
+            ex,
+            meta: labelParts.join(' · '),
+            side,
+            mode: ex.mode,
+            seconds: ex.seconds || 0,
+            reps: ex.reps || 0
+          });
+          if (side && sideIdx === 0) {
+            items.push({ type: 'rest', ex, meta: `換邊準備 · ${ex.name}（右側）`, seconds: 6 });
+          } else {
+            items.push({ type: 'rest', ex, meta: '組間休息 · 準備下一組', seconds: restSec });
+          }
+        });
+      }
+    });
+  }
+});
+if (items.length && items[items.length - 1].type === 'rest') items.pop();
+return items;
+  }
+
+  function renderPlayerStep() {
+clearInterval(timerHandle);
+if (curIdx >= playlist.length) {
+  beep(1046, 0.25);
+  closePlayer();
+  openGarminModal();
+  return;
+}
+const item = playlist[curIdx];
+const nextWork = playlist.slice(curIdx + 1).find(x => x.type === 'work');
+const dispEx = item.type === 'rest' && nextWork ? nextWork.ex : item.ex;
+
+document.getElementById('stPlStepMeta').textContent = `進度 ${curIdx + 1} / ${playlist.length} · ${item.meta}`;
+document.getElementById('stPlTitle').textContent = item.type === 'rest'
+  ? `休息 · 下組：${dispEx.name}`
+  : `${item.ex.name}${item.side ? '（' + item.side + '）' : ''}`;
+
+const pill = document.getElementById('stPlPhasePill');
+pill.textContent = item.type === 'rest' ? 'REST 休息' : 'WORK 訓練中';
+pill.classList.toggle('rest', item.type === 'rest');
+
+const plVid = document.getElementById('stPlVideo');
+if (plVid.getAttribute('src') !== dispEx.video) plVid.setAttribute('src', dispEx.video);
+plVid.play().catch(() => {});
+
+const timerEl = document.getElementById('stPlTimer');
+timerEl.classList.toggle('rest', item.type === 'rest');
+
+document.getElementById('stPlNextHint').textContent = nextWork
+  ? `下一組：${nextWork.ex.name}${nextWork.side ? '（' + nextWork.side + '）' : ''} · ${nextWork.mode === 'time' ? nextWork.seconds + ' 秒' : (nextWork.ex.repsLabel || nextWork.reps) + ' 次'}`
+  : '最後一組，加油完成！';
+
+document.getElementById('stPlSteps').innerHTML = (dispEx.steps || [])
+  .map((s, i) => `<li style="display:flex;gap:8px;font-size:13px;color:#e2e8f0;"><span style="width:19px;height:19px;border-radius:50%;background:#273042;color:#cbd5e1;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">${i+1}</span><span>${escHtml(s)}</span></li>`).join('');
+document.getElementById('stPlTip').innerHTML = `<strong>💡 訣竅：</strong>${escHtml(dispEx.tip)}`;
+document.getElementById('stPlMuscleImg').src = dispEx.muscleImg;
+document.getElementById('stPlMuscleTags').innerHTML = (dispEx.muscles || []).map(m => `<span class="st-m-tag">${escHtml(m)}</span>`).join('');
+
+paused = false;
+const pauseBtn = document.getElementById('stBtnTogglePause');
+const bottomBar = document.getElementById('stPlBottomBar');
+pauseBtn.textContent = '⏸ 暫停';
+
+if (item.type === 'rest' || item.mode === 'time') {
+  remainSec = item.seconds;
+  document.getElementById('stPlTargetLabel').textContent = item.type === 'rest' ? '休息倒數' : '計時目標';
+  timerEl.textContent = fmtTime(remainSec);
+  pauseBtn.style.display = '';
+  bottomBar.style.gridTemplateColumns = '1fr 1.1fr 1.4fr';
+  timerHandle = setInterval(() => {
+    if (paused) return;
+    remainSec--;
+    timerEl.textContent = fmtTime(Math.max(0, remainSec));
+    if (remainSec > 0 && remainSec <= 3) beep(660, 0.08);
+    if (remainSec <= 0) {
+      beep(988, 0.16);
+      curIdx++;
+      renderPlayerStep();
+    }
+  }, 1000);
+} else {
+  document.getElementById('stPlTargetLabel').textContent = '次數目標（完成後點擊下一組）';
+  timerEl.textContent = `${item.ex.repsLabel || item.reps} 次`;
+  pauseBtn.style.display = 'none';
+  bottomBar.style.gridTemplateColumns = '1fr 1.8fr';
+}
+  }
+
+  function openPlayer(startExId) {
+ensureOverlays();
+const w = getActiveWorkout();
+playlist = buildPlaylist(w);
+curIdx = 0;
+if (startExId) {
+  const found = playlist.findIndex(x => x.type === 'work' && x.ex.id === startExId);
+  if (found >= 0) curIdx = found;
+}
+document.getElementById('stPlayerOverlay').classList.add('open');
+beep(784, 0.1);
+renderPlayerStep();
+  }
+
+  function closePlayer() {
+clearInterval(timerHandle);
+const ov = document.getElementById('stPlayerOverlay');
+if (ov) ov.classList.remove('open');
+  }
+
+  function renderPanel() {
+const panel = document.getElementById('stPanelStrength');
+if (!panel) return;
+injectStyles();
+ensureOverlays();
+
+const w = getActiveWorkout();
+const allEx = getAllExercises(w);
+const totalSets = getTotalSets(w);
+
+const selectorHtml = WORKOUTS.map(item => {
+  const isAct = item.key === activeKey;
+  const exCnt = getAllExercises(item).length;
+  const setCnt = getTotalSets(item);
+  return `
+    <button type="button" class="st-sel-card ${isAct ? 'active' : ''}" data-st-pick="${item.key}">
+      <div class="flex items-center justify-between gap-1.5 mb-1">
+        <span class="text-xs font-extrabold px-2 py-0.5 rounded-full ${isAct ? 'bg-orange-500 text-white' : 'bg-slate-100 text-slate-600'}">${escHtml(item.shortTag)}</span>
+        <span class="text-[11px] font-semibold text-slate-400 tabular-nums">${exCnt} 動作 · ${setCnt} 組</span>
+      </div>
+      <div class="text-sm sm:text-base font-extrabold text-slate-900">${escHtml(item.title)}</div>
+      <div class="text-[11.5px] text-slate-500 mt-0.5">${escHtml(item.focus)}</div>
+    </button>
+  `;
+}).join('');
+
+const phasesHtml = (w.phases || []).map(phase => {
+  const cardsHtml = (phase.exercises || []).map(ex => {
+    const stepsHtml = (ex.steps || []).map((s, idx) => `
+      <li class="flex gap-2 text-[13px] text-slate-700">
+        <span class="w-5 h-5 rounded-full bg-slate-100 text-slate-600 text-[11px] font-bold inline-flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+        <span>${escHtml(s)}</span>
+      </li>
+    `).join('');
+    const muscleTags = (ex.muscles || []).map(m => `<span class="st-m-tag">${escHtml(m)}</span>`).join('');
+    const eqTags = (ex.equipment || []).map(e => `<span class="inline-flex items-center px-2 py-0.5 rounded-lg text-[11.5px] font-medium bg-slate-100 text-slate-600 border border-slate-200">🧰 ${escHtml(e)}</span>`).join('');
+    return `
+      <article class="st-ex-card shadow-sm">
+        <div class="st-ex-grid">
+          <div class="st-ex-media">
+            <video class="st-ex-video" src="${escHtml(ex.video)}" autoplay loop muted playsinline preload="metadata" title="點擊暫停 / 播放"></video>
+            <div class="st-muscle-wrap">
+              <img src="${escHtml(ex.muscleImg)}" alt="${escHtml(ex.name)} 目標肌群" loading="lazy" />
+              <div class="mt-1.5 flex flex-wrap justify-center gap-1.5">${muscleTags}</div>
+            </div>
+          </div>
+          <div class="p-4 sm:p-5 flex flex-col gap-2.5">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div class="flex items-center flex-wrap gap-2">
+                <span class="w-6 h-6 rounded-lg bg-[#fc4c02] text-white text-xs font-extrabold inline-flex items-center justify-center shrink-0">${ex.order}</span>
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900 m-0">${escHtml(ex.name)}</h3>
+                <span class="text-xs text-slate-400 font-medium">${escHtml(ex.en)}</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-orange-50 text-orange-600 border border-orange-200">${escHtml(ex.prescription)}</span>
+                ${eqTags}
+              </div>
+            </div>
+            <p class="text-[13.5px] text-slate-600 m-0">${escHtml(ex.summary)}</p>
+            <ol class="m-0 p-0 list-none flex flex-col gap-1.5">${stepsHtml}</ol>
+            <div class="st-tip-box"><strong>💡 訣竅：</strong>${escHtml(ex.tip)}</div>
+            <div class="mt-auto pt-2 border-t border-dashed border-slate-200 flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-blue-600 bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-lg">Garmin 對應：${escHtml(ex.garminZh)} (${escHtml(ex.garminEn)})</span>
+              <button type="button" data-st-start-ex="${escHtml(ex.id)}" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 cursor-pointer">▶ 從此動作開始</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+
+  return `
+    <section class="space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200">
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900 m-0">${escHtml(phase.title)}</h2>
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 border border-slate-200">${escHtml(phase.badge)}</span>
+        <p class="w-full text-xs sm:text-[13px] text-slate-500 m-0">${escHtml(phase.desc)}</p>
+      </div>
+      <div class="flex flex-col gap-3.5">${cardsHtml}</div>
+    </section>
+  `;
+}).join('');
+
+const curRest = getRestSec();
+panel.innerHTML = `
+  <div class="space-y-5 pb-16 sm:pb-6">
+    <div class="st-selector-grid">${selectorHtml}</div>
+
+    <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black text-slate-900 m-0">${escHtml(w.title)}</h2>
+          <p class="text-xs text-slate-500 mt-0.5 mb-0">${escHtml(w.focus)}</p>
+        </div>
+        <div class="flex flex-wrap gap-2 w-full sm:w-auto">
+          <button id="stBtnStartMain" type="button" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#fc4c02] hover:bg-[#e64500] text-white text-sm font-extrabold shadow-sm cursor-pointer">▶ 開始訓練</button>
+          <button id="stBtnGarminMain" type="button" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 text-sm font-bold cursor-pointer">📋 Garmin 編輯清單</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-2.5 sm:p-3">
+          <div class="text-[11px] text-slate-500">建議時長</div>
+          <div class="text-sm font-extrabold text-slate-900 mt-0.5">約 ${w.durationMin || 20} 分鐘</div>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-2.5 sm:p-3">
+          <div class="text-[11px] text-slate-500">動作 / 組數</div>
+          <div class="text-sm font-extrabold text-slate-900 mt-0.5">${allEx.length} 動作 · ${totalSets} 組</div>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-2.5 sm:p-3">
+          <div class="text-[11px] text-slate-500">所需器材</div>
+          <div class="text-sm font-extrabold text-slate-900 mt-0.5">${escHtml(w.equipmentText || '徒手訓練')}</div>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-2.5 sm:p-3">
+          <div class="text-[11px] text-slate-500">組間休息</div>
+          <select id="stRestSecSelect" class="mt-0.5 w-full rounded-lg border border-slate-300 bg-white text-slate-900 text-xs sm:text-sm font-bold px-2 py-1">
+            ${[10, 15, 20, 30, 45].map(sec => `<option value="${sec}" ${sec === curRest ? 'selected' : ''}>${sec} 秒${sec === 20 ? '（建議）' : ''}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <div class="space-y-6">${phasesHtml}</div>
+  </div>
+`;
+
+panel.querySelectorAll('[data-st-pick]').forEach(btn => {
+  btn.onclick = () => {
+    activeKey = btn.getAttribute('data-st-pick');
+    renderPanel();
+  };
+});
+panel.querySelectorAll('video.st-ex-video').forEach(vid => {
+  vid.onclick = () => { if (vid.paused) vid.play(); else vid.pause(); };
+});
+panel.querySelectorAll('[data-st-start-ex]').forEach(btn => {
+  btn.onclick = () => openPlayer(btn.getAttribute('data-st-start-ex'));
+});
+const bStart = document.getElementById('stBtnStartMain');
+if (bStart) bStart.onclick = () => openPlayer(null);
+const bGarmin = document.getElementById('stBtnGarminMain');
+if (bGarmin) bGarmin.onclick = openGarminModal;
+  }
+
+  function pauseAllPanelVideos() {
+const panel = document.getElementById('stPanelStrength');
+if (!panel) return;
+panel.querySelectorAll('video').forEach(v => { try { v.pause(); } catch (e) {} });
+  }
+
+  function playAllPanelVideos() {
+const panel = document.getElementById('stPanelStrength');
+if (!panel) return;
+panel.querySelectorAll('video').forEach(v => { try { v.play().catch(() => {}); } catch (e) {} });
+  }
+
+  window.addEventListener('garmin:tab-changed', (ev) => {
+const tab = ev && ev.detail ? ev.detail.tab : '';
+if (tab === 'strength') {
+  if (!initialized) {
+    initialized = true;
+    renderPanel();
+  } else {
+    playAllPanelVideos();
+  }
+} else {
+  pauseAllPanelVideos();
+}
+  });
+
+  window.StrengthWorkoutsModule = {
+init: () => { if (!initialized) { initialized = true; renderPanel(); } },
+selectWorkout: (key) => { activeKey = key; initialized = true; renderPanel(); },
+openPlayer,
+openGarminModal
   };
 })();
   </script>
