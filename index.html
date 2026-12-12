@@ -6415,6 +6415,10 @@ strength: {
   key: 'strength', label: '肌力訓練', shortLabel: '肌力', group: 'aux', baselineDefault: false,
   steadyEndurance: false, hasElevation: false, lowerLimbImpact: 'muscular', hrCompBpm: 0, loadMult: 1.10,
 },
+yoga: {
+  key: 'yoga', label: '瑜伽伸展', shortLabel: '瑜伽', group: 'aux', baselineDefault: false,
+  steadyEndurance: false, hasElevation: false, lowerLimbImpact: 'low', hrCompBpm: 0, loadMult: 0.55,
+},
 breathwork: {
   key: 'breathwork', label: '呼吸訓練', shortLabel: '呼吸', group: 'aux', baselineDefault: false,
   steadyEndurance: false, hasElevation: false, lowerLimbImpact: 'none', hrCompBpm: 0, loadMult: 0,
@@ -6444,8 +6448,12 @@ if (sp === 'alpine_skiing' || sp === '13' || sp === 'snowboarding' || sp === '14
 if (sp === 'basketball' || sp === '6' || sp === 'soccer' || sp === '7' || sp === 'tennis' || sp === '8' || /basket|soccer|football|tennis|badminton|pickleball|volleyball|table_tennis|squash|golf|籃球|足球|網球|羽球|羽毛球|桌球|乒乓|排球|匹克球|壁球|棒球|壘球|高爾夫/.test(txt)) return 'ball_sports';
 if (sp === 'rowing' || sp === '15' || sub === 'indoor_rowing' || sub === '14' || /rowing|kayak|paddle|sup|surf|canoe|划船|划槳|立槳|獨木舟|龍舟|衝浪/.test(txt)) return 'water_paddle';
 if (
+  sub === 'yoga' || sub === '43' || sub === '44' ||
+  /瑜珈|瑜伽|yoga|皮拉提斯|pilates|mobility|伸展|拉筋/.test(txt)
+) return 'yoga';
+if (
   sub === 'strength_training' || sub === '20' ||
-  /strength|肌力|重訓|核心|體能鍛鍊|壺鈴|瑜珈|瑜伽|皮拉提斯|yoga|pilates|bodyweight|fitness_equipment/.test(txt) ||
+  /strength|肌力|重訓|核心|體能鍛鍊|壺鈴|bodyweight|fitness_equipment/.test(txt) ||
   (Array.isArray(row.exercise_sets) && row.exercise_sets.length >= 3)
 ) return 'strength';
 if (sub === 'hiit' || sub === '58' || sub === 'cardio_training' || sub === '26' || sub === 'elliptical' || sub === '15' || sub === 'stair_climbing' || sub === '16' || /hiit|tabata|cardio|aerobics|elliptical|stair_climb|jump_rope|boxing|有氧操|間歇體能|心肺訓練|橢圓機|登階機|跳繩|拳擊/.test(txt)) return 'hiit_cardio';
@@ -6565,6 +6573,7 @@ if (cat === 'ball_sports') return prof || '球類運動';
 if (cat === 'snow_sports') return prof || '滑雪運動';
 if (cat === 'water_paddle') return prof || '划船水上';
 if (cat === 'hiit_cardio') return prof || '有氧間歇';
+if (cat === 'yoga') return prof || '瑜伽';
 if (cat === 'breathwork') return '呼吸訓練';
 if (cat === 'meditation') return '冥想放鬆';
 return prof || row.sport || '運動紀錄';
@@ -35299,6 +35308,7 @@ getSummarySnapshot: () => {
     { key: 'snow_sports',  group: 'aux',  label: '滑雪運動', metricLabel: '總距離',   role: '滑降離心專項',     accent: 'sky',     jump: 'elevation',  unitType: 'dist' },
     { key: 'water_paddle', group: 'aux',  label: '划船水上', metricLabel: '總距離',   role: '上肢後側鏈耐力',   accent: 'cyan',    jump: 'load',       unitType: 'dist' },
     { key: 'hiit_cardio',  group: 'aux',  label: '有氧間歇', metricLabel: '執行次數', role: '高強度心肺體能',   accent: 'amber',   jump: 'load',       unitType: 'count' },
+    { key: 'yoga',         group: 'aux',  label: '瑜伽伸展', metricLabel: '執行次數', role: '活動度與放鬆修復', accent: 'emerald', jump: '',           unitType: 'count' },
     { key: 'breathwork',   group: 'aux',  label: '呼吸訓練', metricLabel: '執行次數', role: '主動放鬆恢復',     accent: 'cyan',    jump: '',           unitType: 'count' },
     { key: 'meditation',   group: 'aux',  label: '冥想',     metricLabel: '執行次數', role: '自律神經恢復',     accent: 'violet',  jump: '',           unitType: 'count' },
     { key: 'other',        group: 'aux',  label: '其他活動', metricLabel: '執行次數', role: '多元交叉活動',     accent: 'teal',    jump: 'load',       unitType: 'count' },
@@ -36597,7 +36607,7 @@ getSummarySnapshot: () => {
     }
 
     const pMs = parseIsoMs(p.date);
-    const catShortMap = { running: '跑步', cycling: '單車', hiking: '健行', walking: '步行', swimming: '游泳', strength: '重訓', hiit_cardio: '有氧運動' };
+    const catShortMap = { running: '跑步', cycling: '單車', hiking: '健行', walking: '步行', swimming: '游泳', strength: '重訓', hiit_cardio: '有氧運動', yoga: '瑜伽' };
     const catShort = catShortMap[p.cat] || '同類運動';
     const peer30 = [];
     if (pMs !== null) {
@@ -38442,9 +38452,11 @@ getSummarySnapshot: () => {
       { key: 'hiit_cardio',  icon: '⚡', label: '有氧運動', steady: false, target30: 8 },
       { key: 'swimming',     icon: '🏊', label: '游泳',     steady: true,  target30: 6 },
       { key: 'strength',     icon: '🏋️', label: '肌力',     steady: false, target30: 8 },
+      { key: 'yoga',         icon: '🧘', label: '瑜伽',     steady: false, target30: 6 },
       { key: 'ball_sports',  icon: '🏸', label: '球類',     steady: false, target30: 6 },
       { key: 'water_paddle', icon: '🚣', label: '划船',     steady: true,  target30: 6 },
       { key: 'snow_sports',  icon: '⛷️', label: '滑雪',     steady: false, target30: 4 },
+      { key: 'other',        icon: '🎯', label: '其他運動', steady: false, target30: 4 },
     ];
 
     const sportMetaMap = new Map();
@@ -39180,8 +39192,8 @@ getSummarySnapshot: () => {
 
       const recOk = heroReds.length === 0 && heroTier !== 'rest';
       scorecards.push(recOk
-        ? { title: '肌群與恢復節奏跟得上嗎？', tag: '銜接良好', tone: 'green', desc: activeKey === 'strength' ? '近期恢復無紅燈，肌力訓練正穩定轉化為肌腱剛性與保護力。' : '近期恢復指標穩定，與其他運動穿插銜接順暢。' }
-        : { title: '肌群與恢復節奏跟得上嗎？', tag: '宜多留修復', tone: 'amber', desc: '近期全身恢復訊號偏緊，建議把高強度課次錯開並優先補眠。' });
+        ? { title: '肌群與恢復節奏跟得上嗎？', tag: '銜接良好', tone: 'green', desc: activeKey === 'strength' ? '近期恢復無紅燈，肌力訓練正穩定轉化為肌腱剛性與保護力。' : (activeKey === 'yoga' ? '瑜伽與伸展能有效提升關節活動度與副交感神經放鬆，很適合作為高負荷日間的修復橋樑。' : '近期恢復指標穩定，與其他運動穿插銜接順暢。') }
+        : { title: '肌群與恢復節奏跟得上嗎？', tag: '宜多留修復', tone: 'amber', desc: activeKey === 'yoga' ? '目前身體恢復偏緊，溫和的瑜伽伸展與深呼吸正有助舒緩壓力、加速修復。' : '近期全身恢復訊號偏緊，建議把高強度課次錯開並優先補眠。' });
     }
 
     const scToneCls = (t) => t === 'green' ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
@@ -39189,6 +39201,37 @@ getSummarySnapshot: () => {
         : t === 'sky' ? 'bg-sky-50 text-sky-700 border-sky-200'
           : 'bg-slate-100 text-slate-600 border-slate-200';
     if (ovUi.adaptScorecardGrid) {
+      let recentListHtml = '';
+      if (activeKey !== 'all') {
+        const recentOfSport = summaries
+          .filter((s) => classifySportCategory(s) === activeKey)
+          .sort((a, b) => String(b.start_time_local || b.date_local || '').localeCompare(String(a.start_time_local || a.date_local || '')))
+          .slice(0, 5);
+        if (recentOfSport.length > 0) {
+          const rowsHtml = recentOfSport.map((s) => {
+            const dt = String(s.date_local || String(s.start_time_local || '').slice(0, 10));
+            const nm = getFriendlySportName(s);
+            const dur = fmtCnDuration(parseFloat(s.timer_time_sec) || 0);
+            const hr = parseFloat(s.avg_hr_bpm);
+            const dist = parseFloat(s.distance_km);
+            const resp = parseFloat(s.avg_respiration_rate);
+            const sMax = parseFloat(s.activity_stress_max);
+            const sMin = parseFloat(s.activity_stress_min);
+            const bits = [dur];
+            if (Number.isFinite(dist) && dist > 0.05) bits.push(`${dist.toFixed(2)} km`);
+            if (Number.isFinite(hr) && hr > 30) bits.push(`均心率 ${Math.round(hr)}`);
+            if (Number.isFinite(resp) && resp >= 3) bits.push(`呼吸 ${resp.toFixed(1)} brpm`);
+            if (Number.isFinite(sMax) && Number.isFinite(sMin) && sMax > sMin) bits.push(`壓力 ${Math.round(sMax)}→${Math.round(sMin)}`);
+            return `<div class="flex flex-wrap items-center justify-between gap-2 py-1.5 border-b border-slate-200/70 last:border-b-0 text-xs"><span class="font-semibold text-slate-800 tabular-nums">${escapeHtml(dt)} · ${escapeHtml(nm)}</span><span class="text-slate-600 tabular-nums">${escapeHtml(bits.join(' ｜ '))}</span></div>`;
+          }).join('');
+          recentListHtml = `
+            <div class="sm:col-span-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 space-y-1">
+              <div class="text-[11px] font-bold text-slate-500">📋 近期${escapeHtml(activeLabel)}紀錄回顧（最新 ${recentOfSport.length} 筆）</div>
+              <div>${rowsHtml}</div>
+            </div>
+          `;
+        }
+      }
       ovUi.adaptScorecardGrid.innerHTML = scorecards.map((c) => `
         <div class="rounded-xl border border-slate-200 bg-slate-50/60 px-3.5 py-3 space-y-1">
           <div class="flex items-center justify-between gap-2">
@@ -39197,7 +39240,7 @@ getSummarySnapshot: () => {
           </div>
           <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(c.desc)}</p>
         </div>
-      `).join('');
+      `).join('') + recentListHtml;
     }
 
     if (ovUi.aeroEfficiencyDbBox) {
@@ -39303,6 +39346,9 @@ getSummarySnapshot: () => {
       } else if (activeKey === 'strength') {
         actions.push({ prio: '肌力節奏', tone: 'brand', title: '上下肢分流輪替，重要肌群保留 48 小時超補償修復', desc: '搭配耐力運動日可將重訓排在輕鬆有氧日或獨立日，避免高強度長跑後立刻大重量深蹲。' });
         actions.push({ prio: '漸進超負荷', tone: 'sky', title: '維持每週 2 次規律頻率，逐月微調組數或負重', desc: '穩定的頻率比偶爾一次練到力竭更能提升肌腱剛性與全身保護力。' });
+      } else if (activeKey === 'yoga') {
+        actions.push({ prio: '修復伸展', tone: 'green', title: '把瑜伽排在高強度跑／騎隔天或睡前，強化活動度與睡眠恢復', desc: '專注髖屈肌、腿後側與胸椎延展搭配緩慢腹式呼吸，有助降低壓力分數並加速隔日 HRV 回升。' });
+        actions.push({ prio: '規律累積', tone: 'sky', title: '每週維持 1–2 次 15–30 分鐘伸展，逐步建立身體柔軟度基期', desc: '固定頻率能明顯改善跑姿步幅與長期下肢緊繃問題。' });
       } else if (activeKey === 'walking') {
         actions.push({ prio: '動態恢復', tone: 'brand', title: '善用快走作為高強度日隔天的低衝擊排酸工具', desc: '30–45 分鐘微喘快走能促進下肢血液循環、加速乳酸與疲勞代謝，同時零關節負擔。' });
       }
