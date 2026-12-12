@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Garmin運動數據分析 V72</title>
+  <title>Garmin運動數據分析 V73</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:ital,wght@0,600;0,700;0,800;0,900;1,800;1,900&family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Oswald:wght@600;700&family=Roboto:wght@500;700;900&display=swap" rel="stylesheet" />
@@ -748,7 +748,7 @@
             title="點擊查看歷來版本更新說明"
             class="inline-flex items-center gap-0.5 sm:gap-1 px-1.5 sm:px-2 py-0.5 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 text-[11px] sm:text-sm font-bold tracking-tight transition-colors shrink-0 cursor-pointer"
           >
-            <span>V72</span>
+            <span>V73</span>
             <svg id="versionChangelogChevron" class="w-3 h-3 sm:w-3.5 sm:h-3.5 transition-transform duration-150" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
             </svg>
@@ -825,10 +825,10 @@
         <div class="text-xs space-y-2.5">
           <div class="rounded-xl bg-white border border-brand-200 p-3.5 space-y-1.5 shadow-sm">
             <div class="flex items-center justify-between gap-2">
-              <span class="font-bold text-brand-700">V72（目前版本）</span>
+              <span class="font-bold text-brand-700">V73（目前版本）</span>
               <span class="px-1.5 py-0.5 rounded bg-brand-50 text-brand-700 text-[10px] font-bold">最新</span>
             </div>
-            <p class="text-slate-600 leading-relaxed">完成單一運動漸進累積與跨運動交叉匯入全面排查優化：於「二、訓練適應與改善方向」補齊「⚡ 有氧運動」專屬分頁；統一將步行紀錄標準名稱由「健走／健走步行」校正為「步行」避免誤判；「數據品質」篩選按鈕改為動態生成，僅顯示「全部」與實際具有紀錄的運動類別（隱藏無資料按鈕）；「訓練負荷」在無跑步紀錄時不再顯示多餘的「跑步專項 CTL 0.0」。</p>
+            <p class="text-slate-600 leading-relaxed">移除肌力訓練分頁與外部影片素材，並精簡導覽列名稱（「單車分析」、「坡度分析」與純淨「社群分享」）；擴充 FIT 原始檔解析與 Garmin API 自動一次性升級回填，新增心率帶全運動「呼吸率（不限心率帶型號）」、Garmin HRM 600 專屬「左右腳觸地時間平衡」與「步速損失 (Step Speed Loss)」、以及瑜伽活動壓力變化，並於「跑姿分析」常駐呈現進階感測列與白話名詞小卡；綜合儀表板「同日其他紀錄」改為可點擊切換檢視當日各場運動與專屬感測徽章；將「瑜伽／皮拉提斯／伸展」自肌力獨立分類，於「二、訓練適應與改善方向」動態新增對應運動小卡與近期紀錄回顧。</p>
           </div>
 
           <div class="flex items-center justify-center pt-0.5">
@@ -836,12 +836,12 @@
               id="btnToggleOlderChangelog"
               type="button"
               data-collapse-target="versionChangelogOlder"
-              data-collapse-open="展開更早版本紀錄（V7 – V67）"
+              data-collapse-open="展開更早版本紀錄（V7 – V72）"
               data-collapse-close="收合更早版本紀錄"
               aria-expanded="false"
               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 text-xs font-semibold transition-colors cursor-pointer"
             >
-              <span class="collapse-label">展開更早版本紀錄（V7 – V71）</span>
+              <span class="collapse-label">展開更早版本紀錄（V7 – V72）</span>
               <svg class="collapse-chevron w-3.5 h-3.5 transition-transform duration-150" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
               </svg>
@@ -850,6 +850,10 @@
         </div>
 
         <div id="versionChangelogOlder" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+          <div class="rounded-xl bg-white border border-slate-200 p-3 space-y-1">
+            <div class="font-bold text-slate-800">V72</div>
+            <p class="text-slate-600 leading-relaxed">完成單一運動漸進累積與跨運動交叉匯入全面排查優化：於「二、訓練適應與改善方向」補齊「⚡ 有氧運動」專屬分頁；統一將步行紀錄標準名稱由「健走／健走步行」校正為「步行」避免誤判；「數據品質」篩選按鈕改為動態生成，僅顯示「全部」與實際具有紀錄的運動類別（隱藏無資料按鈕）；「訓練負荷」在無跑步紀錄時不再顯示多餘的「跑步專項 CTL 0.0」。</p>
+          </div>
           <div class="rounded-xl bg-white border border-slate-200 p-3 space-y-1">
             <div class="font-bold text-slate-800">V71</div>
             <p class="text-slate-600 leading-relaxed">升級心率區間支援所有含心率運動（非跑步自動切換純心率模式）、修正真實今日日期比對、移除預設跑者用語「起跑前」、新增首次運動強度初評與精簡專業模式提示。</p>
@@ -7069,7 +7073,7 @@ for (let i = 0; i < arr.length; i++) sum += arr[i];
 return sum / arr.length;
   }
 
-  const APP_VERSION = 'v72';
+  const APP_VERSION = 'v73';
   const MODEL_VERSIONS = Object.freeze({
 appVersion: APP_VERSION,
 trainingLoadEngine: 'tl-authoritative-v68.1',
