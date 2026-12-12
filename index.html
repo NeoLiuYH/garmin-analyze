@@ -41144,7 +41144,8 @@ getSummarySnapshot: () => {
           if (dup) {
             const exKind = getActivitySourceKind(dup.existingRow);
             const exDetailCnt = state.detailCountMap.get(dup.matchedId) || 0;
-            if ((exKind === 'garmin_fit' || exKind === 'garmin_api_fit') && (exDetailCnt >= 10 || !gapiPrefs.syncFit) && !overwriteMode) {
+            const needsV72FitUpgrade = dup.existingRow.avg_respiration_rate === undefined && gapiPrefs.syncFit;
+            if ((exKind === 'garmin_fit' || exKind === 'garmin_api_fit') && (exDetailCnt >= 10 || !gapiPrefs.syncFit) && !overwriteMode && !needsV72FitUpgrade) {
               const apiNm = String(act.activityName || '').trim();
               let patchedMeta = false;
               if (apiNm && (!dup.existingRow.activity_name || isGenericProfileName(dup.existingRow.sport_profile_name))) {
