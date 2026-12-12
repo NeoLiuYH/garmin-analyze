@@ -20999,69 +20999,68 @@ function bindEvents() {
       },
     ];
 
-    let strapHtml = '';
-    const hasStrapExt =
-      curData &&
-      (curData.gctBalPct !== null || curData.sslCms !== null || curData.avgResp !== null);
-    if (hasStrapExt) {
-      const extCards = [];
-      if (curData.gctBalPct !== null) {
-        const lPct = curData.gctBalPct;
-        const rPct = 100 - lPct;
-        const diff = Math.abs(lPct - 50);
-        const balLbl = diff <= 0.5 ? '極佳對稱' : diff <= 1.2 ? '大致平衡' : '略偏單側（留意肌力平衡）';
-        const balCls = diff <= 0.5 ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : diff <= 1.2 ? 'bg-sky-50 text-sky-700 border-sky-200' : 'bg-amber-50 text-amber-800 border-amber-200';
-        extCards.push(`
-          <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm space-y-1.5">
-            <div class="flex items-center justify-between gap-1.5 flex-wrap">
-              <span class="text-xs font-semibold text-slate-700">左右腳觸地時間平衡</span>
-              <span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">Garmin HRM 600</span>
-            </div>
-            <div class="text-xl font-bold text-slate-900 tabular-nums">${lPct.toFixed(1)}% L / ${rPct.toFixed(1)}% R</div>
-            <div class="flex items-center justify-between gap-1 text-[11px]">
-              <span class="inline-flex px-1.5 py-0.5 rounded border font-semibold ${balCls}">${balLbl}</span>
-              <span class="text-slate-400">理想 49.5–50.5%</span>
-            </div>
+    const lPct = curData && curData.gctBalPct !== null ? curData.gctBalPct : null;
+    const rPct = lPct !== null ? 100 - lPct : null;
+    const balDiff = lPct !== null ? Math.abs(lPct - 50) : null;
+    const balLbl = balDiff === null ? '需 Garmin HRM 600 實測' : (balDiff <= 0.5 ? '極佳對稱' : balDiff <= 1.2 ? '大致平衡' : '略偏單側（留意肌力平衡）');
+    const balCls = balDiff === null
+      ? 'bg-slate-100 text-slate-500 border-slate-200'
+      : (balDiff <= 0.5 ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : balDiff <= 1.2 ? 'bg-sky-50 text-sky-700 border-sky-200' : 'bg-amber-50 text-amber-800 border-amber-200');
+
+    const sslVal = curData && curData.sslCms !== null ? curData.sslCms : null;
+    const sslPctVal = curData && curData.sslPct !== null ? curData.sslPct : null;
+    const sslPctTxt = sslPctVal !== null ? ` (${sslPctVal.toFixed(2)}%)` : '';
+    const sslLbl = sslVal === null
+      ? '需 Garmin HRM 600 實測'
+      : (sslPctVal !== null ? (sslPctVal <= 4.0 ? '落地順暢省力' : sslPctVal <= 6.0 ? '中等煞車損耗' : '煞車損耗偏高') : '越低越省力');
+
+    const respVal = curData && curData.avgResp !== null ? curData.avgResp : null;
+    const respMaxTxt = curData && curData.maxResp !== null ? ` · 最高 ${curData.maxResp.toFixed(1)}` : '';
+    const respLbl = respVal === null ? '需配戴心率帶實測' : '心率帶通氣負荷指標';
+
+    const anyStrapPresent = lPct !== null || sslVal !== null || respVal !== null;
+    const strapHint = anyStrapPresent
+      ? ''
+      : '<div class="col-span-1 sm:col-span-3 text-[11px] text-slate-400">註：本場未含心率帶進階欄位（若為舊版同步紀錄，請於「資料匯入」重同步或勾選覆寫更新 FIT 即可帶入）。</div>';
+
+    const strapHtml = `
+      <div class="col-span-2 md:col-span-5 grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+        <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm space-y-1.5">
+          <div class="flex items-center justify-between gap-1.5 flex-wrap">
+            <span class="text-xs font-semibold text-slate-700">左右腳觸地時間平衡</span>
+            <span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">Garmin HRM 600</span>
           </div>
-        `);
-      }
-      if (curData.sslCms !== null) {
-        const pctTxt = curData.sslPct !== null ? ` (${curData.sslPct.toFixed(2)}%)` : '';
-        const sslLbl = curData.sslPct !== null
-          ? (curData.sslPct <= 4.0 ? '落地順暢省力' : curData.sslPct <= 6.0 ? '中等煞車損耗' : '煞車損耗偏高')
-          : '越低越省力';
-        extCards.push(`
-          <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm space-y-1.5">
-            <div class="flex items-center justify-between gap-1.5 flex-wrap">
-              <span class="text-xs font-semibold text-slate-700">步速損失 (Step Speed Loss)</span>
-              <span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">Garmin HRM 600</span>
-            </div>
-            <div class="text-xl font-bold text-slate-900 tabular-nums">${curData.sslCms.toFixed(1)} cm/s<span class="text-xs font-semibold text-slate-500">${pctTxt}</span></div>
-            <div class="flex items-center justify-between gap-1 text-[11px]">
-              <span class="font-semibold text-slate-700">${sslLbl}</span>
-              <span class="text-slate-400">落地煞車動能損耗</span>
-            </div>
+          <div class="text-xl font-bold text-slate-900 tabular-nums">${lPct !== null ? `${lPct.toFixed(1)}% L / ${rPct.toFixed(1)}% R` : '--'}</div>
+          <div class="flex items-center justify-between gap-1 text-[11px]">
+            <span class="inline-flex px-1.5 py-0.5 rounded border font-semibold ${balCls}">${balLbl}</span>
+            <span class="text-slate-400">理想 49.5–50.5%</span>
           </div>
-        `);
-      }
-      if (curData.avgResp !== null) {
-        const maxTxt = curData.maxResp !== null ? ` · 最高 ${curData.maxResp.toFixed(1)}` : '';
-        extCards.push(`
-          <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm space-y-1.5">
-            <div class="flex items-center justify-between gap-1.5 flex-wrap">
-              <span class="text-xs font-semibold text-slate-700">跑步呼吸率</span>
-              <span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-50 text-teal-700 border border-teal-200">心率帶（不限型號）</span>
-            </div>
-            <div class="text-xl font-bold text-slate-900 tabular-nums">${curData.avgResp.toFixed(1)} <span class="text-xs font-semibold text-slate-500">brpm${maxTxt}</span></div>
-            <div class="flex items-center justify-between gap-1 text-[11px]">
-              <span class="font-semibold text-slate-700">心率帶通氣負荷指標</span>
-              <span class="text-slate-400">每分鐘呼吸次數</span>
-            </div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm space-y-1.5">
+          <div class="flex items-center justify-between gap-1.5 flex-wrap">
+            <span class="text-xs font-semibold text-slate-700">步速損失 (Step Speed Loss)</span>
+            <span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">Garmin HRM 600</span>
           </div>
-        `);
-      }
-      strapHtml = `<div class="col-span-2 md:col-span-5 grid grid-cols-1 sm:grid-cols-${Math.min(3, extCards.length)} gap-3 pt-1">${extCards.join('')}</div>`;
-    }
+          <div class="text-xl font-bold text-slate-900 tabular-nums">${sslVal !== null ? `${sslVal.toFixed(1)} cm/s<span class="text-xs font-semibold text-slate-500">${sslPctTxt}</span>` : '--'}</div>
+          <div class="flex items-center justify-between gap-1 text-[11px]">
+            <span class="font-semibold text-slate-700">${sslLbl}</span>
+            <span class="text-slate-400">落地煞車動能損耗</span>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm space-y-1.5">
+          <div class="flex items-center justify-between gap-1.5 flex-wrap">
+            <span class="text-xs font-semibold text-slate-700">跑步呼吸率</span>
+            <span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-50 text-teal-700 border border-teal-200">心率帶（不限型號）</span>
+          </div>
+          <div class="text-xl font-bold text-slate-900 tabular-nums">${respVal !== null ? `${respVal.toFixed(1)} <span class="text-xs font-semibold text-slate-500">brpm${respMaxTxt}</span>` : '--'}</div>
+          <div class="flex items-center justify-between gap-1 text-[11px]">
+            <span class="font-semibold text-slate-700">${respLbl}</span>
+            <span class="text-slate-400">每分鐘呼吸次數</span>
+          </div>
+        </div>
+        ${strapHint}
+      </div>
+    `;
 
     rdUi.fiveMetricCards.innerHTML = cards
       .map(
@@ -40829,6 +40828,14 @@ getSummarySnapshot: () => {
       avg_stance_time_ms: Number.isFinite(act.avgGroundContactTime) ? roundVal(act.avgGroundContactTime, 1) : '',
       avg_vertical_ratio_pct: Number.isFinite(act.avgVerticalRatio) ? roundVal(act.avgVerticalRatio, 2) : '',
       avg_step_length_m: Number.isFinite(act.avgStrideLength) ? roundVal(act.avgStrideLength / 100, 3) : '',
+      avg_stance_time_balance_pct: Number.isFinite(act.avgGroundContactBalance) && act.avgGroundContactBalance >= 35 && act.avgGroundContactBalance <= 65 ? roundVal(act.avgGroundContactBalance, 2) : '',
+      avg_step_speed_loss_cms: Number.isFinite(act.avgStepSpeedLoss) && act.avgStepSpeedLoss > 0 ? roundVal(act.avgStepSpeedLoss, 1) : '',
+      avg_step_speed_loss_pct: Number.isFinite(act.avgStepSpeedLossPercent) && act.avgStepSpeedLossPercent > 0 ? roundVal(act.avgStepSpeedLossPercent, 2) : '',
+      avg_respiration_rate: Number.isFinite(act.avgRespirationRate) && act.avgRespirationRate >= 3 ? roundVal(act.avgRespirationRate, 2) : '',
+      max_respiration_rate: Number.isFinite(act.maxRespirationRate) && act.maxRespirationRate >= 3 ? roundVal(act.maxRespirationRate, 2) : '',
+      min_respiration_rate: Number.isFinite(act.minRespirationRate) && act.minRespirationRate >= 2 ? roundVal(act.minRespirationRate, 2) : '',
+      activity_stress_max: Number.isFinite(act.maxStress) ? roundVal(act.maxStress, 1) : (Number.isFinite(act.startStress) ? roundVal(act.startStress, 1) : ''),
+      activity_stress_min: Number.isFinite(act.minStress) ? roundVal(act.minStress, 1) : (Number.isFinite(act.endStress) ? roundVal(act.endStress, 1) : ''),
       num_laps: Number.isFinite(act.lapCount) ? act.lapCount : '',
       record_count: 0,
       device_serial: String(act.deviceId || ''),
@@ -41117,6 +41124,17 @@ getSummarySnapshot: () => {
                 await maybeFetchExerciseSets(dup.existingRow, actId);
                 if (Array.isArray(dup.existingRow.exercise_sets) && dup.existingRow.exercise_sets.length > 0) patchedMeta = true;
               }
+              const v72BackfillKeys = [
+                'avg_respiration_rate', 'max_respiration_rate', 'min_respiration_rate',
+                'avg_stance_time_balance_pct', 'avg_step_speed_loss_cms', 'avg_step_speed_loss_pct',
+                'activity_stress_max', 'activity_stress_min',
+              ];
+              v72BackfillKeys.forEach((k) => {
+                if ((dup.existingRow[k] === undefined || dup.existingRow[k] === '' || dup.existingRow[k] === null) && probeSummary[k] !== '' && probeSummary[k] !== undefined) {
+                  dup.existingRow[k] = probeSummary[k];
+                  patchedMeta = true;
+                }
+              });
               if (patchedMeta) {
                 await dbPutActivity(dup.existingRow, null);
                 state.summaryMap.set(dup.matchedId, dup.existingRow);
