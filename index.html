@@ -888,7 +888,7 @@
               <span class="font-bold text-brand-700">V74（目前版本）</span>
               <span class="px-1.5 py-0.5 rounded bg-brand-50 text-brand-700 text-[10px] font-bold">最新</span>
             </div>
-            <p class="text-slate-600 leading-relaxed">依據多維度全站自我審查完成深度重整：修正 FIT 逐秒 <code>stance_time_balance_pct</code>（f84）／<code>stance_time_percent</code>（f40）欄位對應、欄位式壓縮保留 HRM 600／呼吸率／壓力逐秒明細、活動名稱 CSV 匯出欄位與 Garmin API 戶外跑步垂直振幅遺失及 429 降級覆蓋保護；修正備份還原保留深淺模式與專業模式純字串偏好；全面統一跨模組心率區間（Friel 門檻）、負荷模型（Edwards／Banister／游泳心率／瑜伽專屬 0.55× 倍率）、冷啟動 HRmax 保底與高海拔夜間呼吸適應容許值；連動當日 FIT 流汗量強化補水警示、修正名詞小卡（左右腳觸地平衡／步速損失／呼吸率）自動比對、補強深色模式 hover 反白與 -300 邊框對比，並優化手機 390px 單層導覽與 AI 營養排版。</p>
+            <p class="text-slate-600 leading-relaxed">依據多維度全站自我審查完成深度重整：修正 FIT 逐秒 <code>stance_time_balance_pct</code>（f84）／<code>stance_time_percent</code>（f40）欄位對應、欄位式壓縮保留 HRM 600／呼吸率／壓力逐秒明細、活動名稱 CSV 匯出欄位與 Garmin API 戶外跑步垂直振幅遺失及 429 降級覆蓋保護；修正備份還原保留深淺模式與專業模式純字串偏好；全面統一跨模組心率區間（Friel 門檻）、負荷模型（Edwards／Banister／游泳心率／瑜伽專屬 0.55× 倍率）、冷啟動 HRmax 保底與高海拔夜間呼吸適應容許值；連動當日 FIT 流汗量強化補水警示、修正名詞小卡（左右腳觸地平衡／步速損失／呼吸率）自動比對、補強深色模式 hover 反白與 -300 邊框對比，並優化手機 390px 單層導覽與 AI 營養排版。社群分享精簡為「🎬運動回放／🖼️分享疊圖／🗓️年度回顧／🗺️年度足跡」四工作室，全新推出「年度回顧（10 欄 GPS 軌跡網格＋點擊切換比賽日＋2x PNG 海報）」與「年度足跡（僅限台灣過濾＋有上限重疊加粗＋全台 8 分區 PMTiles 簡化街道底圖與透明度／簡化控制＋2x/3x PNG 匯出）」。</p>
           </div>
 
           <div class="flex items-center justify-center pt-0.5">
@@ -5716,8 +5716,7 @@
           data-ss-studio="replay"
           class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-slate-900 text-white shadow-sm transition-all cursor-pointer"
         >
-          <span>🎬 9:16 運動軌跡動態回放器</span>
-          <span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-emerald-400/20 text-emerald-300 border border-emerald-400/30">NEW</span>
+          <span>🎬運動回放</span>
         </button>
         <button
           id="ssTabStudioOverlay"
@@ -5725,7 +5724,23 @@
           data-ss-studio="overlay"
           class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-white/70 transition-all cursor-pointer"
         >
-          <span>🖼️ 9:16 透明去背疊圖 (PNG)</span>
+          <span>🖼️分享疊圖</span>
+        </button>
+        <button
+          id="ssTabStudioYearReview"
+          type="button"
+          data-ss-studio="year_review"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-white/70 transition-all cursor-pointer"
+        >
+          <span>🗓️年度回顧</span>
+        </button>
+        <button
+          id="ssTabStudioFootprint"
+          type="button"
+          data-ss-studio="footprint"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-white/70 transition-all cursor-pointer"
+        >
+          <span>🗺️年度足跡</span>
         </button>
       </div>
       <p id="ssStudioTopHint" class="text-xs text-slate-500">支援 GPX 上傳或直接載入本機 Garmin 運動紀錄、自訂照片／影片背景、中英雙語即時切換與短影音錄製匯出</p>
@@ -6186,6 +6201,260 @@
         </div>
       </div>
     </div>
+    </div>
+
+    <div id="yrReviewStudioWrap" class="hidden space-y-5">
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 class="text-base sm:text-lg font-bold text-slate-900">年度回顧 · 運動軌跡數據海報</h2>
+              <span id="yrStatusBadge" class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold bg-orange-50 text-orange-700 border border-orange-200 tabular-nums">2x Retina PNG</span>
+            </div>
+            <p class="text-xs text-slate-500">自動讀取本機已匯入之所有運動軌跡（亦支援額外多選上傳 GPX / FIT / TCX / ZIP）；於下方海報預覽直接點擊任一軌跡格即可切換「比賽日（橘底白線）」</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+              </svg>
+              <span>額外上傳 GPX/FIT/ZIP</span>
+              <input id="yrFileInput" type="file" multiple accept=".gpx,.fit,.tcx,.zip" class="hidden" />
+            </label>
+            <button
+              id="yrBtnDownloadPng"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FC4C02] hover:bg-[#e04302] text-white text-xs sm:text-sm font-bold shadow-sm transition-colors cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+              </svg>
+              <span>下載高畫質海報 (PNG)</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1 border-t border-slate-100">
+          <div>
+            <label for="yrYearSelect" class="block text-[11px] font-semibold text-slate-500 mb-1">年份篩選</label>
+            <select id="yrYearSelect" class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-lg bg-white text-slate-800 font-semibold tabular-nums focus:outline-none focus:ring-2 focus:ring-brand-500">
+              <option value="2026">2026</option>
+            </select>
+          </div>
+          <div>
+            <label for="yrTitleInput" class="block text-[11px] font-semibold text-slate-500 mb-1">左上角運動標題（自訂）</label>
+            <input id="yrTitleInput" type="text" maxlength="24" placeholder="RUNNING" value="RUNNING" class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-lg bg-white text-slate-800 font-semibold uppercase tracking-wide focus:outline-none focus:ring-2 focus:ring-brand-500" />
+          </div>
+          <div>
+            <label for="yrHandleInput" class="block text-[11px] font-semibold text-slate-500 mb-1">右上角帳號名稱</label>
+            <input id="yrHandleInput" type="text" maxlength="32" placeholder="@your_name" value="@garmin_athlete" class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-lg bg-white text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-brand-500" />
+          </div>
+          <div>
+            <label for="yrRatioSelect" class="block text-[11px] font-semibold text-slate-500 mb-1">海報比例</label>
+            <select id="yrRatioSelect" class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-lg bg-white text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-brand-500">
+              <option value="3:4" selected>3:4 直式經典（依場次自動延伸）</option>
+              <option value="4:5">4:5 社群標準（IG 貼文推薦）</option>
+              <option value="auto">緊湊自動高度（不留多餘空白）</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-2 border-t border-slate-100">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-[11px] font-bold text-slate-500 mr-1">運動類型（可單選或多選）：</span>
+            <div id="yrSportPills" class="flex flex-wrap items-center gap-1.5"></div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0 text-[11px]">
+            <label class="inline-flex items-center gap-1.5 text-slate-600 cursor-pointer select-none">
+              <input id="yrOnlyGpsCheck" type="checkbox" checked class="rounded border-slate-300 text-brand-600 focus:ring-brand-500" />
+              <span>僅顯示含 GPS 軌跡</span>
+            </label>
+            <button id="yrBtnResetRaces" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 border border-slate-200 font-semibold cursor-pointer">重設比賽標記</button>
+          </div>
+        </div>
+
+        <div id="yrProgressBar" class="hidden flex items-center gap-2.5 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600">
+          <span class="inline-block w-3.5 h-3.5 rounded-full border-2 border-orange-500 border-t-transparent animate-spin shrink-0"></span>
+          <span id="yrProgressText">正在載入軌跡點位…</span>
+        </div>
+      </div>
+
+      <div class="bg-slate-950/95 rounded-2xl border border-slate-800 p-3 sm:p-6 shadow-lg flex flex-col items-center justify-center relative">
+        <div class="w-full max-w-[680px] flex items-center justify-between gap-2 mb-3 text-[11px] text-slate-400">
+          <span id="yrPreviewMeta" class="tabular-nums">共 0 筆活動</span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="inline-block w-2.5 h-2.5 rounded-[2px] bg-[#FC4C02]"></span>
+            <span>點擊海報內任一軌跡格可切換「比賽日 (Race)」</span>
+          </span>
+        </div>
+        <div class="relative w-full max-w-[680px] flex justify-center">
+          <canvas
+            id="yrPosterCanvas"
+            class="w-full h-auto rounded-xl shadow-2xl border border-neutral-800 cursor-pointer select-none"
+            style="background:#111111;"
+          ></canvas>
+
+          <div
+            id="yrHoverTooltip"
+            class="hidden pointer-events-none absolute z-20 px-3 py-2 rounded-lg bg-neutral-900/95 border border-neutral-700 text-white text-[11px] shadow-xl whitespace-nowrap"
+          ></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="fpFootprintStudioWrap" class="hidden space-y-5">
+
+      <div id="fpMapOffscreenHost" style="position:fixed;left:-9999px;top:0;width:1056px;height:1056px;pointer-events:none;opacity:0.01;"></div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 class="text-base sm:text-lg font-bold text-slate-900">年度足跡 · 台灣 GPX 軌跡疊加海報</h2>
+              <span id="fpStatusBadge" class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold bg-orange-50 text-orange-700 border border-orange-200 tabular-nums">僅限台灣 · 有上限重疊加粗</span>
+            </div>
+            <p class="text-xs text-slate-500">自動過濾台灣地理邊界（lat 21.8–25.4、lon 119.3–122.1）與跨海跳點，依區段重疊次數以線性／對數正規化加粗常走核心路線</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+              </svg>
+              <span>額外上傳 GPX/FIT/ZIP</span>
+              <input id="fpFileInput" type="file" multiple accept=".gpx,.fit,.tcx,.zip" class="hidden" />
+            </label>
+            <select id="fpExportScale" aria-label="匯出倍率" class="px-2.5 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl bg-white text-slate-700 font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500">
+              <option value="2" selected>2x 高畫質</option>
+              <option value="3">3x 超高畫質</option>
+            </select>
+            <button
+              id="fpBtnDownloadPng"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FC4C02] hover:bg-[#e04302] text-white text-xs sm:text-sm font-bold shadow-sm transition-colors cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+              </svg>
+              <span>匯出高畫質 PNG</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1 border-t border-slate-100">
+          <div>
+            <label for="fpYearSelect" class="block text-[11px] font-semibold text-slate-500 mb-1">年份篩選</label>
+            <select id="fpYearSelect" class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-lg bg-white text-slate-800 font-semibold tabular-nums focus:outline-none focus:ring-2 focus:ring-brand-500">
+              <option value="2026">2026</option>
+            </select>
+          </div>
+          <div>
+            <label for="fpMainTitleInput" class="block text-[11px] font-semibold text-slate-500 mb-1">超大主標題（自訂）</label>
+            <input id="fpMainTitleInput" type="text" maxlength="20" placeholder="TAIWAN" value="TAIWAN" class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-lg bg-white text-slate-800 font-bold uppercase tracking-wide focus:outline-none focus:ring-2 focus:ring-brand-500" />
+          </div>
+          <div>
+            <label for="fpTopLeftInput" class="block text-[11px] font-semibold text-slate-500 mb-1">左上角小標（留空自動）</label>
+            <input id="fpTopLeftInput" type="text" maxlength="28" placeholder="RECAP 2026" class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-lg bg-white text-slate-800 font-medium uppercase focus:outline-none focus:ring-2 focus:ring-brand-500" />
+          </div>
+          <div>
+            <label for="fpTopRightInput" class="block text-[11px] font-semibold text-slate-500 mb-1">右上角小標（留空自動顯示路線數）</label>
+            <input id="fpTopRightInput" type="text" maxlength="28" placeholder="自動：N ROUTES" class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-lg bg-white text-slate-800 font-medium uppercase focus:outline-none focus:ring-2 focus:ring-brand-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 pt-1">
+          <div>
+            <label for="fpMinWidthInput" class="block text-[11px] font-semibold text-slate-500 mb-1">基礎線寬 (<span id="fpMinWidthVal" class="tabular-nums">1.2</span>px)</label>
+            <input id="fpMinWidthInput" type="range" min="0.6" max="3.0" step="0.2" value="1.2" class="w-full accent-[#FC4C02] cursor-pointer" />
+          </div>
+          <div>
+            <label for="fpMaxWidthInput" class="block text-[11px] font-semibold text-slate-500 mb-1">最大線寬上限 (<span id="fpMaxWidthVal" class="tabular-nums">5.0</span>px)</label>
+            <input id="fpMaxWidthInput" type="range" min="2.0" max="10.0" step="0.5" value="5.0" class="w-full accent-[#FC4C02] cursor-pointer" />
+          </div>
+          <div>
+            <label for="fpScaleModeSelect" class="block text-[11px] font-semibold text-slate-500 mb-1">疊加縮放模式</label>
+            <select id="fpScaleModeSelect" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500">
+              <option value="log" selected>對數 Log 比例（推薦）</option>
+              <option value="linear">線性比例</option>
+            </select>
+          </div>
+          <div>
+            <label for="fpRatioSelect" class="block text-[11px] font-semibold text-slate-500 mb-1">海報比例</label>
+            <select id="fpRatioSelect" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-brand-500">
+              <option value="3:4" selected>3:4 直式海報</option>
+              <option value="4:5">4:5 社群貼文 (IG)</option>
+            </select>
+          </div>
+          <div class="col-span-2 sm:col-span-1">
+            <label for="fpHandleInput" class="block text-[11px] font-semibold text-slate-500 mb-1">底部出處／帳號</label>
+            <input id="fpHandleInput" type="text" maxlength="32" placeholder="@your_name" value="@garmin_athlete" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-brand-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-slate-100 items-end">
+          <div class="space-y-1.5">
+            <label class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 cursor-pointer select-none">
+              <input id="fpShowMapBgCheck" type="checkbox" checked class="rounded border-slate-300 text-brand-600 focus:ring-brand-500" />
+              <span>疊加台灣底圖與簡化街道</span>
+            </label>
+            <div id="fpMapStatusPill" class="text-[11px] text-slate-500">自動載入 ./maps/ 全台 8 分區 PMTiles</div>
+          </div>
+          <div>
+            <label for="fpViewScopeSelect" class="block text-[11px] font-semibold text-slate-500 mb-1">地圖構圖視角</label>
+            <select id="fpViewScopeSelect" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500">
+              <option value="taiwan" selected>全台灣島嶼視角（清楚看見台灣形狀）</option>
+              <option value="routes">自動聚焦軌跡範圍（放大檢視區域路網）</option>
+            </select>
+          </div>
+          <div>
+            <label for="fpMapOpacityInput" class="block text-[11px] font-semibold text-slate-500 mb-1">底圖透明度 (<span id="fpMapOpacityVal" class="tabular-nums">45</span>%)</label>
+            <input id="fpMapOpacityInput" type="range" min="0" max="100" step="5" value="45" class="w-full accent-[#FC4C02] cursor-pointer" />
+          </div>
+          <div>
+            <label for="fpMapSimplifySelect" class="block text-[11px] font-semibold text-slate-500 mb-1">街道簡化程度</label>
+            <select id="fpMapSimplifySelect" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500">
+              <option value="outline">純台灣輪廓（無街道）</option>
+              <option value="minimal">極簡（海岸輪廓＋國道／主幹道）</option>
+              <option value="standard" selected>簡化（海岸輪廓＋主要聯絡路網）</option>
+              <option value="detailed">細緻（含次要街道紋理）</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-2 border-t border-slate-100">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-[11px] font-bold text-slate-500 mr-1">運動類型：</span>
+            <div id="fpSportPills" class="flex flex-wrap items-center gap-1.5"></div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <label class="inline-flex items-center gap-1.5 text-slate-700 font-semibold cursor-pointer select-none">
+              <input id="fpShowLandmarksCheck" type="checkbox" checked class="rounded border-slate-300 text-brand-600 focus:ring-brand-500" />
+              <span>顯示地標／區域標籤</span>
+            </label>
+            <input id="fpLandmarksInput" type="text" placeholder="TAIPEI, TAOYUAN, YANGMINGSHAN 或 名稱:25.03,121.56" value="TAIPEI, TAOYUAN, YANGMINGSHAN, HSINCHU, TAICHUNG, HUALIEN" class="w-full sm:w-80 px-2.5 py-1.5 text-[11px] border border-slate-300 rounded-lg bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500" />
+          </div>
+        </div>
+
+        <div id="fpProgressBar" class="hidden flex items-center gap-2.5 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600">
+          <span class="inline-block w-3.5 h-3.5 rounded-full border-2 border-orange-500 border-t-transparent animate-spin shrink-0"></span>
+          <span id="fpProgressText">正在載入台灣 GPS 軌跡…</span>
+        </div>
+        <div id="fpOverseasNote" class="hidden px-3 py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-[11px] text-amber-800 font-medium"></div>
+      </div>
+
+      <div class="bg-slate-950/95 rounded-2xl border border-slate-800 p-3 sm:p-6 shadow-lg flex flex-col items-center justify-center">
+        <div class="w-full max-w-[680px] flex flex-wrap items-center justify-between gap-2 mb-3 text-[11px] text-slate-400">
+          <span id="fpPreviewMeta" class="tabular-nums">共 0 條台灣路線</span>
+          <span id="fpOverlapMeta" class="tabular-nums text-orange-400">最大重疊上限：--</span>
+        </div>
+        <div class="relative w-full max-w-[680px] flex justify-center">
+          <canvas
+            id="fpPosterCanvas"
+            class="w-full h-auto rounded-xl shadow-2xl border border-neutral-800 select-none"
+            style="background:#111111;"
+          ></canvas>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -14337,6 +14606,12 @@ function bindEvents() {
         }
         if (window.SocialRouteReplayModule && typeof window.SocialRouteReplayModule.syncIfNeeded === 'function') {
           window.SocialRouteReplayModule.syncIfNeeded();
+        }
+        if (window.SocialYearReviewModule && typeof window.SocialYearReviewModule.syncIfNeeded === 'function') {
+          window.SocialYearReviewModule.syncIfNeeded();
+        }
+        if (window.SocialTaiwanFootprintModule && typeof window.SocialTaiwanFootprintModule.syncIfNeeded === 'function') {
+          window.SocialTaiwanFootprintModule.syncIfNeeded();
         }
       });
     }
@@ -47965,8 +48240,13 @@ const host = document.getElementById('rpMapOffscreenHost');
 if (!host) return;
 
 if (!rpState.protocol) {
-  rpState.protocol = new window.pmtiles.Protocol();
-  window.maplibregl.addProtocol('pmtiles', rpState.protocol.tile);
+  if (window.__garminPmtilesProtocol) {
+    rpState.protocol = window.__garminPmtilesProtocol;
+  } else {
+    rpState.protocol = new window.pmtiles.Protocol();
+    window.__garminPmtilesProtocol = rpState.protocol;
+    window.maplibregl.addProtocol('pmtiles', rpState.protocol.tile);
+  }
 }
 
 const styleKey = `${pmtilesUrl}|${rpPrefs.bgMode}`;
@@ -48926,33 +49206,58 @@ else renderStageFrame();
   }
 
   function applyStudioMode(mode) {
-rpPrefs.studioMode = mode === 'overlay' ? 'overlay' : 'replay';
+rpPrefs.studioMode = (mode === 'overlay' || mode === 'year_review' || mode === 'footprint') ? mode : 'replay';
 saveRpPrefs();
 
 const replayWrap = document.getElementById('rpReplayStudioWrap');
 const overlayWrap = document.getElementById('ssStaticOverlayStudioWrap');
+const yearWrap = document.getElementById('yrReviewStudioWrap');
+const fpWrap = document.getElementById('fpFootprintStudioWrap');
 const tabReplay = document.getElementById('ssTabStudioReplay');
 const tabOverlay = document.getElementById('ssTabStudioOverlay');
+const tabYear = document.getElementById('ssTabStudioYearReview');
+const tabFp = document.getElementById('ssTabStudioFootprint');
 const hint = document.getElementById('ssStudioTopHint');
 
 const isReplay = rpPrefs.studioMode === 'replay';
+const isOverlay = rpPrefs.studioMode === 'overlay';
+const isYear = rpPrefs.studioMode === 'year_review';
+const isFp = rpPrefs.studioMode === 'footprint';
 if (replayWrap) replayWrap.classList.toggle('hidden', !isReplay);
-if (overlayWrap) overlayWrap.classList.toggle('hidden', isReplay);
+if (overlayWrap) overlayWrap.classList.toggle('hidden', !isOverlay);
+if (yearWrap) yearWrap.classList.toggle('hidden', !isYear);
+if (fpWrap) fpWrap.classList.toggle('hidden', !isFp);
 
 const activeCls = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-slate-900 text-white shadow-sm transition-all cursor-pointer';
 const idleCls = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-white/70 transition-all cursor-pointer';
 if (tabReplay) tabReplay.className = isReplay ? activeCls : idleCls;
-if (tabOverlay) tabOverlay.className = !isReplay ? activeCls : idleCls;
+if (tabOverlay) tabOverlay.className = isOverlay ? activeCls : idleCls;
+if (tabYear) tabYear.className = isYear ? activeCls : idleCls;
+if (tabFp) tabFp.className = isFp ? activeCls : idleCls;
 if (hint) {
   hint.textContent = isReplay
     ? '支援自託管全台灣 3D 地形向量地圖、影片語言獨立切換、13 項元素開關與 9:16 短片錄製'
-    : '極簡高對比無底圖設計，匯出 1080×1920 透明背景 PNG 直接疊加於個人照片或剪輯軟體';
+    : (isOverlay
+      ? '極簡高對比無底圖設計，匯出 1080×1920 透明背景 PNG 直接疊加於個人照片或剪輯軟體'
+      : (isYear
+        ? '依年度與多選運動彙整所有 GPS 軌跡網格（每列 10 格），點擊任一格切換比賽日並匯出 2x 高畫質直式海報'
+        : '僅限台灣範圍自動篩選與跳點分段，依路線重疊次數正規化加粗繪製深色橘紅年度足跡海報'));
 }
 
 if (!isReplay) {
   setPlaying(false);
+}
+if (isOverlay) {
   if (window.SocialShareOverlayModule && typeof window.SocialShareOverlayModule.redraw === 'function') {
     window.SocialShareOverlayModule.redraw();
+  }
+} else if (isYear) {
+  if (window.SocialYearReviewModule && typeof window.SocialYearReviewModule.syncIfNeeded === 'function') {
+    window.SocialYearReviewModule.syncIfNeeded();
+  }
+} else if (isFp) {
+  if (window.SocialTaiwanFootprintModule && typeof window.SocialTaiwanFootprintModule.syncIfNeeded === 'function') {
+    window.SocialTaiwanFootprintModule.syncIfNeeded();
   }
 } else {
   if (isShareTabVisible() && rpState.track) {
@@ -49417,6 +49722,2423 @@ reloadPrefs: () => {
 _testParseGpx: parseUploadedGpxXml,
 _testIsGpsOutdoorSummary: isGpsOutdoorSummary,
 _testDetectSportBrandLabel: detectSportBrandLabel,
+  };
+})();
+  </script>
+
+  <script>
+/**
+ * SocialYearReviewModule — 年度回顧「年度運動軌跡數據海報」工作室 (V74)
+ * - 自動整合本機 IndexedDB 活動與 GPS 軌跡，亦支援額外多選上傳 GPX / FIT / TCX / ZIP
+ * - 支援單選或多選運動類型、年份切換、標題／帳號自訂、點擊任一軌跡格手動切換比賽日 (Race)
+ * - 純原生 HTML5 Canvas 2x Retina 高畫質輸出（無外部依賴、不含設定操作面板）
+ */
+(function initSocialYearReviewModule() {
+  'use strict';
+
+  const PREF_KEY = 'garmin_v74_year_review_prefs_v1';
+  const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  const SPORT_META = {
+running: { zh: '跑步', en: 'RUNNING' },
+cycling: { zh: '單車', en: 'CYCLING' },
+hiking: { zh: '健行', en: 'HIKING' },
+walking: { zh: '步行', en: 'WALKING' },
+swimming: { zh: '游泳', en: 'SWIMMING' },
+snow_sports: { zh: '滑雪', en: 'SKIING' },
+water_paddle: { zh: '划船', en: 'PADDLING' },
+strength: { zh: '肌力', en: 'STRENGTH' },
+yoga: { zh: '瑜伽', en: 'YOGA' },
+hiit_cardio: { zh: '有氧', en: 'CARDIO' },
+ball_sports: { zh: '球類', en: 'SPORTS' },
+other: { zh: '其他', en: 'ACTIVITY' },
+  };
+  const SPORT_ORDER = ['running', 'cycling', 'hiking', 'walking', 'swimming', 'snow_sports', 'water_paddle', 'hiit_cardio', 'strength', 'yoga', 'ball_sports', 'other'];
+
+  const yrPrefs = {
+year: String(new Date().getFullYear()),
+selectedSports: ['running'],
+customTitle: '',
+handle: '@garmin_athlete',
+ratio: '3:4',
+onlyGps: true,
+raceOverrides: {}, // { [activity_id]: true | false }
+  };
+
+  function loadYrPrefs() {
+try {
+  const raw = localStorage.getItem(PREF_KEY);
+  if (!raw) return;
+  const parsed = JSON.parse(raw);
+  if (parsed && typeof parsed === 'object') {
+    if (typeof parsed.year === 'string' && parsed.year) yrPrefs.year = parsed.year;
+    if (Array.isArray(parsed.selectedSports) && parsed.selectedSports.length > 0) {
+      yrPrefs.selectedSports = parsed.selectedSports.filter((s) => typeof s === 'string');
+    }
+    if (typeof parsed.customTitle === 'string') yrPrefs.customTitle = parsed.customTitle;
+    if (typeof parsed.handle === 'string') yrPrefs.handle = parsed.handle;
+    if (parsed.ratio === '3:4' || parsed.ratio === '4:5' || parsed.ratio === 'auto') yrPrefs.ratio = parsed.ratio;
+    if (typeof parsed.onlyGps === 'boolean') yrPrefs.onlyGps = parsed.onlyGps;
+    if (parsed.raceOverrides && typeof parsed.raceOverrides === 'object') yrPrefs.raceOverrides = parsed.raceOverrides;
+  }
+} catch (e) {}
+  }
+
+  function saveYrPrefs() {
+try {
+  localStorage.setItem(PREF_KEY, JSON.stringify(yrPrefs));
+} catch (e) {}
+  }
+
+  const yrState = {
+initialized: false,
+lastDbFingerprint: '',
+uploadedItems: [], // 額外手動上傳的活動
+trackCache: new Map(), // activity_id -> Array<[lat, lon]> | null
+loadingTracks: false,
+loadToken: 0,
+renderedItems: [],
+cellRects: [], // { x, y, w, h, item } in logical 1200px coords
+hoverIndex: -1,
+logicalWidth: 1200,
+logicalHeight: 1600,
+  };
+
+  function getEl(id) {
+return document.getElementById(id);
+  }
+
+  function classifyCategory(row) {
+if (window.GarminShared && typeof window.GarminShared.classifySport === 'function') {
+  return window.GarminShared.classifySport(row) || 'other';
+}
+const txt = `${row.sport || ''} ${row.sub_sport || ''} ${row.sport_profile_name || ''} ${row.activity_name || ''}`.toLowerCase();
+if (/run|跑|marathon|jog|treadmill/.test(txt)) return 'running';
+if (/cycl|bike|騎|單車|自行車/.test(txt)) return 'cycling';
+if (/hik|mountain|健行|登山|爬山/.test(txt)) return 'hiking';
+if (/walk|步行|散步|走路/.test(txt)) return 'walking';
+if (/swim|游泳/.test(txt)) return 'swimming';
+return 'other';
+  }
+
+  function detectAutoRace(row) {
+if (!row) return false;
+if (row.is_race === true || String(row.event_type || '').toLowerCase() === 'race') return true;
+const txt = `${row.activity_name || ''} ${row.sport_profile_name || ''} ${row.sub_sport || ''} ${row.source_file || ''}`.toLowerCase();
+return /\brace\b|比賽|賽事|馬拉松|半馬|全馬|路跑賽|越野賽|marathon|triathlon|三鐵|ironman|challenge/.test(txt);
+  }
+
+  function isItemRace(item) {
+if (Object.prototype.hasOwnProperty.call(yrPrefs.raceOverrides, item.id)) {
+  return Boolean(yrPrefs.raceOverrides[item.id]);
+}
+return Boolean(item.autoRace);
+  }
+
+  function getAutoSportTitle(sports) {
+if (!Array.isArray(sports) || sports.length === 0) return 'ACTIVITY';
+if (sports.length === 1) {
+  return (SPORT_META[sports[0]] && SPORT_META[sports[0]].en) || 'ACTIVITY';
+}
+return 'ACTIVITY';
+  }
+
+  function getEffectiveTitle() {
+const t = String(yrPrefs.customTitle || '').trim();
+return (t || getAutoSportTitle(yrPrefs.selectedSports)).toUpperCase();
+  }
+
+  function formatComma(num, decimals) {
+if (!Number.isFinite(num)) return '0';
+return num.toLocaleString('en-US', {
+  minimumFractionDigits: decimals,
+  maximumFractionDigits: decimals,
+});
+  }
+
+  function formatShortDateEn(isoDate) {
+if (!isoDate || isoDate.length < 10) return '';
+const m = parseInt(isoDate.slice(5, 7), 10);
+const d = parseInt(isoDate.slice(8, 10), 10);
+if (!Number.isFinite(m) || !Number.isFinite(d) || m < 1 || m > 12) return isoDate;
+return `${d} ${MONTHS_EN[m - 1]}`;
+  }
+
+  function formatMovingTimeEn(totalSec) {
+const sec = Math.max(0, Math.round(totalSec || 0));
+const hrs = Math.floor(sec / 3600);
+const mins = Math.floor((sec % 3600) / 60);
+if (hrs <= 0) return `${mins} min`;
+return `${formatComma(hrs, 0)} hr ${mins} min`;
+  }
+
+  function downsampleTrack(pts, maxPts) {
+if (!Array.isArray(pts) || pts.length <= maxPts) return pts || [];
+const out = [];
+const step = (pts.length - 1) / (maxPts - 1);
+for (let i = 0; i < maxPts; i++) {
+  out.push(pts[Math.round(i * step)]);
+}
+return out;
+  }
+
+  function extractLatLonFromDetailRows(rows) {
+if (!Array.isArray(rows) || rows.length === 0) return null;
+const pts = [];
+for (let i = 0; i < rows.length; i++) {
+  const r = rows[i];
+  const lat = parseFloat(r.latitude);
+  const lon = parseFloat(r.longitude);
+  if (Number.isFinite(lat) && Number.isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180 && (Math.abs(lat) > 0.001 || Math.abs(lon) > 0.001)) {
+    pts.push([lat, lon]);
+  }
+}
+if (pts.length < 2) return null;
+return downsampleTrack(pts, 84);
+  }
+
+  function haversineKm(lat1, lon1, lat2, lon2) {
+const R = 6371.0;
+const toRad = Math.PI / 180;
+const dLat = (lat2 - lat1) * toRad;
+const dLon = (lon2 - lon1) * toRad;
+const a = Math.sin(dLat / 2) * Math.sin(dLat / 2)
+  + Math.cos(lat1 * toRad) * Math.cos(lat2 * toRad) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(Math.max(0, 1 - a)));
+  }
+
+  function normalizeSummaryToItem(row, sourceKind) {
+const id = String(row.activity_id || `${sourceKind}_${row.start_time_local || ''}_${Math.random().toString(36).slice(2, 7)}`);
+const dateLocal = String(row.date_local || (row.start_time_local ? String(row.start_time_local).slice(0, 10) : ''));
+const year = dateLocal.length >= 4 ? dateLocal.slice(0, 4) : '';
+const startSort = String(row.start_time_local || dateLocal || id);
+const cat = classifyCategory(row);
+const distKm = parseFloat(row.distance_km);
+const timerSec = parseFloat(row.timer_time_sec) || parseFloat(row.elapsed_time_sec) || 0;
+const elevM = parseFloat(row.total_ascent_m);
+const hasCoordsHint = Number.isFinite(parseFloat(row.start_lat)) && Number.isFinite(parseFloat(row.start_lon))
+  && (Math.abs(parseFloat(row.start_lat)) > 0.001 || Math.abs(parseFloat(row.start_lon)) > 0.001);
+const recCount = Number(row.record_count || 0);
+const dCnt = (typeof state !== 'undefined' && state.detailCountMap && state.detailCountMap.has(id))
+  ? state.detailCountMap.get(id)
+  : recCount;
+
+return {
+  id,
+  sourceKind,
+  dateLocal,
+  year,
+  startSort,
+  category: cat,
+  name: String(row.activity_name || row.sport_profile_name || (SPORT_META[cat] ? SPORT_META[cat].zh : '運動')),
+  distanceKm: Number.isFinite(distKm) && distKm > 0 ? distKm : 0,
+  movingSec: Number.isFinite(timerSec) && timerSec > 0 ? timerSec : 0,
+  elevGainM: Number.isFinite(elevM) && elevM > 0 ? elevM : 0,
+  autoRace: detectAutoRace(row),
+  mayHaveGps: sourceKind === 'upload' ? true : (hasCoordsHint || dCnt >= 10),
+};
+  }
+
+  function collectAllItems() {
+const map = new Map();
+const dbRows = (typeof state !== 'undefined' && Array.isArray(state.summaries)) ? state.summaries : [];
+for (let i = 0; i < dbRows.length; i++) {
+  const item = normalizeSummaryToItem(dbRows[i], 'db');
+  if (item.dateLocal) map.set(item.id, item);
+}
+for (let i = 0; i < yrState.uploadedItems.length; i++) {
+  const u = yrState.uploadedItems[i];
+  if (!map.has(u.id)) map.set(u.id, u);
+}
+return Array.from(map.values()).sort((a, b) => a.startSort.localeCompare(b.startSort));
+  }
+
+  function parseGpxOrTcxText(xmlText, fileName) {
+const parser = new DOMParser();
+const doc = parser.parseFromString(xmlText, 'application/xml');
+const pts = [];
+let firstTime = '';
+let lastTime = '';
+let elevGain = 0;
+let prevEle = null;
+let distKm = 0;
+
+const trkpts = doc.querySelectorAll('trkpt');
+if (trkpts.length >= 2) {
+  trkpts.forEach((pt) => {
+    const lat = parseFloat(pt.getAttribute('lat'));
+    const lon = parseFloat(pt.getAttribute('lon'));
+    if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
+    if (pts.length > 0) {
+      distKm += haversineKm(pts[pts.length - 1][0], pts[pts.length - 1][1], lat, lon);
+    }
+    pts.push([lat, lon]);
+    const eleEl = pt.querySelector('ele');
+    if (eleEl) {
+      const ele = parseFloat(eleEl.textContent);
+      if (Number.isFinite(ele)) {
+        if (prevEle !== null && ele - prevEle > 0.8) elevGain += (ele - prevEle);
+        prevEle = ele;
+      }
+    }
+    const tEl = pt.querySelector('time');
+    if (tEl && tEl.textContent) {
+      if (!firstTime) firstTime = tEl.textContent.trim();
+      lastTime = tEl.textContent.trim();
+    }
+  });
+} else {
+  const tcxPts = doc.querySelectorAll('Trackpoint');
+  tcxPts.forEach((pt) => {
+    const latEl = pt.querySelector('LatitudeDegrees');
+    const lonEl = pt.querySelector('LongitudeDegrees');
+    if (!latEl || !lonEl) return;
+    const lat = parseFloat(latEl.textContent);
+    const lon = parseFloat(lonEl.textContent);
+    if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
+    if (pts.length > 0) {
+      distKm += haversineKm(pts[pts.length - 1][0], pts[pts.length - 1][1], lat, lon);
+    }
+    pts.push([lat, lon]);
+    const eleEl = pt.querySelector('AltitudeMeters');
+    if (eleEl) {
+      const ele = parseFloat(eleEl.textContent);
+      if (Number.isFinite(ele)) {
+        if (prevEle !== null && ele - prevEle > 0.8) elevGain += (ele - prevEle);
+        prevEle = ele;
+      }
+    }
+    const tEl = pt.querySelector('Time');
+    if (tEl && tEl.textContent) {
+      if (!firstTime) firstTime = tEl.textContent.trim();
+      lastTime = tEl.textContent.trim();
+    }
+  });
+}
+
+if (pts.length < 2) return null;
+const nameEl = doc.querySelector('trk > name, metadata > name, Activity > Id');
+const typeEl = doc.querySelector('trk > type, Activity');
+const rawName = (nameEl && nameEl.textContent ? nameEl.textContent.trim() : '') || fileName.replace(/\.(gpx|tcx)$/i, '');
+const rawSport = typeEl ? (typeEl.getAttribute('Sport') || typeEl.textContent || '') : '';
+const t0Ms = firstTime ? Date.parse(firstTime) : NaN;
+const t1Ms = lastTime ? Date.parse(lastTime) : NaN;
+const movingSec = Number.isFinite(t0Ms) && Number.isFinite(t1Ms) && t1Ms > t0Ms ? (t1Ms - t0Ms) / 1000 : 0;
+const dObj = Number.isFinite(t0Ms) ? new Date(t0Ms) : new Date();
+const dateLocal = `${dObj.getFullYear()}-${String(dObj.getMonth() + 1).padStart(2, '0')}-${String(dObj.getDate()).padStart(2, '0')}`;
+const startLocal = `${dateLocal} ${String(dObj.getHours()).padStart(2, '0')}:${String(dObj.getMinutes()).padStart(2, '0')}:${String(dObj.getSeconds()).padStart(2, '0')}`;
+
+const summary = {
+  activity_id: `yr_up_${dateLocal}_${fileName}_${pts.length}`,
+  activity_name: rawName,
+  source_file: fileName,
+  date_local: dateLocal,
+  start_time_local: startLocal,
+  sport: rawSport || 'running',
+  distance_km: distKm,
+  timer_time_sec: movingSec,
+  total_ascent_m: elevGain,
+};
+const item = normalizeSummaryToItem(summary, 'upload');
+yrState.trackCache.set(item.id, downsampleTrack(pts, 84));
+return item;
+  }
+
+  async function handleExtraFilesUpload(fileList) {
+if (!fileList || fileList.length === 0) return;
+setProgress(true, `正在解析 ${fileList.length} 個檔案…`);
+let added = 0;
+try {
+  for (let i = 0; i < fileList.length; i++) {
+    const f = fileList[i];
+    const lower = f.name.toLowerCase();
+    if (lower.endsWith('.gpx') || lower.endsWith('.tcx')) {
+      const text = await f.text();
+      const item = parseGpxOrTcxText(text, f.name);
+      if (item) {
+        yrState.uploadedItems.push(item);
+        added++;
+      }
+    } else if (lower.endsWith('.fit') && typeof parseFitBuffer === 'function') {
+      const buf = await f.arrayBuffer();
+      const parsed = parseFitBuffer(new Uint8Array(buf), f.name);
+      if (parsed && parsed.summaryRow) {
+        const item = normalizeSummaryToItem(parsed.summaryRow, 'upload');
+        const pts = extractLatLonFromDetailRows(parsed.detailRows || []);
+        yrState.trackCache.set(item.id, pts);
+        yrState.uploadedItems.push(item);
+        added++;
+      }
+    } else if (lower.endsWith('.zip') && typeof unzipSyncSimple === 'function') {
+      const buf = await f.arrayBuffer();
+      const entries = await unzipSyncSimple(new Uint8Array(buf));
+      for (const ent of entries || []) {
+        const eName = String(ent.name || '').toLowerCase();
+        if (eName.endsWith('.fit') && typeof parseFitBuffer === 'function') {
+          const parsed = parseFitBuffer(ent.data, ent.name);
+          if (parsed && parsed.summaryRow) {
+            const item = normalizeSummaryToItem(parsed.summaryRow, 'upload');
+            yrState.trackCache.set(item.id, extractLatLonFromDetailRows(parsed.detailRows || []));
+            yrState.uploadedItems.push(item);
+            added++;
+          }
+        } else if (eName.endsWith('.gpx') || eName.endsWith('.tcx')) {
+          const txt = new TextDecoder('utf-8').decode(ent.data);
+          const item = parseGpxOrTcxText(txt, ent.name);
+          if (item) {
+            yrState.uploadedItems.push(item);
+            added++;
+          }
+        }
+      }
+    }
+  }
+} catch (err) {
+  console.error('[SocialYearReviewModule] 上傳解析失敗:', err);
+} finally {
+  setProgress(false);
+}
+if (added > 0) {
+  refreshAll(true);
+}
+  }
+
+  function setProgress(show, text) {
+const bar = getEl('yrProgressBar');
+const txt = getEl('yrProgressText');
+if (bar) bar.classList.toggle('hidden', !show);
+if (txt && text) txt.textContent = text;
+  }
+
+  function syncControlsFromData(allItems) {
+const yearSel = getEl('yrYearSelect');
+const yearsSet = new Set();
+for (let i = 0; i < allItems.length; i++) {
+  if (allItems[i].year) yearsSet.add(allItems[i].year);
+}
+const years = Array.from(yearsSet).sort((a, b) => b.localeCompare(a));
+const curYrStr = String(new Date().getFullYear());
+if (!years.includes(curYrStr) && years.length === 0) {
+  years.push(curYrStr);
+}
+if (yrPrefs.year !== 'ALL' && !years.includes(yrPrefs.year)) {
+  yrPrefs.year = years[0] || curYrStr;
+}
+
+if (yearSel) {
+  const opts = years.map((y) => {
+    const cnt = allItems.filter((it) => it.year === y).length;
+    return `<option value="${y}">${y}（${cnt} 筆）</option>`;
+  });
+  opts.push(`<option value="ALL">全部年份（${allItems.length} 筆）</option>`);
+  yearSel.innerHTML = opts.join('');
+  yearSel.value = yrPrefs.year;
+}
+
+const yearItems = yrPrefs.year === 'ALL' ? allItems : allItems.filter((it) => it.year === yrPrefs.year);
+const countByCat = {};
+yearItems.forEach((it) => {
+  countByCat[it.category] = (countByCat[it.category] || 0) + 1;
+});
+const presentCats = SPORT_ORDER.filter((c) => countByCat[c] > 0);
+if (presentCats.length > 0) {
+  const validSel = yrPrefs.selectedSports.filter((c) => presentCats.includes(c));
+  if (validSel.length === 0) {
+    yrPrefs.selectedSports = [presentCats[0]];
+  } else {
+    yrPrefs.selectedSports = validSel;
+  }
+}
+
+const pillsWrap = getEl('yrSportPills');
+if (pillsWrap) {
+  if (presentCats.length === 0) {
+    pillsWrap.innerHTML = '<span class="text-xs text-slate-400">此年份尚無運動紀錄</span>';
+  } else {
+    const pills = presentCats.map((cat) => {
+      const active = yrPrefs.selectedSports.includes(cat);
+      const lbl = (SPORT_META[cat] && SPORT_META[cat].zh) || cat;
+      const cls = active
+        ? 'px-2.5 py-1 rounded-lg text-xs font-bold bg-[#FC4C02] text-white border border-[#FC4C02] shadow-sm cursor-pointer transition-colors'
+        : 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 cursor-pointer transition-colors';
+      return `<button type="button" data-yr-sport="${cat}" class="${cls}">${lbl} (${countByCat[cat]})</button>`;
+    });
+    if (presentCats.length > 1) {
+      const allSelected = presentCats.every((c) => yrPrefs.selectedSports.includes(c));
+      pills.push(`<button type="button" data-yr-sport="__ALL__" class="px-2.5 py-1 rounded-lg text-xs font-semibold ${allSelected ? 'bg-slate-900 text-white border-slate-900' : 'bg-white hover:bg-slate-100 text-slate-600 border-slate-300'} border cursor-pointer transition-colors">全選</button>`);
+    }
+    pillsWrap.innerHTML = pills.join('');
+  }
+}
+
+const titleInput = getEl('yrTitleInput');
+if (titleInput) {
+  titleInput.placeholder = getAutoSportTitle(yrPrefs.selectedSports);
+  if (!yrPrefs.customTitle) {
+    titleInput.value = getAutoSportTitle(yrPrefs.selectedSports);
+  } else {
+    titleInput.value = yrPrefs.customTitle;
+  }
+}
+const handleInput = getEl('yrHandleInput');
+if (handleInput && handleInput.value !== yrPrefs.handle) {
+  handleInput.value = yrPrefs.handle;
+}
+const ratioSel = getEl('yrRatioSelect');
+if (ratioSel) ratioSel.value = yrPrefs.ratio;
+const gpsChk = getEl('yrOnlyGpsCheck');
+if (gpsChk) gpsChk.checked = yrPrefs.onlyGps;
+
+return yearItems.filter((it) => yrPrefs.selectedSports.includes(it.category));
+  }
+
+  async function ensureTracksLoaded(items) {
+const token = ++yrState.loadToken;
+const missing = items.filter((it) => it.sourceKind === 'db' && !yrState.trackCache.has(it.id) && it.mayHaveGps);
+if (missing.length === 0) return true;
+
+yrState.loadingTracks = true;
+const total = missing.length;
+let done = 0;
+const BATCH = 10;
+setProgress(true, `正在載入 GPS 軌跡點位：0 / ${total} 場…`);
+
+for (let i = 0; i < total; i += BATCH) {
+  if (token !== yrState.loadToken) return false;
+  const slice = missing.slice(i, i + BATCH);
+  await Promise.all(slice.map(async (it) => {
+    try {
+      let det = null;
+      if (typeof getSharedActivityDetail === 'function') {
+        det = await getSharedActivityDetail(it.id);
+      } else if (typeof dbGetActivityDetail === 'function') {
+        det = await dbGetActivityDetail(it.id);
+      }
+      const pts = extractLatLonFromDetailRows(det);
+      yrState.trackCache.set(it.id, pts);
+    } catch (e) {
+      yrState.trackCache.set(it.id, null);
+    }
+  }));
+  done = Math.min(total, i + BATCH);
+  setProgress(true, `正在載入 GPS 軌跡點位：${done} / ${total} 場…`);
+}
+
+yrState.loadingTracks = false;
+setProgress(false);
+return token === yrState.loadToken;
+  }
+
+  function drawRoundedRect(ctx, x, y, w, h, r) {
+const rr = Math.min(r, w / 2, h / 2);
+ctx.beginPath();
+ctx.moveTo(x + rr, y);
+ctx.lineTo(x + w - rr, y);
+ctx.quadraticCurveTo(x + w, y, x + w, y + rr);
+ctx.lineTo(x + w, y + h - rr);
+ctx.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
+ctx.lineTo(x + rr, y + h);
+ctx.quadraticCurveTo(x, y + h, x, y + h - rr);
+ctx.lineTo(x, y + rr);
+ctx.quadraticCurveTo(x, y, x + rr, y);
+ctx.closePath();
+  }
+
+  function drawTrackedText(ctx, text, x, y, spacing, align) {
+const str = String(text || '');
+if (!spacing || spacing <= 0) {
+  ctx.textAlign = align || 'left';
+  ctx.fillText(str, x, y);
+  return;
+}
+ctx.textAlign = 'left';
+const chars = Array.from(str);
+const widths = chars.map((c) => ctx.measureText(c).width);
+const totalW = widths.reduce((a, b) => a + b, 0) + spacing * Math.max(0, chars.length - 1);
+let curX = align === 'right' ? x - totalW : (align === 'center' ? x - totalW / 2 : x);
+for (let i = 0; i < chars.length; i++) {
+  ctx.fillText(chars[i], curX, y);
+  curX += widths[i] + spacing;
+}
+  }
+
+  function drawRouteInCell(ctx, pts, x, y, size, strokeColor, lineWidth) {
+const inset = size * 0.14;
+const inner = size - inset * 2;
+if (!Array.isArray(pts) || pts.length < 2) {
+  ctx.save();
+  ctx.fillStyle = strokeColor;
+  ctx.globalAlpha = 0.65;
+  ctx.beginPath();
+  ctx.arc(x + size / 2, y + size / 2, Math.max(3, size * 0.06), 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+  return;
+}
+
+let minLat = Infinity, maxLat = -Infinity, minLon = Infinity, maxLon = -Infinity;
+for (let i = 0; i < pts.length; i++) {
+  const lat = pts[i][0];
+  const lon = pts[i][1];
+  if (lat < minLat) minLat = lat;
+  if (lat > maxLat) maxLat = lat;
+  if (lon < minLon) minLon = lon;
+  if (lon > maxLon) maxLon = lon;
+}
+const midLat = (minLat + maxLat) / 2;
+const lonScale = Math.max(0.2, Math.cos((midLat * Math.PI) / 180));
+const spanX = Math.max(1e-7, (maxLon - minLon) * lonScale);
+const spanY = Math.max(1e-7, maxLat - minLat);
+const scale = Math.min(inner / spanX, inner / spanY);
+const drawW = spanX * scale;
+const drawH = spanY * scale;
+const offX = x + inset + (inner - drawW) / 2;
+const offY = y + inset + (inner - drawH) / 2;
+
+ctx.save();
+ctx.strokeStyle = strokeColor;
+ctx.lineWidth = lineWidth;
+ctx.lineCap = 'round';
+ctx.lineJoin = 'round';
+ctx.beginPath();
+for (let i = 0; i < pts.length; i++) {
+  const px = offX + (pts[i][1] - minLon) * lonScale * scale;
+  const py = offY + (maxLat - pts[i][0]) * scale;
+  if (i === 0) ctx.moveTo(px, py);
+  else ctx.lineTo(px, py);
+}
+ctx.stroke();
+ctx.restore();
+  }
+
+  function renderPosterToCanvas(canvas, items, scaleFactor, isExport) {
+const W = 1200;
+const padX = 72;
+const padTop = 76;
+const padBottom = 56;
+const headerH = 224;
+const footerH = 166;
+const COLS = 10;
+const gridW = W - padX * 2; // 1056
+const gap = 12;
+const cellSize = Math.floor((gridW - gap * (COLS - 1)) / COLS); // 94
+const actualGridW = cellSize * COLS + gap * (COLS - 1);
+const gridLeft = Math.round((W - actualGridW) / 2);
+
+const rows = Math.max(1, Math.ceil(items.length / COLS));
+const gridH = rows * cellSize + (rows - 1) * gap;
+
+const minH = yrPrefs.ratio === '3:4'
+  ? Math.round((W * 4) / 3)
+  : (yrPrefs.ratio === '4:5' ? Math.round((W * 5) / 4) : 0);
+const contentH = padTop + headerH + 34 + gridH + 46 + footerH + padBottom;
+const H = Math.max(minH, contentH);
+
+canvas.width = Math.round(W * scaleFactor);
+canvas.height = Math.round(H * scaleFactor);
+
+const ctx = canvas.getContext('2d');
+ctx.save();
+ctx.scale(scaleFactor, scaleFactor);
+
+ctx.fillStyle = '#111111';
+ctx.fillRect(0, 0, W, H);
+
+const sportTitle = getEffectiveTitle();
+const yearDisplay = yrPrefs.year === 'ALL' ? 'ALL' : yrPrefs.year;
+const handleDisplay = String(yrPrefs.handle || '').trim();
+const countDisplay = String(items.length);
+
+let dateRangeStr = 'activities';
+if (items.length > 0) {
+  const firstD = formatShortDateEn(items[0].dateLocal);
+  const lastD = formatShortDateEn(items[items.length - 1].dateLocal);
+  dateRangeStr = firstD && lastD
+    ? (firstD === lastD ? `activities · ${firstD}` : `activities · ${firstD} – ${lastD}`)
+    : 'activities';
+}
+
+ctx.fillStyle = '#888888';
+ctx.font = '700 22px "Montserrat", "Inter", "Noto Sans TC", sans-serif';
+ctx.textBaseline = 'top';
+drawTrackedText(ctx, sportTitle, gridLeft, padTop, 4.2, 'left');
+
+ctx.fillStyle = '#FFFFFF';
+ctx.font = '900 124px "Montserrat", "Inter", sans-serif';
+ctx.textAlign = 'left';
+ctx.fillText(yearDisplay, gridLeft - 4, padTop + 34);
+
+const rightX = gridLeft + actualGridW;
+ctx.fillStyle = '#888888';
+ctx.font = '600 22px "Inter", "Noto Sans TC", sans-serif';
+ctx.textAlign = 'right';
+if (handleDisplay) {
+  ctx.fillText(handleDisplay, rightX, padTop);
+}
+
+ctx.fillStyle = '#FC4C02';
+ctx.font = '900 124px "Montserrat", "Inter", sans-serif';
+ctx.textAlign = 'right';
+ctx.fillText(countDisplay, rightX + 2, padTop + 34);
+
+ctx.fillStyle = '#888888';
+ctx.font = '500 20px "Inter", "Noto Sans TC", sans-serif';
+ctx.textAlign = 'right';
+ctx.fillText(dateRangeStr, rightX, padTop + 174);
+
+const gridAreaTop = padTop + headerH + 28;
+const gridAreaBottom = H - padBottom - footerH - 36;
+const availGridH = Math.max(gridH, gridAreaBottom - gridAreaTop);
+const gridStartY = Math.round(gridAreaTop + (availGridH - gridH) / 2);
+
+const cellRects = [];
+if (items.length === 0) {
+  ctx.fillStyle = '#555555';
+  ctx.font = '600 26px "Inter", "Noto Sans TC", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('此篩選條件下尚無可繪製之 GPS 軌跡活動', W / 2, gridStartY + cellSize / 2);
+  ctx.font = '500 18px "Inter", "Noto Sans TC", sans-serif';
+  ctx.fillStyle = '#444444';
+  ctx.fillText('請切換年份、勾選其他運動類型，或點擊上方「額外上傳 GPX/FIT/ZIP」', W / 2, gridStartY + cellSize / 2 + 40);
+} else {
+  for (let i = 0; i < items.length; i++) {
+    const it = items[i];
+    const col = i % COLS;
+    const row = Math.floor(i / COLS);
+    const cx = gridLeft + col * (cellSize + gap);
+    const cy = gridStartY + row * (cellSize + gap);
+    const race = isItemRace(it);
+    const pts = yrState.trackCache.get(it.id) || null;
+
+    if (!isExport && yrState.hoverIndex === i && !race) {
+      ctx.fillStyle = '#1d1d1d';
+      drawRoundedRect(ctx, cx, cy, cellSize, cellSize, 6);
+      ctx.fill();
+    }
+
+    if (race) {
+      ctx.fillStyle = '#FC4C02';
+      drawRoundedRect(ctx, cx, cy, cellSize, cellSize, 6);
+      ctx.fill();
+      drawRouteInCell(ctx, pts, cx, cy, cellSize, '#FFFFFF', 2.7);
+    } else {
+      drawRouteInCell(ctx, pts, cx, cy, cellSize, '#FC4C02', 2.45);
+    }
+
+    if (!isExport && yrState.hoverIndex === i) {
+      ctx.strokeStyle = race ? 'rgba(255,255,255,0.85)' : 'rgba(252,76,2,0.75)';
+      ctx.lineWidth = 2;
+      drawRoundedRect(ctx, cx + 1, cy + 1, cellSize - 2, cellSize - 2, 6);
+      ctx.stroke();
+    }
+
+    cellRects.push({ x: cx, y: cy, w: cellSize, h: cellSize, item: it });
+  }
+}
+
+const footerTop = H - padBottom - footerH;
+ctx.strokeStyle = '#242424';
+ctx.lineWidth = 1.5;
+ctx.beginPath();
+ctx.moveTo(gridLeft, footerTop);
+ctx.lineTo(rightX, footerTop);
+ctx.stroke();
+
+let totalDistKm = 0;
+let totalSec = 0;
+let totalElevM = 0;
+let raceCount = 0;
+for (let i = 0; i < items.length; i++) {
+  totalDistKm += items[i].distanceKm || 0;
+  totalSec += items[i].movingSec || 0;
+  totalElevM += items[i].elevGainM || 0;
+  if (isItemRace(items[i])) raceCount++;
+}
+
+const totalSecRounded = Math.max(0, Math.round(totalSec || 0));
+const mvHrs = Math.floor(totalSecRounded / 3600);
+const mvMins = Math.floor((totalSecRounded % 3600) / 60);
+const movingParts = mvHrs > 0
+  ? [
+      { text: formatComma(mvHrs, 0), isUnit: false },
+      { text: ' hr ', isUnit: true },
+      { text: String(mvMins), isUnit: false },
+      { text: ' min', isUnit: true },
+    ]
+  : [
+      { text: String(mvMins), isUnit: false },
+      { text: ' min', isUnit: true },
+    ];
+
+const stats = [
+  {
+    label: 'TOTAL DISTANCE',
+    xFrac: 0.0,
+    parts: [{ text: formatComma(totalDistKm, 1), isUnit: false }, { text: ' km', isUnit: true }],
+  },
+  {
+    label: 'MOVING TIME',
+    xFrac: 0.26,
+    parts: movingParts,
+  },
+  {
+    label: 'ELEVATION GAIN',
+    xFrac: 0.58,
+    parts: [{ text: formatComma(Math.round(totalElevM), 0), isUnit: false }, { text: ' m', isUnit: true }],
+  },
+  {
+    label: 'RACE',
+    xFrac: 0.83,
+    parts: [{ text: String(raceCount), isUnit: false }, { text: ' event', isUnit: true }],
+  },
+];
+
+const statsY = footerTop + 34;
+const valBaselineY = statsY + 58;
+for (let i = 0; i < stats.length; i++) {
+  const sx = gridLeft + Math.round(actualGridW * stats[i].xFrac);
+  ctx.textBaseline = 'top';
+  ctx.fillStyle = '#888888';
+  ctx.font = '700 14px "Inter", "Montserrat", sans-serif';
+  drawTrackedText(ctx, stats[i].label, sx, statsY, 1.8, 'left');
+
+  ctx.textBaseline = 'alphabetic';
+  ctx.textAlign = 'left';
+  let curX = sx;
+  for (let p = 0; p < stats[i].parts.length; p++) {
+    const seg = stats[i].parts[p];
+    if (seg.isUnit) {
+      ctx.fillStyle = '#B8B8B8';
+      ctx.font = '600 20px "Inter", "Montserrat", sans-serif';
+    } else {
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 36px "Montserrat", "Inter", sans-serif';
+    }
+    ctx.fillText(seg.text, curX, valBaselineY);
+    curX += ctx.measureText(seg.text).width;
+  }
+}
+ctx.textBaseline = 'top';
+
+const legendY = H - padBottom - 8;
+ctx.fillStyle = '#FC4C02';
+drawRoundedRect(ctx, gridLeft, legendY + 2, 15, 15, 3);
+ctx.fill();
+
+ctx.fillStyle = '#888888';
+ctx.font = '500 17px "Inter", "Noto Sans TC", sans-serif';
+ctx.textAlign = 'left';
+ctx.fillText('Race', gridLeft + 24, legendY);
+
+ctx.textAlign = 'right';
+ctx.fillText('Chronological order, left → right', rightX, legendY);
+
+ctx.restore();
+
+if (!isExport) {
+  yrState.cellRects = cellRects;
+  yrState.logicalWidth = W;
+  yrState.logicalHeight = H;
+}
+  }
+
+  function redrawPreview() {
+const canvas = getEl('yrPosterCanvas');
+if (!canvas) return;
+const dpr = Math.min(2, window.devicePixelRatio || 1.5);
+renderPosterToCanvas(canvas, yrState.renderedItems, dpr, false);
+
+const meta = getEl('yrPreviewMeta');
+if (meta) {
+  const raceCnt = yrState.renderedItems.filter(isItemRace).length;
+  meta.textContent = `顯示 ${yrState.renderedItems.length} 筆活動 · 比賽日 ${raceCnt} 場 · 預覽畫布 ${yrState.logicalWidth}×${yrState.logicalHeight}（匯出為 2x 高畫質 ${yrState.logicalWidth * 2}×${yrState.logicalHeight * 2} px）`;
+}
+  }
+
+  async function refreshAll(forceReload) {
+const allItems = collectAllItems();
+const filtered = syncControlsFromData(allItems);
+const ok = await ensureTracksLoaded(filtered);
+if (!ok) return;
+
+const finalItems = yrPrefs.onlyGps
+  ? filtered.filter((it) => {
+      const pts = yrState.trackCache.get(it.id);
+      return Array.isArray(pts) && pts.length >= 2;
+    })
+  : filtered;
+
+yrState.renderedItems = finalItems;
+yrState.hoverIndex = -1;
+redrawPreview();
+  }
+
+  async function downloadHighResPng() {
+const btn = getEl('yrBtnDownloadPng');
+if (btn) btn.disabled = true;
+try {
+  if (document.fonts && document.fonts.ready) {
+    await document.fonts.ready;
+  }
+  const off = document.createElement('canvas');
+  renderPosterToCanvas(off, yrState.renderedItems, 2, true);
+  const dataUrl = off.toDataURL('image/png');
+  const a = document.createElement('a');
+  const safeTitle = getEffectiveTitle().replace(/[^A-Z0-9_-]+/gi, '_') || 'ACTIVITY';
+  a.download = `Garmin_YearReview_${yrPrefs.year}_${safeTitle}.png`;
+  a.href = dataUrl;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+} catch (err) {
+  console.error('[SocialYearReviewModule] 匯出 PNG 失敗:', err);
+} finally {
+  if (btn) btn.disabled = false;
+}
+  }
+
+  function findCellAtClientPoint(canvas, clientX, clientY) {
+const rect = canvas.getBoundingClientRect();
+if (!rect.width || !rect.height) return -1;
+const lx = ((clientX - rect.left) / rect.width) * yrState.logicalWidth;
+const ly = ((clientY - rect.top) / rect.height) * yrState.logicalHeight;
+for (let i = 0; i < yrState.cellRects.length; i++) {
+  const c = yrState.cellRects[i];
+  if (lx >= c.x && lx <= c.x + c.w && ly >= c.y && ly <= c.y + c.h) {
+    return i;
+  }
+}
+return -1;
+  }
+
+  function updateHoverTooltip(canvas, idx, clientX, clientY) {
+const tip = getEl('yrHoverTooltip');
+if (!tip) return;
+if (idx < 0 || !yrState.cellRects[idx]) {
+  tip.classList.add('hidden');
+  return;
+}
+const it = yrState.cellRects[idx].item;
+const race = isItemRace(it);
+const parentRect = canvas.parentElement.getBoundingClientRect();
+const leftPx = Math.max(8, Math.min(parentRect.width - 240, clientX - parentRect.left + 12));
+const topPx = Math.max(8, clientY - parentRect.top - 58);
+
+const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+tip.innerHTML = `
+  <div class="font-bold text-white">${esc(it.dateLocal)} · ${esc(it.name)}</div>
+  <div class="text-neutral-300 tabular-nums">${it.distanceKm.toFixed(2)} km ｜ 爬升 ${Math.round(it.elevGainM)} m ｜ <span class="${race ? 'text-[#FC4C02] font-bold' : 'text-neutral-400'}">${race ? '比賽日 (Race)' : '一般訓練'}</span></div>
+  <div class="text-[10px] text-neutral-400 mt-0.5">點擊切換比賽日標記</div>
+`;
+tip.style.left = `${leftPx}px`;
+tip.style.top = `${topPx}px`;
+tip.classList.remove('hidden');
+  }
+
+  function bindEventsOnce() {
+if (yrState.initialized) return;
+yrState.initialized = true;
+loadYrPrefs();
+
+const yearSel = getEl('yrYearSelect');
+if (yearSel) {
+  yearSel.addEventListener('change', () => {
+    yrPrefs.year = yearSel.value;
+    saveYrPrefs();
+    refreshAll(false);
+  });
+}
+
+const titleInput = getEl('yrTitleInput');
+if (titleInput) {
+  titleInput.addEventListener('input', () => {
+    const autoT = getAutoSportTitle(yrPrefs.selectedSports);
+    const v = titleInput.value.trim().toUpperCase();
+    yrPrefs.customTitle = v === autoT ? '' : v;
+    saveYrPrefs();
+    redrawPreview();
+  });
+}
+
+const handleInput = getEl('yrHandleInput');
+if (handleInput) {
+  handleInput.addEventListener('input', () => {
+    yrPrefs.handle = handleInput.value;
+    saveYrPrefs();
+    redrawPreview();
+  });
+}
+
+const ratioSel = getEl('yrRatioSelect');
+if (ratioSel) {
+  ratioSel.addEventListener('change', () => {
+    yrPrefs.ratio = ratioSel.value;
+    saveYrPrefs();
+    redrawPreview();
+  });
+}
+
+const gpsChk = getEl('yrOnlyGpsCheck');
+if (gpsChk) {
+  gpsChk.addEventListener('change', () => {
+    yrPrefs.onlyGps = Boolean(gpsChk.checked);
+    saveYrPrefs();
+    refreshAll(false);
+  });
+}
+
+const pillsWrap = getEl('yrSportPills');
+if (pillsWrap) {
+  pillsWrap.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-yr-sport]');
+    if (!btn) return;
+    const cat = btn.getAttribute('data-yr-sport');
+    if (cat === '__ALL__') {
+      const btns = Array.from(pillsWrap.querySelectorAll('button[data-yr-sport]'))
+        .map((b) => b.getAttribute('data-yr-sport'))
+        .filter((k) => k && k !== '__ALL__');
+      yrPrefs.selectedSports = btns.length > 0 ? btns : ['running'];
+    } else {
+      const exists = yrPrefs.selectedSports.includes(cat);
+      if (exists) {
+        if (yrPrefs.selectedSports.length > 1) {
+          yrPrefs.selectedSports = yrPrefs.selectedSports.filter((s) => s !== cat);
+        }
+      } else {
+        yrPrefs.selectedSports = [...yrPrefs.selectedSports, cat];
+      }
+    }
+    saveYrPrefs();
+    refreshAll(false);
+  });
+}
+
+const resetRaceBtn = getEl('yrBtnResetRaces');
+if (resetRaceBtn) {
+  resetRaceBtn.addEventListener('click', () => {
+    yrPrefs.raceOverrides = {};
+    saveYrPrefs();
+    redrawPreview();
+  });
+}
+
+const fileInput = getEl('yrFileInput');
+if (fileInput) {
+  fileInput.addEventListener('change', () => {
+    if (fileInput.files && fileInput.files.length > 0) {
+      handleExtraFilesUpload(fileInput.files);
+      fileInput.value = '';
+    }
+  });
+}
+
+const dlBtn = getEl('yrBtnDownloadPng');
+if (dlBtn) {
+  dlBtn.addEventListener('click', () => downloadHighResPng());
+}
+
+const canvas = getEl('yrPosterCanvas');
+if (canvas) {
+  canvas.addEventListener('mousemove', (e) => {
+    const idx = findCellAtClientPoint(canvas, e.clientX, e.clientY);
+    if (idx !== yrState.hoverIndex) {
+      yrState.hoverIndex = idx;
+      redrawPreview();
+    }
+    updateHoverTooltip(canvas, idx, e.clientX, e.clientY);
+  });
+  canvas.addEventListener('mouseleave', () => {
+    if (yrState.hoverIndex !== -1) {
+      yrState.hoverIndex = -1;
+      redrawPreview();
+    }
+    const tip = getEl('yrHoverTooltip');
+    if (tip) tip.classList.add('hidden');
+  });
+  canvas.addEventListener('click', (e) => {
+    const idx = findCellAtClientPoint(canvas, e.clientX, e.clientY);
+    if (idx < 0 || !yrState.cellRects[idx]) return;
+    const it = yrState.cellRects[idx].item;
+    const nextRace = !isItemRace(it);
+    yrPrefs.raceOverrides[it.id] = nextRace;
+    saveYrPrefs();
+    redrawPreview();
+    updateHoverTooltip(canvas, idx, e.clientX, e.clientY);
+  });
+}
+  }
+
+  function syncIfNeeded() {
+bindEventsOnce();
+const wrap = getEl('yrReviewStudioWrap');
+if (!wrap || wrap.classList.contains('hidden')) return;
+const rows = (typeof state !== 'undefined' && Array.isArray(state.summaries)) ? state.summaries : [];
+const fp = `${rows.length}:${rows[0] ? rows[0].activity_id : ''}:${yrState.uploadedItems.length}`;
+if (fp !== yrState.lastDbFingerprint || yrState.renderedItems.length === 0) {
+  yrState.lastDbFingerprint = fp;
+  refreshAll(false);
+} else {
+  redrawPreview();
+}
+  }
+
+  window.SocialYearReviewModule = {
+syncIfNeeded,
+refresh: () => refreshAll(true),
+markDirty: () => { yrState.lastDbFingerprint = ''; },
+  };
+})();
+  </script>
+
+  <script>
+/**
+ * SocialTaiwanFootprintModule — 年度足跡「台灣年度 GPX 軌跡疊加海報」工作室 (V74)
+ * - 嚴格過濾台灣地理邊界 (lat 21.8–25.4, lon 119.3–122.1)，自動排除海外活動並分段防跳點
+ * - 整合 ./maps/ 全台 8 分區 PMTiles 暗色簡化街道底圖 ＋ 內建台灣輪廓，支援透明度與 4 級簡化程度
+ * - 空間網格統計區段重疊次數 (count / maxCount)，以線性或對數比例正規化計算有上限線寬
+ * - 低重疊至高重疊分層繪製，支援台灣地標指引線與 2x / 3x 高畫質 PNG 匯出
+ */
+(function initSocialTaiwanFootprintModule() {
+  'use strict';
+
+  const PREF_KEY = 'garmin_v74_taiwan_footprint_prefs_v1';
+  const TW_BOUNDS = { minLat: 21.8, maxLat: 25.4, minLon: 119.3, maxLon: 122.1 };
+  const TW_FULL_VIEW_BBOX = { minLat: 21.86, maxLat: 25.33, minLon: 119.95, maxLon: 122.05 };
+  const JUMP_BREAK_KM = 2.0; // 相鄰兩點距離 > 2km 視為 GPS 飄移或跨海跳點，自動分段
+  const GRID_STEP_DEG = 0.0012; // ~125m 空間網格量化解析度
+
+  const TAIWAN_MAIN_COAST = [
+[121.537, 25.298], [121.651, 25.236], [121.744, 25.156], [121.855, 25.128],
+[121.999, 25.012], [121.946, 24.962], [121.878, 24.872], [121.832, 24.782],
+[121.845, 24.675], [121.870, 24.590], [121.840, 24.496], [121.792, 24.376],
+[121.745, 24.285], [121.662, 24.165], [121.638, 24.032], [121.610, 23.945],
+[121.568, 23.790], [121.525, 23.625], [121.482, 23.465], [121.422, 23.305],
+[121.375, 23.128], [121.298, 22.978], [121.215, 22.852], [121.148, 22.742],
+[121.045, 22.615], [120.968, 22.482], [120.922, 22.345], [120.892, 22.195],
+[120.888, 22.055], [120.855, 21.902], [120.775, 21.938], [120.712, 21.928],
+[120.695, 22.012], [120.688, 22.142], [120.652, 22.265], [120.592, 22.378],
+[120.512, 22.448], [120.422, 22.482], [120.325, 22.548], [120.262, 22.632],
+[120.232, 22.735], [120.195, 22.868], [120.132, 22.995], [120.068, 23.092],
+[120.062, 23.195], [120.102, 23.325], [120.138, 23.455], [120.142, 23.612],
+[120.198, 23.775], [120.285, 23.892], [120.382, 24.028], [120.478, 24.165],
+[120.558, 24.312], [120.658, 24.442], [120.752, 24.585], [120.852, 24.702],
+[120.918, 24.832], [121.028, 24.958], [121.148, 25.058], [121.258, 25.118],
+[121.385, 25.145], [121.432, 25.218], [121.488, 25.278], [121.537, 25.298],
+  ];
+
+  const SPORT_META = {
+running: '跑步',
+cycling: '單車',
+hiking: '健行',
+walking: '步行',
+swimming: '游泳',
+snow_sports: '滑雪',
+water_paddle: '划船',
+hiit_cardio: '有氧',
+strength: '肌力',
+yoga: '瑜伽',
+ball_sports: '球類',
+other: '其他',
+  };
+  const SPORT_ORDER = ['running', 'cycling', 'hiking', 'walking', 'swimming', 'water_paddle', 'snow_sports', 'other'];
+
+  const TAIWAN_LANDMARKS = {
+TAIPEI: { name: 'TAIPEI', lat: 25.0330, lon: 121.5654 },
+'NEW TAIPEI': { name: 'NEW TAIPEI', lat: 25.0120, lon: 121.4657 },
+KEELUNG: { name: 'KEELUNG', lat: 25.1276, lon: 121.7392 },
+YANGMINGSHAN: { name: 'YANGMINGSHAN', lat: 25.1942, lon: 121.5609 },
+TAMSUI: { name: 'TAMSUI', lat: 25.1720, lon: 121.4434 },
+TAOYUAN: { name: 'TAOYUAN', lat: 24.9936, lon: 121.3010 },
+ZHONGLI: { name: 'ZHONGLI', lat: 24.9537, lon: 121.2258 },
+HSINCHU: { name: 'HSINCHU', lat: 24.8138, lon: 120.9675 },
+MIAOLI: { name: 'MIAOLI', lat: 24.5602, lon: 120.8214 },
+TAICHUNG: { name: 'TAICHUNG', lat: 24.1477, lon: 120.6736 },
+CHANGHUA: { name: 'CHANGHUA', lat: 24.0518, lon: 120.5161 },
+NANTOU: { name: 'NANTOU', lat: 23.9157, lon: 120.6639 },
+'SUN MOON LAKE': { name: 'SUN MOON LAKE', lat: 23.8576, lon: 120.9159 },
+HEHUANSHAN: { name: 'HEHUANSHAN', lat: 24.1424, lon: 121.2756 },
+YUNLIN: { name: 'YUNLIN', lat: 23.7092, lon: 120.4313 },
+CHIAYI: { name: 'CHIAYI', lat: 23.4801, lon: 120.4491 },
+ALISHAN: { name: 'ALISHAN', lat: 23.5105, lon: 120.8027 },
+YUSHAN: { name: 'YUSHAN', lat: 23.4700, lon: 120.9573 },
+TAINAN: { name: 'TAINAN', lat: 22.9999, lon: 120.2269 },
+KAOHSIUNG: { name: 'KAOHSIUNG', lat: 22.6273, lon: 120.3014 },
+PINGTUNG: { name: 'PINGTUNG', lat: 22.6762, lon: 120.4929 },
+KENTING: { name: 'KENTING', lat: 21.9449, lon: 120.7987 },
+YILAN: { name: 'YILAN', lat: 24.7570, lon: 121.7530 },
+HUALIEN: { name: 'HUALIEN', lat: 23.9911, lon: 121.6112 },
+TAROKO: { name: 'TAROKO', lat: 24.1587, lon: 121.6213 },
+TAITUNG: { name: 'TAITUNG', lat: 22.7583, lon: 121.1444 },
+PENGHU: { name: 'PENGHU', lat: 23.5712, lon: 119.5793 },
+  };
+
+  const fpPrefs = {
+year: String(new Date().getFullYear()),
+selectedSports: [],
+mainTitle: 'TAIWAN',
+topLeftLabel: '',
+topRightLabel: '',
+minWidth: 1.2,
+maxWidth: 5.0,
+scaleMode: 'log',
+ratio: '3:4',
+exportScale: 2,
+handle: '@garmin_athlete',
+showLandmarks: true,
+landmarksText: 'TAIPEI, TAOYUAN, YANGMINGSHAN, HSINCHU, TAICHUNG, HUALIEN',
+showMapBg: true,
+viewScope: 'taiwan', // 'taiwan' | 'routes'
+mapOpacity: 45, // 0..100
+mapSimplify: 'standard', // 'outline' | 'minimal' | 'standard' | 'detailed'
+  };
+
+  function loadFpPrefs() {
+try {
+  const raw = localStorage.getItem(PREF_KEY);
+  if (!raw) return;
+  const p = JSON.parse(raw);
+  if (!p || typeof p !== 'object') return;
+  if (typeof p.year === 'string' && p.year) fpPrefs.year = p.year;
+  if (Array.isArray(p.selectedSports)) fpPrefs.selectedSports = p.selectedSports.filter((s) => typeof s === 'string');
+  if (typeof p.mainTitle === 'string') fpPrefs.mainTitle = p.mainTitle;
+  if (typeof p.topLeftLabel === 'string') fpPrefs.topLeftLabel = p.topLeftLabel;
+  if (typeof p.topRightLabel === 'string') fpPrefs.topRightLabel = p.topRightLabel;
+  if (Number.isFinite(p.minWidth)) fpPrefs.minWidth = Math.max(0.4, Math.min(4.0, p.minWidth));
+  if (Number.isFinite(p.maxWidth)) fpPrefs.maxWidth = Math.max(1.5, Math.min(12.0, p.maxWidth));
+  if (p.scaleMode === 'log' || p.scaleMode === 'linear') fpPrefs.scaleMode = p.scaleMode;
+  if (p.ratio === '3:4' || p.ratio === '4:5') fpPrefs.ratio = p.ratio;
+  if (p.exportScale === 2 || p.exportScale === 3) fpPrefs.exportScale = p.exportScale;
+  if (typeof p.handle === 'string') fpPrefs.handle = p.handle;
+  if (typeof p.showLandmarks === 'boolean') fpPrefs.showLandmarks = p.showLandmarks;
+  if (typeof p.landmarksText === 'string') fpPrefs.landmarksText = p.landmarksText;
+  if (typeof p.showMapBg === 'boolean') fpPrefs.showMapBg = p.showMapBg;
+  if (p.viewScope === 'taiwan' || p.viewScope === 'routes') fpPrefs.viewScope = p.viewScope;
+  if (Number.isFinite(p.mapOpacity)) fpPrefs.mapOpacity = Math.max(0, Math.min(100, Math.round(p.mapOpacity)));
+  if (['outline', 'minimal', 'standard', 'detailed'].includes(p.mapSimplify)) fpPrefs.mapSimplify = p.mapSimplify;
+} catch (e) {}
+  }
+
+  function saveFpPrefs() {
+try {
+  localStorage.setItem(PREF_KEY, JSON.stringify(fpPrefs));
+} catch (e) {}
+  }
+
+  const fpState = {
+initialized: false,
+lastDbFingerprint: '',
+uploadedItems: [],
+trackCache: new Map(),
+loadToken: 0,
+computed: null,
+manifestRegions: null,
+mapInstance: null,
+mapReady: false,
+mapLoading: false,
+mapFailed: false,
+lastMapStyleKey: '',
+lastMapViewportKey: '',
+mapRenderW: 1056,
+mapRenderH: 1056,
+  };
+
+  function getEl(id) {
+return document.getElementById(id);
+  }
+
+  function setMapStatus(text, tone) {
+const el = getEl('fpMapStatusPill');
+if (!el) return;
+el.textContent = text;
+el.className = tone === 'ok'
+  ? 'text-[11px] font-semibold text-emerald-600'
+  : (tone === 'warn' ? 'text-[11px] font-medium text-amber-600' : 'text-[11px] text-slate-500');
+  }
+
+  function isInsideTaiwan(lat, lon) {
+return Number.isFinite(lat) && Number.isFinite(lon)
+  && lat >= TW_BOUNDS.minLat && lat <= TW_BOUNDS.maxLat
+  && lon >= TW_BOUNDS.minLon && lon <= TW_BOUNDS.maxLon;
+  }
+
+  function haversineKm(lat1, lon1, lat2, lon2) {
+const R = 6371.0;
+const toRad = Math.PI / 180;
+const dLat = (lat2 - lat1) * toRad;
+const dLon = (lon2 - lon1) * toRad;
+const a = Math.sin(dLat / 2) * Math.sin(dLat / 2)
+  + Math.cos(lat1 * toRad) * Math.cos(lat2 * toRad) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(Math.max(0, 1 - a)));
+  }
+
+  function classifyCategory(row) {
+if (window.GarminShared && typeof window.GarminShared.classifySport === 'function') {
+  return window.GarminShared.classifySport(row) || 'other';
+}
+const txt = `${row.sport || ''} ${row.sub_sport || ''} ${row.sport_profile_name || ''} ${row.activity_name || ''}`.toLowerCase();
+if (/run|跑|marathon|jog/.test(txt)) return 'running';
+if (/cycl|bike|騎|單車|自行車/.test(txt)) return 'cycling';
+if (/hik|mountain|健行|登山|爬山/.test(txt)) return 'hiking';
+if (/walk|步行|散步|走路/.test(txt)) return 'walking';
+return 'other';
+  }
+
+  function formatComma(num, decimals) {
+if (!Number.isFinite(num)) return '0';
+return num.toLocaleString('en-US', {
+  minimumFractionDigits: decimals,
+  maximumFractionDigits: decimals,
+});
+  }
+
+  function mercX(lon) {
+return (lon + 180) / 360;
+  }
+  function mercY(lat) {
+const rad = Math.max(-85, Math.min(85, lat)) * (Math.PI / 180);
+return (1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2;
+  }
+
+  function buildTaiwanFootprintMapStyle(regions, simplifyMode) {
+const sources = {};
+const layers = [
+  { id: 'fp_bg', type: 'background', paint: { 'background-color': '#111111' } },
+];
+
+regions.forEach((reg) => {
+  const srcId = `fp_${reg.id}`;
+  const absUrl = new URL(`./maps/${reg.file}`, window.location.href).href;
+  sources[srcId] = {
+    type: 'vector',
+    url: `pmtiles://${absUrl}`,
+  };
+  layers.push({
+    id: `${srcId}_earth`,
+    type: 'fill',
+    source: srcId,
+    'source-layer': 'earth',
+    paint: { 'fill-color': '#1c1f26', 'fill-opacity': 0.92 },
+  });
+});
+
+if (simplifyMode !== 'outline') {
+  regions.forEach((reg) => {
+    const srcId = `fp_${reg.id}`;
+    if (simplifyMode === 'detailed') {
+      layers.push({
+        id: `${srcId}_minor`,
+        type: 'line',
+        source: srcId,
+        'source-layer': 'roads',
+        filter: ['==', ['get', 'kind'], 'minor_road'],
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: {
+          'line-color': '#525b6e',
+          'line-width': ['interpolate', ['linear'], ['zoom'], 7, 0.35, 11, 0.7, 14, 1.4],
+          'line-opacity': 0.55,
+        },
+      });
+    }
+    if (simplifyMode === 'standard' || simplifyMode === 'detailed') {
+      layers.push({
+        id: `${srcId}_medium`,
+        type: 'line',
+        source: srcId,
+        'source-layer': 'roads',
+        filter: ['==', ['get', 'kind'], 'medium_road'],
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: {
+          'line-color': '#6b778f',
+          'line-width': ['interpolate', ['linear'], ['zoom'], 7, 0.55, 10, 0.95, 13, 1.8],
+          'line-opacity': 0.72,
+        },
+      });
+    }
+    layers.push({
+      id: `${srcId}_major`,
+      type: 'line',
+      source: srcId,
+      'source-layer': 'roads',
+      filter: ['==', ['get', 'kind'], 'major_road'],
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: {
+        'line-color': '#8896b0',
+        'line-width': ['interpolate', ['linear'], ['zoom'], 7, 0.8, 10, 1.35, 13, 2.4],
+        'line-opacity': 0.85,
+      },
+    });
+    layers.push({
+      id: `${srcId}_highway`,
+      type: 'line',
+      source: srcId,
+      'source-layer': 'roads',
+      filter: ['==', ['get', 'kind'], 'highway'],
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: {
+        'line-color': '#b0bdd4',
+        'line-width': ['interpolate', ['linear'], ['zoom'], 7, 1.15, 10, 1.9, 13, 3.2],
+        'line-opacity': 0.92,
+      },
+    });
+  });
+}
+
+return { version: 8, sources, layers };
+  }
+
+  async function ensureTaiwanMapLibreReady(activeBbox, targetW, targetH) {
+if (!fpPrefs.showMapBg || fpPrefs.mapOpacity <= 0) return false;
+if (typeof window.maplibregl === 'undefined' || typeof window.pmtiles === 'undefined') {
+  setMapStatus('離線輪廓模式（無 MapLibre 引擎）', 'warn');
+  return false;
+}
+
+if (fpState.manifestRegions === null) {
+  if (fpState.mapFailed) return false;
+  try {
+    const resp = await fetch('./maps/manifest.json', { cache: 'no-cache' });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    const json = await resp.json();
+    const avail = Array.isArray(json.regions) ? json.regions.filter((r) => r && r.available && r.file) : [];
+    if (avail.length === 0) throw new Error('no regions');
+    fpState.manifestRegions = avail;
+  } catch (e) {
+    fpState.mapFailed = true;
+    setMapStatus('使用內建台灣輪廓（需透過 HTTP Range 伺服器啟用 PMTiles 街道）', 'warn');
+    return false;
+  }
+}
+
+const host = getEl('fpMapOffscreenHost');
+if (!host) return false;
+if (fpState.mapRenderW !== targetW || fpState.mapRenderH !== targetH) {
+  fpState.mapRenderW = targetW;
+  fpState.mapRenderH = targetH;
+  host.style.width = `${targetW}px`;
+  host.style.height = `${targetH}px`;
+}
+
+if (!window.__garminPmtilesProtocol) {
+  const proto = new window.pmtiles.Protocol();
+  window.__garminPmtilesProtocol = proto;
+  window.maplibregl.addProtocol('pmtiles', proto.tile);
+}
+
+const styleKey = `${fpPrefs.mapSimplify}`;
+const bbox = activeBbox || TW_FULL_VIEW_BBOX;
+const vpKey = `${bbox.minLon.toFixed(4)},${bbox.minLat.toFixed(4)},${bbox.maxLon.toFixed(4)},${bbox.maxLat.toFixed(4)}|${targetW}x${targetH}`;
+
+if (!fpState.mapInstance) {
+  fpState.mapLoading = true;
+  setMapStatus(`正在載入全台 ${fpState.manifestRegions.length} 分區 PMTiles 路網…`, 'info');
+  const style = buildTaiwanFootprintMapStyle(fpState.manifestRegions, fpPrefs.mapSimplify);
+  fpState.lastMapStyleKey = styleKey;
+  fpState.mapInstance = new window.maplibregl.Map({
+    container: host,
+    style,
+    center: [(bbox.minLon + bbox.maxLon) / 2, (bbox.minLat + bbox.maxLat) / 2],
+    zoom: 7.4,
+    interactive: false,
+    attributionControl: false,
+    preserveDrawingBuffer: true,
+    fadeDuration: 0,
+  });
+  fpState.mapInstance.on('error', () => {
+    if (!fpState.mapReady) {
+      setMapStatus('PMTiles 需 HTTP Range 伺服器（已自動以內建台灣輪廓繪製）', 'warn');
+    }
+  });
+  fpState.mapInstance.on('idle', () => {
+    fpState.mapReady = true;
+    fpState.mapLoading = false;
+    const modeLbl = { outline: '純輪廓', minimal: '極簡主幹', standard: '簡化路網', detailed: '細緻街道' }[fpPrefs.mapSimplify] || '簡化路網';
+    setMapStatus(`✅ 已疊加全台 ${fpState.manifestRegions.length} 分區 PMTiles（${modeLbl}）`, 'ok');
+    redrawPreview();
+  });
+  fpState.mapInstance.once('load', () => {
+    fpState.mapInstance.resize();
+    fpState.mapInstance.fitBounds(
+      [[bbox.minLon, bbox.minLat], [bbox.maxLon, bbox.maxLat]],
+      { padding: 36, animate: false }
+    );
+    fpState.lastMapViewportKey = vpKey;
+  });
+  return false;
+}
+
+if (fpState.lastMapStyleKey !== styleKey) {
+  fpState.lastMapStyleKey = styleKey;
+  fpState.mapReady = false;
+  setMapStatus('正在更新街道簡化層級…', 'info');
+  fpState.mapInstance.setStyle(buildTaiwanFootprintMapStyle(fpState.manifestRegions, fpPrefs.mapSimplify));
+  fpState.mapInstance.once('idle', () => {
+    fpState.mapReady = true;
+    fpState.mapInstance.fitBounds(
+      [[bbox.minLon, bbox.minLat], [bbox.maxLon, bbox.maxLat]],
+      { padding: 36, animate: false }
+    );
+    fpState.lastMapViewportKey = vpKey;
+    redrawPreview();
+  });
+  return false;
+}
+
+if (fpState.lastMapViewportKey !== vpKey) {
+  fpState.lastMapViewportKey = vpKey;
+  fpState.mapInstance.resize();
+  fpState.mapInstance.fitBounds(
+    [[bbox.minLon, bbox.minLat], [bbox.maxLon, bbox.maxLat]],
+    { padding: 36, animate: false }
+  );
+}
+
+return fpState.mapReady;
+  }
+
+  function buildTaiwanSegmentsFromPoints(rawPts) {
+if (!Array.isArray(rawPts) || rawPts.length < 2) {
+  return { inTaiwan: false, hasAnyGps: false, segments: [], startPt: null };
+}
+let hasAnyGps = false;
+const segments = [];
+let curSeg = [];
+let startPt = null;
+
+for (let i = 0; i < rawPts.length; i++) {
+  const lat = rawPts[i][0];
+  const lon = rawPts[i][1];
+  if (!Number.isFinite(lat) || !Number.isFinite(lon) || (Math.abs(lat) < 0.001 && Math.abs(lon) < 0.001)) {
+    continue;
+  }
+  hasAnyGps = true;
+  if (!isInsideTaiwan(lat, lon)) {
+    if (curSeg.length >= 2) segments.push(curSeg);
+    curSeg = [];
+    continue;
+  }
+  if (!startPt) startPt = [lat, lon];
+  if (curSeg.length > 0) {
+    const prev = curSeg[curSeg.length - 1];
+    const dKm = haversineKm(prev[0], prev[1], lat, lon);
+    if (dKm > JUMP_BREAK_KM) {
+      if (curSeg.length >= 2) segments.push(curSeg);
+      curSeg = [[lat, lon]];
+      continue;
+    }
+    if (dKm < 0.018 && i < rawPts.length - 1) continue;
+  }
+  curSeg.push([lat, lon]);
+}
+if (curSeg.length >= 2) segments.push(curSeg);
+
+const compacted = segments.map((seg) => {
+  if (seg.length <= 260) return seg;
+  const out = [];
+  const step = (seg.length - 1) / 259;
+  for (let k = 0; k < 260; k++) out.push(seg[Math.round(k * step)]);
+  return out;
+});
+
+return {
+  inTaiwan: compacted.length > 0,
+  hasAnyGps,
+  segments: compacted,
+  startPt,
+};
+  }
+
+  function extractRawLatLon(detailRows) {
+if (!Array.isArray(detailRows) || detailRows.length === 0) return [];
+const pts = [];
+for (let i = 0; i < detailRows.length; i++) {
+  const r = detailRows[i];
+  const lat = parseFloat(r.latitude);
+  const lon = parseFloat(r.longitude);
+  if (Number.isFinite(lat) && Number.isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180) {
+    pts.push([lat, lon]);
+  }
+}
+return pts;
+  }
+
+  function normalizeSummary(row, sourceKind) {
+const id = String(row.activity_id || `${sourceKind}_${row.start_time_local || ''}_${Math.random().toString(36).slice(2, 7)}`);
+const dateLocal = String(row.date_local || (row.start_time_local ? String(row.start_time_local).slice(0, 10) : ''));
+const year = dateLocal.length >= 4 ? dateLocal.slice(0, 4) : '';
+const cat = classifyCategory(row);
+const distKm = parseFloat(row.distance_km);
+const elevM = parseFloat(row.total_ascent_m);
+const sLat = parseFloat(row.start_lat);
+const sLon = parseFloat(row.start_lon);
+const hasCoords = Number.isFinite(sLat) && Number.isFinite(sLon) && (Math.abs(sLat) > 0.001 || Math.abs(sLon) > 0.001);
+const dCnt = (typeof state !== 'undefined' && state.detailCountMap && state.detailCountMap.has(id))
+  ? state.detailCountMap.get(id)
+  : Number(row.record_count || 0);
+
+return {
+  id,
+  sourceKind,
+  dateLocal,
+  year,
+  category: cat,
+  name: String(row.activity_name || row.sport_profile_name || SPORT_META[cat] || '運動'),
+  distanceKm: Number.isFinite(distKm) && distKm > 0 ? distKm : 0,
+  elevGainM: Number.isFinite(elevM) && elevM > 0 ? elevM : 0,
+  hasCoords,
+  startLat: hasCoords ? sLat : null,
+  startLon: hasCoords ? sLon : null,
+  mayHaveGps: sourceKind === 'upload' ? true : (hasCoords || dCnt >= 10),
+};
+  }
+
+  function collectAllItems() {
+const map = new Map();
+const dbRows = (typeof state !== 'undefined' && Array.isArray(state.summaries)) ? state.summaries : [];
+for (let i = 0; i < dbRows.length; i++) {
+  const it = normalizeSummary(dbRows[i], 'db');
+  if (it.dateLocal) map.set(it.id, it);
+}
+for (let i = 0; i < fpState.uploadedItems.length; i++) {
+  const u = fpState.uploadedItems[i];
+  if (!map.has(u.id)) map.set(u.id, u);
+}
+return Array.from(map.values());
+  }
+
+  function parseGpxOrTcxText(xmlText, fileName) {
+const parser = new DOMParser();
+const doc = parser.parseFromString(xmlText, 'application/xml');
+const rawPts = [];
+let firstTime = '';
+let elevGain = 0;
+let prevEle = null;
+let distKm = 0;
+
+const trkpts = doc.querySelectorAll('trkpt');
+const nodes = trkpts.length >= 2 ? trkpts : doc.querySelectorAll('Trackpoint');
+const isGpx = trkpts.length >= 2;
+
+nodes.forEach((pt) => {
+  const lat = isGpx
+    ? parseFloat(pt.getAttribute('lat'))
+    : parseFloat((pt.querySelector('LatitudeDegrees') || {}).textContent);
+  const lon = isGpx
+    ? parseFloat(pt.getAttribute('lon'))
+    : parseFloat((pt.querySelector('LongitudeDegrees') || {}).textContent);
+  if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
+  if (rawPts.length > 0) {
+    const d = haversineKm(rawPts[rawPts.length - 1][0], rawPts[rawPts.length - 1][1], lat, lon);
+    if (d <= JUMP_BREAK_KM) distKm += d;
+  }
+  rawPts.push([lat, lon]);
+  const eleEl = pt.querySelector(isGpx ? 'ele' : 'AltitudeMeters');
+  if (eleEl) {
+    const ele = parseFloat(eleEl.textContent);
+    if (Number.isFinite(ele)) {
+      if (prevEle !== null && ele - prevEle > 0.8) elevGain += (ele - prevEle);
+      prevEle = ele;
+    }
+  }
+  if (!firstTime) {
+    const tEl = pt.querySelector(isGpx ? 'time' : 'Time');
+    if (tEl && tEl.textContent) firstTime = tEl.textContent.trim();
+  }
+});
+
+if (rawPts.length < 2) return null;
+const t0Ms = firstTime ? Date.parse(firstTime) : NaN;
+const dObj = Number.isFinite(t0Ms) ? new Date(t0Ms) : new Date();
+const dateLocal = `${dObj.getFullYear()}-${String(dObj.getMonth() + 1).padStart(2, '0')}-${String(dObj.getDate()).padStart(2, '0')}`;
+const nameEl = doc.querySelector('trk > name, metadata > name, Activity > Id');
+const typeEl = doc.querySelector('trk > type, Activity');
+const summary = {
+  activity_id: `fp_up_${dateLocal}_${fileName}_${rawPts.length}`,
+  activity_name: (nameEl && nameEl.textContent ? nameEl.textContent.trim() : '') || fileName.replace(/\.(gpx|tcx)$/i, ''),
+  date_local: dateLocal,
+  start_time_local: dateLocal,
+  sport: typeEl ? (typeEl.getAttribute('Sport') || typeEl.textContent || 'running') : 'running',
+  distance_km: distKm,
+  total_ascent_m: elevGain,
+};
+const item = normalizeSummary(summary, 'upload');
+fpState.trackCache.set(item.id, buildTaiwanSegmentsFromPoints(rawPts));
+return item;
+  }
+
+  async function handleExtraFilesUpload(fileList) {
+if (!fileList || fileList.length === 0) return;
+setProgress(true, `正在解析 ${fileList.length} 個檔案並過濾台灣範圍…`);
+let added = 0;
+try {
+  for (let i = 0; i < fileList.length; i++) {
+    const f = fileList[i];
+    const lower = f.name.toLowerCase();
+    if (lower.endsWith('.gpx') || lower.endsWith('.tcx')) {
+      const item = parseGpxOrTcxText(await f.text(), f.name);
+      if (item) { fpState.uploadedItems.push(item); added++; }
+    } else if (lower.endsWith('.fit') && typeof parseFitBuffer === 'function') {
+      const parsed = parseFitBuffer(new Uint8Array(await f.arrayBuffer()), f.name);
+      if (parsed && parsed.summaryRow) {
+        const item = normalizeSummary(parsed.summaryRow, 'upload');
+        fpState.trackCache.set(item.id, buildTaiwanSegmentsFromPoints(extractRawLatLon(parsed.detailRows || [])));
+        fpState.uploadedItems.push(item);
+        added++;
+      }
+    } else if (lower.endsWith('.zip') && typeof unzipSyncSimple === 'function') {
+      const entries = await unzipSyncSimple(new Uint8Array(await f.arrayBuffer()));
+      for (const ent of entries || []) {
+        const en = String(ent.name || '').toLowerCase();
+        if (en.endsWith('.fit') && typeof parseFitBuffer === 'function') {
+          const parsed = parseFitBuffer(ent.data, ent.name);
+          if (parsed && parsed.summaryRow) {
+            const item = normalizeSummary(parsed.summaryRow, 'upload');
+            fpState.trackCache.set(item.id, buildTaiwanSegmentsFromPoints(extractRawLatLon(parsed.detailRows || [])));
+            fpState.uploadedItems.push(item);
+            added++;
+          }
+        } else if (en.endsWith('.gpx') || en.endsWith('.tcx')) {
+          const item = parseGpxOrTcxText(new TextDecoder('utf-8').decode(ent.data), ent.name);
+          if (item) { fpState.uploadedItems.push(item); added++; }
+        }
+      }
+    }
+  }
+} catch (err) {
+  console.error('[SocialTaiwanFootprintModule] 上傳解析失敗:', err);
+} finally {
+  setProgress(false);
+}
+if (added > 0) refreshAll();
+  }
+
+  function setProgress(show, text) {
+const bar = getEl('fpProgressBar');
+const txt = getEl('fpProgressText');
+if (bar) bar.classList.toggle('hidden', !show);
+if (txt && text) txt.textContent = text;
+  }
+
+  async function ensureTracksLoaded(items) {
+const token = ++fpState.loadToken;
+const missing = items.filter((it) => it.sourceKind === 'db' && !fpState.trackCache.has(it.id) && it.mayHaveGps);
+if (missing.length === 0) return true;
+
+const total = missing.length;
+const BATCH = 10;
+setProgress(true, `正在載入台灣 GPS 軌跡：0 / ${total} 場…`);
+for (let i = 0; i < total; i += BATCH) {
+  if (token !== fpState.loadToken) return false;
+  const slice = missing.slice(i, i + BATCH);
+  await Promise.all(slice.map(async (it) => {
+    try {
+      let det = null;
+      if (typeof getSharedActivityDetail === 'function') {
+        det = await getSharedActivityDetail(it.id);
+      } else if (typeof dbGetActivityDetail === 'function') {
+        det = await dbGetActivityDetail(it.id);
+      }
+      fpState.trackCache.set(it.id, buildTaiwanSegmentsFromPoints(extractRawLatLon(det)));
+    } catch (e) {
+      fpState.trackCache.set(it.id, { inTaiwan: false, hasAnyGps: false, segments: [], startPt: null });
+    }
+  }));
+  setProgress(true, `正在載入台灣 GPS 軌跡：${Math.min(total, i + BATCH)} / ${total} 場…`);
+}
+setProgress(false);
+return token === fpState.loadToken;
+  }
+
+  function findNearestRegionName(lat, lon) {
+let bestName = 'TAIWAN';
+let bestDist = Infinity;
+const keys = Object.keys(TAIWAN_LANDMARKS);
+for (let i = 0; i < keys.length; i++) {
+  const lm = TAIWAN_LANDMARKS[keys[i]];
+  const d = haversineKm(lat, lon, lm.lat, lm.lon);
+  if (d < bestDist) {
+    bestDist = d;
+    bestName = lm.name;
+  }
+}
+return bestName;
+  }
+
+  function computeFootprintData(filteredItems) {
+const twItems = [];
+let skippedOverseas = 0;
+const keyCounts = new Map();
+const rawEdges = [];
+
+let minLat = Infinity, maxLat = -Infinity, minLon = Infinity, maxLon = -Infinity;
+const regionFreq = {};
+const daySet = new Set();
+let totalDistKm = 0;
+let totalElevM = 0;
+let longestAct = null;
+
+const quant = (v) => Math.round(v / GRID_STEP_DEG);
+
+for (let i = 0; i < filteredItems.length; i++) {
+  const it = filteredItems[i];
+  const tr = fpState.trackCache.get(it.id);
+  if (!tr) continue;
+  if (!tr.inTaiwan) {
+    if (tr.hasAnyGps) skippedOverseas++;
+    continue;
+  }
+  twItems.push(it);
+  daySet.add(it.dateLocal);
+  totalDistKm += it.distanceKm || 0;
+  totalElevM += it.elevGainM || 0;
+  if (!longestAct || (it.distanceKm || 0) > (longestAct.distanceKm || 0)) {
+    longestAct = it;
+  }
+  if (tr.startPt) {
+    const reg = findNearestRegionName(tr.startPt[0], tr.startPt[1]);
+    regionFreq[reg] = (regionFreq[reg] || 0) + 1;
+  }
+
+  const seenInThisAct = new Set();
+  for (let s = 0; s < tr.segments.length; s++) {
+    const seg = tr.segments[s];
+    for (let p = 0; p < seg.length; p++) {
+      const lat = seg[p][0];
+      const lon = seg[p][1];
+      if (lat < minLat) minLat = lat;
+      if (lat > maxLat) maxLat = lat;
+      if (lon < minLon) minLon = lon;
+      if (lon > maxLon) maxLon = lon;
+      if (p > 0) {
+        const p0 = seg[p - 1];
+        const c0 = `${quant(p0[0])},${quant(p0[1])}`;
+        const c1 = `${quant(lat)},${quant(lon)}`;
+        const key = c0 <= c1 ? `${c0}|${c1}` : `${c1}|${c0}`;
+        if (!seenInThisAct.has(key)) {
+          seenInThisAct.add(key);
+          keyCounts.set(key, (keyCounts.get(key) || 0) + 1);
+        }
+        rawEdges.push({ lat1: p0[0], lon1: p0[1], lat2: lat, lon2: lon, key });
+      }
+    }
+  }
+}
+
+let maxCount = 1;
+keyCounts.forEach((v) => { if (v > maxCount) maxCount = v; });
+
+let topRegion = '';
+let topRegionCnt = 0;
+Object.keys(regionFreq).forEach((k) => {
+  if (regionFreq[k] > topRegionCnt) {
+    topRegionCnt = regionFreq[k];
+    topRegion = k;
+  }
+});
+
+if (twItems.length > 0) {
+  if (maxLat - minLat < 0.01) { minLat -= 0.005; maxLat += 0.005; }
+  if (maxLon - minLon < 0.01) { minLon -= 0.005; maxLon += 0.005; }
+}
+
+return {
+  twItems,
+  skippedOverseas,
+  rawEdges,
+  keyCounts,
+  maxCount,
+  bbox: twItems.length > 0 ? { minLat, maxLat, minLon, maxLon } : null,
+  stats: {
+    activities: twItems.length,
+    days: daySet.size,
+    totalDistKm,
+    totalElevM,
+    longestAct,
+    topRegion,
+    topRegionCnt,
+  },
+};
+  }
+
+  function parseLandmarksInput(text) {
+const out = [];
+const tokens = String(text || '').split(/[\n,，;]+/).map((s) => s.trim()).filter(Boolean);
+for (let i = 0; i < tokens.length; i++) {
+  const tok = tokens[i];
+  const mCustom = tok.match(/^([^:：]+)[:：]\s*([0-9.]+)\s*[\/\s]+\s*([0-9.]+)$/);
+  if (mCustom) {
+    const lat = parseFloat(mCustom[2]);
+    const lon = parseFloat(mCustom[3]);
+    if (isInsideTaiwan(lat, lon)) {
+      out.push({ name: mCustom[1].trim().toUpperCase(), lat, lon });
+    }
+    continue;
+  }
+  const key = tok.toUpperCase();
+  if (TAIWAN_LANDMARKS[key]) out.push(TAIWAN_LANDMARKS[key]);
+}
+return out;
+  }
+
+  function drawTrackedText(ctx, text, x, y, spacing, align) {
+const str = String(text || '');
+if (!spacing || spacing <= 0) {
+  ctx.textAlign = align || 'left';
+  ctx.fillText(str, x, y);
+  return;
+}
+ctx.textAlign = 'left';
+const chars = Array.from(str);
+const widths = chars.map((c) => ctx.measureText(c).width);
+const totalW = widths.reduce((a, b) => a + b, 0) + spacing * Math.max(0, chars.length - 1);
+let curX = align === 'right' ? x - totalW : (align === 'center' ? x - totalW / 2 : x);
+for (let i = 0; i < chars.length; i++) {
+  ctx.fillText(chars[i], curX, y);
+  curX += widths[i] + spacing;
+}
+  }
+
+  function getActiveViewportBbox(data) {
+if (fpPrefs.viewScope === 'routes' && data && data.bbox) {
+  return data.bbox;
+}
+return TW_FULL_VIEW_BBOX;
+  }
+
+  function renderPosterToCanvas(canvas, data, scaleFactor) {
+const W = 1200;
+const H = fpPrefs.ratio === '4:5' ? 1500 : 1600;
+const padX = 72;
+const padTop = 64;
+const padBottom = 48;
+const innerW = W - padX * 2; // 1056
+const rightX = W - padX;
+
+canvas.width = Math.round(W * scaleFactor);
+canvas.height = Math.round(H * scaleFactor);
+
+const ctx = canvas.getContext('2d');
+ctx.save();
+ctx.scale(scaleFactor, scaleFactor);
+
+ctx.fillStyle = '#111111';
+ctx.fillRect(0, 0, W, H);
+
+const topLeft = (fpPrefs.topLeftLabel || '').trim().toUpperCase()
+  || (fpPrefs.year === 'ALL' ? 'ALL TIME RECAP' : `RECAP ${fpPrefs.year}`);
+const topRight = (fpPrefs.topRightLabel || '').trim().toUpperCase()
+  || `${data.stats.activities} ROUTES`;
+const mainTitle = (fpPrefs.mainTitle || 'TAIWAN').trim().toUpperCase() || 'TAIWAN';
+
+ctx.textBaseline = 'top';
+ctx.fillStyle = '#888888';
+ctx.font = '700 18px "Inter", "Montserrat", sans-serif';
+drawTrackedText(ctx, topLeft, padX, padTop, 3.2, 'left');
+drawTrackedText(ctx, topRight, rightX, padTop, 3.2, 'right');
+
+let titleSize = 148;
+ctx.font = `900 ${titleSize}px "Montserrat", "Inter", sans-serif`;
+let titleW = ctx.measureText(mainTitle).width;
+while (titleW > innerW && titleSize > 56) {
+  titleSize -= 6;
+  ctx.font = `900 ${titleSize}px "Montserrat", "Inter", sans-serif`;
+  titleW = ctx.measureText(mainTitle).width;
+}
+ctx.fillStyle = '#FC4C02';
+ctx.textAlign = 'center';
+ctx.fillText(mainTitle, W / 2, padTop + 34);
+
+const footerH = 196;
+const mapTop = padTop + 34 + titleSize + 20;
+const mapBottom = H - padBottom - footerH - 20;
+const mapH = Math.max(240, mapBottom - mapTop);
+const mapPad = 36;
+const drawAreaW = innerW - mapPad * 2;
+const drawAreaH = mapH - mapPad * 2;
+
+const viewBbox = getActiveViewportBbox(data);
+
+const useLiveMap = Boolean(
+  fpPrefs.showMapBg &&
+  fpPrefs.mapOpacity > 0 &&
+  fpState.mapReady &&
+  fpState.mapInstance &&
+  fpState.mapInstance.getCanvas()
+);
+
+let project;
+if (useLiveMap) {
+  const mCanvas = fpState.mapInstance.getCanvas();
+  const mCssW = fpState.mapRenderW;
+  const mCssH = fpState.mapRenderH;
+  const sx = innerW / mCssW;
+  const sy = mapH / mCssH;
+  project = (lat, lon) => {
+    const pt = fpState.mapInstance.project([lon, lat]);
+    return [padX + pt.x * sx, mapTop + pt.y * sy];
+  };
+  ctx.save();
+  ctx.beginPath();
+  if (fpPrefs.viewScope === 'taiwan') {
+    for (let i = 0; i < TAIWAN_MAIN_COAST.length; i++) {
+      const [cx, cy] = project(TAIWAN_MAIN_COAST[i][1], TAIWAN_MAIN_COAST[i][0]);
+      if (i === 0) ctx.moveTo(cx, cy);
+      else ctx.lineTo(cx, cy);
+    }
+    ctx.closePath();
+  } else {
+    ctx.rect(padX, mapTop, innerW, mapH);
+  }
+  ctx.clip();
+  ctx.globalAlpha = Math.max(0, Math.min(1, fpPrefs.mapOpacity / 100));
+  ctx.drawImage(mCanvas, padX, mapTop, innerW, mapH);
+  ctx.restore();
+} else {
+  const x0 = mercX(viewBbox.minLon);
+  const x1 = mercX(viewBbox.maxLon);
+  const y0 = mercY(viewBbox.maxLat);
+  const y1 = mercY(viewBbox.minLat);
+  const spanX = Math.max(1e-7, x1 - x0);
+  const spanY = Math.max(1e-7, y1 - y0);
+  const scale = Math.min(drawAreaW / spanX, drawAreaH / spanY);
+  const projW = spanX * scale;
+  const projH = spanY * scale;
+  const offX = padX + mapPad + (drawAreaW - projW) / 2;
+  const offY = mapTop + mapPad + (drawAreaH - projH) / 2;
+  project = (lat, lon) => [
+    offX + (mercX(lon) - x0) * scale,
+    offY + (mercY(lat) - y0) * scale,
+  ];
+}
+
+if (fpPrefs.showMapBg && fpPrefs.mapOpacity > 0) {
+  const op = Math.max(0, Math.min(1, fpPrefs.mapOpacity / 100));
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(padX, mapTop, innerW, mapH);
+  ctx.clip();
+
+  ctx.beginPath();
+  for (let i = 0; i < TAIWAN_MAIN_COAST.length; i++) {
+    const [px, py] = project(TAIWAN_MAIN_COAST[i][1], TAIWAN_MAIN_COAST[i][0]);
+    if (i === 0) ctx.moveTo(px, py);
+    else ctx.lineTo(px, py);
+  }
+  ctx.closePath();
+  if (!useLiveMap) {
+    ctx.fillStyle = '#1b1f27';
+    ctx.globalAlpha = op * 0.88;
+    ctx.fill();
+  }
+  ctx.strokeStyle = '#6c778c';
+  ctx.globalAlpha = Math.min(0.85, op * (useLiveMap ? 0.65 : 0.92));
+  ctx.lineWidth = useLiveMap ? 1.15 : 1.5;
+  ctx.lineJoin = 'round';
+  ctx.stroke();
+  ctx.restore();
+}
+
+if (!data.bbox || data.rawEdges.length === 0) {
+  ctx.fillStyle = '#555555';
+  ctx.font = '600 26px "Inter", "Noto Sans TC", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('此篩選條件下尚無台灣範圍內之 GPS 軌跡', W / 2, mapTop + mapH / 2 - 14);
+  ctx.fillStyle = '#444444';
+  ctx.font = '500 18px "Inter", "Noto Sans TC", sans-serif';
+  ctx.fillText('請切換年份、運動類型，或上傳台灣地區 GPX / FIT / ZIP 檔案', W / 2, mapTop + mapH / 2 + 24);
+} else {
+  const TIERS = 16;
+  const buckets = Array.from({ length: TIERS }, () => []);
+  const maxC = Math.max(data.maxCount, 1);
+  const isLog = fpPrefs.scaleMode === 'log';
+  const denomLog = Math.log1p(maxC);
+
+  for (let i = 0; i < data.rawEdges.length; i++) {
+    const e = data.rawEdges[i];
+    const cnt = data.keyCounts.get(e.key) || 1;
+    const t = isLog
+      ? Math.min(Math.log1p(cnt) / Math.max(denomLog, 1e-6), 1)
+      : Math.min(cnt / maxC, 1);
+    const tier = Math.min(TIERS - 1, Math.floor(t * (TIERS - 1)));
+    buckets[tier].push(e);
+  }
+
+  const minW = Math.min(fpPrefs.minWidth, fpPrefs.maxWidth);
+  const maxW = Math.max(fpPrefs.minWidth, fpPrefs.maxWidth);
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(padX, mapTop, innerW, mapH);
+  ctx.clip();
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  for (let tier = 0; tier < TIERS; tier++) {
+    const edges = buckets[tier];
+    if (edges.length === 0) continue;
+    const t = tier / (TIERS - 1);
+    const lw = minW + (maxW - minW) * t;
+    const alpha = 0.62 + 0.38 * t;
+
+    ctx.beginPath();
+    for (let j = 0; j < edges.length; j++) {
+      const e = edges[j];
+      const p1 = project(e.lat1, e.lon1);
+      const p2 = project(e.lat2, e.lon2);
+      ctx.moveTo(p1[0], p1[1]);
+      ctx.lineTo(p2[0], p2[1]);
+    }
+    ctx.strokeStyle = t >= 0.88 ? '#FF6A2B' : '#FC4C02';
+    ctx.globalAlpha = alpha;
+    ctx.lineWidth = lw;
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  if (fpPrefs.showLandmarks) {
+    const landmarks = parseLandmarksInput(fpPrefs.landmarksText);
+    const placedBoxes = [];
+
+    ctx.save();
+    for (let i = 0; i < landmarks.length; i++) {
+      const lm = landmarks[i];
+      const [px, py] = project(lm.lat, lm.lon);
+      if (px < padX + 16 || px > rightX - 16 || py < mapTop + 16 || py > mapBottom - 16) continue;
+
+      const goRight = px < W * 0.56;
+      const dx = goRight ? 34 : -34;
+      const dy = (i % 2 === 0 ? -18 : 18);
+      const lx = px + dx;
+      let finalLy = py + dy;
+      for (let b = 0; b < placedBoxes.length; b++) {
+        if (Math.abs(placedBoxes[b].y - finalLy) < 22 && Math.abs(placedBoxes[b].x - lx) < 130) {
+          finalLy += (dy < 0 ? -24 : 24);
+        }
+      }
+      placedBoxes.push({ x: lx, y: finalLy });
+
+      ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(px, py);
+      ctx.lineTo(lx, finalLy);
+      ctx.lineTo(lx + (goRight ? 12 : -12), finalLy);
+      ctx.stroke();
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.arc(px, py, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#DCDCDC';
+      ctx.font = '700 13px "Inter", "Montserrat", sans-serif';
+      ctx.textBaseline = 'middle';
+      drawTrackedText(ctx, lm.name, lx + (goRight ? 18 : -18), finalLy, 1.8, goRight ? 'left' : 'right');
+    }
+    ctx.restore();
+  }
+}
+
+const footerTop = H - padBottom - footerH;
+ctx.strokeStyle = '#242424';
+ctx.lineWidth = 1.5;
+ctx.beginPath();
+ctx.moveTo(padX, footerTop);
+ctx.lineTo(rightX, footerTop);
+ctx.stroke();
+
+const stats = [
+  { label: 'ACTIVITIES', xFrac: 0.0, parts: [{ text: formatComma(data.stats.activities, 0), isUnit: false }] },
+  { label: 'DAYS', xFrac: 0.22, parts: [{ text: formatComma(data.stats.days, 0), isUnit: false }] },
+  { label: 'DISTANCE', xFrac: 0.44, parts: [{ text: formatComma(data.stats.totalDistKm, 1), isUnit: false }, { text: ' km', isUnit: true }] },
+  { label: 'ELEVATION', xFrac: 0.74, parts: [{ text: formatComma(Math.round(data.stats.totalElevM), 0), isUnit: false }, { text: ' m', isUnit: true }] },
+];
+
+const statsY = footerTop + 28;
+const valBaselineY = statsY + 58;
+for (let i = 0; i < stats.length; i++) {
+  const sx = padX + Math.round(innerW * stats[i].xFrac);
+  ctx.textBaseline = 'top';
+  ctx.fillStyle = '#888888';
+  ctx.font = '700 14px "Inter", "Montserrat", sans-serif';
+  drawTrackedText(ctx, stats[i].label, sx, statsY, 1.8, 'left');
+
+  ctx.textBaseline = 'alphabetic';
+  ctx.textAlign = 'left';
+  let curX = sx;
+  for (let p = 0; p < stats[i].parts.length; p++) {
+    const seg = stats[i].parts[p];
+    if (seg.isUnit) {
+      ctx.fillStyle = '#B8B8B8';
+      ctx.font = '600 20px "Inter", "Montserrat", sans-serif';
+    } else {
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 36px "Montserrat", "Inter", sans-serif';
+    }
+    ctx.fillText(seg.text, curX, valBaselineY);
+    curX += ctx.measureText(seg.text).width;
+  }
+}
+
+const sumY = footerTop + 114;
+const sumParts = [];
+if (data.stats.longestAct && data.stats.longestAct.distanceKm > 0) {
+  sumParts.push(`LONGEST  ${data.stats.longestAct.distanceKm.toFixed(1)} km (${data.stats.longestAct.dateLocal})`);
+}
+if (data.stats.topRegion) {
+  sumParts.push(`TOP AREA  ${data.stats.topRegion} (${data.stats.topRegionCnt})`);
+}
+sumParts.push(`MAX OVERLAP  ${data.maxCount}× · ${fpPrefs.scaleMode === 'log' ? 'LOG' : 'LINEAR'}`);
+
+ctx.textBaseline = 'top';
+ctx.fillStyle = '#777777';
+ctx.font = '600 14px "Inter", "Montserrat", sans-serif';
+ctx.textAlign = 'left';
+ctx.fillText(sumParts.join('   ·   '), padX, sumY);
+
+const bottomY = H - padBottom - 16;
+const handleTxt = String(fpPrefs.handle || '').trim();
+ctx.fillStyle = '#888888';
+ctx.font = '500 16px "Inter", "Noto Sans TC", sans-serif';
+ctx.textAlign = 'left';
+if (handleTxt) ctx.fillText(handleTxt, padX, bottomY);
+
+ctx.textAlign = 'right';
+ctx.fillText('Taiwan GPX Footprint', rightX, bottomY);
+
+ctx.restore();
+  }
+
+  function redrawPreview() {
+const canvas = getEl('fpPosterCanvas');
+if (!canvas || !fpState.computed) return;
+const H = fpPrefs.ratio === '4:5' ? 1500 : 1600;
+const mapH = Math.max(240, (H - 48 - 196 - 20) - (64 + 34 + 148 + 20));
+ensureTaiwanMapLibreReady(getActiveViewportBbox(fpState.computed), 1056, mapH);
+
+const dpr = Math.min(2, window.devicePixelRatio || 1.5);
+renderPosterToCanvas(canvas, fpState.computed, dpr);
+
+const meta = getEl('fpPreviewMeta');
+if (meta) {
+  meta.textContent = `台灣路線 ${fpState.computed.stats.activities} 條 · ${fpState.computed.stats.days} 天 · 總里程 ${formatComma(fpState.computed.stats.totalDistKm, 1)} km`;
+}
+const ovMeta = getEl('fpOverlapMeta');
+if (ovMeta) {
+  ovMeta.textContent = `最大重疊上限：${fpState.computed.maxCount}×（線寬 ${fpPrefs.minWidth.toFixed(1)}–${fpPrefs.maxWidth.toFixed(1)}px · ${fpPrefs.scaleMode === 'log' ? '對數 Log' : '線性'}）`;
+}
+const overseasEl = getEl('fpOverseasNote');
+if (overseasEl) {
+  if (fpState.computed.skippedOverseas > 0) {
+    overseasEl.textContent = `已依台灣地理邊界（lat 21.8–25.4, lon 119.3–122.1）自動排除 ${fpState.computed.skippedOverseas} 筆海外／非台灣 GPS 活動。`;
+    overseasEl.classList.remove('hidden');
+  } else {
+    overseasEl.classList.add('hidden');
+  }
+}
+  }
+
+  function syncControlsFromData(allItems) {
+const yearSel = getEl('fpYearSelect');
+const yearsSet = new Set();
+allItems.forEach((it) => { if (it.year) yearsSet.add(it.year); });
+const years = Array.from(yearsSet).sort((a, b) => b.localeCompare(a));
+const curYrStr = String(new Date().getFullYear());
+if (years.length === 0) years.push(curYrStr);
+if (fpPrefs.year !== 'ALL' && !years.includes(fpPrefs.year)) {
+  fpPrefs.year = years[0] || curYrStr;
+}
+
+if (yearSel) {
+  const opts = years.map((y) => `<option value="${y}">${y}（${allItems.filter((it) => it.year === y).length} 筆）</option>`);
+  opts.push(`<option value="ALL">全部年份（${allItems.length} 筆）</option>`);
+  yearSel.innerHTML = opts.join('');
+  yearSel.value = fpPrefs.year;
+}
+
+const yearItems = fpPrefs.year === 'ALL' ? allItems : allItems.filter((it) => it.year === fpPrefs.year);
+const countByCat = {};
+yearItems.forEach((it) => { countByCat[it.category] = (countByCat[it.category] || 0) + 1; });
+const presentCats = SPORT_ORDER.filter((c) => countByCat[c] > 0);
+if (presentCats.length > 0) {
+  const validSel = fpPrefs.selectedSports.filter((c) => presentCats.includes(c));
+  fpPrefs.selectedSports = validSel.length === 0 ? [...presentCats] : validSel;
+}
+
+const pillsWrap = getEl('fpSportPills');
+if (pillsWrap) {
+  if (presentCats.length === 0) {
+    pillsWrap.innerHTML = '<span class="text-xs text-slate-400">此年份尚無紀錄</span>';
+  } else {
+    const pills = presentCats.map((cat) => {
+      const active = fpPrefs.selectedSports.includes(cat);
+      const cls = active
+        ? 'px-2.5 py-1 rounded-lg text-xs font-bold bg-[#FC4C02] text-white border border-[#FC4C02] shadow-sm cursor-pointer transition-colors'
+        : 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 cursor-pointer transition-colors';
+      return `<button type="button" data-fp-sport="${cat}" class="${cls}">${SPORT_META[cat] || cat} (${countByCat[cat]})</button>`;
+    });
+    if (presentCats.length > 1) {
+      const allSel = presentCats.every((c) => fpPrefs.selectedSports.includes(c));
+      pills.push(`<button type="button" data-fp-sport="__ALL__" class="px-2.5 py-1 rounded-lg text-xs font-semibold ${allSel ? 'bg-slate-900 text-white border-slate-900' : 'bg-white hover:bg-slate-100 text-slate-600 border-slate-300'} border cursor-pointer transition-colors">全選</button>`);
+    }
+    pillsWrap.innerHTML = pills.join('');
+  }
+}
+
+const setVal = (id, val) => { const el = getEl(id); if (el && el.value !== String(val)) el.value = String(val); };
+setVal('fpMainTitleInput', fpPrefs.mainTitle);
+setVal('fpTopLeftInput', fpPrefs.topLeftLabel);
+setVal('fpTopRightInput', fpPrefs.topRightLabel);
+setVal('fpMinWidthInput', fpPrefs.minWidth);
+setVal('fpMaxWidthInput', fpPrefs.maxWidth);
+setVal('fpScaleModeSelect', fpPrefs.scaleMode);
+setVal('fpRatioSelect', fpPrefs.ratio);
+setVal('fpExportScale', fpPrefs.exportScale);
+setVal('fpHandleInput', fpPrefs.handle);
+setVal('fpLandmarksInput', fpPrefs.landmarksText);
+setVal('fpViewScopeSelect', fpPrefs.viewScope);
+setVal('fpMapOpacityInput', fpPrefs.mapOpacity);
+setVal('fpMapSimplifySelect', fpPrefs.mapSimplify);
+const minLbl = getEl('fpMinWidthVal'); if (minLbl) minLbl.textContent = fpPrefs.minWidth.toFixed(1);
+const maxLbl = getEl('fpMaxWidthVal'); if (maxLbl) maxLbl.textContent = fpPrefs.maxWidth.toFixed(1);
+const opLbl = getEl('fpMapOpacityVal'); if (opLbl) opLbl.textContent = String(fpPrefs.mapOpacity);
+const lmChk = getEl('fpShowLandmarksCheck'); if (lmChk) lmChk.checked = fpPrefs.showLandmarks;
+const bgChk = getEl('fpShowMapBgCheck'); if (bgChk) bgChk.checked = fpPrefs.showMapBg;
+
+return yearItems.filter((it) => fpPrefs.selectedSports.length === 0 || fpPrefs.selectedSports.includes(it.category));
+  }
+
+  async function refreshAll() {
+const allItems = collectAllItems();
+const filtered = syncControlsFromData(allItems);
+const ok = await ensureTracksLoaded(filtered);
+if (!ok) return;
+
+fpState.computed = computeFootprintData(filtered);
+redrawPreview();
+  }
+
+  async function downloadHighResPng() {
+if (!fpState.computed) return;
+const btn = getEl('fpBtnDownloadPng');
+if (btn) btn.disabled = true;
+try {
+  if (document.fonts && document.fonts.ready) {
+    await document.fonts.ready;
+  }
+  const scale = fpPrefs.exportScale === 3 ? 3 : 2;
+  const off = document.createElement('canvas');
+  renderPosterToCanvas(off, fpState.computed, scale);
+  const dataUrl = off.toDataURL('image/png');
+  const a = document.createElement('a');
+  const safeTitle = (fpPrefs.mainTitle || 'TAIWAN').replace(/[^A-Z0-9_-]+/gi, '_') || 'TAIWAN';
+  a.download = `Garmin_Footprint_${fpPrefs.year}_${safeTitle}_${scale}x.png`;
+  a.href = dataUrl;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+} catch (err) {
+  console.error('[SocialTaiwanFootprintModule] 匯出 PNG 失敗:', err);
+} finally {
+  if (btn) btn.disabled = false;
+}
+  }
+
+  function bindEventsOnce() {
+if (fpState.initialized) return;
+fpState.initialized = true;
+loadFpPrefs();
+
+const bind = (id, evt, fn) => {
+  const el = getEl(id);
+  if (el) el.addEventListener(evt, fn);
+};
+
+bind('fpYearSelect', 'change', (e) => { fpPrefs.year = e.target.value; saveFpPrefs(); refreshAll(); });
+bind('fpMainTitleInput', 'input', (e) => { fpPrefs.mainTitle = e.target.value; saveFpPrefs(); redrawPreview(); });
+bind('fpTopLeftInput', 'input', (e) => { fpPrefs.topLeftLabel = e.target.value; saveFpPrefs(); redrawPreview(); });
+bind('fpTopRightInput', 'input', (e) => { fpPrefs.topRightLabel = e.target.value; saveFpPrefs(); redrawPreview(); });
+bind('fpMinWidthInput', 'input', (e) => {
+  fpPrefs.minWidth = parseFloat(e.target.value) || 1.2;
+  const lbl = getEl('fpMinWidthVal'); if (lbl) lbl.textContent = fpPrefs.minWidth.toFixed(1);
+  saveFpPrefs(); redrawPreview();
+});
+bind('fpMaxWidthInput', 'input', (e) => {
+  fpPrefs.maxWidth = parseFloat(e.target.value) || 5.0;
+  const lbl = getEl('fpMaxWidthVal'); if (lbl) lbl.textContent = fpPrefs.maxWidth.toFixed(1);
+  saveFpPrefs(); redrawPreview();
+});
+bind('fpScaleModeSelect', 'change', (e) => { fpPrefs.scaleMode = e.target.value === 'linear' ? 'linear' : 'log'; saveFpPrefs(); redrawPreview(); });
+bind('fpRatioSelect', 'change', (e) => { fpPrefs.ratio = e.target.value === '4:5' ? '4:5' : '3:4'; saveFpPrefs(); redrawPreview(); });
+bind('fpExportScale', 'change', (e) => { fpPrefs.exportScale = parseInt(e.target.value, 10) === 3 ? 3 : 2; saveFpPrefs(); });
+bind('fpHandleInput', 'input', (e) => { fpPrefs.handle = e.target.value; saveFpPrefs(); redrawPreview(); });
+bind('fpShowLandmarksCheck', 'change', (e) => { fpPrefs.showLandmarks = Boolean(e.target.checked); saveFpPrefs(); redrawPreview(); });
+bind('fpLandmarksInput', 'input', (e) => { fpPrefs.landmarksText = e.target.value; saveFpPrefs(); redrawPreview(); });
+bind('fpShowMapBgCheck', 'change', (e) => { fpPrefs.showMapBg = Boolean(e.target.checked); saveFpPrefs(); redrawPreview(); });
+bind('fpViewScopeSelect', 'change', (e) => { fpPrefs.viewScope = e.target.value === 'routes' ? 'routes' : 'taiwan'; saveFpPrefs(); redrawPreview(); });
+bind('fpMapOpacityInput', 'input', (e) => {
+  fpPrefs.mapOpacity = parseInt(e.target.value, 10);
+  if (!Number.isFinite(fpPrefs.mapOpacity)) fpPrefs.mapOpacity = 45;
+  const lbl = getEl('fpMapOpacityVal'); if (lbl) lbl.textContent = String(fpPrefs.mapOpacity);
+  saveFpPrefs(); redrawPreview();
+});
+bind('fpMapSimplifySelect', 'change', (e) => {
+  const v = e.target.value;
+  fpPrefs.mapSimplify = ['outline', 'minimal', 'standard', 'detailed'].includes(v) ? v : 'standard';
+  saveFpPrefs(); redrawPreview();
+});
+bind('fpFileInput', 'change', (e) => {
+  if (e.target.files && e.target.files.length > 0) {
+    handleExtraFilesUpload(e.target.files);
+    e.target.value = '';
+  }
+});
+bind('fpBtnDownloadPng', 'click', () => downloadHighResPng());
+
+const pillsWrap = getEl('fpSportPills');
+if (pillsWrap) {
+  pillsWrap.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-fp-sport]');
+    if (!btn) return;
+    const cat = btn.getAttribute('data-fp-sport');
+    if (cat === '__ALL__') {
+      const allCats = Array.from(pillsWrap.querySelectorAll('button[data-fp-sport]'))
+        .map((b) => b.getAttribute('data-fp-sport'))
+        .filter((k) => k && k !== '__ALL__');
+      fpPrefs.selectedSports = allCats;
+    } else {
+      if (fpPrefs.selectedSports.includes(cat)) {
+        if (fpPrefs.selectedSports.length > 1) {
+          fpPrefs.selectedSports = fpPrefs.selectedSports.filter((s) => s !== cat);
+        }
+      } else {
+        fpPrefs.selectedSports = [...fpPrefs.selectedSports, cat];
+      }
+    }
+    saveFpPrefs();
+    refreshAll();
+  });
+}
+  }
+
+  function syncIfNeeded() {
+bindEventsOnce();
+const wrap = getEl('fpFootprintStudioWrap');
+if (!wrap || wrap.classList.contains('hidden')) return;
+const rows = (typeof state !== 'undefined' && Array.isArray(state.summaries)) ? state.summaries : [];
+const fp = `${rows.length}:${rows[0] ? rows[0].activity_id : ''}:${fpState.uploadedItems.length}`;
+if (fp !== fpState.lastDbFingerprint || !fpState.computed) {
+  fpState.lastDbFingerprint = fp;
+  refreshAll();
+} else {
+  redrawPreview();
+}
+  }
+
+  window.SocialTaiwanFootprintModule = {
+syncIfNeeded,
+refresh: () => refreshAll(),
+markDirty: () => { fpState.lastDbFingerprint = ''; },
   };
 })();
   </script>
