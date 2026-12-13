@@ -2958,6 +2958,92 @@
       </div>
     </div>
 
+    <div id="rzFatMaxCard" class="scroll-mt-16 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 bg-slate-50/70">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h3 class="text-sm sm:text-base font-bold text-slate-900">FatMax 與逐秒燃脂估算面板</h3>
+            <span id="rzFatMaxZoneBadge" class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-bold border bg-amber-50 text-amber-800 border-amber-200 tabular-nums">FatMax：--</span>
+          </div>
+          <p id="rzFatMaxSub" class="text-xs text-slate-500 mt-0.5">依個人心率儲備與乳酸閾值建立 FatMax 黃金燃脂帶，並結合單場逐秒心率推估脂肪／碳水氧化量</p>
+        </div>
+        <span id="rzFatMaxCalSourceBadge" class="inline-flex px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200 self-start lg:self-center shrink-0">等待逐秒明細</span>
+      </div>
+
+      <div id="rzFatMaxEmpty" class="py-8 px-4 text-center text-xs sm:text-sm text-slate-500">
+        請先於上方選取具備逐秒心率明細的活動場次並完成心率區間參數，即可即時估算該場次 FatMax 停留時長與逐秒燃脂／燃碳曲線。
+      </div>
+
+      <div id="rzFatMaxBody" class="hidden p-5 space-y-5">
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="rounded-xl bg-amber-50/60 border border-amber-200/80 p-3.5">
+            <div class="text-[11px] font-semibold text-amber-800">FatMax 區間停留</div>
+            <div id="rzFatMaxTimeVal" class="mt-1 text-lg sm:text-xl font-extrabold text-amber-900 tabular-nums">--</div>
+            <div id="rzFatMaxTimeSub" class="mt-0.5 text-[11px] text-amber-700/90 tabular-nums">--</div>
+          </div>
+          <div class="rounded-xl bg-emerald-50/60 border border-emerald-200/80 p-3.5">
+            <div class="text-[11px] font-semibold text-emerald-800">推估總燃脂量</div>
+            <div id="rzFatMaxFatVal" class="mt-1 text-lg sm:text-xl font-extrabold text-emerald-900 tabular-nums">--</div>
+            <div id="rzFatMaxFatSub" class="mt-0.5 text-[11px] text-emerald-700/90 tabular-nums">--</div>
+          </div>
+          <div class="rounded-xl bg-sky-50/60 border border-sky-200/80 p-3.5">
+            <div class="text-[11px] font-semibold text-sky-800">推估總燃碳量</div>
+            <div id="rzFatMaxCarbVal" class="mt-1 text-lg sm:text-xl font-extrabold text-sky-900 tabular-nums">--</div>
+            <div id="rzFatMaxCarbSub" class="mt-0.5 text-[11px] text-sky-700/90 tabular-nums">--</div>
+          </div>
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
+            <div class="text-[11px] font-semibold text-slate-600">平均／峰值燃脂速率</div>
+            <div id="rzFatMaxRateVal" class="mt-1 text-lg sm:text-xl font-extrabold text-slate-900 tabular-nums">--</div>
+            <div id="rzFatMaxRateSub" class="mt-0.5 text-[11px] text-slate-500 tabular-nums">--</div>
+          </div>
+        </div>
+
+        <div id="rzFatMaxVerdictBox" class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div id="rzFatMaxVerdictTitle" class="text-xs sm:text-sm font-bold text-slate-900">--</div>
+            <span id="rzFatMaxCrossoverTag" class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-semibold bg-white border border-slate-200 text-slate-700 tabular-nums">交叉點：--</span>
+          </div>
+          <div id="rzFatMaxSplitBar" class="w-full"></div>
+          <p id="rzFatMaxVerdictText" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="rounded-xl border border-slate-200 p-4 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h4 class="text-xs sm:text-sm font-bold text-slate-900">個人 FatMax 燃料氧化曲線（心率 vs g/min）</h4>
+                <p class="text-[11px] text-slate-500">標示 FatMax 黃金燃脂帶、能量交叉點與本場平均心率落點</p>
+              </div>
+              <div class="flex items-center gap-2.5 text-[11px] text-slate-600 font-medium">
+                <span class="inline-flex items-center gap-1"><span class="w-3 h-0.5 bg-amber-500 inline-block"></span>脂肪</span>
+                <span class="inline-flex items-center gap-1"><span class="w-3 h-0.5 bg-sky-600 inline-block"></span>碳水</span>
+              </div>
+            </div>
+            <div id="rzFatMaxCurveSvgWrap" class="chart-scroll-wrap w-full overflow-x-auto"></div>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 p-4 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h4 class="text-xs sm:text-sm font-bold text-slate-900">單場逐時段燃脂 vs 燃碳堆疊時間軸</h4>
+                <p class="text-[11px] text-slate-500">檢視開跑暖身、中段巡航到後段漂移時的燃料切換節奏</p>
+              </div>
+              <div class="flex items-center gap-2.5 text-[11px] text-slate-600 font-medium">
+                <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400 inline-block"></span>燃脂 (g/min)</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-sky-500 inline-block"></span>燃碳 (g/min)</span>
+              </div>
+            </div>
+            <div id="rzFatMaxTimelineSvgWrap" class="chart-scroll-wrap w-full overflow-x-auto"></div>
+          </div>
+        </div>
+
+        <div id="rzFatMax30dBox" class="hidden rounded-xl border border-amber-200/80 bg-amber-50/40 p-3.5 text-xs space-y-1.5"></div>
+
+        <p id="rzFatMaxMethodNote" class="text-[11px] text-slate-500 leading-relaxed"></p>
+      </div>
+    </div>
+
     <div id="rzHrAggBox" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3.5">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
         <div class="space-y-0.5">
@@ -4550,6 +4636,71 @@
           <div id="rdFatigueAlert" class="rounded-xl border p-4 space-y-1">
             <div id="rdFatigueAlertTitle" class="text-sm font-bold"></div>
             <p id="rdFatigueAlertText" class="text-xs sm:text-sm leading-relaxed"></p>
+          </div>
+
+          <div id="rdPacingStrategyBox" class="rounded-xl border border-slate-200 bg-slate-50/60 p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h4 class="text-xs sm:text-sm font-bold text-slate-900">跑內前後段配速策略</h4>
+                <span id="rdPacingStrategyBadge" class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-bold border bg-slate-100 text-slate-700 border-slate-200">--</span>
+              </div>
+              <span id="rdPacingCvTag" class="text-[11px] font-semibold text-slate-600 tabular-nums">配速波動 CV：--</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+              <div class="rounded-lg bg-white border border-slate-200 p-3">
+                <div class="text-[11px] font-semibold text-slate-500">前半段 vs 後半段配速</div>
+                <div id="rdPacingHalfPaceVal" class="mt-1 text-sm sm:text-base font-extrabold text-slate-900 tabular-nums">--</div>
+                <div id="rdPacingHalfPaceSub" class="mt-0.5 text-[11px] text-slate-500 tabular-nums">--</div>
+              </div>
+              <div class="rounded-lg bg-white border border-slate-200 p-3">
+                <div class="text-[11px] font-semibold text-slate-500">坡度調整配速 (GAP) 變化</div>
+                <div id="rdPacingGapVal" class="mt-1 text-sm sm:text-base font-extrabold text-slate-900 tabular-nums">--</div>
+                <div id="rdPacingGapSub" class="mt-0.5 text-[11px] text-slate-500 tabular-nums">--</div>
+              </div>
+              <div class="rounded-lg bg-white border border-slate-200 p-3">
+                <div class="text-[11px] font-semibold text-slate-500">起跑節奏與後段收尾</div>
+                <div id="rdPacingQuarterSpanVal" class="mt-1 text-sm sm:text-base font-extrabold text-slate-900 tabular-nums">--</div>
+                <div id="rdPacingQuarterSpanSub" class="mt-0.5 text-[11px] text-slate-500 tabular-nums">--</div>
+              </div>
+            </div>
+            <p id="rdPacingNarrative" class="text-xs text-slate-700 leading-relaxed"></p>
+          </div>
+
+          <div id="rdQ1Q4DriftBox" class="rounded-xl border border-slate-200 p-4 space-y-3.5">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h4 class="text-xs sm:text-sm font-bold text-slate-900">單場 Q1 → Q4 步態疲勞漂移分析</h4>
+                  <span id="rdQ1Q4PatternBadge" class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-bold border bg-slate-100 text-slate-700 border-slate-200">--</span>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-0.5">以有效段 Q1 (0–25%) 為 0% 基準，追蹤跑速、步頻、步幅、觸地、振幅與移動比至 Q4 (75–100%) 之漂移軌跡</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-medium text-slate-600">
+                <span class="inline-flex items-center gap-1"><span class="w-3 h-0.5 bg-slate-800 inline-block"></span>跑速</span>
+                <span class="inline-flex items-center gap-1"><span class="w-3 h-0.5 bg-sky-600 inline-block"></span>步頻</span>
+                <span class="inline-flex items-center gap-1"><span class="w-3 h-0.5 bg-emerald-600 inline-block"></span>步幅</span>
+                <span class="inline-flex items-center gap-1"><span class="w-3 h-0.5 bg-rose-600 inline-block"></span>觸地</span>
+                <span class="inline-flex items-center gap-1"><span class="w-3 h-0.5 bg-amber-500 inline-block"></span>振幅</span>
+                <span class="inline-flex items-center gap-1"><span class="w-3 h-0.5 bg-violet-600 inline-block"></span>移動比</span>
+              </div>
+            </div>
+            <div id="rdQ1Q4DriftSvgWrap" class="chart-scroll-wrap w-full overflow-x-auto"></div>
+            <div class="overflow-x-auto rounded-lg border border-slate-200">
+              <table class="min-w-full divide-y divide-slate-200 text-xs">
+                <thead class="bg-slate-50 text-slate-600 font-semibold">
+                  <tr>
+                    <th class="px-3 py-2 text-left whitespace-nowrap">指標</th>
+                    <th class="px-3 py-2 text-right whitespace-nowrap">Q1 (0–25%)</th>
+                    <th class="px-3 py-2 text-right whitespace-nowrap">Q2 (25–50%)</th>
+                    <th class="px-3 py-2 text-right whitespace-nowrap">Q3 (50–75%)</th>
+                    <th class="px-3 py-2 text-right whitespace-nowrap">Q4 (75–100%)</th>
+                    <th class="px-3 py-2 text-right whitespace-nowrap">Q1 → Q4 漂移</th>
+                  </tr>
+                </thead>
+                <tbody id="rdQ1Q4TableBody" class="divide-y divide-slate-100 bg-white tabular-nums"></tbody>
+              </table>
+            </div>
+            <p id="rdQ1Q4Narrative" class="text-xs text-slate-700 leading-relaxed"></p>
           </div>
 
           <div class="rounded-xl border border-slate-200 p-4 space-y-3">
@@ -11595,6 +11746,28 @@ function bindEvents() {
     hrDistHeroPct: document.getElementById('rzHrDistHeroPct'),
     hrDistLegend: document.getElementById('rzHrDistLegend'),
     auditChevron: document.getElementById('rzAuditChevron'),
+    fatMaxCard: document.getElementById('rzFatMaxCard'),
+    fatMaxZoneBadge: document.getElementById('rzFatMaxZoneBadge'),
+    fatMaxSub: document.getElementById('rzFatMaxSub'),
+    fatMaxCalSourceBadge: document.getElementById('rzFatMaxCalSourceBadge'),
+    fatMaxEmpty: document.getElementById('rzFatMaxEmpty'),
+    fatMaxBody: document.getElementById('rzFatMaxBody'),
+    fatMaxTimeVal: document.getElementById('rzFatMaxTimeVal'),
+    fatMaxTimeSub: document.getElementById('rzFatMaxTimeSub'),
+    fatMaxFatVal: document.getElementById('rzFatMaxFatVal'),
+    fatMaxFatSub: document.getElementById('rzFatMaxFatSub'),
+    fatMaxCarbVal: document.getElementById('rzFatMaxCarbVal'),
+    fatMaxCarbSub: document.getElementById('rzFatMaxCarbSub'),
+    fatMaxRateVal: document.getElementById('rzFatMaxRateVal'),
+    fatMaxRateSub: document.getElementById('rzFatMaxRateSub'),
+    fatMaxVerdictBox: document.getElementById('rzFatMaxVerdictBox'),
+    fatMaxVerdictTitle: document.getElementById('rzFatMaxVerdictTitle'),
+    fatMaxCrossoverTag: document.getElementById('rzFatMaxCrossoverTag'),
+    fatMaxSplitBar: document.getElementById('rzFatMaxSplitBar'),
+    fatMaxVerdictText: document.getElementById('rzFatMaxVerdictText'),
+    fatMaxCurveSvgWrap: document.getElementById('rzFatMaxCurveSvgWrap'),
+    fatMaxTimelineSvgWrap: document.getElementById('rzFatMaxTimelineSvgWrap'),
+    fatMaxMethodNote: document.getElementById('rzFatMaxMethodNote'),
   };
 
   function loadPrefs() {
@@ -13031,13 +13204,20 @@ function bindEvents() {
 
     const hrSourcePool = evaluatedRuns.length > 0 ? evaluatedRuns : allHrActivities;
     const hrDistResult = renderHrDistributionSection(hrSourcePool, activeHrZones, activeHrModeLabel);
+    const fatMaxResult = renderFatMaxSection(
+      hrDistResult ? hrDistResult.selectedRun : null,
+      hrDistResult ? hrDistResult.selectedDist : null,
+      hrMax,
+      hrRest,
+      lthr
+    );
     renderSpectrum(activeHrZones, activeHrModeLabel, paceZones, baseline.selected);
     renderRunAudit(evaluatedRuns, activeHrZones, paceZones, baseline.selected ? baseline.selected.activityId : '', hrDistResult.distMap);
 
     const hasAnyComputed = Boolean(karvZones || frielZones || paceZones);
 
     lastComputed = hasAnyComputed
-      ? { hrMax, hrRest, lthr, karvZones, frielZones, baseline, paceZones, trendStats, hrDistResult }
+      ? { hrMax, hrRest, lthr, karvZones, frielZones, baseline, paceZones, trendStats, hrDistResult, fatMaxResult }
       : null;
   }
 
@@ -14195,6 +14375,516 @@ function bindEvents() {
     `;
   }
 
+  function computeFatMaxProfile(hrMax, hrRest, lthr) {
+    if (!Number.isFinite(hrMax) || hrMax < 110) return null;
+    const hasRest = Number.isFinite(hrRest) && hrRest >= 30 && hrRest < hrMax - 35;
+    const effRest = hasRest ? hrRest : Math.round(hrMax * 0.32);
+    const hrr = Math.max(40, hrMax - effRest);
+    const hasLthr = Number.isFinite(lthr) && lthr > effRest + 20 && lthr <= hrMax;
+
+    const loBpm = Math.round(effRest + hrr * 0.54);
+    let hiBpm = Math.round(effRest + hrr * 0.70);
+    if (hasLthr) {
+      const lthrCap = Math.round(lthr * 0.90);
+      if (lthrCap > loBpm + 6 && lthrCap < hiBpm) hiBpm = lthrCap;
+    }
+    const peakBpm = Math.round((loBpm + hiBpm) * 0.5);
+    const crossoverBpm = hasLthr
+      ? Math.min(hrMax - 5, Math.max(hiBpm + 2, Math.round(lthr * 0.93)))
+      : Math.round(effRest + hrr * 0.76);
+    const crossFrac = (crossoverBpm - effRest) / hrr;
+
+    function fatFractionAtHr(hr) {
+      const frac = Math.max(0, Math.min(1.08, (hr - effRest) / hrr));
+      const midShift = Math.max(0.62, Math.min(0.80, crossFrac - 0.04));
+      const raw = 0.70 / (1 + Math.exp((frac - midShift) * 11.0));
+      return Math.max(0.04, Math.min(0.70, raw));
+    }
+
+    function kcalPerMinRaw(hr, weightKg, ageNum) {
+      const kjMin = -55.0969 + 0.6309 * hr + 0.1988 * weightKg + 0.2017 * ageNum;
+      return Math.max(1.2, kjMin / 4.184);
+    }
+
+    return {
+      hrMax,
+      hrRest: effRest,
+      hasRest,
+      lthr: hasLthr ? lthr : null,
+      hrr,
+      loBpm,
+      peakBpm,
+      hiBpm,
+      crossoverBpm,
+      fatFractionAtHr,
+      kcalPerMinRaw,
+    };
+  }
+
+  function resolveWeightForRun(dateIso) {
+    if (window.GarminHealth) {
+      if (typeof window.GarminHealth.getWeightForDate === 'function' && dateIso) {
+        const rec = window.GarminHealth.getWeightForDate(dateIso, 60);
+        if (rec && Number.isFinite(rec.weight_kg) && rec.weight_kg >= 30 && rec.weight_kg <= 200) {
+          return { kg: rec.weight_kg, source: `健康紀錄 ${rec.weight_kg.toFixed(1)} kg (${rec.date})` };
+        }
+      }
+      if (typeof window.GarminHealth.getLatestWeight === 'function') {
+        const rec = window.GarminHealth.getLatestWeight();
+        if (rec && Number.isFinite(rec.weight_kg) && rec.weight_kg >= 30 && rec.weight_kg <= 200) {
+          return { kg: rec.weight_kg, source: `最新體重 ${rec.weight_kg.toFixed(1)} kg` };
+        }
+      }
+    }
+    return { kg: 65, source: '預設 65 kg（尚無體重紀錄）' };
+  }
+
+  function computeRunFatOxidation(run, fatMaxProf, weightKg, ageNum) {
+    const series = run && run.detailQ && Array.isArray(run.detailQ.hrSeries) ? run.detailQ.hrSeries : null;
+    if (!series || series.length < 20 || !fatMaxProf) return null;
+
+    const n = series.length;
+    const dts = new Float64Array(n);
+    const rawKcalSec = new Float64Array(n);
+    let totalSec = 0;
+    let totalRawKcal = 0;
+
+    for (let i = 0; i < n; i++) {
+      let dt = 1;
+      if (i < n - 1) {
+        const diff = series[i + 1].el - series[i].el;
+        dt = diff > 0 && diff <= 15 ? diff : 1;
+      } else if (i > 0) {
+        const diff = series[i].el - series[i - 1].el;
+        dt = diff > 0 && diff <= 15 ? diff : 1;
+      }
+      dts[i] = dt;
+      totalSec += dt;
+      const k = (fatMaxProf.kcalPerMinRaw(series[i].hr, weightKg, ageNum) / 60) * dt;
+      rawKcalSec[i] = k;
+      totalRawKcal += k;
+    }
+    if (totalSec < 20 || totalRawKcal <= 0) return null;
+
+    const garminKcal = run && run.row ? parseNumOrNull(run.row.calories_kcal) : null;
+    const calibrated = garminKcal !== null && garminKcal >= 15 && garminKcal <= 15000;
+    const scale = calibrated ? garminKcal / totalRawKcal : 1.0;
+    const totalKcal = calibrated ? garminKcal : totalRawKcal;
+
+    let fatKcal = 0;
+    let carbKcal = 0;
+    let fatMaxSec = 0;
+    let belowFatMaxSec = 0;
+    let aboveFatMaxSec = 0;
+    let aboveCrossoverSec = 0;
+    let peakFatGMin = 0;
+    let peakFatHr = 0;
+    let hrWeightedSum = 0;
+    let h1FatKcal = 0;
+    let h1TotKcal = 0;
+    let h2FatKcal = 0;
+    let h2TotKcal = 0;
+
+    const halfPoint = totalSec / 2;
+    const binCount = Math.min(48, Math.max(16, Math.floor(totalSec / 60)));
+    const bins = Array.from({ length: binCount }, () => ({
+      dt: 0,
+      fatG: 0,
+      carbG: 0,
+      hrSum: 0,
+    }));
+
+    let cumSec = 0;
+    for (let i = 0; i < n; i++) {
+      const hr = series[i].hr;
+      const dt = dts[i];
+      const kcal = rawKcalSec[i] * scale;
+      const fFrac = fatMaxProf.fatFractionAtHr(hr);
+      const fKcal = kcal * fFrac;
+      const cKcal = kcal - fKcal;
+      const fG = fKcal / 9.0;
+      const cG = cKcal / 4.0;
+      const fRate = (fG / dt) * 60;
+
+      fatKcal += fKcal;
+      carbKcal += cKcal;
+      hrWeightedSum += hr * dt;
+      if (fRate > peakFatGMin) {
+        peakFatGMin = fRate;
+        peakFatHr = hr;
+      }
+
+      if (hr < fatMaxProf.loBpm) belowFatMaxSec += dt;
+      else if (hr <= fatMaxProf.hiBpm) fatMaxSec += dt;
+      else aboveFatMaxSec += dt;
+      if (hr > fatMaxProf.crossoverBpm) aboveCrossoverSec += dt;
+
+      if (cumSec + dt * 0.5 <= halfPoint) {
+        h1FatKcal += fKcal;
+        h1TotKcal += kcal;
+      } else {
+        h2FatKcal += fKcal;
+        h2TotKcal += kcal;
+      }
+
+      const bIdx = Math.min(binCount - 1, Math.floor(((cumSec + dt * 0.5) / totalSec) * binCount));
+      bins[bIdx].dt += dt;
+      bins[bIdx].fatG += fG;
+      bins[bIdx].carbG += cG;
+      bins[bIdx].hrSum += hr * dt;
+
+      cumSec += dt;
+    }
+
+    const totalFatG = fatKcal / 9.0;
+    const totalCarbG = carbKcal / 4.0;
+    const fatPct = totalKcal > 0 ? (fatKcal / totalKcal) * 100 : 0;
+    const carbPct = 100 - fatPct;
+    const avgFatGMin = totalFatG / (totalSec / 60);
+    const avgCarbGMin = totalCarbG / (totalSec / 60);
+    const fatMaxPct = (fatMaxSec / totalSec) * 100;
+    const h1FatPct = h1TotKcal > 0 ? (h1FatKcal / h1TotKcal) * 100 : null;
+    const h2FatPct = h2TotKcal > 0 ? (h2FatKcal / h2TotKcal) * 100 : null;
+
+    const timelineBins = bins.map((b, idx) => ({
+      midMin: (((idx + 0.5) / binCount) * totalSec) / 60,
+      fatGMin: b.dt > 0 ? (b.fatG / b.dt) * 60 : 0,
+      carbGMin: b.dt > 0 ? (b.carbG / b.dt) * 60 : 0,
+      avgHr: b.dt > 0 ? b.hrSum / b.dt : 0,
+    }));
+
+    return {
+      totalSec,
+      totalKcal,
+      calibrated,
+      scale,
+      fatKcal,
+      carbKcal,
+      totalFatG,
+      totalCarbG,
+      fatPct,
+      carbPct,
+      avgFatGMin,
+      avgCarbGMin,
+      peakFatGMin,
+      peakFatHr,
+      avgHr: hrWeightedSum / totalSec,
+      fatMaxSec,
+      fatMaxPct,
+      belowFatMaxSec,
+      aboveFatMaxSec,
+      aboveCrossoverSec,
+      aboveCrossoverPct: (aboveCrossoverSec / totalSec) * 100,
+      h1FatPct,
+      h2FatPct,
+      timelineBins,
+    };
+  }
+
+  function renderFatMaxCurveSvg(fatMaxProf, fatResult, weightKg, ageNum) {
+    if (!ui.fatMaxCurveSvgWrap || !fatMaxProf || !fatResult) return;
+    const W = 520;
+    const H = 215;
+    const padL = 44;
+    const padR = 18;
+    const padT = 22;
+    const padB = 30;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+
+    const minHr = Math.max(fatMaxProf.hrRest + 15, Math.round(fatMaxProf.hrRest + fatMaxProf.hrr * 0.30));
+    const maxHr = fatMaxProf.hrMax;
+    const steps = 40;
+    const pts = [];
+    let maxGMin = 0.8;
+    for (let i = 0; i <= steps; i++) {
+      const hr = minHr + ((maxHr - minHr) * i) / steps;
+      const kcalMin = fatMaxProf.kcalPerMinRaw(hr, weightKg, ageNum) * fatResult.scale;
+      const fFrac = fatMaxProf.fatFractionAtHr(hr);
+      const fatG = (kcalMin * fFrac) / 9.0;
+      const carbG = (kcalMin * (1 - fFrac)) / 4.0;
+      if (fatG > maxGMin) maxGMin = fatG;
+      if (carbG > maxGMin) maxGMin = carbG;
+      pts.push({ hr, fatG, carbG });
+    }
+    maxGMin = Math.ceil(maxGMin * 1.12 * 10) / 10;
+
+    const xOf = (hr) => padL + ((Math.max(minHr, Math.min(maxHr, hr)) - minHr) / Math.max(1, maxHr - minHr)) * plotW;
+    const yOf = (g) => padT + ((maxGMin - g) / maxGMin) * plotH;
+
+    const xLo = xOf(fatMaxProf.loBpm);
+    const xHi = xOf(fatMaxProf.hiBpm);
+    const xCross = xOf(fatMaxProf.crossoverBpm);
+    const xAvg = xOf(fatResult.avgHr);
+
+    const fatPath = pts.map((p, idx) => `${idx === 0 ? 'M' : 'L'}${xOf(p.hr).toFixed(1)},${yOf(p.fatG).toFixed(1)}`).join(' ');
+    const carbPath = pts.map((p, idx) => `${idx === 0 ? 'M' : 'L'}${xOf(p.hr).toFixed(1)},${yOf(p.carbG).toFixed(1)}`).join(' ');
+    const fatArea = `${fatPath} L${xOf(maxHr).toFixed(1)},${(padT + plotH).toFixed(1)} L${xOf(minHr).toFixed(1)},${(padT + plotH).toFixed(1)} Z`;
+
+    let grids = '';
+    for (let g = 0; g <= 4; g++) {
+      const val = (maxGMin * g) / 4;
+      const y = yOf(val);
+      grids += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#e2e8f0" stroke-dasharray="3 3" />`;
+      grids += `<text x="${padL - 6}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#64748b">${val.toFixed(1)}</text>`;
+    }
+
+    let xTicks = '';
+    for (let i = 0; i <= 4; i++) {
+      const hr = Math.round(minHr + ((maxHr - minHr) * i) / 4);
+      xTicks += `<text x="${xOf(hr).toFixed(1)}" y="${H - 9}" text-anchor="middle" font-size="9.5" fill="#64748b">${hr} bpm</text>`;
+    }
+
+    const avgKcalMin = fatMaxProf.kcalPerMinRaw(fatResult.avgHr, weightKg, ageNum) * fatResult.scale;
+    const avgFatG = (avgKcalMin * fatMaxProf.fatFractionAtHr(fatResult.avgHr)) / 9.0;
+    const avgDotY = yOf(avgFatG);
+
+    ui.fatMaxCurveSvgWrap.innerHTML = `
+      <svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[340px] h-auto select-none" role="img" aria-label="個人 FatMax 氧化率曲線">
+        ${grids}
+        <rect x="${xLo.toFixed(1)}" y="${padT}" width="${Math.max(4, xHi - xLo).toFixed(1)}" height="${plotH}" fill="#fef3c7" fill-opacity="0.72" />
+        <text x="${((xLo + xHi) / 2).toFixed(1)}" y="${padT + 12}" text-anchor="middle" font-size="9" font-weight="700" fill="#b45309">FatMax 帶</text>
+        <line x1="${xCross.toFixed(1)}" y1="${padT}" x2="${xCross.toFixed(1)}" y2="${padT + plotH}" stroke="#e11d48" stroke-width="1.2" stroke-dasharray="4 3" />
+        <text x="${Math.min(W - padR - 4, xCross + 4).toFixed(1)}" y="${padT + 24}" text-anchor="start" font-size="8.8" font-weight="600" fill="#be123c">交叉點 ${fatMaxProf.crossoverBpm}</text>
+        <path d="${fatArea}" fill="#f59e0b" fill-opacity="0.14" />
+        <path d="${carbPath}" fill="none" stroke="#0284c7" stroke-width="2.2" stroke-linejoin="round" />
+        <path d="${fatPath}" fill="none" stroke="#d97706" stroke-width="2.5" stroke-linejoin="round" />
+        <line x1="${xAvg.toFixed(1)}" y1="${padT}" x2="${xAvg.toFixed(1)}" y2="${padT + plotH}" stroke="#0f766e" stroke-width="1.3" stroke-dasharray="2 2" />
+        <circle cx="${xAvg.toFixed(1)}" cy="${avgDotY.toFixed(1)}" r="4.5" fill="#0f766e" stroke="#ffffff" stroke-width="1.6">
+          <title>本場均心率 ${Math.round(fatResult.avgHr)} bpm｜推估燃脂 ${avgFatG.toFixed(2)} g/min</title>
+        </circle>
+        <text x="${xAvg.toFixed(1)}" y="${padT - 6}" text-anchor="middle" font-size="9" font-weight="700" fill="#0f766e">本場均 ${Math.round(fatResult.avgHr)} bpm</text>
+        <text x="${padL - 6}" y="${padT - 6}" text-anchor="end" font-size="9" font-weight="600" fill="#475569">g/min</text>
+        ${xTicks}
+      </svg>
+    `;
+  }
+
+  function renderFatMaxTimelineSvg(fatResult) {
+    if (!ui.fatMaxTimelineSvgWrap || !fatResult || !fatResult.timelineBins.length) return;
+    const W = 520;
+    const H = 215;
+    const padL = 44;
+    const padR = 16;
+    const padT = 22;
+    const padB = 30;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+
+    const bins = fatResult.timelineBins;
+    const n = bins.length;
+    const totalMin = fatResult.totalSec / 60;
+    let maxStack = 1.0;
+    for (let i = 0; i < n; i++) {
+      const sum = bins[i].fatGMin + bins[i].carbGMin;
+      if (sum > maxStack) maxStack = sum;
+    }
+    maxStack = Math.ceil(maxStack * 1.12 * 10) / 10;
+
+    const yOf = (v) => padT + ((maxStack - v) / maxStack) * plotH;
+    const baseY = padT + plotH;
+    const step = plotW / n;
+    const barW = Math.max(3, step * 0.78);
+
+    let grids = '';
+    for (let g = 0; g <= 4; g++) {
+      const val = (maxStack * g) / 4;
+      const y = yOf(val);
+      grids += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#e2e8f0" stroke-dasharray="3 3" />`;
+      grids += `<text x="${padL - 6}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#64748b">${val.toFixed(1)}</text>`;
+    }
+
+    let bars = '';
+    for (let i = 0; i < n; i++) {
+      const b = bins[i];
+      const x = padL + i * step + (step - barW) / 2;
+      const fatH = Math.max(0, baseY - yOf(b.fatGMin));
+      const totH = Math.max(0, baseY - yOf(b.fatGMin + b.carbGMin));
+      const carbH = Math.max(0, totH - fatH);
+      const tip = `第 ${b.midMin.toFixed(1)} 分｜心率 ${Math.round(b.avgHr)} bpm｜燃脂 ${b.fatGMin.toFixed(2)} g/min｜燃碳 ${b.carbGMin.toFixed(2)} g/min`;
+      bars += `<rect x="${x.toFixed(1)}" y="${(baseY - fatH).toFixed(1)}" width="${barW.toFixed(1)}" height="${fatH.toFixed(1)}" fill="#f59e0b" rx="1"><title>${escapeHtml(tip)}</title></rect>`;
+      if (carbH > 0.4) {
+        bars += `<rect x="${x.toFixed(1)}" y="${(baseY - totH).toFixed(1)}" width="${barW.toFixed(1)}" height="${carbH.toFixed(1)}" fill="#0ea5e9" fill-opacity="0.82" rx="1"><title>${escapeHtml(tip)}</title></rect>`;
+      }
+    }
+
+    const midX = padL + plotW / 2;
+    let xTicks = '';
+    for (let i = 0; i <= 4; i++) {
+      const m = (totalMin * i) / 4;
+      const x = padL + (plotW * i) / 4;
+      xTicks += `<text x="${x.toFixed(1)}" y="${H - 9}" text-anchor="middle" font-size="9.5" fill="#64748b">${Math.round(m)} 分</text>`;
+    }
+
+    ui.fatMaxTimelineSvgWrap.innerHTML = `
+      <svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[340px] h-auto select-none" role="img" aria-label="單場逐時段燃脂與燃碳時間軸">
+        ${grids}
+        ${bars}
+        <line x1="${midX.toFixed(1)}" y1="${padT}" x2="${midX.toFixed(1)}" y2="${baseY}" stroke="#475569" stroke-width="1.2" stroke-dasharray="4 3" />
+        <text x="${((padL + midX) / 2).toFixed(1)}" y="${padT + 11}" text-anchor="middle" font-size="9" font-weight="600" fill="#475569">前半段${fatResult.h1FatPct !== null ? ` (脂 ${fatResult.h1FatPct.toFixed(0)}%)` : ''}</text>
+        <text x="${((midX + W - padR) / 2).toFixed(1)}" y="${padT + 11}" text-anchor="middle" font-size="9" font-weight="600" fill="#475569">後半段${fatResult.h2FatPct !== null ? ` (脂 ${fatResult.h2FatPct.toFixed(0)}%)` : ''}</text>
+        <text x="${padL - 6}" y="${padT - 6}" text-anchor="end" font-size="9" font-weight="600" fill="#475569">g/min</text>
+        ${xTicks}
+      </svg>
+    `;
+  }
+
+  function renderFatMaxSection(selRun, dist, hrMax, hrRest, lthr) {
+    if (!ui.fatMaxCard) return null;
+    const fatMaxProf = computeFatMaxProfile(hrMax, hrRest, lthr);
+    if (!fatMaxProf || !selRun || !dist) {
+      if (ui.fatMaxZoneBadge) ui.fatMaxZoneBadge.textContent = fatMaxProf ? `FatMax：${fatMaxProf.loBpm}–${fatMaxProf.hiBpm} bpm` : 'FatMax：--';
+      if (ui.fatMaxCalSourceBadge) ui.fatMaxCalSourceBadge.textContent = '等待逐秒明細';
+      if (ui.fatMaxEmpty) ui.fatMaxEmpty.classList.remove('hidden');
+      if (ui.fatMaxBody) ui.fatMaxBody.classList.add('hidden');
+      return null;
+    }
+
+    const wtInfo = resolveWeightForRun(selRun.date);
+    const ageNum = getEffectiveHrAge();
+    const fatRes = computeRunFatOxidation(selRun, fatMaxProf, wtInfo.kg, ageNum);
+    if (!fatRes) {
+      if (ui.fatMaxEmpty) ui.fatMaxEmpty.classList.remove('hidden');
+      if (ui.fatMaxBody) ui.fatMaxBody.classList.add('hidden');
+      return null;
+    }
+
+    if (ui.fatMaxEmpty) ui.fatMaxEmpty.classList.add('hidden');
+    if (ui.fatMaxBody) ui.fatMaxBody.classList.remove('hidden');
+
+    ui.fatMaxZoneBadge.textContent = `FatMax：${fatMaxProf.loBpm}–${fatMaxProf.hiBpm} bpm（峰值 ${fatMaxProf.peakBpm}）`;
+    ui.fatMaxCalSourceBadge.textContent = fatRes.calibrated
+      ? `Garmin 熱量校準 (${Math.round(fatRes.totalKcal)} kcal)`
+      : `Keytel 公式估算 (${Math.round(fatRes.totalKcal)} kcal)`;
+    ui.fatMaxSub.textContent = `連動場次：${selRun.date}${selRun.distKm !== null ? `（${selRun.distKm.toFixed(2)} km）` : ''} ｜ 體重基準：${wtInfo.source}`;
+
+    ui.fatMaxTimeVal.textContent = `${formatMmSs(fatRes.fatMaxSec)} (${fatRes.fatMaxPct.toFixed(0)}%)`;
+    ui.fatMaxTimeSub.textContent = `低於帶 ${formatMmSs(fatRes.belowFatMaxSec)} ｜ 高於帶 ${formatMmSs(fatRes.aboveFatMaxSec)}`;
+
+    ui.fatMaxFatVal.textContent = `${fatRes.totalFatG.toFixed(1)} g`;
+    ui.fatMaxFatSub.textContent = `${Math.round(fatRes.fatKcal)} kcal（佔總消耗 ${fatRes.fatPct.toFixed(1)}%）`;
+
+    ui.fatMaxCarbVal.textContent = `${fatRes.totalCarbG.toFixed(1)} g`;
+    ui.fatMaxCarbSub.textContent = `${Math.round(fatRes.carbKcal)} kcal（佔總消耗 ${fatRes.carbPct.toFixed(1)}%）`;
+
+    ui.fatMaxRateVal.textContent = `${fatRes.avgFatGMin.toFixed(2)} g/min`;
+    ui.fatMaxRateSub.textContent = `峰值 ${fatRes.peakFatGMin.toFixed(2)} g/min @ ${Math.round(fatRes.peakFatHr)} bpm`;
+
+    ui.fatMaxCrossoverTag.textContent = `能量交叉點：${fatMaxProf.crossoverBpm} bpm（逾線 ${fatRes.aboveCrossoverPct.toFixed(0)}%）`;
+    ui.fatMaxSplitBar.innerHTML = `
+      <div class="w-full h-3 rounded-full overflow-hidden flex bg-slate-200">
+        <div style="width:${fatRes.fatPct.toFixed(1)}%" class="bg-amber-400 h-full" title="脂肪供能 ${fatRes.fatPct.toFixed(1)}%"></div>
+        <div style="width:${fatRes.carbPct.toFixed(1)}%" class="bg-sky-500 h-full" title="碳水供能 ${fatRes.carbPct.toFixed(1)}%"></div>
+      </div>
+      <div class="flex items-center justify-between text-[11px] font-semibold mt-1 tabular-nums">
+        <span class="text-amber-700">脂肪供能 ${fatRes.fatPct.toFixed(1)}%（${fatRes.totalFatG.toFixed(1)} g）</span>
+        <span class="text-sky-700">碳水供能 ${fatRes.carbPct.toFixed(1)}%（${fatRes.totalCarbG.toFixed(1)} g）</span>
+      </div>
+    `;
+
+    let vTitle = '';
+    let vText = '';
+    let vCls = 'rounded-xl border p-4 space-y-2.5 ';
+    const fatShift = fatRes.h1FatPct !== null && fatRes.h2FatPct !== null ? fatRes.h2FatPct - fatRes.h1FatPct : null;
+    if (fatRes.fatMaxPct >= 55) {
+      vCls += 'bg-emerald-50/70 border-emerald-200 text-emerald-950';
+      vTitle = `高效 FatMax 燃脂課表（${fatRes.fatMaxPct.toFixed(0)}% 時間精準落在黃金燃脂帶）`;
+      vText = `本場平均心率 ${Math.round(fatRes.avgHr)} bpm 貼近個人 FatMax 區間（${fatMaxProf.loBpm}–${fatMaxProf.hiBpm} bpm），累積氧化約 ${fatRes.totalFatG.toFixed(1)} g 脂肪、平均速率 ${fatRes.avgFatGMin.toFixed(2)} g/min，是極佳的有氧粒線體與脂肪代謝打底訓練。`;
+    } else if (fatRes.aboveCrossoverPct >= 40) {
+      vCls += 'bg-sky-50/70 border-sky-200 text-sky-950';
+      vTitle = `高強度糖解主導課表（${fatRes.aboveCrossoverPct.toFixed(0)}% 時間高於能量交叉點 ${fatMaxProf.crossoverBpm} bpm）`;
+      vText = `本場有 ${fatRes.carbPct.toFixed(0)}% 能量來自肝醣（約 ${fatRes.totalCarbG.toFixed(1)} g 碳水），屬於節奏／閾值或間歇刺激，跑後建議適度補充碳水幫助肝醣回補；若下次目標是提升燃脂效率，可將心率壓在 ${fatMaxProf.loBpm}–${fatMaxProf.hiBpm} bpm。`;
+    } else if (fatRes.belowFatMaxSec > fatRes.fatMaxSec && fatRes.belowFatMaxSec > fatRes.aboveFatMaxSec) {
+      vCls += 'bg-amber-50/70 border-amber-200 text-amber-950';
+      vTitle = `輕鬆恢復節奏（主停留低於 FatMax 下緣 ${fatMaxProf.loBpm} bpm）`;
+      vText = `本場脂肪供能佔比高（${fatRes.fatPct.toFixed(1)}%），但因總輸出較溫和，單位時間燃脂速率為 ${fatRes.avgFatGMin.toFixed(2)} g/min；適合作為排酸恢復跑，若想最大化燃脂量可微幅提速至 ${fatMaxProf.loBpm}–${fatMaxProf.peakBpm} bpm。`;
+    } else {
+      vCls += 'bg-slate-50/80 border-slate-200 text-slate-900';
+      vTitle = `混合燃料有氧課表（脂肪 ${fatRes.fatPct.toFixed(0)}% ／ 碳水 ${fatRes.carbPct.toFixed(0)}%）`;
+      vText = `本場在 FatMax 帶停留 ${formatMmSs(fatRes.fatMaxSec)}（${fatRes.fatMaxPct.toFixed(0)}%），累計燃脂 ${fatRes.totalFatG.toFixed(1)} g、燃碳 ${fatRes.totalCarbG.toFixed(1)} g。`;
+    }
+    if (fatShift !== null && fatShift <= -8) {
+      vText += ` 另留意後半段因心率上揚，脂肪供能比由前半 ${fatRes.h1FatPct.toFixed(0)}% 降至後半 ${fatRes.h2FatPct.toFixed(0)}%（${fatShift.toFixed(0)}%），後段燃料明顯轉向依賴碳水。`;
+    }
+    ui.fatMaxVerdictBox.className = vCls;
+    ui.fatMaxVerdictTitle.textContent = vTitle;
+    ui.fatMaxVerdictText.textContent = vText;
+
+    renderFatMaxCurveSvg(fatMaxProf, fatRes, wtInfo.kg, ageNum);
+    renderFatMaxTimelineSvg(fatRes);
+
+    const trend30Box = document.getElementById('rzFatMax30dBox');
+    if (trend30Box) {
+      const allSum = (typeof state !== 'undefined' && Array.isArray(state.summaries)) ? state.summaries : [];
+      const refMs = Date.parse(`${selRun.date}T23:59:59`) || Date.now();
+      const cut30Ms = refMs - 30 * 86400000;
+      let sumFatG = 0, sumCarbG = 0, sumKcal30 = 0, sumFatMaxSec30 = 0, cnt30 = 0;
+      for (let i = 0; i < allSum.length; i++) {
+        const s = allSum[i];
+        const dtStr = String(s.date_local || (s.start_time_local ? String(s.start_time_local).slice(0, 10) : ''));
+        const dMs = dtStr ? Date.parse(`${dtStr}T12:00:00`) : NaN;
+        if (!Number.isFinite(dMs) || dMs < cut30Ms || dMs > refMs) continue;
+        const avgHrS = parseFloat(s.avg_hr_bpm);
+        const secS = parseFloat(s.timer_time_sec) || 0;
+        const kcalS = parseFloat(s.calories_kcal);
+        if (!Number.isFinite(avgHrS) || avgHrS < 75 || secS < 180) continue;
+        const effKcal = Number.isFinite(kcalS) && kcalS > 10 ? kcalS : Math.max(20, (secS / 60) * Math.max(3, (avgHrS - 55) * 0.11));
+        const relCross = fatMaxProf.crossoverBpm > 0 ? (avgHrS / fatMaxProf.crossoverBpm) : 0.85;
+        const fatFrac = Math.max(0.10, Math.min(0.75, 0.50 - (relCross - 1.0) * 1.65));
+        sumFatG += (effKcal * fatFrac) / 9.0;
+        sumCarbG += (effKcal * (1 - fatFrac)) / 4.0;
+        sumKcal30 += effKcal;
+        if (avgHrS >= fatMaxProf.loBpm && avgHrS <= fatMaxProf.hiBpm) sumFatMaxSec30 += secS;
+        cnt30++;
+      }
+      if (cnt30 >= 2) {
+        let energyNote = '';
+        try {
+          const gh = window.GarminHealth || null;
+          const dList = gh && typeof gh.getDailyList === 'function' ? gh.getDailyList() : [];
+          const recentD = dList.filter((d) => {
+            const ms = d && d.date ? Date.parse(`${d.date}T12:00:00`) : NaN;
+            return Number.isFinite(ms) && ms >= cut30Ms && ms <= refMs;
+          });
+          const nutDays = recentD.filter((d) => Number.isFinite(d.nut_kcal) && d.nut_kcal > 400 && Number.isFinite(d.cal_total_kcal) && d.cal_total_kcal > 800);
+          if (nutDays.length >= 3) {
+            const avgNet = nutDays.reduce((a, d) => a + (d.nut_kcal - d.cal_total_kcal), 0) / nutDays.length;
+            if (avgNet <= -250) {
+              energyNote = `搭配近 30 天飲食紀錄（日均淨赤字 ${Math.round(avgNet)} kcal），運動燃脂與溫和熱量赤字同步推進，高碳日記得適時補足肝醣與蛋白質防肌肉流失。`;
+            } else if (avgNet >= 200) {
+              energyNote = `近 30 天飲食呈熱量盈餘（日均 +${Math.round(avgNet)} kcal），有助增肌與恢復，若以減脂為目標可微調飲食攝取並增加 FatMax 區間時長。`;
+            } else {
+              energyNote = `近 30 天能量收支大致平衡（日均淨差 ${avgNet >= 0 ? '+' : ''}${Math.round(avgNet)} kcal），代謝與恢復節奏平穩。`;
+            }
+          } else {
+            const fatShare30 = sumKcal30 > 0 ? ((sumFatG * 9) / sumKcal30) * 100 : 0;
+            energyNote = fatShare30 >= 45
+              ? '近 30 天運動以有氧燃脂打底為主，粒線體與脂肪氧化基礎紮實。'
+              : '近 30 天高強度糖解佔比較高，建議適度穿插 FatMax 輕鬆有氧與練後碳水補給。';
+          }
+        } catch (e) {}
+        const fmHr = Math.floor(sumFatMaxSec30 / 3600);
+        const fmMin = Math.round((sumFatMaxSec30 % 3600) / 60);
+        const fmStr = fmHr > 0 ? `${fmHr} 小時 ${fmMin} 分` : `${fmMin} 分鐘`;
+        trend30Box.classList.remove('hidden');
+        trend30Box.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-bold text-amber-900">🔥 近 30 天全運動累計燃脂趨勢（共 ${cnt30} 場含心率活動）</span>
+            <span class="text-[11px] font-semibold text-amber-800 tabular-nums">累計推估燃脂 ${Math.round(sumFatG)} g（≈ ${Math.round(sumFatG * 9).toLocaleString()} kcal）｜燃碳 ${Math.round(sumCarbG)} g｜均心率落於 FatMax 累計 ${fmStr}</span>
+          </div>
+          ${energyNote ? `<p class="text-[11px] text-slate-700 leading-relaxed">${escapeHtml(energyNote)}</p>` : ''}
+        `;
+      } else {
+        trend30Box.classList.add('hidden');
+        trend30Box.innerHTML = '';
+      }
+    }
+
+    ui.fatMaxMethodNote.textContent = `估算說明：FatMax 帶依${fatMaxProf.hasRest ? ` Karvonen HRR (${fatMaxProf.hrRest}–${fatMaxProf.hrMax} bpm)` : `最大心率 (${fatMaxProf.hrMax} bpm)`}${fatMaxProf.lthr ? ` 並參考 LTHR ${fatMaxProf.lthr} bpm 校準` : ''}推導；逐秒熱量${fatRes.calibrated ? '已依 Garmin 紀錄總熱量等比校準' : '依 Keytel 心率公式推估'}，並以生理能量交叉點曲線拆算脂肪 (9 kcal/g) 與碳水 (4 kcal/g)。未經實驗室呼吸交換率 (RER) 實測前，數值供訓練趨勢參考。`;
+
+    return { profile: fatMaxProf, result: fatRes };
+  }
+
   function renderHrAggregatePolarization(runsWithHrDetail, distMap) {
     const scope = String(prefs.hrAggScope || 'all');
     if (ui.hrAggTabs) {
@@ -15104,11 +15794,29 @@ function bindEvents() {
     rzDirty = true;
   }
 
+  async function focusFatMaxForActivity(actId) {
+    switchTab('analysis');
+    await syncIfNeededRz();
+    const targetId = String(actId || '');
+    if (targetId && ui.hrDistSelect) {
+      const hasOpt = Array.from(ui.hrDistSelect.options).some((o) => o.value === targetId);
+      if (hasOpt) {
+        prefs.hrDistActivityId = targetId;
+        savePrefs();
+        ui.hrDistSelect.value = targetId;
+        reEvaluateAndRender();
+      }
+    }
+    const card = document.getElementById('rzFatMaxCard');
+    if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
   window.RunningZoneModule = {
     syncFromSummaries,
     sync: syncWithClear,
     syncIfNeeded: syncIfNeededRz,
     focusActivity: focusActivityRz,
+    focusFatMaxForActivity,
     reloadPrefs: () => { reloadRzPrefsFromStorage(); prefs.hrDistActivityId = ''; },
     markDirty: () => { rzDirty = true; detailQualityCache.clear(); },
     isReady: () => !rzDirty && rzSyncedOnce,
@@ -16628,6 +17336,29 @@ function bindEvents() {
       adUi.diagnosisCompare.textContent = adUi.diagnosisCompare.textContent
         ? `${calNote} ${adUi.diagnosisCompare.textContent}`
         : calNote;
+    }
+    if (adUi.diagnosisCompare && adUi.diagnosisCompare.parentElement) {
+      let jumpWrap = document.getElementById('adJumpQ1Q4Wrap');
+      if (!jumpWrap) {
+        jumpWrap = document.createElement('div');
+        jumpWrap.id = 'adJumpQ1Q4Wrap';
+        adUi.diagnosisCompare.parentElement.appendChild(jumpWrap);
+      }
+      if (!item.isBike && item.activityId) {
+        jumpWrap.className = 'pt-1.5';
+        jumpWrap.innerHTML = `<button type="button" data-ad-jump-q1q4="${escapeHtml(String(item.activityId))}" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white hover:bg-sky-50 text-sky-700 border border-sky-200 text-[11px] font-semibold transition-colors cursor-pointer">📉 對照此場「跑內前後段配速與 Q1→Q4 步態疲勞漂移」→</button>`;
+        const jBtn = jumpWrap.querySelector('button[data-ad-jump-q1q4]');
+        if (jBtn) {
+          jBtn.addEventListener('click', () => {
+            if (window.RunningDynamicsModule && typeof window.RunningDynamicsModule.focusFatigueForActivity === 'function') {
+              window.RunningDynamicsModule.focusFatigueForActivity(item.activityId);
+            }
+          });
+        }
+      } else {
+        jumpWrap.className = 'hidden';
+        jumpWrap.innerHTML = '';
+      }
     }
 
     adUi.attributionTrustBadge.textContent = item.trustLabel;
@@ -20317,6 +21048,21 @@ function bindEvents() {
     fatigueAlertTitle: document.getElementById('rdFatigueAlertTitle'),
     fatigueAlertText: document.getElementById('rdFatigueAlertText'),
     fatigueTableBody: document.getElementById('rdFatigueTableBody'),
+    pacingStrategyBox: document.getElementById('rdPacingStrategyBox'),
+    pacingStrategyBadge: document.getElementById('rdPacingStrategyBadge'),
+    pacingCvTag: document.getElementById('rdPacingCvTag'),
+    pacingHalfPaceVal: document.getElementById('rdPacingHalfPaceVal'),
+    pacingHalfPaceSub: document.getElementById('rdPacingHalfPaceSub'),
+    pacingGapVal: document.getElementById('rdPacingGapVal'),
+    pacingGapSub: document.getElementById('rdPacingGapSub'),
+    pacingQuarterSpanVal: document.getElementById('rdPacingQuarterSpanVal'),
+    pacingQuarterSpanSub: document.getElementById('rdPacingQuarterSpanSub'),
+    pacingNarrative: document.getElementById('rdPacingNarrative'),
+    q1q4DriftBox: document.getElementById('rdQ1Q4DriftBox'),
+    q1q4PatternBadge: document.getElementById('rdQ1Q4PatternBadge'),
+    q1q4DriftSvgWrap: document.getElementById('rdQ1Q4DriftSvgWrap'),
+    q1q4TableBody: document.getElementById('rdQ1Q4TableBody'),
+    q1q4Narrative: document.getElementById('rdQ1Q4Narrative'),
     timelineTitle: document.getElementById('rdTimelineTitle'),
     legendLeft: document.getElementById('rdLegendLeft'),
     legendRight: document.getElementById('rdLegendRight'),
@@ -20637,6 +21383,10 @@ function bindEvents() {
       const vr = parsePosNum(r.vertical_ratio_pct);
       const step = parsePosNum(r.step_length_m);
       const spd = parsePosNum(r.speed_kmh);
+      const gapSpd = parsePosNum(r.native_gap_speed_kmh);
+      const hr = parsePosNum(r.heart_rate_bpm);
+      const bal = parsePosNum(r.stance_time_balance_pct);
+      const ssl = parsePosNum(r.step_speed_loss_cms);
       const el = Number(r.elapsed_sec);
 
       const isMoving = (cad !== null && cad >= 120) || (spd !== null && spd >= 3.0);
@@ -20651,6 +21401,10 @@ function bindEvents() {
         vr: vr !== null && vr >= 2 && vr <= 22 ? vr : null,
         step: step !== null && step >= 0.4 && step <= 2.4 ? step : null,
         spd: spd !== null && spd >= 2 && spd <= 32 ? spd : null,
+        gapSpd: gapSpd !== null && gapSpd >= 2 && gapSpd <= 32 ? gapSpd : null,
+        hr: hr !== null && hr >= 40 && hr <= 230 ? hr : null,
+        bal: bal !== null && bal >= 35 && bal <= 65 ? bal : null,
+        ssl: ssl !== null && ssl > 0 && ssl <= 500 ? ssl : null,
       });
     }
 
@@ -20689,6 +21443,8 @@ function bindEvents() {
       vr: meanOf(h1, (p) => p.vr),
       step: meanOf(h1, (p) => p.step),
       spd: meanOf(h1, (p) => p.spd),
+      gapSpd: meanOf(h1, (p) => p.gapSpd),
+      hr: meanOf(h1, (p) => p.hr),
     };
     const m2 = {
       cad: meanOf(h2, (p) => p.cad),
@@ -20697,6 +21453,166 @@ function bindEvents() {
       vr: meanOf(h2, (p) => p.vr),
       step: meanOf(h2, (p) => p.step),
       spd: meanOf(h2, (p) => p.spd),
+      gapSpd: meanOf(h2, (p) => p.gapSpd),
+      hr: meanOf(h2, (p) => p.hr),
+    };
+
+    const qMeanOf = (arr, fn) => {
+      let sum = 0, cnt = 0;
+      for (let i = 0; i < arr.length; i++) {
+        const v = fn(arr[i]);
+        if (v !== null && Number.isFinite(v)) { sum += v; cnt++; }
+      }
+      return cnt >= 8 ? sum / cnt : null;
+    };
+    const qLen = active.length;
+    const quartiles = [0, 1, 2, 3].map((q) => {
+      const sIdx = Math.floor((q * qLen) / 4);
+      const eIdx = q === 3 ? qLen : Math.floor(((q + 1) * qLen) / 4);
+      const seg = active.slice(sIdx, eIdx);
+      const spd = qMeanOf(seg, (p) => p.spd);
+      const gapSpd = qMeanOf(seg, (p) => p.gapSpd);
+      const voMm = qMeanOf(seg, (p) => p.vo);
+      return {
+        label: ['Q1', 'Q2', 'Q3', 'Q4'][q],
+        spd,
+        paceSec: spd !== null && spd > 0.5 ? 3600 / spd : null,
+        gapSpd,
+        gapPaceSec: gapSpd !== null && gapSpd > 0.5 ? 3600 / gapSpd : null,
+        hr: qMeanOf(seg, (p) => p.hr),
+        cad: qMeanOf(seg, (p) => p.cad),
+        step: qMeanOf(seg, (p) => p.step),
+        gct: qMeanOf(seg, (p) => p.gct),
+        voCm: voMm !== null ? voMm / 10 : null,
+        vr: qMeanOf(seg, (p) => p.vr),
+        bal: qMeanOf(seg, (p) => p.bal),
+        ssl: qMeanOf(seg, (p) => p.ssl),
+      };
+    });
+
+    const pace1Sec = m1.spd !== null && m1.spd > 0.5 ? 3600 / m1.spd : null;
+    const pace2Sec = m2.spd !== null && m2.spd > 0.5 ? 3600 / m2.spd : null;
+    const splitPct = m1.spd > 0 && m2.spd !== null ? ((m2.spd - m1.spd) / m1.spd) * 100 : null;
+    const paceDeltaSec = pace1Sec !== null && pace2Sec !== null ? pace2Sec - pace1Sec : null;
+    const gapPace1Sec = m1.gapSpd !== null && m1.gapSpd > 0.5 ? 3600 / m1.gapSpd : null;
+    const gapPace2Sec = m2.gapSpd !== null && m2.gapSpd > 0.5 ? 3600 / m2.gapSpd : null;
+    const gapSplitPct = m1.gapSpd > 0 && m2.gapSpd !== null ? ((m2.gapSpd - m1.gapSpd) / m1.gapSpd) * 100 : null;
+
+    let paceCvPct = null;
+    const spdWin = [];
+    const winSize = Math.max(10, Math.floor(active.length / 24));
+    for (let i = 0; i < active.length; i += winSize) {
+      let s = 0, c = 0;
+      for (let j = i; j < Math.min(active.length, i + winSize); j++) {
+        if (active[j].spd !== null) { s += active[j].spd; c++; }
+      }
+      if (c >= 4) spdWin.push(s / c);
+    }
+    if (spdWin.length >= 4) {
+      const avgS = spdWin.reduce((a, b) => a + b, 0) / spdWin.length;
+      if (avgS > 0.5) {
+        const varS = spdWin.reduce((a, b) => a + (b - avgS) * (b - avgS), 0) / spdWin.length;
+        paceCvPct = (Math.sqrt(varS) / avgS) * 100;
+      }
+    }
+
+    const q1Spd = quartiles[0].spd;
+    const q4Spd = quartiles[3].spd;
+    const q234Spds = [quartiles[1].spd, quartiles[2].spd, quartiles[3].spd].filter((v) => v !== null);
+    const earlySurgePct =
+      q1Spd !== null && q234Spds.length >= 2
+        ? ((q1Spd - q234Spds.reduce((a, b) => a + b, 0) / q234Spds.length) / q1Spd) * 100
+        : null;
+    const q1ToQ4SpdPct = q1Spd > 0 && q4Spd !== null ? ((q4Spd - q1Spd) / q1Spd) * 100 : null;
+
+    const effSplit = gapSplitPct !== null ? gapSplitPct : splitPct;
+    let stratKey = 'even';
+    let stratLabel = '均勻配速（巡航控速）';
+    let stratBadgeCls = 'bg-sky-50 text-sky-700 border-sky-200';
+    if (effSplit === null) {
+      stratKey = 'unknown';
+      stratLabel = '缺少跑速資料';
+      stratBadgeCls = 'bg-slate-100 text-slate-600 border-slate-200';
+    } else if (effSplit >= 4.0) {
+      stratKey = 'negative_strong';
+      stratLabel = '強勢負配速（漸速加速）';
+      stratBadgeCls = 'bg-emerald-50 text-emerald-700 border-emerald-200';
+    } else if (effSplit >= 1.5) {
+      stratKey = 'negative_mild';
+      stratLabel = '理想負配速（穩健收尾）';
+      stratBadgeCls = 'bg-emerald-50 text-emerald-700 border-emerald-200';
+    } else if (effSplit > -1.5) {
+      stratKey = 'even';
+      stratLabel = '均勻配速（巡航控速）';
+      stratBadgeCls = 'bg-sky-50 text-sky-700 border-sky-200';
+    } else if (effSplit > -4.5) {
+      stratKey = earlySurgePct !== null && earlySurgePct >= 4.0 ? 'early_surge' : 'positive_mild';
+      stratLabel = stratKey === 'early_surge' ? '起跑略快（中後段回穩）' : '輕微正配速（後段略緩）';
+      stratBadgeCls = 'bg-amber-50 text-amber-800 border-amber-200';
+    } else {
+      stratKey = earlySurgePct !== null && earlySurgePct >= 4.5 ? 'surge_fade' : 'positive_fade';
+      stratLabel = stratKey === 'surge_fade' ? '起跑爆衝掉速' : '明顯正配速（後段掉速）';
+      stratBadgeCls = 'bg-rose-50 text-rose-700 border-rose-200';
+    }
+
+    const pacing = {
+      pace1Sec,
+      pace2Sec,
+      splitPct,
+      paceDeltaSec,
+      gapPace1Sec,
+      gapPace2Sec,
+      gapSplitPct,
+      paceCvPct,
+      earlySurgePct,
+      q1ToQ4SpdPct,
+      stratKey,
+      stratLabel,
+      stratBadgeCls,
+    };
+
+    const pctDiff = (a, b) => (a !== null && b !== null && Math.abs(a) > 1e-6 ? ((b - a) / Math.abs(a)) * 100 : null);
+    const q1 = quartiles[0];
+    const q4 = quartiles[3];
+    const q1q4Drifts = {
+      spdPct: pctDiff(q1.spd, q4.spd),
+      cadDelta: q1.cad !== null && q4.cad !== null ? q4.cad - q1.cad : null,
+      cadPct: pctDiff(q1.cad, q4.cad),
+      stepPct: pctDiff(q1.step, q4.step),
+      gctDelta: q1.gct !== null && q4.gct !== null ? q4.gct - q1.gct : null,
+      gctPct: pctDiff(q1.gct, q4.gct),
+      voDelta: q1.voCm !== null && q4.voCm !== null ? q4.voCm - q1.voCm : null,
+      voPct: pctDiff(q1.voCm, q4.voCm),
+      vrDelta: q1.vr !== null && q4.vr !== null ? q4.vr - q1.vr : null,
+      vrPct: pctDiff(q1.vr, q4.vr),
+      balAsymDelta: q1.bal !== null && q4.bal !== null ? Math.abs(q4.bal - 50) - Math.abs(q1.bal - 50) : null,
+      sslDelta: q1.ssl !== null && q4.ssl !== null ? q4.ssl - q1.ssl : null,
+      hrDelta: q1.hr !== null && q4.hr !== null ? q4.hr - q1.hr : null,
+    };
+
+    let patternLabel = '全程步態穩定維持';
+    let patternBadgeCls = 'bg-emerald-50 text-emerald-700 border-emerald-200';
+    if ((stratKey === 'negative_strong' || stratKey === 'negative_mild') && (q1q4Drifts.gctPct === null || q1q4Drifts.gctPct <= 1.5) && (q1q4Drifts.vrDelta === null || q1q4Drifts.vrDelta <= 0.25)) {
+      patternLabel = '負配速高效推進';
+      patternBadgeCls = 'bg-emerald-50 text-emerald-700 border-emerald-200';
+    } else if ((q1q4Drifts.cadDelta !== null && q1q4Drifts.cadDelta <= -3.5) && (q1q4Drifts.gctPct !== null && q1q4Drifts.gctPct >= 2.5)) {
+      patternLabel = '步頻下滑／觸地拖沓型';
+      patternBadgeCls = 'bg-rose-50 text-rose-700 border-rose-200';
+    } else if (q1q4Drifts.stepPct !== null && q1q4Drifts.stepPct <= -4.5) {
+      patternLabel = '後段步幅縮水型疲勞';
+      patternBadgeCls = 'bg-amber-50 text-amber-800 border-amber-200';
+    } else if ((q1q4Drifts.voDelta !== null && q1q4Drifts.voDelta >= 0.4) || (q1q4Drifts.vrDelta !== null && q1q4Drifts.vrDelta >= 0.45)) {
+      patternLabel = '核心疲勞／上下晃動放大';
+      patternBadgeCls = 'bg-amber-50 text-amber-800 border-amber-200';
+    } else if (q1q4Drifts.gctPct !== null && q1q4Drifts.gctPct >= 3.0) {
+      patternLabel = '小腿彈性衰減型（觸地拉長）';
+      patternBadgeCls = 'bg-amber-50 text-amber-800 border-amber-200';
+    }
+    const q1q4 = {
+      quartiles,
+      drifts: q1q4Drifts,
+      patternLabel,
+      patternBadgeCls,
     };
 
     let penalty = 0;
@@ -20774,6 +21690,8 @@ function bindEvents() {
       stabilityGrade,
       warnings,
       bins,
+      pacing,
+      q1q4,
     };
   }
 
@@ -21617,7 +22535,262 @@ function bindEvents() {
       )
       .join('');
 
+    renderPacingAndQ1Q4Section(item, fatigue);
     renderDynamicsTimelineSvg(item, fatigue);
+  }
+
+  function renderPacingAndQ1Q4Section(item, fatigue) {
+    if (!fatigue || !fatigue.pacing || !fatigue.q1q4) return;
+    const pc = fatigue.pacing;
+    const qd = fatigue.q1q4;
+    const qs = qd.quartiles;
+    const dr = qd.drifts;
+
+    if (rdUi.pacingStrategyBadge) {
+      rdUi.pacingStrategyBadge.textContent = pc.stratLabel;
+      rdUi.pacingStrategyBadge.className = `inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${pc.stratBadgeCls}`;
+    }
+    if (rdUi.pacingCvTag) {
+      const cvTxt = pc.paceCvPct !== null ? `${pc.paceCvPct.toFixed(1)}%` : '--';
+      const cvNote = pc.paceCvPct === null ? '' : pc.paceCvPct <= 4.5 ? '（極穩）' : pc.paceCvPct <= 8.5 ? '（穩定）' : '（波動大）';
+      rdUi.pacingCvTag.textContent = `配速波動 CV：${cvTxt}${cvNote}`;
+    }
+    if (rdUi.pacingHalfPaceVal) {
+      rdUi.pacingHalfPaceVal.textContent =
+        pc.pace1Sec !== null && pc.pace2Sec !== null
+          ? `${formatPaceRd(pc.pace1Sec)} → ${formatPaceRd(pc.pace2Sec)}`
+          : '--';
+      const dSec = pc.paceDeltaSec;
+      const spTxt = pc.splitPct !== null ? `${pc.splitPct >= 0 ? '+' : ''}${pc.splitPct.toFixed(1)}% 速度` : '--';
+      const secTxt = dSec !== null ? `${dSec <= 0 ? '快' : '慢'} ${Math.abs(Math.round(dSec))} 秒/km` : '';
+      rdUi.pacingHalfPaceSub.textContent = dSec !== null ? `後半段${secTxt}（${spTxt}）` : '無有效逐秒配速';
+    }
+    if (rdUi.pacingGapVal) {
+      if (pc.gapPace1Sec !== null && pc.gapPace2Sec !== null) {
+        rdUi.pacingGapVal.textContent = `${formatPaceRd(pc.gapPace1Sec)} → ${formatPaceRd(pc.gapPace2Sec)}`;
+        rdUi.pacingGapSub.textContent = `等坡度輸出 ${pc.gapSplitPct >= 0 ? '+' : ''}${pc.gapSplitPct.toFixed(1)}%（已扣除地形坡度）`;
+      } else {
+        rdUi.pacingGapVal.textContent = '依實測配速評估';
+        rdUi.pacingGapSub.textContent = '此場無手錶原生逐秒 GAP 欄位';
+      }
+    }
+    if (rdUi.pacingQuarterSpanVal) {
+      const q1p = qs[0].paceSec;
+      const q4p = qs[3].paceSec;
+      rdUi.pacingQuarterSpanVal.textContent =
+        q1p !== null && q4p !== null ? `Q1 ${formatPaceRd(q1p)} → Q4 ${formatPaceRd(q4p)}` : '--';
+      rdUi.pacingQuarterSpanSub.textContent =
+        pc.q1ToQ4SpdPct !== null
+          ? `首尾段速度變化 ${pc.q1ToQ4SpdPct >= 0 ? '+' : ''}${pc.q1ToQ4SpdPct.toFixed(1)}%${pc.earlySurgePct !== null && pc.earlySurgePct >= 4.0 ? ` ｜ Q1 偏快 +${pc.earlySurgePct.toFixed(1)}%` : ''}`
+          : '--';
+    }
+    if (rdUi.pacingNarrative) {
+      let pText = '';
+      if (pc.stratKey === 'negative_strong' || pc.stratKey === 'negative_mild') {
+        pText = `本場採取「${pc.stratLabel}」，後半段主動拉升速度${pc.paceDeltaSec !== null ? `（快 ${Math.abs(Math.round(pc.paceDeltaSec))} 秒/km）` : ''}。此時若下方 Q1→Q4 步幅增加、觸地縮短屬加速力學正常反應；若步頻／觸地同時穩定，代表後段仍保有充沛神經肌肉餘裕。`;
+      } else if (pc.stratKey === 'even') {
+        pText = `本場前後半段配速幾乎持平（變化僅 ${pc.splitPct !== null ? `${pc.splitPct >= 0 ? '+' : ''}${pc.splitPct.toFixed(1)}%` : '--'}），是檢驗純步態疲勞漂移最客觀的基準條件——若此狀態下觸地時間仍明顯拉長或移動比上升，即為真實下肢疲勞訊號。`;
+      } else if (pc.stratKey === 'surge_fade' || pc.stratKey === 'positive_fade') {
+        pText = `本場出現「${pc.stratLabel}」${pc.paceDeltaSec !== null ? `（後半段放慢 ${Math.abs(Math.round(pc.paceDeltaSec))} 秒/km）` : ''}。請對照下方 Q1→Q4 步態軌跡：若掉速主要伴隨步幅縮水與觸地拉長，代表前段配速過快提前耗盡下肢彈性，下次建議 Q1 刻意壓慢 8–12 秒/km。`;
+      } else {
+        pText = `本場屬「${pc.stratLabel}」，可結合下方 Q1→Q4 四分位漂移確認後段速度微調是否伴隨步態效率下降。`;
+      }
+      rdUi.pacingNarrative.textContent = pText;
+    }
+
+    if (rdUi.q1q4PatternBadge) {
+      rdUi.q1q4PatternBadge.textContent = qd.patternLabel;
+      rdUi.q1q4PatternBadge.className = `inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${qd.patternBadgeCls}`;
+    }
+
+    if (rdUi.q1q4DriftSvgWrap) {
+      const seriesDefs = [
+        { key: 'spd', name: '跑速', color: '#1e293b', vals: qs.map((q) => q.spd) },
+        { key: 'cad', name: '步頻', color: '#0284c7', vals: qs.map((q) => q.cad) },
+        { key: 'step', name: '步幅', color: '#059669', vals: qs.map((q) => q.step) },
+        { key: 'gct', name: '觸地', color: '#e11d48', vals: qs.map((q) => q.gct) },
+        { key: 'voCm', name: '振幅', color: '#f59e0b', vals: qs.map((q) => q.voCm) },
+        { key: 'vr', name: '移動比', color: '#7c3aed', vals: qs.map((q) => q.vr) },
+      ];
+      const normSeries = seriesDefs
+        .map((s) => {
+          const base = s.vals[0];
+          if (base === null || Math.abs(base) < 1e-6) return null;
+          const pcts = s.vals.map((v) => (v !== null ? ((v - base) / Math.abs(base)) * 100 : null));
+          if (pcts.filter((v) => v !== null).length < 2) return null;
+          return { ...s, pcts };
+        })
+        .filter(Boolean);
+
+      const W = 720;
+      const H = 205;
+      const padL = 48;
+      const padR = 26;
+      const padT = 20;
+      const padB = 30;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      let maxAbs = 6;
+      normSeries.forEach((s) => {
+        s.pcts.forEach((p) => {
+          if (p !== null && Math.abs(p) > maxAbs) maxAbs = Math.abs(p);
+        });
+      });
+      maxAbs = Math.min(30, Math.ceil((maxAbs * 1.18) / 2) * 2);
+
+      const xOf = (qIdx) => padL + (qIdx / 3) * plotW;
+      const yOf = (pct) => padT + ((maxAbs - Math.max(-maxAbs, Math.min(maxAbs, pct))) / (2 * maxAbs)) * plotH;
+
+      const yZero = yOf(0);
+      let grids = '';
+      [-maxAbs, -maxAbs / 2, 0, maxAbs / 2, maxAbs].forEach((tick) => {
+        const y = yOf(tick);
+        const isZero = Math.abs(tick) < 1e-6;
+        grids += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="${isZero ? '#94a3b8' : '#e2e8f0'}" stroke-width="${isZero ? '1.3' : '1'}" ${isZero ? '' : 'stroke-dasharray="3 3"'} />`;
+        grids += `<text x="${padL - 7}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#64748b">${tick > 0 ? '+' : ''}${tick.toFixed(0)}%</text>`;
+      });
+
+      const qLabels = ['Q1 (0–25%)', 'Q2 (25–50%)', 'Q3 (50–75%)', 'Q4 (75–100%)'];
+      let xAxis = '';
+      qLabels.forEach((lbl, idx) => {
+        const x = xOf(idx);
+        xAxis += `<line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${padT + plotH}" stroke="#f1f5f9" stroke-width="1" />`;
+        xAxis += `<text x="${x.toFixed(1)}" y="${H - 9}" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">${lbl}</text>`;
+      });
+
+      let linesSvg = '';
+      normSeries.forEach((s) => {
+        const ptsStr = [];
+        s.pcts.forEach((p, idx) => {
+          if (p !== null) {
+            ptsStr.push(`${ptsStr.length === 0 ? 'M' : 'L'}${xOf(idx).toFixed(1)},${yOf(p).toFixed(1)}`);
+          }
+        });
+        if (ptsStr.length >= 2) {
+          linesSvg += `<path d="${ptsStr.join(' ')}" fill="none" stroke="${s.color}" stroke-width="${s.key === 'spd' ? '2.4' : '2'}" stroke-linejoin="round" stroke-linecap="round" ${s.key === 'spd' ? 'stroke-dasharray="5 3"' : ''} />`;
+        }
+        s.pcts.forEach((p, idx) => {
+          if (p !== null) {
+            const tip = `${s.name} ${qLabels[idx]}：相對 Q1 ${p >= 0 ? '+' : ''}${p.toFixed(1)}%`;
+            linesSvg += `<circle cx="${xOf(idx).toFixed(1)}" cy="${yOf(p).toFixed(1)}" r="3.2" fill="${s.color}" stroke="#ffffff" stroke-width="1.2"><title>${escapeHtml(tip)}</title></circle>`;
+          }
+        });
+      });
+
+      rdUi.q1q4DriftSvgWrap.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[520px] h-auto select-none" role="img" aria-label="單場 Q1 至 Q4 步態疲勞標準化漂移軌跡圖">
+          ${xAxis}
+          ${grids}
+          <text x="${padL + 6}" y="${(yZero - 5).toFixed(1)}" font-size="9" font-weight="600" fill="#64748b">Q1 基準 (0%)</text>
+          ${linesSvg}
+        </svg>
+      `;
+    }
+
+    if (rdUi.q1q4TableBody) {
+      const fmtDeltaCls = (val, badWhenPos, warnTh, badTh) => {
+        if (val === null) return 'text-slate-400';
+        const signed = badWhenPos ? val : -val;
+        if (signed >= badTh) return 'text-rose-700 font-bold';
+        if (signed >= warnTh) return 'text-amber-700 font-bold';
+        return 'text-emerald-700 font-semibold';
+      };
+      const qRows = [
+        {
+          name: '配速 (min/km)',
+          vals: qs.map((q) => (q.paceSec !== null ? formatPaceRd(q.paceSec) : '--')),
+          drift: dr.spdPct !== null ? `${dr.spdPct >= 0 ? '+' : ''}${dr.spdPct.toFixed(1)}% 速` : '--',
+          cls: fmtDeltaCls(dr.spdPct, false, 3.0, 5.5),
+        },
+        {
+          name: '心率 (bpm)',
+          vals: qs.map((q) => (q.hr !== null ? `${Math.round(q.hr)}` : '--')),
+          drift: dr.hrDelta !== null ? `${dr.hrDelta >= 0 ? '+' : ''}${dr.hrDelta.toFixed(1)} bpm` : '--',
+          cls: fmtDeltaCls(dr.hrDelta, true, 8, 15),
+        },
+        {
+          name: '步頻 (spm)',
+          vals: qs.map((q) => (q.cad !== null ? q.cad.toFixed(1) : '--')),
+          drift: dr.cadDelta !== null ? `${dr.cadDelta >= 0 ? '+' : ''}${dr.cadDelta.toFixed(1)} spm` : '--',
+          cls: fmtDeltaCls(dr.cadDelta, false, 2.0, 4.0),
+        },
+        {
+          name: '步幅 (m)',
+          vals: qs.map((q) => (q.step !== null ? q.step.toFixed(3) : '--')),
+          drift: dr.stepPct !== null ? `${dr.stepPct >= 0 ? '+' : ''}${dr.stepPct.toFixed(1)}%` : '--',
+          cls: fmtDeltaCls(dr.stepPct, false, 3.5, 6.0),
+        },
+        {
+          name: '觸地時間 (ms)',
+          vals: qs.map((q) => (q.gct !== null ? q.gct.toFixed(1) : '--')),
+          drift: dr.gctDelta !== null ? `${dr.gctDelta >= 0 ? '+' : ''}${dr.gctDelta.toFixed(1)} ms (${dr.gctPct >= 0 ? '+' : ''}${dr.gctPct.toFixed(1)}%)` : '--',
+          cls: fmtDeltaCls(dr.gctPct, true, 1.8, 3.5),
+        },
+        {
+          name: '垂直振幅 (cm)',
+          vals: qs.map((q) => (q.voCm !== null ? q.voCm.toFixed(2) : '--')),
+          drift: dr.voDelta !== null ? `${dr.voDelta >= 0 ? '+' : ''}${dr.voDelta.toFixed(2)} cm` : '--',
+          cls: fmtDeltaCls(dr.voDelta, true, 0.25, 0.5),
+        },
+        {
+          name: '垂直移動比 (%)',
+          vals: qs.map((q) => (q.vr !== null ? `${q.vr.toFixed(2)}%` : '--')),
+          drift: dr.vrDelta !== null ? `${dr.vrDelta >= 0 ? '+' : ''}${dr.vrDelta.toFixed(2)}%` : '--',
+          cls: fmtDeltaCls(dr.vrDelta, true, 0.2, 0.45),
+        },
+      ];
+      if (qs.some((q) => q.bal !== null)) {
+        qRows.push({
+          name: '觸地平衡 (左%) · HRM 600',
+          vals: qs.map((q) => (q.bal !== null ? `${q.bal.toFixed(1)}%` : '--')),
+          drift: dr.balAsymDelta !== null ? `偏斜 ${dr.balAsymDelta >= 0 ? '+' : ''}${dr.balAsymDelta.toFixed(2)}%` : '--',
+          cls: fmtDeltaCls(dr.balAsymDelta, true, 0.5, 1.2),
+        });
+      }
+      if (qs.some((q) => q.ssl !== null)) {
+        qRows.push({
+          name: '步速損失 (cm/s) · HRM 600',
+          vals: qs.map((q) => (q.ssl !== null ? q.ssl.toFixed(1) : '--')),
+          drift: dr.sslDelta !== null ? `${dr.sslDelta >= 0 ? '+' : ''}${dr.sslDelta.toFixed(1)} cm/s` : '--',
+          cls: fmtDeltaCls(dr.sslDelta, true, 1.5, 3.5),
+        });
+      }
+
+      rdUi.q1q4TableBody.innerHTML = qRows
+        .map(
+          (r) => `
+          <tr class="hover:bg-slate-50">
+            <td class="px-3 py-2 font-medium text-slate-800 whitespace-nowrap">${r.name}</td>
+            <td class="px-3 py-2 text-right text-slate-700">${r.vals[0]}</td>
+            <td class="px-3 py-2 text-right text-slate-700">${r.vals[1]}</td>
+            <td class="px-3 py-2 text-right text-slate-700">${r.vals[2]}</td>
+            <td class="px-3 py-2 text-right text-slate-700">${r.vals[3]}</td>
+            <td class="px-3 py-2 text-right whitespace-nowrap ${r.cls}">${r.drift}</td>
+          </tr>
+        `
+        )
+        .join('');
+    }
+
+    if (rdUi.q1q4Narrative) {
+      const highlights = [];
+      if (dr.cadDelta !== null) highlights.push(`步頻 ${dr.cadDelta >= 0 ? '+' : ''}${dr.cadDelta.toFixed(1)} spm`);
+      if (dr.stepPct !== null) highlights.push(`步幅 ${dr.stepPct >= 0 ? '+' : ''}${dr.stepPct.toFixed(1)}%`);
+      if (dr.gctPct !== null) highlights.push(`觸地 ${dr.gctPct >= 0 ? '+' : ''}${dr.gctPct.toFixed(1)}%`);
+      if (dr.vrDelta !== null) highlights.push(`移動比 ${dr.vrDelta >= 0 ? '+' : ''}${dr.vrDelta.toFixed(2)}%`);
+      if (dr.balAsymDelta !== null) highlights.push(`HRM 600 觸地偏斜 ${dr.balAsymDelta >= 0 ? '+' : ''}${dr.balAsymDelta.toFixed(2)}%`);
+      if (dr.sslDelta !== null) highlights.push(`HRM 600 步速損失 ${dr.sslDelta >= 0 ? '+' : ''}${dr.sslDelta.toFixed(1)} cm/s`);
+      const hrmNotes = [];
+      if (dr.balAsymDelta !== null && dr.balAsymDelta >= 0.6) {
+        hrmNotes.push('後段左右腳觸地偏斜擴大，留意疲勞引發的單側肌群代償');
+      }
+      if (dr.sslDelta !== null && dr.sslDelta >= 2.0) {
+        hrmNotes.push('後段步速損失增加，落地煞車動能耗損略升，可加強核心與腳踝剛性');
+      }
+      const hrmTail = hrmNotes.length > 0 ? ` 【Garmin HRM 600 進階偵測】${hrmNotes.join('；')}。` : '';
+      rdUi.q1q4Narrative.textContent = `Q1→Q4 綜合漂移摘要（${qd.patternLabel}）：${highlights.join(' ｜ ') || '尚無足夠四分位指標'}。從四分位進程可辨別疲勞是「Q3 提早浮現」還是「僅 Q4 尾段小幅衰退」，有助於精準安排長跑後段技術專注點。${hrmTail}`;
+    }
   }
 
   function renderDynamicsTimelineSvg(item, fatigue) {
@@ -23393,10 +24566,32 @@ function bindEvents() {
     if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
+  async function focusFatigueForActivity(actId) {
+    if (window.GarminModeAndGlossary && typeof window.GarminModeAndGlossary.setProMode === 'function') {
+      if (!window.GarminModeAndGlossary.isProMode || !window.GarminModeAndGlossary.isProMode()) {
+        window.GarminModeAndGlossary.setProMode(true, false);
+      }
+    }
+    if (window.RunningZoneModule && typeof window.RunningZoneModule.switchTab === 'function') {
+      window.RunningZoneModule.switchTab('dynamics');
+    }
+    await syncIfNeededRd();
+    const targetId = String(actId || '');
+    if (targetId && dynamicsRuns.some((r) => String(r.activityId) === targetId)) {
+      rdPrefs.selectedActivityId = targetId;
+      saveRdPrefs();
+      if (rdUi.activitySelect) rdUi.activitySelect.value = targetId;
+      renderDashboardRd();
+    }
+    const card = document.getElementById('rdFatigueCard');
+    if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
   window.RunningDynamicsModule = {
     sync: syncRd,
     syncIfNeeded: syncIfNeededRd,
     focusActivity: focusActivityRd,
+    focusFatigueForActivity,
     reloadPrefs: () => { Object.assign(rdPrefs, loadRdPrefs()); rdPrefs.selectedActivityId = ''; if (rdUi && rdUi.heightCm && rdPrefs.heightCm) rdUi.heightCm.value = rdPrefs.heightCm; rdDirty = true; },
     markDirty: () => { rdDirty = true; },
     isReady: () => !rdDirty && rdSyncedOnce,
@@ -37247,6 +38442,18 @@ getSummarySnapshot: () => {
     if (p.stressMax !== null && p.stressMin !== null && p.stressMax > p.stressMin) {
       spList.push(`<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-semibold tabular-nums">🧘 活動壓力區間 ${p.stressMin}–${p.stressMax}</span>`);
     }
+    const actIdSafe = escapeHtml(String((p.row && p.row.activity_id) || ''));
+    if (p.avgHr !== null && p.sec >= 300) {
+      const estKcal = Number.isFinite(p.kcal) && p.kcal > 10 ? p.kcal : Math.max(20, (p.sec / 60) * Math.max(3, (p.avgHr - 55) * 0.11));
+      const hrRefMax = (crossSnaps && crossSnaps.rzSnap && Number.isFinite(crossSnaps.rzSnap.hrMax)) ? crossSnaps.rzSnap.hrMax : 185;
+      const crossBpm = Math.round(hrRefMax * 0.80);
+      const fatFrac = Math.max(0.10, Math.min(0.75, 0.50 - ((p.avgHr / crossBpm) - 1.0) * 1.65));
+      const estFatG = Math.round((estKcal * fatFrac) / 9.0);
+      spList.push(`<button type="button" data-ov-jump-fatmax="${actIdSafe}" title="點擊跳轉至心率區間 → FatMax 逐秒燃脂估算面板" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[11px] font-semibold tabular-nums transition-colors cursor-pointer">🔥 預估燃脂 ~${estFatG}g · 檢視 FatMax →</button>`);
+    }
+    if (p.cat === 'running' && p.sec >= 300) {
+      spList.push(`<button type="button" data-ov-jump-fatigue="${actIdSafe}" title="點擊開啟跑姿分析 → 前後段配速策略與 Q1→Q4 步態疲勞漂移" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-[11px] font-semibold transition-colors cursor-pointer">📉 前後段配速與 Q1→Q4 步態漂移 →</button>`);
+    }
     if (spList.length > 0) {
       strapPillsHtml = `<div class="flex flex-wrap items-center gap-1.5">${spList.join('')}</div>`;
     }
@@ -37348,6 +38555,22 @@ getSummarySnapshot: () => {
         const nextIdx = parseInt(btn.getAttribute('data-ov-day-idx'), 10);
         if (Number.isInteger(nextIdx)) {
           renderTodayActivityReview(todayBundle, heroTier, hBadgePre, latestWtKg, crossSnaps, nextIdx);
+        }
+      });
+    });
+    ovUi.todayActBody.querySelectorAll('button[data-ov-jump-fatmax]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const aid = btn.getAttribute('data-ov-jump-fatmax');
+        if (window.RunningZoneModule && typeof window.RunningZoneModule.focusFatMaxForActivity === 'function') {
+          window.RunningZoneModule.focusFatMaxForActivity(aid);
+        }
+      });
+    });
+    ovUi.todayActBody.querySelectorAll('button[data-ov-jump-fatigue]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const aid = btn.getAttribute('data-ov-jump-fatigue');
+        if (window.RunningDynamicsModule && typeof window.RunningDynamicsModule.focusFatigueForActivity === 'function') {
+          window.RunningDynamicsModule.focusFatigueForActivity(aid);
         }
       });
     });
